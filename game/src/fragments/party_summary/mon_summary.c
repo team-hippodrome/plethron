@@ -350,7 +350,7 @@ s32 MonSummary_GetExpForLevel(s32 species, s32 level) {
  * Seen in play (2026-11-14): ran once as the てもち screen opened and filled the 3 Pokémon of the save.
  */
 void PartyScreen_ReadParty(ByteMatrix* table) {
-    u8* sp1C; // PORT: the deck pointers were s32, and func_80020AFC/func_80020C60 are called by their names because their header prototypes take s32
+    u8* sp1C; // PORT: the deck pointers were s32, and Deck_Open/Deck_CloseAndFlush are called through these locals because their header prototypes take s32
     DeckHandle* sp18;
     DeckHandle* temp_v0;
 
