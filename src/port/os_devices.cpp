@@ -461,6 +461,8 @@ void* port_osViGetCurrentFramebuffer(void) {
     return gViCurrent;
 }
 
+static void WakeWindowThread();
+
 void port_osViSwapBuffer(void* fb) {
     {
         std::lock_guard<std::mutex> v(gViFbLock);
@@ -468,6 +470,7 @@ void port_osViSwapBuffer(void* fb) {
     }
     std::unique_lock<std::mutex> g(gSwapLock);
     gViPending = fb;
+    WakeWindowThread(); // PORT: the window loop sleeps until its next deadline; the frame is presented from it
     // In lockstep mode the swap completes when the main thread has looked at it (as a graphics task does), so each
     // CPU-drawn frame is shown and frame numbers stay deterministic.
     if (Port_Lockstep()) {
@@ -1078,6 +1081,7 @@ std::deque<OSTask*> gMustDrawTasks; // (gTaskLock) display list tasks that must 
 std::condition_variable gTaskDoneCv;
 uint64_t gTasksSubmitted = 0, gTasksProcessed = 0;
 std::condition_variable gTaskQueuedCv; // the window loop waits on it (Port::WaitForRspTasks)
+std::atomic<uint64_t> gWindowWake{ 0 }; // bumped by what the window loop must see besides a queued task (WakeWindowThread)
 std::deque<OSTask*> gTasks;
 OSTask* gLoaded = nullptr;
 
@@ -1302,6 +1306,7 @@ void LockstepClock() {
         }
         gTick = ++tick;
         gLastRetraceNs = Port_SteadyNs();
+        WakeWindowThread(); // PORT: the next retrace moved the window loop's event-pump deadlines
         SyncStep(tick);
         Port_PlannerRetrace(tick - gSyncLag.load());
         LatchPads(tick - gSyncLag.load());
@@ -1350,6 +1355,14 @@ void LockstepClock() {
     }
 }
 } // namespace
+
+// Wakes the window loop (Port::WaitForWindowWork) for something it must see that is not an RSP task. The lock is
+// taken so a wake cannot fall between the loop's predicate check and its sleep.
+static void WakeWindowThread() {
+    gWindowWake.fetch_add(1);
+    { std::lock_guard<std::mutex> g(gTaskLock); }
+    gTaskQueuedCv.notify_one();
+}
 
 extern "C" void port_NotifyMaybeIdle(void) {
     NotifyMaybeIdle();
@@ -1440,6 +1453,7 @@ void port_osCreateViManager(OSPri) {
             }
             gTick = ++tick;
             gLastRetraceNs = Port_SteadyNs();
+            WakeWindowThread();
             if (q && (tick % every) == 0) {
                 port_PostMesgFromIrq(q, m);
             }
@@ -2032,6 +2046,19 @@ void Port::PumpRspTasks() {
         NotifyMaybeIdle();
     }
     TryPresentCpuFrame(); // a frame buffer swapped while the tasks above ran
+}
+
+uint64_t Port::WindowWakeEpoch() {
+    return gWindowWake.load();
+}
+
+bool Port::WaitForWindowWork(int64_t untilNs, uint64_t epoch) {
+    const int64_t waitNs = untilNs - Port_SteadyNs();
+    std::unique_lock<std::mutex> g(gTaskLock);
+    if (waitNs <= 0) return !gTasks.empty() && !gStop;
+    return gTaskQueuedCv.wait_for(g, std::chrono::nanoseconds(waitNs),
+                                  [&] { return !gTasks.empty() || gStop || gWindowWake.load() != epoch; }) &&
+           !gTasks.empty() && !gStop;
 }
 
 bool Port::WaitForRspTasks(std::chrono::milliseconds timeout) {
