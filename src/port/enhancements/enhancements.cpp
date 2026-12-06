@@ -14,6 +14,7 @@
 #include <cctype>
 #include <mutex>
 #include <filesystem>
+#include <fstream>
 #include <cstdlib>
 #include <algorithm>
 #include <string>
@@ -113,6 +114,97 @@ extern "C" int Port_Enh_OrderQueueEnabled(void) {
 
 extern "C" void Port_Enh_SetOrderQueueEnabled(int on) {
     SetSetting("gEnhancements.OrderQueue", on);
+}
+
+extern "C" int Port_Enh_SeededLv50Enabled(void) {
+    return Setting("PORT_SEEDED_LV50", "gEnhancements.SeededLv50");
+}
+
+extern "C" void Port_Enh_SetSeededLv50Enabled(int on) {
+    SetSetting("gEnhancements.SeededLv50", on);
+}
+
+namespace {
+// PORT_LV50_SEED for this run: -2 not given, -1 "none", else the seed (set from the game: it then wins over the env)
+int64_t gLv50EnvSeed = -3;
+
+int64_t Lv50EnvSeed() {
+    if (gLv50EnvSeed == -3) {
+        const char* v = getenv("PORT_LV50_SEED");
+        gLv50EnvSeed = -2;
+        if (v != nullptr && *v != '\0') {
+            char* end = nullptr;
+            unsigned long n = strtoul(v, &end, 16);
+            if (strcmp(v, "none") == 0) {
+                gLv50EnvSeed = -1;
+            } else if (end != v && *end == '\0' && n <= PORT_LV50_SEED_MAX) {
+                gLv50EnvSeed = (int64_t)n;
+            } else {
+                fprintf(stderr, "[enhancements] PORT_LV50_SEED=%s ignored (0 to 3FFFFFFF in hex, or none)\n", v);
+            }
+        }
+    }
+    return gLv50EnvSeed;
+}
+
+std::filesystem::path Lv50SeedFile() {
+    return std::filesystem::u8path(std::string(Port_SramFilePath()) + ".lv50seed");
+}
+} // namespace
+
+extern "C" int Port_Enh_Lv50Seed(uint32_t* seed) {
+    int64_t v = Lv50EnvSeed();
+    if (v == -2) {
+        v = CVarGetInteger("gEnhancements.SeededLv50.Seed", -1);
+    }
+    if (v < 0 || v > (int64_t)PORT_LV50_SEED_MAX) {
+        return 0;
+    }
+    *seed = (uint32_t)v;
+    return 1;
+}
+
+extern "C" void Port_Enh_SetLv50Seed(int set, uint32_t seed) {
+    if (set && seed > PORT_LV50_SEED_MAX) {
+        set = 0;
+    }
+    if (Lv50EnvSeed() != -2) {
+        gLv50EnvSeed = set ? (int64_t)seed : -1; // a test run: the env's value is replaced, the setting left alone
+        return;
+    }
+    CVarSetInteger("gEnhancements.SeededLv50.Seed", set ? (int32_t)seed : -1);
+    CVarSave();
+}
+
+extern "C" void Port_Enh_WriteSuspendedLv50Seed(int seeded, uint32_t seed) {
+    std::error_code ec;
+    const auto path = Lv50SeedFile();
+    if (!seeded) {
+        std::filesystem::remove(path, ec);
+        return;
+    }
+    char text[32];
+    snprintf(text, sizeof text, "LV50SEED %08X\n", (unsigned)seed);
+    std::ofstream out(path, std::ios::binary | std::ios::trunc);
+    out << text;
+    if (!out) {
+        fprintf(stderr, "[enhancements] could not write %s\n", path.u8string().c_str());
+    }
+}
+
+extern "C" int Port_Enh_ReadSuspendedLv50Seed(uint32_t* seed) {
+    std::ifstream in(Lv50SeedFile(), std::ios::binary);
+    std::string text;
+    unsigned n = 0;
+    if (in) {
+        std::getline(in, text);
+    }
+    if (!in || sscanf(text.c_str(), "LV50SEED %8X", &n) != 1 ||
+        n > PORT_LV50_SEED_MAX) {
+        return 0;
+    }
+    *seed = n;
+    return 1;
 }
 
 namespace {

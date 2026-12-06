@@ -3,6 +3,7 @@
 #include <stdlib.h> // PORT: getenv
 
 #include "game_state.h"
+#include "battle_enhancements.h" // PORT: hippodrome-utils enhancements (seeded Lv. 50 tournament)
 #include "asset_archive.h"
 #include "audio_music.h"
 #include "font.h"
@@ -219,6 +220,7 @@ void Tournament_SaveContinueData(void) {
     _bcopy(gSessionContext.opponentHistory, sp1C.opponentHistory, 8);
     Save_WriteContinueData(&sp1C, &gSessionGbSnapshot, info->battleMon, info->numberOfPokemonCanBePicked);
     Save_CommitTypedRecord(0x15, 0);
+    PortEnh_Lv50SeedSuspend(&gSessionContext); // PORT: seeded Lv. 50 tournament (enhancement): its seed beside the save
 }
 
 extern SaveContinueSession gContinueSession;
@@ -235,6 +237,7 @@ void Session_RestoreContinueSession(void) {
     gSessionContext.modeSelection = (u8) gContinueSession.modeSelection;
     gSessionContext.roundOrDemoId = (u8) gContinueSession.round;
     bcopy(gContinueSession.opponentHistory, gSessionContext.opponentHistory, 8); // PORT: dropped an ignored fourth argument
+    PortEnh_Lv50SeedResume(&gSessionContext); // PORT: seeded Lv. 50 tournament (enhancement): its seed back
 }
 
 typedef struct { u8 b[3]; } Unk3Bytes;

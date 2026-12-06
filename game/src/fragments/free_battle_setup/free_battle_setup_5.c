@@ -303,6 +303,7 @@ M2C_UNK FreeBattle_DrawScreen(FreeBattleScreen* screen) {
     }
     // PORT: the trainer memory screen over the cup select (enhancement, off by default; battle_enhancements.h)
     PortEnh_MemoryScreenDraw(base->state, base->cupWindow.menu.cursor);
+    PortEnh_Lv50SeedDraw(base->state); // PORT: the seeded Lv. 50 tournament's seed window and its hint
 }
 
 
@@ -333,7 +334,11 @@ s32 FreeBattle_UpdateScreen(FreeBattleScreen* screen) {
     s32 idx;
     s32 sel;
 
-    // PORT: while the trainer memory screen is open it takes the controller (enhancement, off by default)
+    // PORT: the seeded Lv. 50 tournament's seed window (Z on the Lv. 50-55 menu) and the trainer memory screen take
+    // the controller while they are open (enhancements, off by default)
+    if (PortEnh_Lv50SeedUpdate(screen->state, screen->pendingState != 0)) {
+        return 0;
+    }
     if (PortEnh_MemoryScreenUpdate(screen->state, screen->cupWindow.menu.cursor)) {
         return 0;
     }

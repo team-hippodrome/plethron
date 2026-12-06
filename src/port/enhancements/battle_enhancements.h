@@ -21,6 +21,20 @@ void PortEnh_OrderEnd(void);
 // select), `cup_cursor` the highlighted cup. Update returns 1 while the screen is open (it takes the controller).
 s32 PortEnh_MemoryScreenUpdate(s32 state, s32 cup_cursor);
 void PortEnh_MemoryScreenDraw(s32 state, s32 cup_cursor);
+s32 PortEnh_MemoryScreenOpen(void); // 1 while it is shown
+
+// Seeded Lv. 50 tournament (lv50_seed.c). The seed window on the Lv. 50-55 menu (state 7), from FreeBattle_UpdateScreen
+// before the trainer memory screen (`busy`: the setup screen is changing state) and FreeBattle_DrawScreen; Update
+// returns 1 while the window is open (it takes the controller). SeededPick, from TournamentOpponent_SetUpLv50Round:
+// the round's finalist when the tournament is seeded, else -1 (the game picks at random). Suspend / Resume, from
+// Tournament_SaveContinueData / Session_RestoreContinueSession: the tournament's seed goes into / comes back from a
+// file beside the save.
+struct SessionContext;
+s32 PortEnh_Lv50SeedUpdate(s32 state, s32 busy);
+void PortEnh_Lv50SeedDraw(s32 state);
+s32 PortEnh_Lv50SeededPick(struct SessionContext* session);
+void PortEnh_Lv50SeedSuspend(struct SessionContext* session);
+void PortEnh_Lv50SeedResume(struct SessionContext* session);
 // From the N64 logo (N64Logo_Main), while it holds its last frame: reads the memory file and builds the screen's
 // glyphs on a background thread, so the first open does not wait for them.
 void PortEnh_MemoryScreenPrewarm(void);
