@@ -461,6 +461,10 @@ static void Publish(void) {
     v.viewer = sViewer;
     for (s = 0; s < 2; s++) {
         const BattleMonRuntime* rt = &sActivePokemon[s]->state.runtime;
+        // the battle runs ahead of the screen: during a switch its runtime already holds the incoming Pokémon while
+        // the HUD (and the active card) still shows the one leaving, so its live Speed is only that card's while the two
+        // are the same Pokémon
+        const s32 live = (ActiveCard(s) == ShownCard(s)) ? ActiveCard(s) : -1;
         v.sides[s] = sSides[s];
         for (i = 0; i < sSides[s].count; i++) {
             const hu_card* c = &sSides[s].cards[i];
@@ -473,7 +477,7 @@ static void Publish(void) {
                 v.moveTypes[s][i][k] = PortEnh_MoveHuType(c->moves[k]);
             }
             // speed as the turn order compares it now: stage and paralysis applied to the active one
-            if (c->flags & HU_CARD_F_ACTIVE) {
+            if (i == live && (c->flags & HU_CARD_F_ACTIVE)) {
                 if (s == sViewer) {
                     sr = hu_speed_exact(rt->speed);
                 } else if (!(rt->uniqueStatusFlags & 8)) {
