@@ -14,6 +14,13 @@
 // has picked (BattleScene_ApplyCpuChoice), so a pick by frame 9 starts the turn exactly as early as mashing the
 // buttons does, and the frames before it are the time Z has to take the order back. An order that can no longer be given (the Pokémon fainted, is asleep, frozen
 // or locked into a move, the move has no PP left or is disabled, the party member fainted) is dropped.
+//
+// The queue takes input whenever the side is not being asked for its action: while the moves play out, while the
+// replacement for a fainted Pokémon is sent out (the order is for the newcomer: the battle loads its moves and HP at the
+// pick, only faintState waits for its model), while the COM picks its own replacement, and while the camera brings the
+// command menu in (so Z can still take an order back then). The window sits where the side's command menu comes up and
+// is gone the moment that menu appears. With no PP left the C buttons queue Struggle, as A on the game's "no moves"
+// caption picks it.
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -22,6 +29,9 @@
 #include "fragments/battle/battle.h"
 #include "game_state.h"
 #include "variables.h"
+#include "gfx_buffer.h"
+#include "gfx_rect.h"
+#include "graphics_textures.h"
 
 #include "StadionPort.h"
 #include "text_lookup.h"
@@ -42,6 +52,7 @@ void BattleMenu_DrawCommandMenuNoRun(ActivePokemon* arg0, s16 arg1, s16 arg2, s3
 void BattleMenu_DrawMovePanel(ActivePokemon* arg0, s16 arg1, s16 arg2, s32 arg3);
 void BattleMenu_DrawSwitchPanel(ActivePokemon* arg0, s16 arg1, s16 arg2, s32 arg3);
 void BattleMenu_DrawRosterPanel(TeamRoster* roster, s16 x, s16 y, s32 color_index);
+s32 BattleMenu_MustStruggle(ActivePokemon* arg0); // command_menu.c: no non-disabled move has PP left
 void BattleAnim_PlaySoundEffect1(void); // the battle menus' cursor sound
 void BattleAnim_PlaySoundEffect2(void); // their confirm sound
 void BattleAnim_PlaySoundEffect3(void); // their back sound
@@ -108,9 +119,15 @@ static s32 MoveUsable(ActivePokemon* a, s32 slot) { // a move the C button can p
     return m != 0 && m < 0xA6;
 }
 
+#define STRUGGLE_SLOT 4 // the order "Struggle" (state.moveIndex 4, what A on BattleMenu_HandleNoUsableMoves' caption picks)
+#define MOVE_STRUGGLE 0xA5
+
 static s32 MoveLegal(ActivePokemon* a, s32 slot) { // and that BattleMenu_TryConfirmMove takes
     u8 flags = a->state.runtime.disabledMoveState;
-    if (!MoveUsable(a, slot) || !(a->state.runtime.pp[slot] & 0x3F)) {
+    if (slot == STRUGGLE_SLOT) {
+        return BattleMenu_MustStruggle(a) != 0;
+    }
+    if (slot < 0 || slot > 3 || !MoveUsable(a, slot) || !(a->state.runtime.pp[slot] & 0x3F)) {
         return 0;
     }
     return !((flags & 0xF) && ((flags >> 4) == slot));
@@ -273,6 +290,7 @@ static void MoveDescriptionFrame(void) {
 static hu_order_queue sQueue[2];
 static hu_window_anim sQueueWin[2];
 static u8 sQueueShown[2];   // the hu_oq_state the window shows (it keeps showing the last one while it closes)
+static s8 sQueueShownSlot[2]; // and the order's slot (the queue resets its slot when the order is cancelled)
 static u8 sLive[2];          // the side's command menu is up (the order is being entered or the player picks)
 static u32 sCommandFrame[2]; // sFrame + 1 of the last frame Battle_ChooseActions asked this side for its action
 static s32 sQueuedRoster[2]; // the Pokémon (rosterIndex) the order was given for
@@ -296,6 +314,7 @@ static void QueueInit(void) {
         sCommandFrame[s] = 0;
         sQueuedRoster[s] = -1;
         sQueueShown[s] = HU_OQ_HIDDEN;
+        sQueueShownSlot[s] = -1;
     }
     sCommandSeen = 0;
     sQueueInit = 1;
@@ -329,8 +348,11 @@ static void Drop(s32 s, const char* why) {
 // battle sets and clears those flags while it plays the moves out).
 static s32 OrderLegal(ActivePokemon* a, ActivePokemon* foe, s32 s, s32 at_menu) {
     hu_order_queue* q = &sQueue[s];
-    if (a->state.faintState == 0x10 || a->state.faintState == 0x11 || a->state.runtime.hp == 0) {
-        return 0; // fainted: the next menu is the forced replacement
+    // Fainted (0x11 while it falls, then 0x10): the next menu is the forced replacement. After the replacement is
+    // picked faintState stays 0x10 until its model loads, but rosterIndex, the runtime HP and the moves are already the
+    // newcomer's: an order given during the send-out is for it.
+    if (a->state.faintState == 0x11 || a->state.runtime.hp == 0 || (at_menu && a->state.faintState == 0x10)) {
+        return 0;
     }
     if (sQueuedRoster[s] >= 0 && (s32)a->state.rosterIndex != sQueuedRoster[s]) {
         return 0; // a different Pokémon is out now
@@ -370,14 +392,16 @@ void PortEnh_PlayerCommandBegin(ActivePokemon* a, ActivePokemon* foe) {
     if (a->state.faintState == 0x10) {
         Drop(s, "fainted: dropped");
         sLive[s] = 1;
+        hu_window_anim_reset(&sQueueWin[s]);
         return;
     }
     if (foe->state.faintState == 0x10) {
         return; // the other side sends in a replacement: this side's menu is not up, the turn is not over yet
     }
     if (!sLive[s]) {
-        // the moves have played out and this side's command menu comes up
+        // the moves have played out and this side's command menu comes up where the window is: the window goes at once
         sLive[s] = 1;
+        hu_window_anim_reset(&sQueueWin[s]);
         if (hu_oq_queued(q) && !OrderLegal(a, foe, s, 1)) {
             Drop(s, "illegal at the command menu: dropped");
         } else {
@@ -419,7 +443,8 @@ void PortEnh_PlayerCommandBegin(ActivePokemon* a, ActivePokemon* foe) {
                 Log(s, "picked the party member");
             } else if (!is_switch && a->state.selectedCommand == 1 && a->state.selectedCommandOption == 1 &&
                        MoveLegal(a, slot)) {
-                sInjected[s] = kMoveButton[slot & 3];
+                // Struggle: A on the "no moves it can use" caption the fight menu shows (BattleMenu_HandleNoUsableMoves)
+                sInjected[s] = (slot == STRUGGLE_SLOT) ? BM_BTN_A : kMoveButton[slot & 3];
                 Log(s, "picked the move");
             } else {
                 Log(s, "the menu could not take it: dropped");
@@ -459,6 +484,11 @@ static void QueueInput(ActivePokemon* a, ActivePokemon* foe, s32 s) {
     if (q->entering) {
         return;
     }
+    if (a->state.runtime.hp == 0) {
+        // falling: no orders for it (the forced replacement comes next)
+        if (q->state != HU_OQ_HIDDEN) Drop(s, "fainted: dropped");
+        return;
+    }
     if (p & BM_BTN_Z) {
         back = q->state != HU_OQ_HIDDEN;
         changed = hu_oq_z(q);
@@ -478,6 +508,10 @@ static void QueueInput(ActivePokemon* a, ActivePokemon* foe, s32 s) {
         }
     } else if (q->state == HU_OQ_MOVE_SELECT) {
         for (i = 0; i < 4; i++) {
+            if ((p & kMoveButton[i]) && MoveLegal(a, STRUGGLE_SLOT)) {
+                changed = hu_oq_pick(q, STRUGGLE_SLOT); // no PP left anywhere: any C button queues Struggle
+                break;
+            }
             if ((p & kMoveButton[i]) && MoveLegal(a, i)) {
                 changed = hu_oq_pick(q, i);
                 break;
@@ -514,7 +548,6 @@ static void QueueInput(ActivePokemon* a, ActivePokemon* foe, s32 s) {
 
 // The order on a bar: "Next: <move>" or "Next: <Pokémon>", with the buttons that take it back.
 static void DrawQueuedBar(ActivePokemon* a, s32 s, f32 x, f32 y, f32 fill) {
-    hu_order_queue* q = &sQueue[s];
     const f32 W = 200.0f;
     u8 alpha = (u8)(0xFF * fill);
     char line[128];
@@ -523,12 +556,14 @@ static void DrawQueuedBar(ActivePokemon* a, s32 s, f32 x, f32 y, f32 fill) {
 
     Battle_DrawGradientRectWrapper((s32)x, (s32)y, (s32)W, 18, MENU_TOP(port), MENU_BOTTOM(port));
     if (alpha == 0) return;
-    if (q->state == HU_OQ_MOVE_QUEUED || sQueueShown[s] == HU_OQ_MOVE_QUEUED) {
-        s32 m = (q->slot >= 0) ? a->state.runtime.moves[q->slot & 3] : 0;
+    // the order the window shows: it keeps showing it while it closes, after the queue dropped it
+    s32 slot = sQueueShownSlot[s];
+    if (sQueueShown[s] == HU_OQ_MOVE_QUEUED) {
+        s32 m = (slot == STRUGGLE_SLOT) ? MOVE_STRUGGLE : (slot >= 0) ? a->state.runtime.moves[slot & 3] : 0;
         what = (m > 0 && m <= 165) ? Port_Text_Display(D_8006A9D4[m - 1].name) : "";
     } else {
         TeamRoster* team = a->side->teamMember[0];
-        if (q->slot >= 0 && q->slot < 6) what = Port_Text_Display((const char*)team->pokemonPicked[q->slot].nickname);
+        if (slot >= 0 && slot < 6) what = Port_Text_Display((const char*)team->pokemonPicked[slot].nickname);
     }
     snprintf(line, sizeof line, "%s %s", Str("PORT_QUEUE_NEXT", "つぎ：", "Next:"), what);
     Enh_Begin();
@@ -542,19 +577,54 @@ static void DrawQueuedBar(ActivePokemon* a, s32 s, f32 x, f32 y, f32 fill) {
     Enh_End();
 }
 
-#define QUEUE_TOP_Y 16 // the top of the compact status boxes during the turn
+// The battle menus' gradient (Ui_DrawGradientRectangle, gradient_rect.c) drawn translucent: laid over a panel's
+// inside, it hides the panel's text and icons by `alpha` while the frame stays, so the contents fade in and out.
+static void DrawGradientVeil(s32 x, s32 y, s32 w, s32 h, Color_RGB8* top, Color_RGB8* bottom, u8 alpha) {
+    GfxImage* img;
+    Vtx* v;
+    Mtx* proj;
+    Vp* vp;
+
+    if (alpha == 0 || w <= 0 || h <= 0) return;
+    img = GfxImage_GetCurrent();
+    v = Gfx_AllocDisplayList(sizeof(Vtx) * 4);
+    proj = Gfx_AllocDisplayList(sizeof(Mtx));
+    vp = Gfx_AllocDisplayList(sizeof(Vp));
+    Gfx_SetViewportDimensions(vp, img->width, img->height);
+    gSPViewport(gDisplayListHead++, (uintptr_t)vp);
+    guOrtho(proj, 0.5f, img->width - 0.5f, img->height - 0.5f, 0.5f, -2.0f, 2.0f, 1.0f);
+    Gfx_SetVertexAttributes(&v[0], x, y, -1, 0, 0, top->r, top->g, top->b, alpha);
+    Gfx_SetVertexAttributes(&v[1], x + w, y, -1, 0, 0, top->r, top->g, top->b, alpha);
+    Gfx_SetVertexAttributes(&v[2], x, y + h, -1, 0, 0, bottom->r, bottom->g, bottom->b, alpha);
+    Gfx_SetVertexAttributes(&v[3], x + w, y + h, -1, 0, 0, bottom->r, bottom->g, bottom->b, alpha);
+    gDPPipeSync(gDisplayListHead++);
+    gDPSetCycleType(gDisplayListHead++, G_CYC_1CYCLE);
+    gSPClearGeometryMode(gDisplayListHead++, G_ZBUFFER | G_LIGHTING);
+    gDPSetCombineMode(gDisplayListHead++, G_CC_SHADE, G_CC_SHADE);
+    gDPSetRenderMode(gDisplayListHead++, G_RM_XLU_SURF, G_RM_XLU_SURF2);
+    gSPPerspNormalize(gDisplayListHead++, 0xFFFF);
+    gSPMatrix(gDisplayListHead++, (uintptr_t)proj, G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_PROJECTION);
+    gSPMatrix(gDisplayListHead++, (uintptr_t)&gIdentityMtx, G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
+    gSPVertex(gDisplayListHead++, (uintptr_t)v, 4, 0);
+    gSP2Triangles(gDisplayListHead++, 0, 2, 3, 0, 0, 3, 1, 0);
+    gDPPipeSync(gDisplayListHead++);
+}
 
 static void DrawQueue(ActivePokemon* a, s32 s) {
     hu_window_anim* w = &sQueueWin[s];
     f32 size = hu_window_anim_size(w), fill = hu_window_anim_fill(w);
-    // Widescreen: at the top, level with the status boxes and in the gap between them (Julius). At 4:3 the gap is too
-    // narrow for the game's 200-wide panels, so the window goes under the side's status box (side 0 top left, side 1
-    // bottom right, as their menus).
-    s32 top = Port_WideMarginN64() >= 40;
-    f32 x = (s == 0) ? 96.0f : 25.0f, y = top ? (f32)QUEUE_TOP_Y : ((s == 0) ? 56.0f : 120.0f);
+    // Side 0's window sits where its command menu comes up (96, 15; the fight and Pokémon menus open there too), so
+    // the real menu takes over in place. During the turn at 4:3 that spot covers the foe's compact status box, so
+    // the window goes under the side's own box then (in widescreen the boxes sit at the screen's edges and leave the
+    // gap; while the camera brings the command menus in, or the COM picks a replacement, the compact boxes are not
+    // drawn). Side 1 (a human 2P against a COM 1P) keeps the gap at the top in widescreen, else under its box.
+    s32 wide = Port_WideMarginN64() >= 40;
+    s32 menuSpot = (s == 0) && (wide || sBattleScene.scene->mode == 1);
+    f32 x = (s == 0) ? 96.0f : 25.0f, y;
     f32 H, W;
     s32 port = ColorIndex(a);
     u8 shown = sQueueShown[s];
+    s32 savedShown = a->thumbnail.shownRosterIndex;
 
     switch (shown) {
         case HU_OQ_SHOWING: H = 18.0f; break;
@@ -563,7 +633,11 @@ static void DrawQueue(ActivePokemon* a, s32 s) {
         default: H = 18.0f; break;
     }
     W = (shown == HU_OQ_SHOWING) ? (f32)BattleMenu_CommandMenuNoRunWidth() - 2.0f : 200.0f; // no S にげる: narrower
-    if (s != 0 && !top) y = 200.0f - H;
+    if (s == 0) {
+        y = menuSpot ? 15.0f : 56.0f;
+    } else {
+        y = wide ? 16.0f : 200.0f - H;
+    }
     if (fill <= 0.0f) {
         // the window grows from its middle (then its contents fill in; closing the other way round)
         f32 w2 = W * size, h2 = H * size;
@@ -573,6 +647,10 @@ static void DrawQueue(ActivePokemon* a, s32 s) {
         }
         return;
     }
+    // While a replacement is sent out the HUD still shows the fainted Pokémon (shownRosterIndex), but the order is for
+    // the newcomer, whose moves the battle already holds: the panels read their max PP and the party's current
+    // member from shownRosterIndex, so they are drawn for the newcomer.
+    a->thumbnail.shownRosterIndex = a->state.rosterIndex;
     switch (shown) {
         case HU_OQ_SHOWING:
             BattleMenu_DrawCommandMenuNoRun(a, (s16)x, (s16)y, port); // no S にげる: the queue takes no Start
@@ -588,15 +666,14 @@ static void DrawQueue(ActivePokemon* a, s32 s) {
             }
             break;
         default:
-            DrawQueuedBar(a, s, x, y, 1.0f);
+            DrawQueuedBar(a, s, x, y, 1.0f); // its name comes and goes at once
             break;
     }
-    if (fill < 1.0f) {
-        // filling: the game's panel shows through its own colour as it comes in
-        Color_RGB8* c = MENU_TOP(port);
-        Enh_Begin();
-        Enh_Rect(x, y, W, H + 1.0f, c->r, c->g, c->b, (u8)(0xFF * (1.0f - fill)));
-        Enh_End();
+    a->thumbnail.shownRosterIndex = savedShown;
+    if (fill < 1.0f && shown != HU_OQ_MOVE_QUEUED && shown != HU_OQ_SWITCH_QUEUED) {
+        // filling: the text and icons fade in on the panel (and out when closing); the frame's edge stays
+        DrawGradientVeil((s32)x + 2, (s32)y + 2, (s32)W - 3, (s32)H - 3, MENU_TOP(port), MENU_BOTTOM(port),
+                         (u8)(0xFF * (1.0f - fill)));
     }
     // a tab above the window says what it is for
     {
@@ -628,7 +705,9 @@ static void OrderQueueFrame(void) {
             }
             sLive[s] = 0; // the side is not being asked for its action: the turn plays out
         }
-        resolving = sCommandSeen && !sLive[s] && sBattleScene.scene->winner == 0 && sBattleScene.scene->mode != 1;
+        // not asked for its action: the moves play out, a replacement is sent out, the COM picks its replacement, or
+        // the camera brings the command menu in
+        resolving = sCommandSeen && !sLive[s] && sBattleScene.scene->winner == 0;
         if (resolving) {
             QueueInput(a, foe, s);
         } else if (!sLive[s] && q->state != HU_OQ_HIDDEN && !q->entering && sBattleScene.scene->winner != 0) {
@@ -636,6 +715,7 @@ static void OrderQueueFrame(void) {
         }
         if (hu_oq_visible(q) && resolving) {
             sQueueShown[s] = q->state;
+            sQueueShownSlot[s] = q->slot;
             hu_window_anim_set(&sQueueWin[s], 1);
         } else {
             hu_window_anim_set(&sQueueWin[s], 0);
