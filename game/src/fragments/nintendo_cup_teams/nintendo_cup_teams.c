@@ -104,8 +104,11 @@ void TournamentOpponent_SetUpFreeBattle(SessionContext* session) {
 void TournamentOpponent_SetUpLv50Round(SessionContext* session) {
     s32 round = session->roundOrDemoId - 1;
     TeamRoster* roster;
-    s32 pick = TournamentOpponent_PickUnfacedFinalist(session);
+    s32 pick = PortEnh_Lv50SeededPick(session); // PORT: seeded Lv. 50 tournament (enhancement, off by default)
 
+    if (pick < 0) {
+        pick = TournamentOpponent_PickUnfacedFinalist(session);
+    }
     session->ruleCategory = 1;
     session->opponentHistory[0][round] = pick;
     session->rosterInfo[0].trainerIndex = session->roundOrDemoId + 22;

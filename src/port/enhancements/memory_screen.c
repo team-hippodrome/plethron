@@ -143,6 +143,10 @@ static s32 ScreenCup(s32 state, s32 cup_cursor, s32* division, s32* rows) {
     return 0;
 }
 
+s32 PortEnh_MemoryScreenOpen(void) {
+    return sOpen;
+}
+
 s32 PortEnh_MemoryScreenUpdate(s32 state, s32 cup_cursor) {
     s32 division, rows;
     s32 cup = ScreenCup(state, cup_cursor, &division, &rows);

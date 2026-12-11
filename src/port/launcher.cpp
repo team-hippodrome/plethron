@@ -1791,6 +1791,20 @@ class LauncherWindow : public Ship::GuiWindow {
                                   "Vanilla by default.");
             }
         }
+        {
+            // the seeded Lv. 50 tournament: an on / off button in the header (the rows below fill the panel)
+            const bool on = Port_Enh_SeededLv50Enabled() != 0;
+            if (ColorButton(on ? "Seeded Lv. 50: On" : "Seeded Lv. 50: Off", x + w - 448, y + 9, 152, 26,
+                            on ? 0x23406B : Theme::button, on ? 0x23406B : Theme::buttonHover)) {
+                Port_Enh_SetSeededLv50Enabled(on ? 0 : 1);
+            }
+            if (ImGui::IsItemHovered()) {
+                ImGui::SetTooltip("Seeded Lv. 50 tournament: press Z on the Lv. 50-55 Tournament menu (before you pick\n"
+                                  "your Pokémon) to enter a seed, 0 to 3FFFFFFF. The same seed always gives the same\n"
+                                  "order of the eight opponents; Z in the seed window goes back to the random order.\n"
+                                  "Off by default.");
+            }
+        }
         dl->AddRectFilled(P(x, y + 44), P(x + w, y + 45), Hex(Theme::cardBorder));
         const float lx = x + 14, cx = x + 190, tx = x + 340;
         float ry = y + 60;

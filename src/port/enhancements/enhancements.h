@@ -44,6 +44,20 @@ void Port_Enh_SetMoveDescriptionsEnabled(int on);
 int Port_Enh_OrderQueueEnabled(void);
 void Port_Enh_SetOrderQueueEnabled(int on);
 
+// Seeded Lv. 50 tournament (game_specific/0/SEEDED_LV_50_TOURNAMENT; the game side is lv50_seed.c): gEnhancements.SeededLv50
+// (PORT_SEEDED_LV50=0/1) and the seed, gEnhancements.SeededLv50.Seed (-1 = none, kept between runs). A seed is a state
+// of the game's guRandom, 0 to PORT_LV50_SEED_MAX. PORT_LV50_SEED=<hex> sets the seed for a run, PORT_LV50_SEED=none
+// clears it (test aids; not saved).
+#define PORT_LV50_SEED_MAX 0x3FFFFFFFu
+int Port_Enh_SeededLv50Enabled(void);
+void Port_Enh_SetSeededLv50Enabled(int on);
+int Port_Enh_Lv50Seed(uint32_t* seed); // 1 and *seed when a seed is set
+void Port_Enh_SetLv50Seed(int set, uint32_t seed);
+// The seed of a suspended seeded tournament, in <save>.lv50seed (the N64 save's continue record has no room for it).
+// Write with seeded == 0 removes the file; Read returns 0 when there is none or it cannot be read.
+void Port_Enh_WriteSuspendedLv50Seed(int seeded, uint32_t seed);
+int Port_Enh_ReadSuspendedLv50Seed(uint32_t* seed);
+
 // Stat Exp difficulty (STATEXP_DIFFICULTY): a Min and a Max for the rental Pokémon and for the opponent (COM)
 // Pokémon, each Vanilla (the default), Casual / Easy / Medium / Hard / Kaizo or Custom. Tournaments only: Free Battle
 // is never changed. CVars gEnhancements.StatExpDifficulty.<Rental|Opponent>.<Min|Max><Preset|Custom> (Preset is
