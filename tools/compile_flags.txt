@@ -1,4 +1,6 @@
 -Isrc/port
+-Isrc/port/enhancements
+-Ihippodrome-utils/include
 -Igame
 -Isrc/port/sdk
 -Isrc/port/sdk/PR
