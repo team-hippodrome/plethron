@@ -2,7 +2,7 @@
 # from every game TU with libclang. Records go into a shared type table keyed by name+layout hash.
 import clang.cindex as ci, json, sys, pathlib, hashlib
 from concurrent.futures import ProcessPoolExecutor
-root = pathlib.Path('/home/user/plethron')
+root = pathlib.Path(__file__).resolve().parents[2]
 flags = [l.strip() for l in open(root/'tools/compile_flags.txt') if l.strip()]
 args = []
 for f in flags:
