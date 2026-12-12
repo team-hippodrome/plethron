@@ -13,7 +13,9 @@
 // kQueuePickTimer of the command timer. The COM locks its own order in at frame 90, or at frame 10 once the player
 // has picked (BattleScene_ApplyCpuChoice), so a pick by frame 9 starts the turn exactly as early as mashing the
 // buttons does, and the frames before it are the time Z has to take the order back. An order that can no longer be given (the Pokémon fainted, is asleep, frozen
-// or locked into a move, the move has no PP left or is disabled, the party member fainted) is dropped.
+// or locked into a move, the move has no PP left or is disabled, the party member fainted) is dropped when the command
+// menu comes up, never while the turn plays out: the battle works the whole turn out before showing it, so closing the
+// window then would tell the player what the screen has not shown yet. The party panels show the HP the HUD shows.
 //
 // The queue takes input whenever the side is not being asked for its action: while the moves play out, while the
 // replacement for a fainted Pokémon is sent out (the order is for the newcomer: the battle loads its moves and HP at the
@@ -348,24 +350,32 @@ static void Drop(s32 s, const char* why) {
 // battle sets and clears those flags while it plays the moves out).
 static s32 OrderLegal(ActivePokemon* a, ActivePokemon* foe, s32 s, s32 at_menu) {
     hu_order_queue* q = &sQueue[s];
-    // Fainted (0x11 while it falls, then 0x10): the next menu is the forced replacement. After the replacement is
-    // picked faintState stays 0x10 until its model loads, but rosterIndex, the runtime HP and the moves are already the
-    // newcomer's: an order given during the send-out is for it.
-    if (a->state.faintState == 0x11 || a->state.runtime.hp == 0 || (at_menu && a->state.faintState == 0x10)) {
+    if (!at_menu) {
+        // While the turn plays out, check only what the screen already shows. The battle works the whole turn out
+        // before it presents it (the runtime HP, faintState 0x11, Disable, PP are set as each action is resolved, long
+        // before its animation), so dropping the order on those would give the outcome away: a queued switch goes when
+        // the party member's shown HP (pokemonPicked, the HUD's drained value) reaches 0. Everything else waits for
+        // the command menu (a fainted Pokémon's forced replacement menu drops the order).
+        return (q->state == HU_OQ_SWITCH_QUEUED) ? SwitchLegal(a, q->slot) : 1;
+    }
+    // Fainted: the next menu is the forced replacement (PortEnh_PlayerCommandBegin drops the order for it). After the
+    // replacement is picked faintState stays 0x10 until its model loads, but rosterIndex, the runtime HP and the moves
+    // are already the newcomer's: an order given during the send-out is for it.
+    if (a->state.faintState == 0x10 || a->state.faintState == 0x11 || a->state.runtime.hp == 0) {
         return 0;
     }
     if (sQueuedRoster[s] >= 0 && (s32)a->state.rosterIndex != sQueuedRoster[s]) {
         return 0; // a different Pokémon is out now
     }
-    if (at_menu && ((a->state.runtime.volatileStatusFlags & 0x60) || (a->state.runtime.immobilizedReason & 0x12))) {
+    if ((a->state.runtime.volatileStatusFlags & 0x60) || (a->state.runtime.immobilizedReason & 0x12)) {
         return 0; // the second turn of Fly, Dig, Solar Beam..., a rampage or recharging: no menu at all this turn
     }
     if (q->state == HU_OQ_SWITCH_QUEUED) {
         return SwitchLegal(a, q->slot);
     }
     if (q->state == HU_OQ_MOVE_QUEUED) {
-        if (at_menu && ((a->state.runtime.statusCondition & 0x27) || (a->state.runtime.immobilizedReason & 0x21) ||
-                        (foe->state.runtime.immobilizedReason & 0x20))) {
+        if ((a->state.runtime.statusCondition & 0x27) || (a->state.runtime.immobilizedReason & 0x21) ||
+            (foe->state.runtime.immobilizedReason & 0x20)) {
             return 0; // asleep, frozen, locked into a move or held by a trapping move: Fight picks no move
         }
         return MoveLegal(a, q->slot);
@@ -482,11 +492,6 @@ static void QueueInput(ActivePokemon* a, ActivePokemon* foe, s32 s) {
     s32 i;
 
     if (q->entering) {
-        return;
-    }
-    if (a->state.runtime.hp == 0) {
-        // falling: no orders for it (the forced replacement comes next)
-        if (q->state != HU_OQ_HIDDEN) Drop(s, "fainted: dropped");
         return;
     }
     if (p & BM_BTN_Z) {
