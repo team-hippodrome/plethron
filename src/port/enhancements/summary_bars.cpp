@@ -8,6 +8,7 @@
 // The cards' 3D models are a placeholder for now (a tile tinted the way the model will be, hu_card_model_look).
 #include "enhancements.h"
 #include "summary_bars.h"
+#include "overlay.h"
 #include "port/text_lookup.h"
 
 #include <imgui.h>
@@ -21,13 +22,63 @@
 #include <atomic>
 #include <cmath>
 #include <cstdio>
+#include <map>
 #include <memory>
 
 namespace Port {
-int AspectSetting(); // Engine.cpp: 0 = 4:3, 1 = 16:9
 std::shared_ptr<Fast::Fast3dWindow> GetWindow(); // Engine.cpp
 }
 ImFont* Port_Enh_CardFont(); // enhancements.cpp
+
+namespace PortOverlay {
+
+ImU32 Rgba(int r, int g, int b, int a) {
+    return IM_COL32(std::clamp(r, 0, 255), std::clamp(g, 0, 255), std::clamp(b, 0, 255), std::clamp(a, 0, 255));
+}
+
+const char* Str(const char* id, const char* kana, const char* en) {
+    const char* t = Port_Text_LookupId(id);
+    if (t != nullptr && *t != '\0') return t;
+    return Port_Text_GetLanguage() == PORT_LANG_ORIGINAL ? kana : en;
+}
+
+// text at `size` pixels, squeezed down (to 70%) when it is wider than `maxw`, then clipped
+void Text(ImDrawList* dl, ImFont* f, float x, float y, float size, float maxw, const char* s, ImU32 col) {
+    if (s == nullptr || *s == '\0') return;
+    float w = f->CalcTextSizeA(size, FLT_MAX, 0, s).x;
+    if (w > maxw && maxw > 0) size = std::max(size * 0.7f, size * maxw / w);
+    dl->PushClipRect(ImVec2(x, y - size), ImVec2(x + maxw, y + size * 2), true);
+    dl->AddText(f, size, ImVec2(x, y), col, s);
+    dl->PopClipRect();
+}
+
+// the pictures, uploaded once each on the render thread
+static std::map<uint32_t, ImTextureID> gImageTextures;
+
+ImTextureID ImageTexture(uint32_t key) {
+    if (key == 0) return nullptr;
+    auto it = gImageTextures.find(key);
+    if (it != gImageTextures.end()) return it->second;
+    int w = 0, h = 0;
+    const uint8_t* rgba = Port_Enh_Image(key, &w, &h);
+    auto window = Port::GetWindow();
+    auto interp = window ? window->GetInterpreterWeak().lock() : nullptr;
+    if (rgba == nullptr || !interp) return nullptr;
+    auto* api = interp->GetCurrentRenderingAPI();
+    const uint32_t id = api->NewTexture();
+    api->SelectTexture(0, id);
+    api->SetSamplerParameters(0, false, 0, 0);
+    api->UploadTexture(rgba, w, h);
+    ImTextureID tex = api->GetTextureById((int)id);
+    gImageTextures[key] = tex;
+    return tex;
+}
+
+} // namespace PortOverlay
+
+using PortOverlay::Rgba;
+using PortOverlay::Str;
+using PortOverlay::Text;
 
 namespace {
 
@@ -58,23 +109,33 @@ void EnsureCardPicture() {
     }
 }
 
-ImU32 Rgba(int r, int g, int b, int a) {
-    return IM_COL32(std::clamp(r, 0, 255), std::clamp(g, 0, 255), std::clamp(b, 0, 255), std::clamp(a, 0, 255));
-}
-
-const char* Str(const char* id, const char* kana, const char* en) {
-    const char* t = Port_Text_LookupId(id);
-    if (t != nullptr && *t != '\0') return t;
-    return Port_Text_GetLanguage() == PORT_LANG_ORIGINAL ? kana : en;
-}
-
-// text at `size` pixels, squeezed down (to 70%) when it is wider than `maxw`, then clipped
-void Text(ImDrawList* dl, ImFont* f, float x, float y, float size, float maxw, const char* s, ImU32 col) {
-    if (s == nullptr || *s == '\0') return;
-    float w = f->CalcTextSizeA(size, FLT_MAX, 0, s).x;
-    if (w > maxw && maxw > 0) size = std::max(size * 0.7f, size * maxw / w);
-    dl->PushClipRect(ImVec2(x, y - size), ImVec2(x + maxw, y + size * 2), true);
-    dl->AddText(f, size, ImVec2(x, y), col, s);
+// A move name on its row `width` wide: drawn as it is when it fits; up to 10% too wide, its spaces are tightened or it
+// shrinks a little; past that it scrolls back and forth (hippodrome-utils hu_text_fit_line, the fit Stadion's and
+// Diaulos's cards use).
+void DrawMoveName(ImDrawList* dl, ImFont* font, float x, float y, float row, float width, const char* name, ImU32 color) {
+    if (name == nullptr || *name == '\0' || width <= 0) return;
+    const float size = row * 0.86f;
+    const float spaceWidth = font->CalcTextSizeA(size, FLT_MAX, 0, " ").x;
+    int spaces = 0;
+    for (const char* p = name; *p; p++) spaces += *p == ' ';
+    const hu_text_fit fit = hu_text_fit_line(font->CalcTextSizeA(size, FLT_MAX, 0, name).x, width, spaces, spaceWidth,
+                                             size, ImGui::GetTime());
+    const float drawSize = size * fit.scale;
+    const float textY = y + (row - drawSize) / 2;
+    dl->PushClipRect(ImVec2(x, y), ImVec2(x + width, y + row), true);
+    if (fit.kind == HU_FIT_SPACES) {
+        float wordX = x;
+        for (const char* word = name; *word;) {
+            const char* end = word;
+            while (*end && *end != ' ') ++end; // (an ASCII space never splits a UTF-8 character)
+            dl->AddText(font, size, ImVec2(wordX, textY), color, word, end);
+            wordX += font->CalcTextSizeA(size, FLT_MAX, 0, word, end).x;
+            word = *end ? end + 1 : end;
+            if (*end) wordX += spaceWidth - fit.space_trim;
+        }
+    } else {
+        dl->AddText(font, drawSize, ImVec2(x - fit.offset, textY), color, name);
+    }
     dl->PopClipRect();
 }
 
@@ -142,9 +203,9 @@ void DrawCard(ImDrawList* dl, ImFont* f, const PortEnhBattleView& v, int s, int 
         dl->AddRect(m0, m1, Rgba(0xFF, 0xFF, 0xFF, 0xC0), m * 0.18f, 0, std::max(1.0f, m * 0.05f));
     }
 
-    // the text column: name, HP, the moves two by two under it, speed under them
+    // the text column: name, HP, one move per row, then Speed (the layout Stadion's and Diaulos's cards have)
     const float x = right ? p0.x + pad : m1.x + pad, tw = (right ? m0.x : p1.x) - pad - x;
-    const float row = (h - 2 * pad) / 5.0f, ts = row * 0.86f;
+    const float row = (h - 2 * pad) / (HU_CARD_MOVES + 3), ts = row * 0.86f;
     float y = p0.y + pad;
     const ImU32 white = Rgba(0xFF, 0xFF, 0xFF, alpha);
     {
@@ -183,16 +244,16 @@ void DrawCard(ImDrawList* dl, ImFont* f, const PortEnhBattleView& v, int s, int 
     }
     y += row;
     for (int k = 0; k < HU_CARD_MOVES; k++) {
-        const float kx = x + (k & 1) * (tw / 2), ky = y + (k >> 1) * row;
+        const float moveY = y + k * row;
         if (hu_card_move_visible(&c, k)) {
             if (c.moves[k] == 0) continue; // an empty slot
             const hu_rgb tc = hu_type_text_color((hu_type)v.moveTypes[s][i][k]);
-            Text(dl, f, kx, ky, ts * 0.9f, tw / 2 - pad, v.moves[s][i][k], Rgba(tc.r, tc.g, tc.b, alpha));
+            DrawMoveName(dl, f, x, moveY, row, tw, v.moves[s][i][k], Rgba(tc.r, tc.g, tc.b, alpha));
         } else if (c.moves[k] != 0 || !own) {
-            Text(dl, f, kx, ky, ts * 0.9f, tw / 2 - pad, "-", Rgba(0xFF, 0xFF, 0xFF, 0x70));
+            DrawMoveName(dl, f, x, moveY, row, tw, "-", Rgba(0xFF, 0xFF, 0xFF, 0x70));
         }
     }
-    y += 2 * row;
+    y += HU_CARD_MOVES * row;
     {
         const hu_speed_range r = v.speed[s][i];
         char sp[48];
@@ -257,4 +318,5 @@ void Port_Enh_InstallOverlay(void* gui) {
     auto w = std::make_shared<SummaryBarsWindow>();
     static_cast<Ship::Gui*>(gui)->AddGuiWindow(w);
     w->Show();
+    PortOverlay::InstallMemoryScreen(gui);
 }

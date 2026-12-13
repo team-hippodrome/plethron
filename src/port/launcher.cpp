@@ -1722,9 +1722,10 @@ class LauncherWindow : public Ship::GuiWindow {
         // outline on translated text under 16 pixels (unicode_font.cpp, Outlined); the game's 10/12 sets have none
         {
             label("Small text", "Translated text under 16 px.\nThe game's small kana have no outline.");
-            static const int kStyles[] = { 1, 0, 2 }; // shown order: Outline, Plain, Bold
+            static const int kStyles[] = { 1, 0, 2, 3 }; // shown order: Outline, Plain, Bold, Edged
             const int cur = CVarGetInteger("gPort.SmallTextOutline", 2);
-            int c = Choice("smalltext", { "Outline", "Plain", "Bold" }, cur == 0 ? 1 : (cur == 2 ? 2 : 0), cx, ry, 84);
+            const int shown = cur == 0 ? 1 : (cur == 2 ? 2 : (cur == 3 ? 3 : 0));
+            int c = Choice("smalltext", { "Outline", "Plain", "Bold", "Edged" }, shown, cx, ry, 84);
             if (c >= 0) CVarSetInteger("gPort.SmallTextOutline", kStyles[c]);
         }
 
@@ -1969,7 +1970,7 @@ class LauncherWindow : public Ship::GuiWindow {
                 ry += 6;
             }
             uint16_t lo, hi;
-            PortEnh_SeLoHi(&r, side, &lo, &hi);
+            hu_se_bounds_se_range(&r, side, &lo, &hi);
             if (hu_se_bounds_active(&r)) {
                 Text(cx, ry, "Each Stat Exp value is kept between " + std::to_string(lo) + " and " + std::to_string(hi) +
                                  "\n(out of 65535). DVs are not changed.",

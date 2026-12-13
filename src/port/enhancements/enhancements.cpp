@@ -17,6 +17,8 @@
 #include <fstream>
 #include <cstdlib>
 #include <algorithm>
+#include <map>
+#include <vector>
 #include <string>
 
 extern "C" const char* Port_SramFilePath(void); // os_devices.cpp
@@ -369,6 +371,56 @@ extern "C" int Port_Enh_LatestBattle(PortEnhBattleView* out) {
     }
     *out = gView;
     return 1;
+}
+
+// ---- the trainer memory screen's view and the overlays' pictures ----
+
+namespace {
+PortEnhMemoryView gMemoryView;
+std::chrono::steady_clock::time_point gMemoryViewTime;
+bool gHasMemoryView = false;
+struct OverlayImage {
+    int w, h;
+    std::vector<uint8_t> rgba;
+};
+std::map<uint32_t, OverlayImage> gImages;
+} // namespace
+
+extern "C" void Port_Enh_PublishMemory(const PortEnhMemoryView* view) {
+    std::lock_guard<std::mutex> lock(gViewLock);
+    gMemoryView = *view;
+    gMemoryViewTime = std::chrono::steady_clock::now();
+    gHasMemoryView = true;
+}
+
+extern "C" int Port_Enh_LatestMemory(PortEnhMemoryView* out) {
+    std::lock_guard<std::mutex> lock(gViewLock);
+    // the menus publish every frame they draw: an older view is a screen that has gone
+    if (!gHasMemoryView || std::chrono::steady_clock::now() - gMemoryViewTime > std::chrono::milliseconds(250)) {
+        return 0;
+    }
+    *out = gMemoryView;
+    return 1;
+}
+
+extern "C" void Port_Enh_SetImage(uint32_t key, const uint8_t* rgba, int w, int h) {
+    std::lock_guard<std::mutex> lock(gViewLock);
+    if (key == 0 || rgba == nullptr || w <= 0 || h <= 0 || gImages.count(key) != 0) return;
+    gImages[key] = OverlayImage{ w, h, std::vector<uint8_t>(rgba, rgba + (size_t)w * h * 4) };
+}
+
+extern "C" int Port_Enh_HasImage(uint32_t key) {
+    std::lock_guard<std::mutex> lock(gViewLock);
+    return gImages.count(key) != 0;
+}
+
+extern "C" const uint8_t* Port_Enh_Image(uint32_t key, int* w, int* h) {
+    std::lock_guard<std::mutex> lock(gViewLock);
+    auto it = gImages.find(key);
+    if (it == gImages.end()) return nullptr;
+    *w = it->second.w;
+    *h = it->second.h;
+    return it->second.rgba.data(); // (a map's elements never move)
 }
 
 // ---- the overlay font ----

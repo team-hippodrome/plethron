@@ -6,9 +6,10 @@
 //   - the prototype Plethron Pop outlines (pop_subset.ttf), picked by the "Text font" setting (gPort.TextFont,
 //     PORT_TEXT_FONT=pop|unifont).
 // The game's own font sets 16x10 and 16x12 have no outline (plain white glyphs); only 16x16 and up are outlined. The
-// "Small text" setting (gPort.SmallTextOutline, PORT_SMALL_TEXT_OUTLINE=1|0|2) picks how translated text below 16
+// "Small text" setting (gPort.SmallTextOutline, PORT_SMALL_TEXT_OUTLINE=1|0|2|3) picks how translated text below 16
 // pixels is drawn: 1 = outlined, 0 = plain white like the game's small kana, 2 = plain white and
-// one source pixel bolder (the game's small kana have two-pixel strokes; the default, Julius 2026-11-21).
+// one source pixel bolder (the game's small kana have two-pixel strokes; the default, Julius 2026-11-21), 3 = plain
+// white with a solid one-pixel dark edge (HU_GLYPH_EDGED, the edge Diaulos and Stadion draw small text with).
 // This file keeps what is Plethron's own: the settings, reading the files and the glyph cache.
 #include "unicode_font.h"
 #include "app_file.h"
@@ -60,9 +61,9 @@ hu_glyph_style StyleFor(int height) {
     static int env = -2;
     if (env == -2) {
         const char* e = getenv("PORT_SMALL_TEXT_OUTLINE");
-        env = (e == nullptr) ? -1 : std::clamp(atoi(e), 0, 2);
+        env = (e == nullptr) ? -1 : std::clamp(atoi(e), 0, (int)HU_GLYPH_EDGED);
     }
-    const int small = (env >= 0) ? env : std::clamp(CVarGetInteger("gPort.SmallTextOutline", HU_GLYPH_BOLD), 0, 2);
+    const int small = (env >= 0) ? env : std::clamp(CVarGetInteger("gPort.SmallTextOutline", HU_GLYPH_BOLD), 0, (int)HU_GLYPH_EDGED);
     return hu_glyph_style_for(height, (hu_glyph_style)small);
 }
 
