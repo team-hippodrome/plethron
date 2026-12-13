@@ -8,6 +8,7 @@
 #include "ui_graphics.h"
 #include "text_lookup.h"
 #include "unicode_font.h"
+#include "StadionPort.h" // Port_Input_AnalogToDigital
 #include <stdlib.h>
 #include <string.h>
 
@@ -61,7 +62,8 @@ static s32 LanguageSelect_ItemCount(void) {
     return sLanguageUnlocked ? PORT_LANG_COUNT : 1;
 }
 
-// Buttons pressed this frame on any controller, with the stick counting as the D-pad when it crosses half way.
+// Buttons pressed this frame on any controller, with the stick counting as the D-pad when it crosses half way (done
+// here only while the analog stick as D-pad enhancement is off: when it is on, the stick already arrives as the D-pad).
 static u16 LanguageSelect_ReadButtons(void) {
     static s32 sStickHeld;
     u16 pressed = 0;
@@ -72,6 +74,9 @@ static u16 LanguageSelect_ReadButtons(void) {
     Cont_ReadInputs();
     for (i = 0; i < 4; i++) {
         pressed |= gControllers[i].buttonPressed;
+        if (Port_Input_AnalogToDigital()) {
+            continue;
+        }
         if (gControllers[i].rawStickY > 40) {
             stick = LANGSEL_BUTTON_UP;
         } else if (gControllers[i].rawStickY < -40) {

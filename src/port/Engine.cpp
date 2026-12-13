@@ -78,8 +78,9 @@ std::shared_ptr<Fast::Fast3dWindow> sWindow;
 
 // Default bindings, the same as pokemonStadiumRecomp's (src/main/input_bindings.cpp). Keyboard: X/Z = A/B, Shift or
 // Space = Z, Return (and keypad Enter, which libultraship reads as Return) = Start, arrows = D-pad, Q/E = L/R,
-// I/K/J/L = C-buttons, WASD = stick. Controller: A/B, either trigger = Z, Start, D-pad, shoulders = L/R, right stick =
-// C-buttons, left stick = stick.
+// I/K/J/L = C-buttons, WASD = stick. Controller: A/B, right trigger = Z, left trigger = LZ (the port's extra button,
+// hippodrome-utils LZ_BUTTON; Zero has no use for it yet), Start, D-pad, shoulders = L/R, right stick = C-buttons,
+// left stick = stick.
 std::shared_ptr<LUS::ControllerDefaultMappings> DefaultMappings() {
     using Ship::KbScancode;
     std::unordered_map<CONTROLLERBUTTONS_T, std::unordered_set<KbScancode>> keys = {
@@ -117,7 +118,8 @@ std::shared_ptr<LUS::ControllerDefaultMappings> DefaultMappings() {
         { BTN_R, { SDL_GAMEPAD_BUTTON_RIGHT_SHOULDER } },
     };
     std::unordered_map<CONTROLLERBUTTONS_T, std::vector<std::pair<SDL_GamepadAxis, int32_t>>> padAxes = {
-        { BTN_Z, { { SDL_GAMEPAD_AXIS_LEFT_TRIGGER, 1 }, { SDL_GAMEPAD_AXIS_RIGHT_TRIGGER, 1 } } },
+        { BTN_Z, { { SDL_GAMEPAD_AXIS_RIGHT_TRIGGER, 1 } } },
+        { PORT_BTN_LZ, { { SDL_GAMEPAD_AXIS_LEFT_TRIGGER, 1 } } },
         { BTN_CUP, { { SDL_GAMEPAD_AXIS_RIGHTY, -1 } } },
         { BTN_CDOWN, { { SDL_GAMEPAD_AXIS_RIGHTY, 1 } } },
         { BTN_CLEFT, { { SDL_GAMEPAD_AXIS_RIGHTX, -1 } } },
@@ -138,13 +140,55 @@ std::shared_ptr<LUS::ControllerDefaultMappings> DefaultMappings() {
 }
 
 // Configs written before these defaults hold libultraship's own ones (and nothing else: there was no way to change
-// them); they are dropped once so the defaults above apply.
-constexpr int32_t kControlsVersion = 1;
+// them); they are dropped once so the defaults above apply (version 1).
+// Version 2 (LZ_BUTTON): the left trigger moved from Z to the new LZ. A saved controller config that still has the old
+// default (the left trigger on Z) gets it moved; anything else the player bound stays as it was.
+constexpr int32_t kControlsVersion = 2;
 void MigrateControls(const std::shared_ptr<Ship::ConsoleVariable>& cvars) {
-    if (cvars->GetInteger("gPort.ControlsVersion", 0) >= kControlsVersion) {
+    const int32_t version = cvars->GetInteger("gPort.ControlsVersion", 0);
+    if (version >= kControlsVersion) {
         return;
     }
-    cvars->ClearBlock("gControllers");
+    if (version < 1) {
+        cvars->ClearBlock("gControllers");
+    } else {
+        // (the mapping ids and keys as libultraship's SDLAxisDirectionToButtonMapping and ControllerButton write them; the
+        // keys name a button by its bitmask, e.g. Port1.Buttons.8192ButtonMappingIds)
+        for (int port = 0; port < 4; port++) {
+            const std::string p = "gControllers.Port" + std::to_string(port + 1);
+            const std::string oldId = "P" + std::to_string(port) + "-B" + std::to_string(BTN_Z) + "-SDLA" +
+                                      std::to_string(SDL_GAMEPAD_AXIS_LEFT_TRIGGER) + "-ADP";
+            const std::string newId = "P" + std::to_string(port) + "-B" + std::to_string(PORT_BTN_LZ) + "-SDLA" +
+                                      std::to_string(SDL_GAMEPAD_AXIS_LEFT_TRIGGER) + "-ADP";
+            const std::string zKey = p + ".Buttons." + std::to_string(BTN_Z) + "ButtonMappingIds";
+            std::string ids = cvars->GetString(zKey.c_str(), "");
+            const size_t at = ids.find(oldId + ",");
+            if (at == std::string::npos) {
+                continue;
+            }
+            ids.erase(at, oldId.size() + 1);
+            if (ids.empty()) {
+                cvars->ClearVariable(zKey.c_str());
+            } else {
+                cvars->SetString(zKey.c_str(), ids.c_str());
+            }
+            // (variable by variable, as the mapping's own EraseFromConfig: ClearBlock reloads every variable from the
+            // config and would drop the ones set above)
+            for (const char* field : { "ButtonMappingClass", "Bitmask", "SDLControllerAxis", "AxisDirection" }) {
+                cvars->ClearVariable(("gControllers.ButtonMappings." + oldId + "." + field).c_str());
+            }
+            const std::string m = "gControllers.ButtonMappings." + newId;
+            cvars->SetString((m + ".ButtonMappingClass").c_str(), "SDLAxisDirectionToButtonMapping");
+            cvars->SetInteger((m + ".Bitmask").c_str(), PORT_BTN_LZ);
+            cvars->SetInteger((m + ".SDLControllerAxis").c_str(), SDL_GAMEPAD_AXIS_LEFT_TRIGGER);
+            cvars->SetInteger((m + ".AxisDirection").c_str(), 1);
+            const std::string lzKey = p + ".Buttons." + std::to_string(PORT_BTN_LZ) + "ButtonMappingIds";
+            std::string lz = cvars->GetString(lzKey.c_str(), "");
+            if (lz.find(newId + ",") == std::string::npos) {
+                cvars->SetString(lzKey.c_str(), (lz + newId + ",").c_str());
+            }
+        }
+    }
     cvars->SetInteger("gPort.ControlsVersion", kControlsVersion);
     cvars->Save();
 }
@@ -274,13 +318,14 @@ bool Init() {
     MigrateControls(cvars);
     ApplyAspect();
     ApplySoundSettings();
-    auto controlDeck = std::make_shared<LUS::ControlDeck>(std::vector<CONTROLLERBUTTONS_T>(), DefaultMappings(),
+    auto controlDeck = std::make_shared<LUS::ControlDeck>(std::vector<CONTROLLERBUTTONS_T>{ PORT_BTN_LZ }, DefaultMappings(),
                                                           std::unordered_map<CONTROLLERBUTTONS_T, std::string>({
                                                               { BTN_A, "A" },
                                                               { BTN_B, "B" },
                                                               { BTN_L, "L" },
                                                               { BTN_R, "R" },
                                                               { BTN_Z, "Z" },
+                                                              { PORT_BTN_LZ, "LZ" },
                                                               { BTN_START, "Start" },
                                                               { BTN_CLEFT, "CLeft" },
                                                               { BTN_CRIGHT, "CRight" },
