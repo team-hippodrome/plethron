@@ -4,7 +4,8 @@
 // wherever the game builds the Pokémon's model or icon (party screens, menus, battle, the summary bars' cards). The
 // picker is on the entry screen (エントリーポケモンのせんたく), where Zero's player picks a party or rentals: on any
 // Pokémon card there (a rental's, or the card Z opens for a party row), L / R step the hue round the colour wheel (the
-// original colours included) and Z goes back to the game's own hue. Compiled with the game code.
+// original colours included), D-pad left / right by one degree, the stick smoothly, and Z goes back to the game's own
+// hue. Compiled with the game code.
 // Restricted (the setting's default choice once it is on) keeps the picker inside the species' own hue range, the
 // min/max of Zero's species table D_80064C5C that the nickname hue is picked from (the same ranges as Stadium 1/2).
 #include <stdio.h>
@@ -128,6 +129,32 @@ s32 PortEnh_HuePickerInput(BattleMon* mon, u16 pressed, u16 back, u16 forward, u
         hu_hue_set(store, id, next);
     }
     Audio_PlaySystemSound(2);
+    Port_Enh_SaveHues();
+    return 1;
+}
+
+// The D-pad's fine step: `back` / `forward` in `pressed` move the hue by exactly one degree (HUE_CHANGE), restricted
+// stopping at the ends of the species' range; 1 when it changed.
+s32 PortEnh_HuePickerNudge(BattleMon* mon, u16 pressed, u16 back, u16 forward) {
+    hu_hue_id id;
+    s16 now, next, lo, hi;
+    s32 dir;
+
+    if (mon == NULL || mon->species.id == 0 || !Port_Enh_HueChoiceEnabled()) {
+        return 0;
+    }
+    if (!(pressed & (back | forward)) || (pressed & back && pressed & forward)) {
+        return 0;
+    }
+    dir = (pressed & forward) ? 1 : -1;
+    id = HueId(mon);
+    now = Resolve(mon, id, GameShift(mon));
+    next = HueRange(mon, &lo, &hi) ? hu_hue_nudge_in_range(now, dir, lo, hi) : hu_hue_nudge(now, dir);
+    if (hu_hue_signed(next) == hu_hue_signed(now)) {
+        return 0; // at an end of the species' range
+    }
+    Audio_PlaySystemSound(1);
+    hu_hue_set(Port_Enh_Hues(), id, next);
     Port_Enh_SaveHues();
     return 1;
 }
@@ -271,9 +298,11 @@ void PortEnh_HuePickerDraw(s32 x, s32 y, s32 w, BattleMon* mon) {
 
 // The bottom strip of the colour card the entry screen opens with Z: what the buttons do there.
 void PortEnh_HueCardHint(s32 x, s32 y, s32 w, s32 h, s32 party) {
-    const char* hint = party ? Str("PORT_HUE_CARD_PARTY", "じゅうじキー：ポケモン　L・R・スティック：いろ　B：もどる",
-                                   "D-Pad: Pokémon  L/R/Stick: Color  B: Back")
-                             : Str("PORT_HUE_CARD", "L・R・スティック：いろ　B：もどる", "L/R/Stick: Color  B: Back");
+    const char* hint = party ? Str("PORT_HUE_CARD_PARTY",
+                                   "じゅうじキー じょうげ：ポケモン　L・R・スティック・さゆう：いろ　B：もどる",
+                                   "Up/Down: Pokémon  L/R/Stick/Left/Right: Color  B: Back")
+                             : Str("PORT_HUE_CARD", "L・R・スティック・じゅうじキー：いろ　B：もどる",
+                                   "L/R/Stick/D-Pad: Color  B: Back");
     f32 size = 16.0f;
     f32 tw = Enh_TextWidth(size, hint);
     if (tw > (f32)w - 16.0f) tw = (f32)w - 16.0f;

@@ -83,6 +83,16 @@ uint32_t Port_GbAudioQueuedBytes(void);
 // The controllers plugged in, as osContInit's controller bits: 1 always, 2-4 as the launcher's Controls panel,
 // PORT_CONTROLLERS or a replayed recording say.
 int Port_ControllerBits(void);
+// Controller input enhancements (os_devices.cpp, Port_FilterPads). The analog stick stands in for the D-pad
+// (ANALOG_TO_DIGITAL, on by default) except on a screen that reads the stick itself: such a screen calls
+// Port_Input_StickIsAnalog every frame it does (the stick then reaches it alone, the D-pad bits stay the real D-pad's).
+void Port_Input_StickIsAnalog(void);
+// 1 while the stick stands in for the D-pad (the setting, or a replayed recording's own).
+int Port_Input_AnalogToDigital(void);
+// LZ (LZ_BUTTON): a button of the port's own, on the left trigger (Z stays on the right one). Zero has no use for it
+// yet; it never reaches the game's button bits. 1 while controller `pad` (0-3) holds it.
+int Port_Input_LzDown(int pad);
+#define PORT_BTN_LZ 0x0040 // (the bit libultraship reports it in; unused by the N64's pads)
 // Bracket a multi-page flash write (save_data.c): the save file is written once, at the end, if anything changed.
 void Port_BeginFlashBankWrite(void);
 void Port_EndFlashBankWrite(void);

@@ -59,6 +59,7 @@
 #include <vector>
 
 #include "enhancements/enhancements.h"
+#include "StadionPort.h" // PORT_BTN_LZ, Port_Enh_* via enhancements.h
 
 namespace {
 
@@ -722,7 +723,8 @@ struct Input {
 };
 const Input kInputs[] = {
     { "A", BTN_A, Ship::UP },           { "B", BTN_B, Ship::UP },
-    { "Z", BTN_Z, Ship::UP },           { "Start", BTN_START, Ship::UP },
+    { "Z", BTN_Z, Ship::UP },           { "LZ", PORT_BTN_LZ, Ship::UP },
+    { "Start", BTN_START, Ship::UP },
     { "L", BTN_L, Ship::UP },           { "R", BTN_R, Ship::UP },
     { "D-Pad Up", BTN_DUP, Ship::UP },  { "D-Pad Down", BTN_DDOWN, Ship::UP },
     { "D-Pad Left", BTN_DLEFT, Ship::UP }, { "D-Pad Right", BTN_DRIGHT, Ship::UP },
@@ -995,6 +997,9 @@ class LauncherWindow : public Ship::GuiWindow {
         }
         if (getenv("PORT_LAUNCHER_OPEN_STATEXP") != nullptr && !mGraphicsTestOpened) { // test hook (as OPEN_TOOLS)
             mGraphicsTestOpened = mGraphics = mEnhancements = mStatDifficulty = true;
+        }
+        if (getenv("PORT_LAUNCHER_OPEN_CONTROLS") != nullptr && !mControlsTestOpened) { // test hook (as OPEN_TOOLS)
+            mControlsTestOpened = mControls = true;
         }
         if (getenv("PORT_LAUNCHER_OPEN_SOUND") != nullptr && !mSoundTestOpened) { // test hook (as OPEN_TOOLS)
             mSoundTestOpened = mSound = true;
@@ -1401,6 +1406,17 @@ class LauncherWindow : public Ship::GuiWindow {
         Text(x + 14, y + h - 22,
              "Click a binding to change it, right-click to remove it, + to add one. Grey: keyboard, blue: controller.",
              gFonts.small, Theme::dim);
+        {
+            // the analog stick as D-pad (hippodrome-utils ANALOG_TO_DIGITAL; on by default), for every player
+            bool stickDpad = Port_Enh_AnalogToDigitalEnabled() != 0;
+            if (Check("Stick as D-Pad", &stickDpad, x + w - 150, y + h - 27)) {
+                Port_Enh_SetAnalogToDigitalEnabled(stickDpad ? 1 : 0);
+            }
+            if (ImGui::IsItemHovered()) {
+                ImGui::SetTooltip("The stick also moves the menus' cursors, as the D-Pad does (on by default).\n"
+                                  "On a Pokémon's colour card it turns the colour instead.");
+            }
+        }
         ImGui::EndDisabled();
 
         if (mCapture >= 0) {
@@ -1839,8 +1855,8 @@ class LauncherWindow : public Ship::GuiWindow {
             Text(lx, ry + 5, "Hue choice", gFonts.body);
             c = Choice("hue", { "Restricted", "Unrestricted", "Off" }, chosen, cx, ry, 96);
             Text(lx, ry + 33,
-                 "Pick each Pokémon's colours on the entry screen (party and rental select): L / R (15° steps) or the stick\n"
-                 "(smooth) on a Pokémon's card (Z opens one on a party row or a rental), Z for the game's own. Restricted: only the hues the game\n"
+                 "Pick each Pokémon's colours on the entry screen (party and rental select): L / R (15° steps), D-Pad left / right (1°) or\n"
+                 "the stick (smooth) on a Pokémon's card (Z opens one on a party row or a rental), Z for the game's own. Restricted: only the hues the game\n"
                  "can give that species (its nickname range). Kept in a file beside the save.",
                  gFonts.small, Theme::dim);
             ry += 84;
@@ -2600,6 +2616,7 @@ class LauncherWindow : public Ship::GuiWindow {
     Fast::Fast3dGui* mGui;
     std::shared_ptr<Ship::Window> mWindow;
     bool mControls = false; // the controls panel instead of the player cards
+    bool mControlsTestOpened = false; // (PORT_LAUNCHER_OPEN_CONTROLS)
     bool mGraphics = false; // the graphics panel instead of the player cards
     bool mSound = false;    // the sound panel instead of the player cards
     bool mEnhancements = false; // in the graphics panel: the enhancements page

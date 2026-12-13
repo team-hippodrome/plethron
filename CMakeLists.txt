@@ -481,6 +481,7 @@ if(NOT PORT_SOURCE_REVISION)
 endif()
 string(APPEND PORT_BUILD_DESCRIPTION " revision ${PORT_SOURCE_REVISION}")
 target_compile_definitions(plethron PRIVATE PORT_BUILD_VERSION="${PORT_BUILD_DESCRIPTION}")
+target_link_libraries(port_os PRIVATE hippodrome::utils) # the analog stick as D-pad (hippodrome/analog_dpad.h)
 target_compile_definitions(port_os PRIVATE LANGUAGE_C _LANGUAGE_C F3DEX_GBI_2 NDEBUG _FINALROM N_MICRO VERSION_JP=1 BUILD_VERSION=VERSION_I_P)
 target_compile_options(port_os PRIVATE ${PORT_DEBUG_INFO} ${PORT_FORCE_INCLUDE}${CMAKE_CURRENT_SOURCE_DIR}/src/port/sdk/port_compat.h
   ${PORT_ALL_WARNINGS} -Wno-error)

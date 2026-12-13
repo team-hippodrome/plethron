@@ -102,6 +102,15 @@ extern "C" int Port_Enh_HueChoiceEnabled(void) {
     return Port_Enh_HueChoiceMode() != PORT_HUE_OFF;
 }
 
+extern "C" int Port_Enh_AnalogToDigitalEnabled(void) {
+    const int env = EnvOverride("PORT_ANALOG_TO_DIGITAL");
+    return env >= 0 ? env : CVarGetInteger("gEnhancements.AnalogToDigital", 1) != 0;
+}
+
+extern "C" void Port_Enh_SetAnalogToDigitalEnabled(int on) {
+    SetSetting("gEnhancements.AnalogToDigital", on);
+}
+
 extern "C" int Port_Enh_MoveDescriptionsEnabled(void) {
     return Setting("PORT_MOVE_DESCRIPTIONS", "gEnhancements.MoveDescriptions");
 }
