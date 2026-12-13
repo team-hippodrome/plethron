@@ -829,6 +829,19 @@ extern "C" int Port_ZeroLogoHold(void) {
     return on;
 }
 
+// The analog stick as D-pad (FilterPads, below): the setting, or a replayed recording's "# analog to digital" line
+// (recordings made before it replay without it); PORT_ANALOG_TO_DIGITAL=0/1 decides explicitly.
+extern "C" int Port_Enh_AnalogToDigitalEnabled(void); // enhancements.cpp
+namespace {
+bool AnalogToDigital() {
+    if (getenv("PORT_ANALOG_TO_DIGITAL") == nullptr && getenv("PORT_REPLAY") != nullptr) {
+        static const bool replayed = ReplayHasLine("# analog to digital");
+        return replayed;
+    }
+    return Port_Enh_AnalogToDigitalEnabled() != 0;
+}
+} // namespace
+
 // The controllers plugged into the N64, as the game's controller bits (bit 0 = controller 1). libultraship's
 // ControlDeck::Init reports only controller 1, which greys out every multiplayer choice (Free Battle with 2-4
 // players, team battles, minigames for several players). Controller 1 is always plugged in; controllers 2-4 when the
@@ -953,6 +966,9 @@ void InputInit() {
         if (Port_TpakTiming()) {
             fprintf(gRecord, "# tpak timing\n"); // (see Port_TpakTiming)
         }
+        if (AnalogToDigital()) {
+            fprintf(gRecord, "# analog to digital\n"); // the stick as D-pad (see FilterPads)
+        }
         if (Port_ControllerBits() != 1) { // the controllers plugged in (see Port_ControllerBits)
             fprintf(gRecord, "# controllers");
             for (int i = 0; i < 4; i++) {
@@ -1059,9 +1075,57 @@ void Port::PublishPads(const void* pads) {
     memcpy(gPadSnapshot, pads, sizeof(gPadSnapshot));
 }
 
+// ---- Controller input enhancements: the analog stick as D-pad, LZ ------------------------------------
+// Applied to what the game reads (port_osContGetReadData), after recording and replay, so a recording keeps the raw
+// pads and a replay works them out again the same way.
+// The stick as D-pad (hippodrome-utils ANALOG_TO_DIGITAL): the stick's direction (hu_analog_dpad) is ORed into the D-pad
+// bits; the stick itself is left as it is. Off for a frame or two after a screen calls Port_Input_StickIsAnalog (the
+// entry screen's hue card, where the stick turns the hue). On or off: AnalogToDigital, above.
+// LZ (LZ_BUTTON): libultraship reports it in bit 0x0040, which the N64's pads never set; it is taken out of the game's
+// button bits and kept for Port_Input_LzDown.
+#include <hippodrome/analog_dpad.h>
+
+namespace {
+uint64_t gPadReads = 0;            // game thread: port_osContGetReadData calls
+uint64_t gStickAnalogAt = 0;       // the read count when a screen last said it uses the stick (0 never)
+hu_analog_dpad gStickDpad[MAXCONTROLLERS];
+bool gLzDown[MAXCONTROLLERS];
+
+void FilterPads(OSContPad* pads) {
+    static const u16 kDir[] = { 0, CONT_UP, CONT_DOWN, CONT_LEFT, CONT_RIGHT };
+    const bool on = AnalogToDigital();
+    const bool analogScreen = gStickAnalogAt != 0 && gPadReads - gStickAnalogAt <= 2;
+    gPadReads++;
+    for (int i = 0; i < MAXCONTROLLERS; i++) {
+        gLzDown[i] = (pads[i].button & PORT_BTN_LZ) != 0;
+        pads[i].button &= (u16)~PORT_BTN_LZ;
+        if (!on || analogScreen) {
+            hu_analog_dpad_reset(&gStickDpad[i]);
+            continue;
+        }
+        pads[i].button |= kDir[hu_analog_dpad_update(&gStickDpad[i], pads[i].stick_x, pads[i].stick_y)];
+    }
+}
+} // namespace
+
+extern "C" int Port_Input_AnalogToDigital(void) {
+    return AnalogToDigital() ? 1 : 0;
+}
+
+extern "C" void Port_Input_StickIsAnalog(void) {
+    gStickAnalogAt = gPadReads;
+}
+
+extern "C" int Port_Input_LzDown(int pad) {
+    return pad >= 0 && pad < MAXCONTROLLERS && gLzDown[pad];
+}
+
 extern "C" void port_osContGetReadData(OSContPad* pad) {
-    std::lock_guard<std::mutex> g(gPadLock);
-    memcpy(pad, Port_Lockstep() ? gPadLatched : gPadSnapshot, sizeof(gPadSnapshot));
+    {
+        std::lock_guard<std::mutex> g(gPadLock);
+        memcpy(pad, Port_Lockstep() ? gPadLatched : gPadSnapshot, sizeof(gPadSnapshot));
+    }
+    FilterPads(pad);
 }
 
 // ---- VI retrace -----------------------------------------------------------------------------------

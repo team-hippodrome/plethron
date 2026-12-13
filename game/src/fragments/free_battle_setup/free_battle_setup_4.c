@@ -6,6 +6,7 @@
 #include "game_state.h"
 #include "battle_enhancements.h" // PORT: hue choice enhancement
 #include "enhancements.h"
+#include "StadionPort.h" // PORT: Port_Input_StickIsAnalog
 
 
 // PORT: the decomp called these without a prototype (IDO allows it; clang does not).
@@ -579,12 +580,17 @@ void TextBox_Init(TextBox* arg0, char* arg1, s32 arg2, s32 arg3, u32 arg4); // P
 s32 Ui_GetSelectionDirection(Controller* arg0); // PORT: no prototype in the decomp
 // PORT: the hue choice enhancement's picker. Zero picks its Pokémon here, so this is where their colours are chosen:
 // on any Pokémon card of this screen (a rental's 「レンタルしますか？」, the duplicate and replace cards) L / R step
-// the hue and Z resets it. Z on a party row or on a rental opens the same card as a colour card of the port's own
-// (sHueCard), where the D-pad goes through the party's Pokémon and A / B close it. The card's model and every icon are
+// the hue by 15°, D-pad left / right by exactly 1° and the stick smoothly (the stick then reaches this screen alone, not
+// as the D-pad: Port_Input_StickIsAnalog), and Z resets it. Z on a party row or on a rental opens the same card as a
+// colour card of the port's own (sHueCard), where D-pad up / down go through the party's Pokémon and A / B close it.
+// On the game's own cards D-pad left / right no longer move the はい / いいえ cursor while the picker is on (A is はい,
+// B いいえ, as before). The card's model and every icon are
 // rebuilt when the hue changes.
 #define HUE_BTN_A 0x8000
 #define HUE_BTN_B 0x4000
 #define HUE_BTN_Z 0x2000
+#define HUE_BTN_DUP 0x0800
+#define HUE_BTN_DDOWN 0x0400
 #define HUE_BTN_DLEFT 0x0200
 #define HUE_BTN_DRIGHT 0x0100
 #define HUE_BTN_L 0x0020
@@ -625,6 +631,9 @@ static s32 PortEnh_EntryHue(FreeBattleEntryScreen* entry) {
         FreeBattle_ClearIndices(D_8200AC58, 0, 40);
         sHueIconsStale = 0;
     }
+    if (sHueCard != 0 || entry->state == 3 || entry->state == 7 || entry->state == 9) {
+        Port_Input_StickIsAnalog(); // the stick turns the hue here (ANALOG_TO_DIGITAL's exception)
+    }
     if (sHueCard == 2) {
         return 1;
     }
@@ -639,8 +648,8 @@ static s32 PortEnh_EntryHue(FreeBattleEntryScreen* entry) {
             sHueCard = 2;
             return 1;
         }
-        if (sHueTeam != NULL && (pressed & (HUE_BTN_DLEFT | HUE_BTN_DRIGHT))) {
-            s32 dir = (pressed & HUE_BTN_DRIGHT) ? 1 : 5;
+        if (sHueTeam != NULL && (pressed & (HUE_BTN_DUP | HUE_BTN_DDOWN))) {
+            s32 dir = (pressed & HUE_BTN_DDOWN) ? 1 : 5;
             for (i = 1; i < 6; i++) {
                 s32 slot = (sHueSlot + dir * i) % 6;
                 if (slot < sHueTeam->slotCount && !(sHueTeam->slots[slot].flags & 1)) {
@@ -654,6 +663,7 @@ static s32 PortEnh_EntryHue(FreeBattleEntryScreen* entry) {
             return 1;
         }
         if (PortEnh_HuePickerInput(entry->statusWindow.mon, pressed, HUE_BTN_L, HUE_BTN_R, HUE_BTN_Z) ||
+            PortEnh_HuePickerNudge(entry->statusWindow.mon, pressed, HUE_BTN_DLEFT, HUE_BTN_DRIGHT) ||
             PortEnh_HuePickerStick(entry->statusWindow.mon, entry->controller->stickX)) {
             PortEnh_HueRefresh();
         }
@@ -665,6 +675,14 @@ static s32 PortEnh_EntryHue(FreeBattleEntryScreen* entry) {
         case 9:
             if (PortEnh_HuePickerInput(entry->statusWindow.mon, pressed, HUE_BTN_L, HUE_BTN_R, HUE_BTN_Z)) {
                 PortEnh_HueRefresh();
+                return 1;
+            }
+            // D-pad left / right: one degree. Held, they would also repeat into the はい / いいえ cursor
+            // (Input_GetRepeatedDPad), so the game skips every frame they are down.
+            if (PortEnh_HuePickerNudge(entry->statusWindow.mon, pressed, HUE_BTN_DLEFT, HUE_BTN_DRIGHT)) {
+                PortEnh_HueRefresh();
+            }
+            if (entry->controller->buttonDown & (HUE_BTN_DLEFT | HUE_BTN_DRIGHT)) {
                 return 1;
             }
             // the stick: the game reads no stick on this screen (its cursors and はい / いいえ go by the D-Pad)

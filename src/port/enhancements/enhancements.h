@@ -1,7 +1,7 @@
 // The port's enhancements from hippodrome-utils (the team's shared library, the hippodrome-utils submodule; specs in
 // hippodrome-utils/docs/specs): side summary bars, speed stat estimates, trainer memory, hue choice, mid-battle move
 // descriptions and order queueing. All of them are options,
-// off by default, so the game plays and looks as on the N64 unless they are turned on (launcher > Enhancements).
+// off by default (except the analog stick as D-pad), so the game plays and looks as on the N64 unless they are turned on (launcher > Enhancements).
 //
 // enhancements.cpp keeps the settings and the trainer memory file; battle_enhancements.c and memory_screen.c are
 // compiled with the game code (they read the battle and session structs) and call into it.
@@ -39,6 +39,12 @@ enum { PORT_HUE_OFF = 0, PORT_HUE_UNRESTRICTED = 1, PORT_HUE_RESTRICTED = 2 };
 int Port_Enh_HueChoiceMode(void);
 void Port_Enh_SetHueChoiceMode(int mode);
 int Port_Enh_HueChoiceEnabled(void); // mode != PORT_HUE_OFF
+// Analog stick as D-pad (ANALOG_TO_DIGITAL): ON by default, unlike the others (Julius 2026-12-13: the stick doing
+// nothing on Zero's screens is not worth preserving). gEnhancements.AnalogToDigital, PORT_ANALOG_TO_DIGITAL=0/1. The
+// input side is in os_devices.cpp (Port_FilterPads); the screens that use the stick themselves call
+// Port_Input_StickIsAnalog (controller.h) each frame.
+int Port_Enh_AnalogToDigitalEnabled(void);
+void Port_Enh_SetAnalogToDigitalEnabled(int on);
 int Port_Enh_MoveDescriptionsEnabled(void);
 void Port_Enh_SetMoveDescriptionsEnabled(int on);
 int Port_Enh_OrderQueueEnabled(void);
