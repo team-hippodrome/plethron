@@ -1092,7 +1092,6 @@ hu_analog_dpad gStickDpad[MAXCONTROLLERS];
 bool gLzDown[MAXCONTROLLERS];
 
 void FilterPads(OSContPad* pads) {
-    static const u16 kDir[] = { 0, CONT_UP, CONT_DOWN, CONT_LEFT, CONT_RIGHT };
     const bool on = AnalogToDigital();
     const bool analogScreen = gStickAnalogAt != 0 && gPadReads - gStickAnalogAt <= 2;
     gPadReads++;
@@ -1103,7 +1102,12 @@ void FilterPads(OSContPad* pads) {
             hu_analog_dpad_reset(&gStickDpad[i]);
             continue;
         }
-        pads[i].button |= kDir[hu_analog_dpad_update(&gStickDpad[i], pads[i].stick_x, pads[i].stick_y)];
+        // HU_DPAD_* are bits since utils #43 (a diagonal holds two), not an index
+        const unsigned dirs = hu_analog_dpad_update(&gStickDpad[i], pads[i].stick_x, pads[i].stick_y);
+        if (dirs & HU_DPAD_UP) pads[i].button |= CONT_UP;
+        if (dirs & HU_DPAD_DOWN) pads[i].button |= CONT_DOWN;
+        if (dirs & HU_DPAD_LEFT) pads[i].button |= CONT_LEFT;
+        if (dirs & HU_DPAD_RIGHT) pads[i].button |= CONT_RIGHT;
     }
 }
 } // namespace
