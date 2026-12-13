@@ -229,6 +229,13 @@ void Port_Font_SetHeight(s32 height) {
     sPortFontHeight = height;
 }
 
+// PORT: 1 while translated text is laid out in half pixels (Port_Font_SetHalfPixel), 0 normally.
+static s32 sPortFontHalfPixel;
+
+void Port_Font_SetHalfPixel(s32 on) {
+    sPortFontHalfPixel = (on != 0);
+}
+
 static s32 Port_Font_Height(FontGlyphSet8001A3E4* set) {
     return (sPortFontHeight != 0) ? sPortFontHeight : set->height;
 }
@@ -258,8 +265,13 @@ static s32 Port_Font_DrawCodepointScaled(s32 x4, s32 y, u32 cp, f32 scale) {
         font_context->unk_4C = (uintptr_t) tex;
         gDPLoadTextureBlock(gDisplayListHead++, tex, G_IM_FMT_IA, G_IM_SIZ_8b, tex_width, height, 0, G_TX_CLAMP,
                             G_TX_CLAMP, 0, 0, 0, 0);
-        gSPTextureRectangle(gDisplayListHead++, x4, y << 2, x4 + (s32)(draw_width * 4 * scale), (y + height) << 2,
-                            G_TX_RENDERTILE, 0, 0, (s32)((1 << 10) / scale), 1 << 10);
+        // in half-pixel layout the coordinates are halved and the texture step doubled: on a high-resolution window
+        // the glyph keeps all of its texels instead of being drawn at half size and scaled up
+        s32 half = sPortFontHalfPixel;
+
+        gSPTextureRectangle(gDisplayListHead++, x4 >> half, (y << 2) >> half, (x4 + (s32)(draw_width * 4 * scale)) >> half,
+                            ((y + height) << 2) >> half, G_TX_RENDERTILE, 0, 0, (s32)((1 << 10) / scale) << half,
+                            (1 << 10) << half);
     }
     return x4 + (s32)(advance * 4 * scale);
 }

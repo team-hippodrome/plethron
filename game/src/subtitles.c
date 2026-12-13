@@ -29,7 +29,7 @@
 void Ui_DrawPrimColorRect(s32 x, s32 y, s32 w, s32 h, s32 r, s32 g, s32 b, s32 a);
 s32 Audio_QueueSetMonoOutputCommand(s32 handle); // despite the name: nonzero while sound `handle` plays
 
-// The box, in 320x240 coordinates (doubled on a 640x480 stage): left edge, width and the y its bottom sits at, just
+// The box, in 320x240 coordinates (doubled for the layout in 640x480 units): left edge, width and the y its bottom sits at, just
 // above the battle message box (y 179). Text is inset by SUBTITLE_PAD on each side.
 #define SUBTITLE_BOX_X 8
 #define SUBTITLE_BOX_W 216
@@ -73,7 +73,12 @@ static int Subtitles_Advance(int index, u32 cp, void* user) {
 }
 
 void Subtitles_Draw(void) {
-    s32 scale = StageContext_IsHighResolution() ? 2 : 1; // 640x480 or 320x240 stage
+    // Laid out in 640x480 units on every stage. The battle stages are 320x240 (the game's own text is 12 pixels
+    // high there), but the port's picture has the window's resolution: there the glyphs are drawn at the 640 size in
+    // half pixels (Port_Font_SetHalfPixel), as sharp as on the 640x480 menus, instead of 12-pixel glyphs scaled up.
+    // The box keeps its size and place.
+    const s32 scale = 2;
+    const s32 half = !StageContext_IsHighResolution();
     hu_subtitle_line lines[SUBTITLE_MAX_LINES];
     char key[32];
     char buf[0x200];
@@ -133,10 +138,12 @@ void Subtitles_Draw(void) {
     saved_flags = font_context->line_break_flag;
     saved_tex = font_context->unk_4C;
 
-    Ui_DrawPrimColorRect(SUBTITLE_BOX_X * scale, y, SUBTITLE_BOX_W * scale, box_h, 0, 0, 0, 0xA0);
+    Ui_DrawPrimColorRect((SUBTITLE_BOX_X * scale) >> half, y >> half, (SUBTITLE_BOX_W * scale) >> half,
+                         (SUBTITLE_BOX_BOTTOM * scale >> half) - (y >> half), 0, 0, 0, 0xA0);
     Font_BeginTranslucentTextRendering();
     font_context->unk_51 = 0; // no extra letter spacing; the active set only matters for its fallback advance
     Port_Font_SetHeight(height);
+    Port_Font_SetHalfPixel(half);
     Gfx_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
     for (i = 0; i < count; i++) {
         s32 len = lines[i].end - lines[i].start;
@@ -150,6 +157,7 @@ void Subtitles_Draw(void) {
                             buf);
     }
     Port_Font_SetHeight(0);
+    Port_Font_SetHalfPixel(0);
     Font_EndTexturedTextRendering();
     font_context->unk_50 = saved_set;
     font_context->unk_51 = saved_spacing;

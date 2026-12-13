@@ -29,6 +29,9 @@ void Port_Font_FitNext(int32_t left, int32_t right, int32_t align);
 // Draws translated text at glyph height `height` instead of the active font set's (0 = the set's height again), for
 // text the port lays out itself (game/src/subtitles.c).
 void Port_Font_SetHeight(int32_t height);
+// 1: the next prints take x, y and the glyph height in half pixels, for text the port lays out in 640x480 units on a
+// 320x240 screen (sharp glyphs at the 640 size, like the 640x480 screens'); 0: in pixels again.
+void Port_Font_SetHalfPixel(int32_t on);
 
 #ifdef __cplusplus
 }
