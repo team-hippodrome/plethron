@@ -129,6 +129,7 @@ set(PORT_MAIN_SOURCES
   src/port/text3d.cpp
   src/port/enhancements/enhancements.cpp
   src/port/enhancements/summary_bars.cpp
+  src/port/enhancements/memory_screen.cpp
   src/port/generated/zero_lift_data.c
 )
 if(NOT EMSCRIPTEN)  # web: an object file written by tools/gen_wasm_abs_syms.py instead (below)

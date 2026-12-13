@@ -11,13 +11,6 @@
 #include <hippodrome/summary_card.h>
 #include <hippodrome/statexp_difficulty.h>
 
-// A group's bounds as one clamp: lo = its Minimum (0 while Vanilla), hi = its Maximum (65535 while Vanilla); the
-// value a Pokémon ends up with is max(v, lo) then min(that, hi), as hu_se_bounds_apply does.
-static inline void PortEnh_SeLoHi(const hu_se_bounds* b, hu_se_side side, uint16_t* lo, uint16_t* hi) {
-    if (!hu_se_bound_value(&b->min, side, lo)) *lo = 0;
-    if (!hu_se_bound_value(&b->max, side, hi)) *hi = 65535;
-}
-
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -112,6 +105,39 @@ int Port_Enh_CardModelFramebuffer(int side);
 
 // Adds the summary bars' font to ImGui (before its first frame builds the atlas: Engine.cpp, after the window's Init).
 void Port_Enh_LoadFonts(void);
+
+// What the trainer memory screen shows, published by the tournament menus each frame (memory_screen.c, game thread)
+// and drawn by memory_screen.cpp over the game's picture (render thread). Strings are UTF-8.
+#define PORT_MEM_ROWS 16
+#define PORT_MEM_TEXT 64
+typedef struct PortEnhMemoryMon {
+    char name[PORT_MEM_TEXT];
+    uint8_t level;    // 0: not shown
+    uint8_t hasSpeed;
+    hu_speed_range speed;
+    uint32_t icon;    // the icon's image (Port_Enh_Image), 0 while it is not ready
+    char moves[HU_CARD_MOVES][PORT_MEM_TEXT]; // "" for an empty slot; "-" for one not seen yet
+    uint8_t moveTypes[HU_CARD_MOVES];         // hu_type (HU_TYPE_UNKNOWN for "-")
+} PortEnhMemoryMon;
+typedef struct PortEnhMemoryView {
+    int32_t open;     // 0: only the hint shows
+    float size, fill; // the window's animation (hu_window_anim_size / _fill)
+    int32_t rows, cursor;
+    char rowNames[PORT_MEM_ROWS][PORT_MEM_TEXT]; // a trainer's name once reached, else "Not met yet"
+    uint8_t reached[PORT_MEM_ROWS];
+    uint32_t portrait; // the highlighted trainer's picture (Port_Enh_Image), 0 for none
+    int32_t teamCount; // the highlighted trainer's Pokémon shown (0: its team is not known)
+    PortEnhMemoryMon team[HU_SIDE_MAX];
+} PortEnhMemoryView;
+void Port_Enh_PublishMemory(const PortEnhMemoryView* view);
+int Port_Enh_LatestMemory(PortEnhMemoryView* out); // 0 when the screen is not showing
+
+// Pictures the overlays draw (RGBA8, w x h), copied from the game by the game thread and uploaded by the render
+// thread on first use. A key is set once; later sets of the same key are ignored.
+void Port_Enh_SetImage(uint32_t key, const uint8_t* rgba, int w, int h);
+int Port_Enh_HasImage(uint32_t key);
+// The pixels and size, NULL if there is none (render thread; the bytes stay valid for the run).
+const uint8_t* Port_Enh_Image(uint32_t key, int* w, int* h);
 
 // Writes the store if it changed since the last load or save.
 void Port_Enh_SaveMemory(void);
