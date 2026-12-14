@@ -923,6 +923,25 @@ class LauncherWindow : public Ship::GuiWindow {
     }
 
     void Draw() override {
+        // The launcher does its own scaling (mScale, the font sets). libultraship doubles ImGui's sizes and fonts on
+        // Android for its own menus (Gui.cpp: ScaleAllSizes(2), FontGlobalScale = 2); on top of mScale that drew every
+        // label twice too large for its button. Undo it for the launcher's frame and put it back after.
+        ImGuiIO& io = ImGui::GetIO();
+        ImGuiStyle& style = ImGui::GetStyle();
+        const float globalScale = io.FontGlobalScale;
+        const ImGuiStyle savedStyle = style;
+        if (globalScale != 1.0f) {
+            style.ScaleAllSizes(1.0f / globalScale);
+            io.FontGlobalScale = 1.0f;
+        }
+        DrawLauncher();
+        if (globalScale != 1.0f) {
+            io.FontGlobalScale = globalScale;
+            style = savedStyle;
+        }
+    }
+
+    void DrawLauncher() {
         ImGuiViewport* vp = ImGui::GetMainViewport();
         ImGui::SetNextWindowPos(vp->Pos);
         ImGui::SetNextWindowSize(vp->Size);
@@ -1619,6 +1638,17 @@ class LauncherWindow : public Ship::GuiWindow {
         return clicked;
     }
 
+    void ResolutionStepper(float x, float y, float w) {
+        const int cur = ResIndex(Port::GetResolutionSetting());
+        const int n = (int)std::size(kResEntries);
+        if (Button("<##res", x, y, 34, 26) && cur > 0) SetResolution(kResEntries[cur - 1]);
+        if (Button(">##res", x + w - 34, y, 34, 26)) SetResolution(kResEntries[cur < 0 ? 0 : std::min(cur + 1, n - 1)]);
+        const std::string label = cur >= 0 ? Port::ResolutionLabel(kResEntries[cur].mode, kResEntries[cur].value) : "Custom";
+        ImGui::GetWindowDrawList()->AddRectFilled(P(x + 40, y), P(x + w - 40, y + 26), Hex(Theme::button), 5 * mScale);
+        const float tw = gFonts.body->CalcTextSizeA(gFonts.body->FontSize * gFonts.body->Scale, FLT_MAX, 0, label.c_str()).x;
+        Text(x + (w - tw) / 2, y + 5, label, gFonts.body);
+    }
+
     void GraphicsPanel(float x, float y, float w, float h) {
         State& s = *mState;
         ImDrawList* dl = ImGui::GetWindowDrawList();
@@ -1645,8 +1675,14 @@ class LauncherWindow : public Ship::GuiWindow {
         };
         auto onOff = [&](const char* id, bool on) { return Choice(id, { "On", "Off" }, on ? 0 : 1, cx, ry); };
 
-        // Display: windowed or (borderless) fullscreen; the launcher keeps its own window, the game gets this on Play
-        {
+        if (Handheld()) {
+            label("Screen", "Choose the game picture shape.");
+            int c = Choice("aspect", { "4:3", "16:9" }, s.aspect, cx, ry);
+            if (c >= 0 && c != s.aspect) {
+                s.aspect = c;
+                mChanged = true;
+            }
+        } else {
             auto config = WindowConfig();
             const bool full = config != nullptr && config->GetBool("Window.Fullscreen.Enabled", false);
             label("Display", "Fullscreen is borderless;\nF11 switches in-game.");
@@ -1677,7 +1713,8 @@ class LauncherWindow : public Ship::GuiWindow {
                 snprintf(hint, sizeof hint, "Lower it if the game is slow.");
             }
             label("Internal resolution", hint);
-            ResolutionCombo(cx, ry, 4 * 64 + 3 * 4);
+            if (Handheld()) ResolutionStepper(cx, ry, 4 * 64 + 3 * 4);
+            else ResolutionCombo(cx, ry, 4 * 64 + 3 * 4);
         }
         ry += pitch;
         // Scaling: how a fixed resolution's picture is stretched to the window (not used by Match window)
@@ -2025,6 +2062,20 @@ class LauncherWindow : public Ship::GuiWindow {
             ImGui::PushStyleColor(ImGuiCol_SliderGrab, HexV(0x4C7BD9));
             ImGui::PushStyleColor(ImGuiCol_SliderGrabActive, HexV(0x6E95E6));
             const std::string id = std::string("##") + cvar;
+            if (Handheld()) { // the D-pad cannot drag a slider: - and + in steps of 10
+                ImGui::PopStyleColor(2);
+                const auto set = [&](int nv) { nv = std::clamp(nv, 0, 100); if (nv != v) { CVarSetInteger(cvar, nv); changed = true; } };
+                if (Button(("-" + id).c_str(), sx, ry, 34, 26)) set(v - 10);
+                if (Button(("+" + id).c_str(), sx + sw - 34, ry, 34, 26)) set(v + 10);
+                ImDrawList* d = ImGui::GetWindowDrawList();
+                d->AddRectFilled(P(sx + 40, ry), P(sx + sw - 40, ry + 26), Hex(Theme::button), 5 * mScale);
+                d->AddRectFilled(P(sx + 40, ry), P(sx + 40 + (sw - 80) * v / 100.0f, ry + 26), Hex(0x2C4C80), 5 * mScale);
+                char pct[16];
+                snprintf(pct, sizeof pct, v == 0 ? "off" : "%d%%", v);
+                Text(sx + sw / 2 - 14, ry + 5, pct, gFonts.body);
+                ry += 44;
+                return;
+            }
             if (ImGui::SliderInt(id.c_str(), &v, 0, 100, v == 0 ? "off" : "%d%%", ImGuiSliderFlags_AlwaysClamp)) {
                 CVarSetInteger(cvar, v);
                 changed = true;
@@ -2373,6 +2424,10 @@ class LauncherWindow : public Ship::GuiWindow {
     // while held. A presses the focused item (NavItem), B leaves the page.
     void NavBeginFrame() {
         NavInput in = ReadNavInput();
+        if (in.up || in.down || in.left || in.right || in.accept || in.back || ImGui::IsMouseDown(0) ||
+            ImGui::IsMouseClicked(0)) {
+            mAutoPlayDeadline = 0;
+        }
         auto edge = [](bool now, bool& was) {
             bool pressed = now && !was;
             was = now;
@@ -2440,23 +2495,52 @@ class LauncherWindow : public Ship::GuiWindow {
     void GoToPage(int page) {
         mPage = page;
         mControls = page == kPageControls;
+        mGraphics = page == kPageGraphics;
+        mSound = page == kPageSound;
+        mEnhancements = page == kPageEnhancements;
+        mStatDifficulty = false;
         mFocus = -1; // the page's default item
         mNavItems.clear();
     }
 
+    void BackFromSettings() {
+        if (mStatDifficulty) {
+            mStatDifficulty = false;
+            mFocusReset = true;
+        } else if (mEnhancements && mPage == kPageGraphics) {
+            GoToPage(kPageGraphics);
+        } else {
+            GoToPage(kPageHome);
+        }
+    }
+
+    // Touch devices need a way back to settings without holding Shift at startup.
+    // A negative deadline marks the first launcher frame. Zero cancels this launch only.
+    double mAutoPlayDeadline = -1;
+
     void DrawHandheld() {
         NavBeginFrame();
+        if (mAutoPlayDeadline < 0) {
+            mAutoPlayDeadline = 0;
+            const State& s = *mState;
+            if (s.autoPlay && !getenv("PORT_FORCE_LAUNCHER") && !ImGui::GetIO().KeyShift && CheckRom(s.rom).empty()) {
+                const auto check = Port::CheckLauncherFiles(fs::u8path(Ship::Context::GetAppDirectoryPath()),
+                                                           s.save, PreflightSlots(s));
+                if (check.errors.empty() && check.warnings.empty()) mAutoPlayDeadline = ImGui::GetTime() + 3.0;
+            }
+        }
         Tools();
         if (getenv("PORT_LAUNCHER_OPEN_CHEATS") != nullptr && !mCheatsTestOpened) { // test hook (as on the desktop)
             mCheatsTestOpened = true;
             GoToPage(kPageCheats);
         }
-        if (mNavBack && mPage != kPageHome) {
+        if (mNavBack && mPage != kPageHome && mPage != kPageSaveEditor) {
             mTools = false;
-            GoToPage(kPageHome);
+            BackFromSettings();
             mNavBack = false;
         }
-        if (mPage == kPageControls && !mControls) { // the panel's Done button
+        if ((mPage == kPageControls && !mControls) || (mPage == kPageGraphics && !mGraphics) ||
+            (mPage == kPageSound && !mSound) || (mPage == kPageEnhancements && !mEnhancements)) { // the panel's Done button
             GoToPage(kPageHome);
         }
         if (mPage == kPageSaveEditor) {
@@ -2475,6 +2559,7 @@ class LauncherWindow : public Ship::GuiWindow {
         Text(24, 14, "Plethron", gFonts.title);
         const char* pageName = mPage == kPageTransferPak ? "Transfer Pak" : mPage == kPageControls ? "Controls"
                                : mPage == kPageTools ? "Files & help" : mPage == kPageSaveEditor ? "Save editor"
+                               : mEnhancements ? "Enhancements" : mGraphics ? "Graphics" : mSound ? "Sound"
                                : mPage == kPageCheats ? "Cheats" : "";
         Text(296, 17, pageName, gFonts.body, Theme::dim);
         dl->AddRectFilled(P(0, 50), P(kW, 51), Hex(Theme::cardBorder));
@@ -2485,6 +2570,13 @@ class LauncherWindow : public Ship::GuiWindow {
         } else if (mPage == kPageTools) {
             ToolsPanel(16, 62, kW - 32, 430);
             mDefaultFocus = 0;
+        } else if (mGraphics || mSound || mEnhancements) {
+            if (mStatDifficulty) StatDifficultyPanel(16, 62, kW - 32, 366);
+            else if (mEnhancements) EnhancementsPanel(16, 62, kW - 32, 366);
+            else if (mGraphics) GraphicsPanel(16, 62, kW - 32, 366);
+            else SoundPanel(16, 62, kW - 32, 366);
+            mDefaultFocus = 2;
+            if (Button("Back##settings", 16, 444, 160, 48, gFonts.game)) BackFromSettings();
         } else if (mPage == kPageCheats) {
             mCheats = true;
             CheatsPanel(16, 62, kW - 32, 430);
@@ -2518,7 +2610,18 @@ class LauncherWindow : public Ship::GuiWindow {
     void HandheldHome() {
         State& s = *mState;
         ImDrawList* dl = ImGui::GetWindowDrawList();
-        // the Stadium cartridge: picture, ROM and save
+        Check("Debug", &s.debug, 672, 14);
+        Check("Auto-play", &s.autoPlay, 534, 14);
+        if (mAutoPlayDeadline > 0) {
+            const double remaining = mAutoPlayDeadline - ImGui::GetTime();
+            if (remaining <= 0) {
+                mAutoPlayDeadline = 0;
+                *mPlay = ReadyToPlay(s);
+            } else {
+                Text(216, 16, "Play in " + std::to_string((int)std::ceil(remaining)) + "s  ·  Tap to cancel",
+                     gFonts.body, Theme::green);
+            }
+        }
         const float cx = 24, cy = 66, cw = 440, ch = 426;
         dl->AddRectFilled(P(cx, cy), P(cx + cw, cy + ch), Hex(Theme::card), 10 * mScale);
         dl->AddRect(P(cx, cy), P(cx + cw, cy + ch), Hex(Theme::cardBorder), 10 * mScale);
@@ -2531,6 +2634,7 @@ class LauncherWindow : public Ship::GuiWindow {
         std::string saveName = "Save: " + FileName(s.save);
         if (saveName.size() > 40) saveName = saveName.substr(0, 37) + "...";
         Text(cx + 24, cy + 296, saveName, gFonts.body, Theme::dim);
+        const int romFocus = (int)mNavItems.size();
         if (Button(s.rom.empty() ? "Load ROM" : "Change ROM", cx + 24, cy + 340, 190, 56, gFonts.game)) {
             Pick(&s.rom, false, kRomFilter, 2);
         }
@@ -2572,27 +2676,19 @@ class LauncherWindow : public Ship::GuiWindow {
             GoToPage(kPageControls);
         }
         y += bh + 14;
-        if (Button(s.aspect == 1 ? "Screen · 16:9" : "Screen · 4:3", rx, y, bw, bh, gFonts.game)) {
+        if (Button("Graphics", rx, y, bw, bh, gFonts.game)) GoToPage(kPageGraphics);
+        if (Button("Sound", rx + bw + 14, y, bw, bh, gFonts.game)) GoToPage(kPageSound);
+        y += bh + 14;
+        if (Button("Enhancements", rx, y, bw, bh, gFonts.game)) GoToPage(kPageEnhancements);
+        if (Button(s.aspect == 1 ? "Screen · 16:9" : "Screen · 4:3", rx + bw + 14, y, bw, bh, gFonts.game)) {
             s.aspect = 1 - s.aspect;
             mChanged = true;
         }
-        if (Button(s.smooth ? "Smooth motion · on" : "Smooth motion · off", rx + bw + 14, y, bw, bh, gFonts.game)) {
-            s.smooth = !s.smooth;
-            mChanged = true;
-        }
-        y += bh + 14;
-        // the glyphs of translated text (src/port/unicode_font.cpp): Unifont by default, or the prototype Pop font
-        const bool pop = CVarGetInteger("gPort.TextFont", 0) == 1;
-        if (Button(pop ? "Text font · Pop (test)" : "Text font · Unifont", rx, y, bw, bh, gFonts.game)) {
-            CVarSetInteger("gPort.TextFont", pop ? 0 : 1);
-            CVarSave();
-        }
-        y += bh + 14;
-        Text(rx + 4, y + 8, s.aspect == 1 ? "16:9: 3D scenes show more at the sides." : "4:3: the N64's picture shape.",
-             gFonts.small, Theme::dim);
-        Text(rx + 4, y + 28, "Smooth motion draws in-between frames (one frame of extra delay).", gFonts.small, Theme::dim);
+        y += bh + 8;
+        Text(rx + 4, y + 8, "Graphics includes smooth motion and text font.", gFonts.small, Theme::dim);
+        Text(rx + 4, y + 28, "Save editor and cheats are in Files & help.", gFonts.small, Theme::dim);
         if (mDefaultFocus < 0) {
-            mDefaultFocus = 0; // no valid ROM: the first item, Load ROM
+            mDefaultFocus = romFocus;
         }
     }
 
@@ -2600,7 +2696,7 @@ class LauncherWindow : public Ship::GuiWindow {
         ImVec2 min, max;
     };
     static constexpr int kPageHome = 0, kPageTransferPak = 1, kPageControls = 2, kPageTools = 3, kPageSaveEditor = 4,
-                         kPageCheats = 5;
+                         kPageCheats = 5, kPageGraphics = 6, kPageSound = 7, kPageEnhancements = 8;
     int mPage = kPageHome;
     std::vector<NavRect> mNavItems, mNavPrev; // this frame's and last frame's focus targets, in drawing order
     int mFocus = -1, mDefaultFocus = 0;
