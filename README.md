@@ -1,4 +1,6 @@
 # Plethron
+> plethron (plural plethra) - (historical units of measure) A former Greek unit of length equal to 100 Greek feet (podes) or 1/6 of a [stadion](https://github.com/team-hippodrome/stadion).
+
 Plethron is a PC port of the Japan-only [**ポケモンスタジアム**](https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Stadium_(Japanese)) (Also known as Pokemon Stadium Zero or Pocket Monsters Stadium) using a fork of [libultraship](https://github.com/team-hippodrome/libultraship) and our decomp [pokestadium0](https://github.com/team-hippodrome/pokestadium0). The game is now available to be played in:
 - English
 - Spanish
