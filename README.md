@@ -1,5 +1,5 @@
 # Plethron
-Plethron is a PC port of the Japan-only [**ポケモンスタジアム**](https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Stadium_(Japanese)) (Also known as Pokemon Stadium Zero or Pocket Monsters Stadium) using a fork of [libultraship](https://github.com/team-hippodrome/libultraship) and our decomp [pokestadium0](https://github.com/team-hippodrome/pokestadium0). The game is now available to be played in:
+Plethron is a PC and Android port of the Japan-only [**ポケモンスタジアム**](https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Stadium_(Japanese)) (Also known as Pokemon Stadium Zero or Pocket Monsters Stadium) using a fork of [libultraship](https://github.com/team-hippodrome/libultraship) and our decomp [pokestadium0](https://github.com/team-hippodrome/pokestadium0). The game is now available to be played in:
 - English
 - Spanish
 - German
@@ -8,6 +8,9 @@ Plethron is a PC port of the Japan-only [**ポケモンスタジアム**](https:
 - French
 - Italian
 - Japanese with Kanji
+
+[Download the Android APK](https://github.com/team-hippodrome/plethron/releases/latest) for ARM64 devices running Android 10 or newer.
+The handheld launcher supports both landscape orientations. Use **Load ROM** to select a cartridge image.
 
 To fix or add a translation, please see the [translation](https://github.com/team-hippodrome/plethron/tree/main/translations) folder.
 

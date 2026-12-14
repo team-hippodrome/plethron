@@ -15,8 +15,8 @@ android {
         applicationId = "com.teamhippodrome.plethron"
         minSdk = 29
         targetSdk = 36
-        versionCode = 1
-        versionName = project.findProperty("portVersion") ?: "0.0.3"
+        versionCode = (project.findProperty("portVersionCode") ?: "1").toInteger()
+        versionName = project.findProperty("portVersion") ?: "0.1.1"
         externalNativeBuild {
             cmake {
                 arguments "-DANDROID_STL=c++_static", "-DPORT_VERSION=${versionName}"
@@ -32,11 +32,16 @@ android {
 
     buildTypes {
         debug {
-            // the game runs too slowly without optimization; debug builds differ only in signing and debuggability
+            // the game runs too slowly without optimization
             externalNativeBuild { cmake { arguments "-DCMAKE_BUILD_TYPE=RelWithDebInfo" } }
         }
         release {
+            // Local release packages can use the developer key when the publishing key is unavailable.
+            if (project.hasProperty("localDebugSigning")) {
+                signingConfig = signingConfigs.debug
+            }
             minifyEnabled = false
+            ndk { debugSymbolLevel = "FULL" }
             externalNativeBuild { cmake { arguments "-DCMAKE_BUILD_TYPE=RelWithDebInfo" } }
         }
     }
@@ -48,13 +53,13 @@ android {
         }
     }
 
-    packaging {
-        // libmain.so carries debug info for crash stacks (tools/symbolize.sh); keep it out of the stripped copy check
-        jniLibs.keepDebugSymbols += ["**/libmain.so"]
-    }
-
     lint {
         abortOnError = false
     }
 }
 
+androidComponents {
+    onVariants(selector().withBuildType("debug")) { variant ->
+        variant.packaging.jniLibs.keepDebugSymbols.add("**/libmain.so")
+    }
+}
