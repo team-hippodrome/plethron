@@ -83,3 +83,22 @@ build/plethron "path/to/Pocket Monsters Stadium (J).z64"
 
 The N64 save is `saves/stadium.sra` in the app folder next to the executable (32 KiB, N64 byte order), so it works in emulators too. Western nicknames are
 kept next to it in `stadium.sra.western`.
+
+## Android
+
+With the submodules initialized, use JDK 21, SDK 36, NDK 29.0.14206865 and CMake 3.31.6.
+Run `cd android && ./gradlew assembleDebug` for local development. The Android, Build, Release and Nightly
+workflows produce an unsigned ARM64 APK and a separate native symbol archive for release builds.
+Only desktop packages are published automatically. Download `android-arm64-unsigned` from the release run,
+save `android-native-symbols` for crash analysis, and sign locally with the Plethron release key.
+For example, from the directory containing the downloaded APK, with Android build tools on PATH, run
+
+```sh
+apksigner sign --ks "$HOME/.android/plethron-release/plethron.p12" --ks-key-alias plethron \
+  --ks-pass "file:$HOME/.android/plethron-release/password" --v4-signing-enabled false \
+  --out plethron-android-arm64-v1.0.0.apk app-release-unsigned.apk
+apksigner verify --print-certs plethron-android-arm64-v1.0.0.apk
+```
+
+Use the release tag in the filename. Verify the signing certificate SHA-256 digest
+`579b9dbe7f5ceaeab214c1deea5695eb8084ba7017e684eba0a9fc6adbd549d4` before attaching the APK to the release.

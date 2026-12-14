@@ -6,7 +6,7 @@
 # Usage: tools/release.sh <version> [--ref REF] [--only LIST] [--serial] [--jobs N] [--keep] [--publish [--yes]]
 #   <version>      e.g. 0.0.11 (a leading "v" is dropped); goes into the builds (Info.plist, .exe file version, APK)
 #   --ref REF      what to build (default: origin/main, fetched first); any commit, branch or tag
-#   --only LIST    some of macos,android,windows-x64,windows-arm64,linux (default: all), comma-separated
+#   --only LIST    some of macos,android,windows-x64,windows-arm64,linux (default: all, desktop only with --publish), comma-separated
 #   --serial       one build at a time (default: the Mac, the Windows VM and the Linux VM work at the same time)
 #   --jobs N       parallel compile jobs per build (default 4), always at low priority
 #   --keep         keep the source checkout and the build folders (default: removed once packaged)
@@ -26,7 +26,7 @@
 #   Linux            OrbStack machine $PORT_LINUX_VM (default stadium-x64, amd64): vcpkg in ~/rel/vcpkg (x64-linux),
 #                    static SDL3 in ~/rel/deps, appimagetool at ~/rel/appimagetool (the build.yml setup)
 # The machines see this Mac's /Users, so they build from the same checkout; their build folders stay in their own home.
-# Local paths are kept out of the binaries (CMake PORT_PATH_MAP; debug info stripped except the APK's, kept for crash stacks).
+# Local paths are kept out of the binaries (CMake PORT_PATH_MAP).
 # Windows: the shipped exe has no symbol table; a copy with it goes to releases/v<version>/symbols/ (never published).
 # No game data goes into any file: the user's own ROM is needed to play.
 set -euo pipefail
@@ -34,7 +34,7 @@ set -euo pipefail
 die() { echo "release: $*" >&2; exit 1; }
 say() { echo "== $*"; }
 
-VERSION="" REF="origin/main" ONLY="macos,android,windows-x64,windows-arm64,linux" SERIAL=0 JOBS=4 KEEP=0 PUBLISH=0 YES=0
+VERSION="" REF="origin/main" ONLY="" SERIAL=0 JOBS=4 KEEP=0 PUBLISH=0 YES=0
 while [ $# -gt 0 ]; do
     case "$1" in
         --ref) REF="$2"; shift 2 ;;
@@ -51,6 +51,10 @@ while [ $# -gt 0 ]; do
 done
 [ -n "$VERSION" ] || die "no version given (see --help)"
 echo "$VERSION" | grep -qE '^[0-9]+(\.[0-9]+)*$' || die "version must look like 0.0.11 (got '$VERSION')"
+if [ -z "$ONLY" ]; then
+    ONLY="macos,windows-x64,windows-arm64,linux"
+    if [ "$PUBLISH" = 0 ]; then ONLY="$ONLY,android"; fi
+fi
 want() { case ",$ONLY," in *",$1,"*) return 0 ;; *) return 1 ;; esac; }
 for b in ${ONLY//,/ }; do
     case "$b" in macos|android|windows-x64|windows-arm64|linux) ;; *) die "unknown build '$b' in --only" ;; esac
@@ -67,6 +71,9 @@ case "$REL" in /Users/*) ;; *) want windows-x64 || want windows-arm64 || want li
 # Fail before building if this version is already published, or if the remote cannot be checked.
 TAG="v$VERSION"
 if [ $PUBLISH = 1 ]; then
+    if want android; then
+        die "Sign Android separately (docs/BUILDING.md). Use --only macos,windows-x64,windows-arm64,linux to publish desktop builds."
+    fi
     REPO="$(cd "$ROOT" && gh repo view --json nameWithOwner -q .nameWithOwner 2>/dev/null)" || die "gh is not set up for this repository"
     git -C "$ROOT" show-ref --verify --quiet "refs/tags/$TAG" && die "$TAG already exists locally"
     REMOTE_TAG="$(git -C "$ROOT" ls-remote --tags origin "refs/tags/$TAG")" || die "cannot check tags on origin; not published"
@@ -116,8 +123,11 @@ build_macos() {
 build_android() {
     [ -f "$MAIN/android/local.properties" ] || { echo "no android/local.properties in $MAIN (see README)"; return 1; }
     cp "$MAIN/android/local.properties" "$SRC/android/local.properties"
-    (cd "$SRC/android" && nice -n 15 ./gradlew --no-daemon -PportVersion="$VERSION" -PportPathMap="$MAP" assembleDebug)
-    cp "$SRC/android/app/build/outputs/apk/debug/app-debug.apk" "$DIST/plethron-android-arm64-v$VERSION-debug.apk"
+    (cd "$SRC/android" && nice -n 15 ./gradlew --no-daemon -PportVersion="$VERSION" -PportPathMap="$MAP" \
+        -PportVersionCode="$(git log -1 --format=%ct)" -PlocalDebugSigning assembleRelease)
+    mkdir -p "$REL/symbols"
+    cp "$SRC/android/app/build/outputs/native-debug-symbols/release/native-debug-symbols.zip" "$REL/symbols/"
+    cp "$SRC/android/app/build/outputs/apk/release/app-release.apk" "$DIST/plethron-android-arm64-v$VERSION-debug.apk"
 }
 
 build_windows() { # $1: x64 or arm64
@@ -263,5 +273,5 @@ git -C "$ROOT" push -f origin latest
 UPLOAD=()
 for f in "${FILES[@]}" SHA256SUMS; do UPLOAD+=("$DIST/$f"); done
 gh release create "$TAG" "${UPLOAD[@]}" --repo "$REPO" --title "$TAG" --target "$COMMIT" \
-    --notes "Builds for Linux (x86_64 AppImage), macOS (Apple Silicon, Plethron.app), Windows (x64 and arm64) and Android (arm64, debug-signed APK). No game data included: you need your own Pokémon Stadium (USA) ROM. See README.md."
+    --notes "Builds for Linux (x86_64 AppImage), macOS (Apple Silicon, Plethron.app), and Windows (x64 and arm64). No game data included: you need your own Pocket Monsters Stadium (Japan) ROM. See README.md."
 say "published: https://github.com/$REPO/releases/tag/$TAG"

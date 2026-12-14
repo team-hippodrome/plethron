@@ -51,6 +51,8 @@ jobs:
         run: git submodule update --init --depth 1 hippodrome-utils
       - uses: actions/download-artifact@v4
         with:
+          # The Android APK is signed locally after the build.
+          pattern: "plethron-*"
           path: artifacts
       - name: Package
         env:
