@@ -1,6 +1,6 @@
 // Draws the macOS app icon (tools/macos/AppIcon.png): "Plethron" in yellow with a blue outline (Superclarendon Black),
 // on a blue sky with clouds. Lettering only, no game art. The committed icons are drawn by tools/make_plethron_icons.py
-// (the fire/water/grass zero on this sky, tools/macos/AppIconSky.png; runs anywhere); this script is the macOS-only original.
+// (the fire/water/grass zero, transparent, no sky; runs anywhere); this script is the old macOS-only original.
 // Usage: swift tools/macos_icon.swift <output .png>
 //        swift tools/macos_icon.swift --android-background|--android-foreground <output .png>
 // The Android modes draw the two layers of the adaptive launcher icon (android/app/src/main/res, see

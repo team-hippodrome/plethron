@@ -1,14 +1,13 @@
 #!/usr/bin/env python3 -I
-"""Redraws every app icon: a slashed "terminal" zero on the existing sky.
+"""Redraws every app icon: a slashed "terminal" zero on a transparent background.
 
 The zero is an oval ring torn into three pieces, fire (top left), water (right) and grass (bottom), with the sawtooth
 tears, gold rims and dark outlines of the Pocket Monsters Stadium katakana logo; a lightning bolt is the slash. The
-textures are drawn here from noise, no game art. The sky and clouds come from tools/macos/AppIconSky.png (the
-1024 px macOS tile with no lettering, drawn by tools/macos_icon.swift) and android/.../ic_launcher_background.png. Writes:
-tools/macos/AppIcon.png (1024 px, macOS), tools/launcher/assets/plethron.png (256 px tile, AppImage and launcher),
-tools/launcher/assets/plethron.ico (16-256 px, the Windows executable), and the Android launcher icons (plain
-ic_launcher.png, the adaptive foreground layer with the zero only, and the themed-icon monochrome layer). Needs Pillow and numpy. Running it twice gives the
-same picture (the noise is seeded).
+textures are drawn here from noise, no game art. Only Android's adaptive icon has a background (it must be opaque):
+a plain blue sky gradient. Writes: tools/macos/AppIcon.png (1024 px, macOS), tools/launcher/assets/plethron.png
+(256 px, AppImage and launcher), tools/launcher/assets/plethron.ico (16-256 px, the Windows executable), and the
+Android launcher icons (plain ic_launcher.png, and the adaptive background, foreground and themed monochrome layers).
+Needs Pillow and numpy. Running it twice gives the same picture (the noise is seeded).
 Usage: python3 -I tools/make_plethron_icons.py [--preview out.png]"""
 import pathlib
 import sys
@@ -196,33 +195,36 @@ def placed(z, size, height):
     return canvas
 
 
+def sky(size):
+    """Android's adaptive background (it must be opaque): the old icon's blue sky gradient, no clouds."""
+    t = np.linspace(0, 1, size)[:, None]
+    col = ramp(t, [(0, (37, 103, 197)), (0.5, (74, 150, 227)), (1, (158, 209, 246))])
+    return Image.fromarray(np.repeat(col, size, 1).astype(np.uint8), "RGB").convert("RGBA")
+
+
 def main():
     z, mono = zero()
     if "--preview" in sys.argv:
         z.save(sys.argv[sys.argv.index("--preview") + 1])
         return
-    # macOS: 1024 px with the system margin; the tile spans 100..924
-    app = Image.open(ROOT / "tools/macos/AppIconSky.png").convert("RGBA")
-    app = Image.alpha_composite(app, placed(z, 1024, 660))
-    app.save(ROOT / "tools/macos/AppIcon.png")
+    # macOS: 1024 px, transparent, the zero inside the system's 100 px margin
+    placed(z, 1024, 824).save(ROOT / "tools/macos/AppIcon.png")
 
-    # the tile without the margin: AppImage / launcher picture and the Windows .ico
-    tile = app.crop((100, 100, 924, 924)).resize((256, 256), Image.LANCZOS)
+    # AppImage / launcher picture and the Windows .ico: transparent, the zero edge to edge
+    big = placed(z, 1024, 1010)
+    tile = big.resize((256, 256), Image.LANCZOS)
     tile.save(ROOT / "tools/launcher/assets/plethron.png")
     tile.save(ROOT / "tools/launcher/assets/plethron.ico", sizes=[(s, s) for s in (16, 24, 32, 48, 64, 128, 256)])
 
-    # Android: adaptive foreground (the zero inside the 66 dp safe zone of 108 dp) and the plain icon for old versions
+    # Android: adaptive layers (sky background, the zero inside the 66 dp safe zone of 108 dp, themed silhouette) and
+    # the plain icon for versions before 8, transparent like the desktop ones
     for density, layer_px, plain_px in (("mdpi", 108, 48), ("hdpi", 162, 72), ("xhdpi", 216, 96), ("xxhdpi", 324, 144),
                                         ("xxxhdpi", 432, 192)):
         d = RES / f"mipmap-{density}"
+        sky(layer_px).save(d / "ic_launcher_background.png")
         placed(z, layer_px, round(layer_px * 0.6)).save(d / "ic_launcher_foreground.png")
         placed(mono, layer_px, round(layer_px * 0.6)).save(d / "ic_launcher_monochrome.png")
-        plain = Image.open(d / "ic_launcher_background.png").convert("RGBA").resize((plain_px, plain_px), Image.LANCZOS)
-        plain = Image.alpha_composite(plain, placed(z, plain_px, round(plain_px * 0.84)))
-        mask = Image.new("L", plain.size, 0)
-        ImageDraw.Draw(mask).rounded_rectangle((0, 0, plain_px - 1, plain_px - 1), radius=plain_px // 5, fill=255)
-        plain.putalpha(mask)
-        plain.save(d / "ic_launcher.png")
+        big.resize((plain_px, plain_px), Image.LANCZOS).save(d / "ic_launcher.png")
     print("wrote the macOS, Windows, launcher and Android icons")
 
 
