@@ -4,6 +4,7 @@
 # density, as android/app/src/main/res/mipmap-*/ic_launcher_background.png and ic_launcher_foreground.png
 # (mipmap-anydpi-v26/ic_launcher.xml puts them together; the lettering is also the themed icon's monochrome layer).
 # The plain ic_launcher.png files stay for older Android versions. Needs macOS (swift, sips).
+# Superseded: tools/make_plethron_icons.py now draws every Android layer (this would bring the old lettering back).
 # Usage: tools/make_android_icons.sh
 set -e
 cd "$(dirname "$0")/.."
