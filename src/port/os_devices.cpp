@@ -1,3 +1,4 @@
+#include "pad_assign.h"
 #include "launcher_reliability.h"
 extern "C" void Port_DumpMovesets(const char* path); // (src/port/move_coverage.c)
 #include "launcher_files.h"
@@ -546,7 +547,10 @@ extern "C" void Port_ProcessControllerInitRequests(void) {
         }
         // Both initialization and polling run on the window thread: the CVar map and partially installed
         // controller mappings must never be read by polling while initialization is changing them.
-        request->completion.set_value(LUS_osContInit(request->mq, request->bits, request->status));
+        const s32 result = LUS_osContInit(request->mq, request->bits, request->status);
+        // each connected controller its own player before the game asks which are plugged in (Port_ControllerBits)
+        Port::AssignPadsNow();
+        request->completion.set_value(result);
     }
 }
 
@@ -844,40 +848,48 @@ bool AnalogToDigital() {
 
 // The controllers plugged into the N64, as the game's controller bits (bit 0 = controller 1). libultraship's
 // ControlDeck::Init reports only controller 1, which greys out every multiplayer choice (Free Battle with 2-4
-// players, team battles, minigames for several players). Controller 1 is always plugged in; controllers 2-4 when the
-// launcher's Controls panel says so (gPort.Controller<N>.PluggedIn), when PORT_CONTROLLERS lists them ("1,2" or
-// "12"), or, replaying a recording, when its "# controllers" line does (a recording without it was made with
-// controller 1 alone, and replays that way whatever the settings say).
+// players, team battles, minigames for several players). Controller 1 is always plugged in; controllers 2-4 when a
+// controller is assigned to that player (pad_assign.h), when the launcher's Controls panel plugs them in
+// (gPort.Controller<N>.PluggedIn), when PORT_CONTROLLERS lists them ("1,2" or "12"), or, replaying a recording, when
+// its "# controllers" line does (a recording without it was made with controller 1 alone, and replays that way
+// whatever the settings or the connected controllers say).
+// Worked out once, when the game first asks (Cont_SetupControllers, right after osContInit, which assigns the
+// connected controllers on the window thread first: Port_ProcessControllerInitRequests), and written to the recording.
 extern "C" int32_t CVarGetInteger(const char* name, int32_t defaultValue); // (libultraship's console variables)
+static void RecordControllerBits(); // (the recording, below)
+static std::atomic<int> gControllerBits{0}; // 0: not worked out yet
 extern "C" int Port_ControllerBits(void) {
-    static const int bits = [] {
-        auto parse = [](const char* s) {
-            int b = 1;
-            for (; *s != '\0'; s++) {
-                if (*s >= '1' && *s <= '4') b |= 1 << (*s - '1');
-            }
-            return b;
-        };
-        if (const char* e = getenv("PORT_CONTROLLERS")) return parse(e);
-        if (const char* rp = getenv("PORT_REPLAY")) {
-            int b = 1;
-            if (FILE* f = fopen(rp, "r")) {
-                char line[256];
-                while (fgets(line, sizeof line, f)) {
-                    if (strncmp(line, "# controllers ", 14) == 0) b = parse(line + 14);
-                }
-                fclose(f);
-            }
-            return b;
-        }
+    if (int b = gControllerBits.load()) return b;
+    auto parse = [](const char* s) {
         int b = 1;
+        for (; *s != '\0'; s++) {
+            if (*s >= '1' && *s <= '4') b |= 1 << (*s - '1');
+        }
+        return b;
+    };
+    int b = 1;
+    if (const char* e = getenv("PORT_CONTROLLERS")) {
+        b = parse(e);
+    } else if (const char* rp = getenv("PORT_REPLAY")) {
+        if (FILE* f = fopen(rp, "r")) {
+            char line[256];
+            while (fgets(line, sizeof line, f)) {
+                if (strncmp(line, "# controllers ", 14) == 0) b = parse(line + 14);
+            }
+            fclose(f);
+        }
+    } else {
+        // the players with a controller (pad_assign.h), and the ones the Controls panel plugged in without one
+        b |= Port::PadPortBits();
         for (int i = 1; i < 4; i++) {
             std::string key = "gPort.Controller" + std::to_string(i + 1) + ".PluggedIn";
             if (CVarGetInteger(key.c_str(), 0) != 0) b |= 1 << i;
         }
-        return b;
-    }();
-    return bits;
+    }
+    int expected = 0;
+    gControllerBits.compare_exchange_strong(expected, b);
+    RecordControllerBits();
+    return gControllerBits.load();
 }
 
 static void Port_PlannerSyncEvent(const char* name); // (the battle planner, below)
@@ -969,18 +981,26 @@ void InputInit() {
         if (AnalogToDigital()) {
             fprintf(gRecord, "# analog to digital\n"); // the stick as D-pad (see FilterPads)
         }
-        if (Port_ControllerBits() != 1) { // the controllers plugged in (see Port_ControllerBits)
-            fprintf(gRecord, "# controllers");
-            for (int i = 0; i < 4; i++) {
-                if (Port_ControllerBits() & (1 << i)) fprintf(gRecord, " %d", i + 1);
-            }
-            fputc('\n', gRecord);
-        }
         fflush(gRecord);
+        RecordControllerBits(); // (when the game has already asked for them)
     }
 }
 
 } // namespace
+
+// the controllers plugged in (Port_ControllerBits), once they are worked out and the recording is open; a replay reads
+// the line wherever it is
+static void RecordControllerBits() {
+    static std::atomic<bool> written{false};
+    const int bits = gControllerBits.load();
+    if (gRecord == nullptr || bits == 0 || bits == 1 || written.exchange(true)) return;
+    fprintf(gRecord, "# controllers");
+    for (int i = 0; i < 4; i++) {
+        if (bits & (1 << i)) fprintf(gRecord, " %d", i + 1);
+    }
+    fputc('\n', gRecord);
+    fflush(gRecord);
+}
 
 // the game reached a sync event (PORT_SYNC, above): the route clock may go on past the next sync point if it is
 // waiting for this event (one seen before the route clock gets there counts too: then it does not wait)
