@@ -14,12 +14,9 @@ extern s32 D_800AAF3C;
 #include "StadionPort.h" // PORT: Port_BeginSramWrite / Port_EndSramWrite
 
 u16 Save_Checksum(u8* arg0, s32 arg1);
-s32 Save_RecordIsValid(u8* arg0, s32 arg1);
 void Save_WriteFooter(u8* arg0, s32 arg1, s32 arg2);
 intptr_t Save_GetBuffer(void);
 void Save_UnusedStub(void);
-void Save_ResetAndCommitTypedRecord(s32 arg0, s32 arg1);
-s32 Deck_IsSaveEntryPresent(s32 arg0, s32 arg1);
 
 s32 Save_IsTypedRecordFlagSet(s32 arg0, s32 arg1, s16 arg2);
 void Save_CommitTypedRecord(s32 arg0, s32 arg1);
@@ -86,7 +83,7 @@ void Save_WriteFooter(u8* arg0, s32 arg1, s32 arg2) {
     }
 }
 
-M2C_UNK func_80003774(intptr_t, M2C_UNK, M2C_UNK, M2C_UNK);
+M2C_UNK Sram_TransferChunked(intptr_t, M2C_UNK, M2C_UNK, M2C_UNK);
 extern intptr_t gSaveBuffer; // PORT64: the SRAM image's address (was s32)
 #define gSaveSram (*(SaveSram**)&gSaveBuffer)
 /**
@@ -97,7 +94,7 @@ void Save_CopyRecordAndWrite(intptr_t arg0, intptr_t arg1, s32 arg2) {
     s32 sp1C = arg1 - gSaveBuffer;
 
     bcopy(arg0, arg1, arg2);
-    func_80003774(arg1, sp1C, arg2, 1);
+    Sram_TransferChunked(arg1, sp1C, arg2, 1);
 }
 
 /**
@@ -118,7 +115,7 @@ void Save_CommitRecord(intptr_t arg0, s32 arg1) // PORT: prototyped; arg0 is the
         *(s16*)arg0 = flags & 0xFFFD;
         Save_WriteFooter((u8*)arg0, arg1, 1);
         bcopy(arg0, arg0 + arg1, arg1);
-        func_80003774(arg0, offset, arg1 * 2, 1);
+        Sram_TransferChunked(arg0, offset, arg1 * 2, 1);
     }
 }
 
@@ -138,7 +135,7 @@ void Save_InvalidateRecord(intptr_t arg0, s32 arg1) // PORT: prototyped; arg0 is
         offset = arg0 - gSaveBuffer;
         Save_WriteFooter((u8*)arg0, arg1, 0);
         bcopy(arg0, arg0 + arg1, arg1);
-        func_80003774(arg0, offset, arg1 * 2, 1);
+        Sram_TransferChunked(arg0, offset, arg1 * 2, 1);
     }
 }
 
@@ -166,7 +163,6 @@ void Save_ClearRecord(s16* arg0, s32 arg1) // PORT: prototyped; arg1 (the size) 
 }
 
 s32 func_800237AC(intptr_t, s32);
-void func_800245E0(s32, s32);
 /**
  * Validates both copies of save record (arg0 kind, arg1 slot) after the SRAM read. Both bad: the record is reset
  * and committed. Only one good: it is copied over the bad one and written back. Both good: nothing is done.
@@ -215,7 +211,7 @@ void Save_LoadTypedRecordWithRepair(s32 arg0, s32 arg1) {
     status = (func_800237AC(backup, size) << 1) | status;
     switch (status) {
         case 0:
-            func_800245E0(arg0, arg1);
+            Save_ResetAndCommitTypedRecord(arg0, arg1);
             break;
         case 1:
             Save_CopyRecordAndWrite(primary, backup, size);
@@ -240,8 +236,8 @@ void Save_OnBufferFreed(s32 arg0, s32 arg1) {
     }
 }
 
-intptr_t func_8000234C(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK *); /* extern */
-M2C_UNK func_80003774(intptr_t, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
+intptr_t MainPool_AllocWithFunc(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK *); /* extern */
+M2C_UNK Sram_TransferChunked(intptr_t, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 void Save_LoadTypedRecordWithRepair(s32, s32);
 /**
  * Loads the 32 KiB SRAM image into a new 'BU64' block once (gSaveBufferLoaded) and validates or repairs every record.
@@ -254,12 +250,12 @@ s32 Save_LoadSram(void)
   s32 i;
   if (gSaveBufferLoaded == 0)
   {
-    temp_v0 = func_8000234C(0x8000, 0, 0x42553634, Save_OnBufferFreed); gSaveBuffer = temp_v0; // IDO: both statements must share one source line
+    temp_v0 = MainPool_AllocWithFunc(0x8000, 0, 0x42553634, Save_OnBufferFreed); gSaveBuffer = temp_v0; // IDO: both statements must share one source line
     if (temp_v0 != 0)
     {
       gSaveBufferLoaded = 1;
       bzero(temp_v0, 0x8000);
-      func_80003774(gSaveBuffer, 0, 0x8000, 0);
+      Sram_TransferChunked(gSaveBuffer, 0, 0x8000, 0);
       Port_BeginSramWrite(); // PORT: the repairs of a blank or damaged save (up to 27 records) are one save-file write
       for (i = 0; i < 16; i++)
       {
@@ -610,7 +606,6 @@ s32 Deck_IsSaveEntryPresent(s32 arg0, s32 arg1) {
     return Save_IsTypedRecordFlagSet(arg0, arg1, 1);
 }
 
-s32 func_800246A8(s32, s32);
 /**
  * Trainer ID stored at +0x08 of a team, box or item record, or -1 when the record is not present.
  * Seen in play (2026-11-12, docs/annotation/n64-save-format.md): IDNo/04660 under a registered team.
@@ -618,7 +613,7 @@ s32 func_800246A8(s32, s32);
 s32 Deck_GetSaveEntryTrainerId(s32 arg0, s32 arg1) {
     s32 ret = -1;
 
-    if (func_800246A8(arg0, arg1) != 0) {
+    if (Deck_IsSaveEntryPresent(arg0, arg1) != 0) {
         switch (arg0) {
             case 16:
                 ret = gSaveSram->teams[arg1][0].trainerId;
@@ -634,7 +629,6 @@ s32 Deck_GetSaveEntryTrainerId(s32 arg0, s32 arg1) {
     return ret;
 }
 
-s32 func_800246A8(s32, s32);
 /**
  * Copies the trainer name at +0x02 of a team, box or item record into arg2; returns its length.
  * Seen in play (2026-11-12, docs/annotation/n64-save-format.md): なまえ サトシ under a registered team.
@@ -644,7 +638,7 @@ s32 Deck_GetSaveEntryName(s32 arg0, s32 arg1, u8* arg2) {
     intptr_t src; // PORT64: address (was s32)
 
     *arg2 = 0;
-    if (func_800246A8(arg0, arg1) != 0) {
+    if (Deck_IsSaveEntryPresent(arg0, arg1) != 0) {
         src = 0;
         switch (arg0) {
             case 16:
@@ -664,7 +658,6 @@ s32 Deck_GetSaveEntryName(s32 arg0, s32 arg1, u8* arg2) {
     return ret;
 }
 
-s32 func_800246A8(s32, s32);
 /**
  * Copies the second name field at +0x0A of a team or box record into arg2. It was empty in every record written in play.
  * @unverified Read from the code.
@@ -674,7 +667,7 @@ s32 Deck_GetSaveEntrySecondName(s32 arg0, s32 arg1, u8* arg2) {
     intptr_t src; // PORT64: address (was s32)
 
     *arg2 = 0;
-    if (func_800246A8(arg0, arg1) != 0) {
+    if (Deck_IsSaveEntryPresent(arg0, arg1) != 0) {
         src = 0;
         switch (arg0) {
             case 16:

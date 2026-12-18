@@ -6,12 +6,12 @@
 
 M2C_UNK Storage_StartThread();                            /* extern */
 M2C_UNK DpIntro_SetViMode(M2C_UNK, M2C_UNK);            /* extern */
-M2C_UNK func_80001868();                            /* extern */
-M2C_UNK func_80004E34();                            /* extern */
-M2C_UNK func_8000803C();                            /* extern */
+M2C_UNK Sched_Init();                            /* extern */
+M2C_UNK DisplayWorker_Initialize();                            /* extern */
+M2C_UNK CrashScreen_Init();                            /* extern */
 M2C_UNK func_8005BD80(M2C_UNK);                     /* extern */
 void Audio_ThreadEntry(s32 arg0);
-extern M2C_UNK D_800269A0;
+extern M2C_UNK Game_RunStateLoop;
 extern M2C_UNK D_800809B0;
 extern M2C_UNK D_80082B60;
 
@@ -26,13 +26,13 @@ void Idle_ThreadEntry(s32 arg0) {
     func_8005BD80(0xFE);
     DpIntro_SetViMode(0, 1);
     osViBlack(1);
-    func_8000803C();
+    CrashScreen_Init();
     Storage_StartThread();
-    func_80004E34();
+    Sched_Init();
     osCreateThread(&D_80082B60, 4, &Audio_ThreadEntry, 0, &D_80084D10, 0x50);
     osStartThread(&D_80082B60);
-    func_80001868();
-    osCreateThread(&D_800809B0, 6, &D_800269A0, 0, &D_80082B60, 0x14);
+    DisplayWorker_Initialize();
+    osCreateThread(&D_800809B0, 6, &Game_RunStateLoop, 0, &D_80082B60, 0x14);
     osStartThread(&D_800809B0);
     osSetThreadPri(0, 0);
 loop_1:

@@ -16,7 +16,6 @@ u8 leoRecal_i(void);
 u8 leoRecal_w(void);
 u8 leoSeek_i(u16 rwmode);
 u8 leoSeek_w(void);
-s32 leoRecv_event_mesg(s32 control);
 u8 leoChk_cur_drvmode(void);
 void leoDrive_reset();
 u32 leoChkUnit_atten(void);
@@ -174,16 +173,14 @@ u8 leoSend_asic_cmd_i(u32 asic_cmd, u32 asic_data) {
     return 0;
 }
 
-s32 func_80049FB4(s32);                             /* extern */
-s32 func_8004A3B0(M2C_UNK);                         /* extern */
 
 s32 func_8004A210(s32 arg0) {
     s32 temp_v0;
 
-    if (func_8004A3B0(1) != 0) {
+    if (leoRecv_event_mesg(1) != 0) {
         return 0x2B;
     }
-    temp_v0 = func_80049FB4(arg0);
+    temp_v0 = leoChk_done_status(arg0);
     if (temp_v0 != 0) {
         return temp_v0 & 0xFF;
     }
@@ -242,22 +239,20 @@ s32 leoRecv_event_mesg(s32 control) {
     return 0;
 }
 
-extern s8 D_80100E94;
-extern s32 D_80100EF4;
 s32 leoChk_err_retry(u32 arg0) {
     switch (arg0) {                                 /* irregular */
     case 43:
-        D_80100EF4 |= 2;
+        unit_atten |= 2;
         /* fallthrough */
     case 47:
-        D_80100EF4 |= 1;
+        unit_atten |= 1;
         /* fallthrough */
     case 2:
     case 3:
     case 41:
     case 42:
     case 49:
-        D_80100E94 = 0;
+        LEOdrive_flag = 0;
         return -1;
     default:
         return 0;

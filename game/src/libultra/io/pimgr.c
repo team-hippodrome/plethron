@@ -10,8 +10,8 @@ extern OSMesg D_80103E78[1];
 extern OSMesgQueue D_80103E88;
 void func_80054C2C(void);
 void __osPiCreateAccessQueue(void);
-s32 func_800551F0(s32, u32, void*, u32);
-s32 func_800574C0(OSPiHandle*, s32, u32, void*, u32);
+s32 osPiRawStartDma(s32, u32, void*, u32);
+s32 osEPiRawStartDma(OSPiHandle*, s32, u32, void*, u32);
 void func_80054D60(void*);
 void func_80054AB0(OSPri pri, OSMesgQueue* cmdQ, OSMesg* cmd_buf, s32 cmd_msg_cnt) {
     u32 saved_mask;
@@ -44,8 +44,8 @@ void func_80054AB0(OSPri pri, OSMesgQueue* cmdQ, OSMesg* cmd_buf, s32 cmd_msg_cn
     __osPiDevMgr.cmdQueue = cmdQ;
     __osPiDevMgr.evtQueue = &D_80103E60;
     __osPiDevMgr.acsQueue = &D_80103E88;
-    __osPiDevMgr.dma = func_800551F0;
-    __osPiDevMgr.edma = func_800574C0;
+    __osPiDevMgr.dma = osPiRawStartDma;
+    __osPiDevMgr.edma = osEPiRawStartDma;
     osCreateThread(&D_80102CB0, 0, func_80054D60, &__osPiDevMgr, &D_80103E60, pri);
     osStartThread(&D_80102CB0);
     __osRestoreInt(saved_mask);

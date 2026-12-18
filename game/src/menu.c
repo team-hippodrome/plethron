@@ -12,8 +12,6 @@ extern u8 D_80073520[];
 M2C_UNK Ui_DrawRoundedFrame(s32, s32, s32, s32, Color_RGBA8);
 
 void Menu_SetItems(Menu* arg0, ByteMatrix* arg1, u16* arg2);
-extern Controller* D_800603C0;
-M2C_UNK func_8000B2F4(Controller*);
 
 /**
  * Initializes a menu: stores its layout arguments, sets the position through Menu_SetItems, the 0xC00 repeat delay and the controller.
@@ -27,7 +25,7 @@ void Menu_Init(Menu* arg0, ByteMatrix* arg1, u16* arg2, MenuDrawItemFunc arg3, s
     Menu_SetItems(arg0, arg1, arg2);
     arg0->unk_1C = 0xC00;
     arg0->options = 0;
-    func_8000B2F4(arg0->controller = D_800603C0);
+    Input_SetRepeatController(arg0->controller = gPlayer1Controller);
 }
 
 void Menu_ClearItemFlags(Menu* arg0);
@@ -121,7 +119,6 @@ void Menu_DrawInlineItems(Menu* arg0, s32 arg1, s32 arg2, s32 arg3, intptr_t arg
     }
 }
 
-s32 func_8000B30C();
 s32 Audio_PlaySystemSound();
 /**
  * Moves a menu's cursor from controller input. Returns 0 when the menu has no items.
@@ -137,7 +134,7 @@ s32 Menu_UpdateCursor(Menu* arg0) {
     }
     if (arg0) { // karodo
     }
-    input = (u16)func_8000B30C();
+    input = (u16)Input_GetRepeatedDPad();
     switch (input) {
         case 0x800:
             if (arg0->cursor == 0) {
@@ -170,7 +167,7 @@ s32 Menu_UpdateCursorSkipDisabled(Menu* arg0) {
         return 0;
     }
     if (arg0) {}  // karodo
-    input = (u16)func_8000B30C();
+    input = (u16)Input_GetRepeatedDPad();
     switch (input) {
         case 0x800:
             do {
@@ -219,13 +216,11 @@ s32 Menu_SkipDisabledForward(Menu* arg0) {
 }
 
 void GridMenu_SetItems(GridMenu*, ByteMatrix*, u16*);
-extern Controller* D_800603C0;
-M2C_UNK func_8000B2F4(Controller*);
 
 /**
  * Initializes a grid menu: stores the column count, cell size and item callback, points it at
  * item table `arg1` with flags `arg2` (GridMenu_SetItems), and stores the 0xC00 value and the
- * controller D_800603C0, which is also passed to func_8000B2F4.
+ * controller gPlayer1Controller, which is also passed to Input_SetRepeatController.
  * Seen in play (2026-11-12) in せいとん: ran when ポケモンのせいり (Organize Pokémon) was opened from the せいとん menu.
  */
 void GridMenu_Init(GridMenu* arg0, ByteMatrix* arg1, u16* arg2, MenuDrawItemFunc arg3, s32 arg4, s32 arg5, s32 arg6) {
@@ -236,7 +231,7 @@ void GridMenu_Init(GridMenu* arg0, ByteMatrix* arg1, u16* arg2, MenuDrawItemFunc
     GridMenu_SetItems(arg0, arg1, arg2);
     arg0->unk_1C = 0xC00;
     arg0->options = 0;
-    func_8000B2F4(arg0->controller = D_800603C0);
+    Input_SetRepeatController(arg0->controller = gPlayer1Controller);
 }
 
 void GridMenu_ClearItemFlags(GridMenu* arg0);
@@ -347,7 +342,7 @@ s32 GridMenu_UpdateCursor(GridMenu* arg0) {
     }
     if (arg0 && arg0) { // FAKE: no-op test; changes register allocation to match
     }
-    input = (u16)func_8000B30C();
+    input = (u16)Input_GetRepeatedDPad();
     switch (input) {
         case 0x800:
             arg0->cursor -= arg0->columns;
@@ -408,7 +403,7 @@ s32 GridMenu_UpdateCursorSkipDisabled(GridMenu* menu) {
     if (menu->items->count == 0) {
         return 0;
     }
-    button = (u16)func_8000B30C();
+    button = (u16)Input_GetRepeatedDPad();
     switch (button) {
         case 0x800:
             do {
@@ -493,7 +488,6 @@ s32 GridMenu_UpdateCursorSkipDisabled(GridMenu* menu) {
 }
 
 void ScrollList_SetItems(ScrollList* arg0, ByteMatrix* arg1, u16* arg2);
-extern Controller* D_800603C0;
 /**
  * Initializes a scrolling list: stores its layout arguments, the position, the 0xC00 repeat delay, the controller and the scroll bar geometry.
  * Seen in play (2026-11-12) in いちらん: set up the scrolling type list of タイプであつめる (8 rows visible).
@@ -506,7 +500,7 @@ void ScrollList_Init(ScrollList* arg0, ByteMatrix* arg1, u16* arg2, s32 arg3, Me
     ScrollList_SetItems(arg0, arg1, arg2);
     arg0->unk_1C = 0xC00;
     arg0->options = 0x100000;
-    arg0->controller = D_800603C0;
+    arg0->controller = gPlayer1Controller;
     arg0->inputDirection = arg0->scrollFlags = 0;
     arg0->scrollY = 0;
     arg0->cursorY = 0;
@@ -659,8 +653,8 @@ extern u8 D_04004270[];
 extern u8 D_04004C90[];
 extern Gfx D_80073408[];
 extern Gfx D_80073438[];
-void func_8001C22C(s32, s32, s32, s32, u8*, s32, s32);
-void func_8001B884(s32, s32, s32, s32, u8*, s32, s32);
+void Gfx_DrawTextureRgba16(s32, s32, s32, s32, u8*, s32, s32);
+void Gfx_DrawTextureI8(s32, s32, s32, s32, u8*, s32, s32);
 /**
  * Draws the up and down arrows when there are rows above or below the visible area.
  * Seen in play (2026-11-12) in いちらん: ran each frame for the main list and drew the up and down
@@ -678,14 +672,14 @@ void ScrollList_DrawScrollArrows(ScrollList* menu, s32 x, s32 top_y, s32 bottom_
     gDPSetCombineMode(gDisplayListHead++, G_CC_DECALRGBA, G_CC_DECALRGBA);
     gDPSetTexturePersp(gDisplayListHead++, G_TP_NONE);
     gDPSetTextureFilter(gDisplayListHead++, G_TF_POINT);
-    func_8001C22C(x, top_y, width, 0x10, D_04003A50, 8, 0);
-    func_8001C22C(x, bottom_y, width, 0x10, D_04003A50, 8, 0);
+    Gfx_DrawTextureI8(x, top_y, width, 0x10, D_04003A50, 8, 0);
+    Gfx_DrawTextureI8(x, bottom_y, width, 0x10, D_04003A50, 8, 0);
     gSPDisplayList(gDisplayListHead++, D_80073408);
-    func_8001B884(arrow_x, top_y, 0x12, 0x10, (menu->scrollY > 0) ? D_04003AD8 : D_040044F8, 0x14, 0x200000);
-    func_8001B884(arrow_x - 0x1C, top_y, 0x14, 0x10, (menu->scrollY > 0) ? D_04003FE8 : D_04004A08, 0x14, 0x200000);
+    Gfx_DrawTextureRgba16(arrow_x, top_y, 0x12, 0x10, (menu->scrollY > 0) ? D_04003AD8 : D_040044F8, 0x14, 0x200000);
+    Gfx_DrawTextureRgba16(arrow_x - 0x1C, top_y, 0x14, 0x10, (menu->scrollY > 0) ? D_04003FE8 : D_04004A08, 0x14, 0x200000);
     more = menu->scrollY + height < menu->cellHeight * menu->items->count;
-    func_8001B884(arrow_x, bottom_y, 0x12, 0x10, more ? D_04003D60 : D_04004780, 0x14, 0x200000);
-    func_8001B884(arrow_x + 0x1A, bottom_y, 0x14, 0x10, more ? D_04004270 : D_04004C90, 0x14, 0x200000);
+    Gfx_DrawTextureRgba16(arrow_x, bottom_y, 0x12, 0x10, more ? D_04003D60 : D_04004780, 0x14, 0x200000);
+    Gfx_DrawTextureRgba16(arrow_x + 0x1A, bottom_y, 0x14, 0x10, more ? D_04004270 : D_04004C90, 0x14, 0x200000);
     gSPDisplayList(gDisplayListHead++, D_80073438);
 }
 
@@ -1138,7 +1132,6 @@ void WidgetTree_SetPagedGridSelectionWithOffset(ScrollList* arg0, s32 arg1, s32 
 }
 
 void ScrollGrid_SetItems(ScrollGrid* arg0, ByteMatrix* arg1, u16* arg2);
-extern Controller* D_800603C0;
 /**
  * Sets up a scrolling grid menu: draw callback, cell size, columns, rows and item table.
  * Seen in play (2026-11-13) ran once as the tournament entry screen built the レンタルポケモン (Rental Pokémon) grid (スピアー (Beedrill),
@@ -1152,7 +1145,7 @@ void ScrollGrid_Init(ScrollGrid* arg0, ByteMatrix* arg1, u16* arg2, s32 arg3, s3
     ScrollGrid_SetItems(arg0, arg1, arg2);
     arg0->unk_1C = 0xC00;
     arg0->options = 0x100000;
-    arg0->controller = D_800603C0;
+    arg0->controller = gPlayer1Controller;
     arg0->inputDirection = arg0->scrollFlags = 0;
     arg0->scrollY = 0;
     arg0->cursorY = 0;
@@ -1285,13 +1278,13 @@ void ScrollGrid_DrawScrollArrows(ScrollGrid* menu, s32 x, s32 y) {
     gDPSetCombineMode(gDisplayListHead++, G_CC_DECALRGBA, G_CC_DECALRGBA);
     gDPSetTexturePersp(gDisplayListHead++, G_TP_NONE);
     gDPSetTextureFilter(gDisplayListHead++, G_TF_POINT);
-    func_8001C22C(x, top_y, width, 0x10, D_04003A50, 8, 0);
-    func_8001C22C(x, bottom_y, width, 0x10, D_04003A50, 8, 0);
+    Gfx_DrawTextureI8(x, top_y, width, 0x10, D_04003A50, 8, 0);
+    Gfx_DrawTextureI8(x, bottom_y, width, 0x10, D_04003A50, 8, 0);
     gSPDisplayList(gDisplayListHead++, D_80073408);
     tex = (menu->scrollY > 0) ? D_04003AD8 : D_040044F8;
-    func_8001B884(arrow_x, top_y, 0x12, 0x10, tex, 0x14, 0x200000);
+    Gfx_DrawTextureRgba16(arrow_x, top_y, 0x12, 0x10, tex, 0x14, 0x200000);
     more = menu->scrollY + height < ((menu->items->count + menu->columns - 1) / menu->columns) * menu->cellHeight;
-    func_8001B884(arrow_x, bottom_y, 0x12, 0x10, more ? D_04003D60 : D_04004780, 0x14, 0x200000);
+    Gfx_DrawTextureRgba16(arrow_x, bottom_y, 0x12, 0x10, more ? D_04003D60 : D_04004780, 0x14, 0x200000);
     gSPDisplayList(gDisplayListHead++, D_80073438);
 }
 

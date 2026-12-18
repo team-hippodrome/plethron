@@ -243,7 +243,6 @@ arg1_func_80010CA8* Model_ComputeNicknameColorVariant(arg1_func_80010CA8* arg0, 
 }
 
 s32 Sched_IsGfxTaskPending(void);
-void func_8001799C(ModelLoadContext*, u16, arg1_func_80010CA8);
 
 /**
  * When a side's model is flagged for reloading (0x80) and not yet requested, starts loading its
@@ -262,7 +261,7 @@ void BattleSide_RequestModelLoad(BattleSide* side) {
         if (!(side->modelLoadContext->flags & 4)) {
             while (Sched_IsGfxTaskPending() != 0) {}
         }
-        func_8001799C(side->modelLoadContext, side->displayModel, sp24);
+        PokeIcon_RequestFrameLoad(side->modelLoadContext, side->displayModel, sp24);
         side->modelFlags |= 0x40;
         side->modelFlags &= ~0x10;
         if (side->modelFlags & 0x20) {
