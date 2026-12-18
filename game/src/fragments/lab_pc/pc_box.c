@@ -187,7 +187,7 @@ s32 LabPC_AllBoxesEmpty(ByteMatrix* table) {
 void Window_SetRect(void* arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 void Window_InitLabeled(void* arg0, s32 arg1, s32 arg2, s32 arg3, Color_RGBA8 arg4, char* arg5);
 void func_8000B2F4(Controller* arg0); // PORT: matches Input_SetRepeatController
-extern struct Controller* D_800603C0; // PORT: gPlayer1Controller, a pointer
+extern struct Controller* gPlayer1Controller; // PORT: gPlayer1Controller, a pointer
 extern u8 D_8900A870[];
 extern char D_89018E60[];
 extern char D_89018E68[];
@@ -209,8 +209,8 @@ void PcBox_InitMonStatusWindow(PcBoxConfirmWindow* win, s32 x, s32 y, BattleMon*
     Window_InitLabeled((s8*)&win->noButton, win->window.frame.x + 346, win->window.frame.y + 0x100, 72, *(Color_RGBA8 *)D_8900A870, D_89018E68);
     win->choice.count = 2;
     win->choice.cursor = 0;
-    win->choice.controller = (Controller*)D_800603C0;
-    func_8000B2F4(D_800603C0);
+    win->choice.controller = (Controller*)gPlayer1Controller;
+    func_8000B2F4(gPlayer1Controller);
     win->choice.controller = controller;
     func_8000B2F4(controller);
     win->title = prompt;
@@ -235,10 +235,10 @@ typedef struct Entry80066AD8 {
 } Entry80066AD8;
 extern Entry80066AD8 D_80066AD8[16]; // PORT: sized (the 16 type names and colors), so it stops at the move table
 s32 Pokemon_GetTypeIndex(BattleMon* arg0, s32 arg1); // PORT: matches the definition
-void func_8001AB6C(void);
-void func_8001A384(s32 mask, s32 arg1); // PORT: matches Font_SetActive
-void func_8001ABBC(void);
-void func_8001AA9C(s32 r, s32 g, s32 b, s32 a); // PORT: matches Gfx_SetEnvColor
+void Font_BeginTranslucentTextRendering(void);
+void Font_SetActive(s32 mask, s32 arg1); // PORT: matches Font_SetActive
+void Font_EndTexturedTextRendering(void);
+void Gfx_SetEnvColor(s32 r, s32 g, s32 b, s32 a); // PORT: matches Gfx_SetEnvColor
 void Font_Printf(s32 x, s32 y, const char* fmt, ...);
 
 typedef struct Entry8006A9D4 {
@@ -260,14 +260,14 @@ void PcBox_DrawMoveName(s32 x, s32 y, s32 move, s32 centered) {
     const char* str;
     Color890075E0* c;
 
-    func_8001A384(8, 0);
+    Font_SetActive(8, 0);
     if (move == -2) {
-        func_8001AA9C(((u8*)&D_800734A8)[0], ((u8*)&D_800734A8)[1], ((u8*)&D_800734A8)[2], ((u8*)&D_800734A8)[3]);
+        Gfx_SetEnvColor(((u8*)&D_800734A8)[0], ((u8*)&D_800734A8)[1], ((u8*)&D_800734A8)[2], ((u8*)&D_800734A8)[3]);
         str = D_89018E70;
     } else {
         entry = &D_8006A9D4[move];
         c = &D_80066AD8[entry->type].color;
-        func_8001AA9C(c->r, c->g, c->b, c->a);
+        Gfx_SetEnvColor(c->r, c->g, c->b, c->a);
         str = entry->name;
     }
     if (centered != 0) {
@@ -288,11 +288,11 @@ void PcBox_DrawTypeName(s32 x, s32 y, BattleMon* mon, s32 type_slot) { // PORT: 
 
     if (idx != -1) {
         c = D_80066AD8[idx].color;
-        func_8001AB6C();
-        func_8001A384(8, 0);
-        func_8001AA9C(c.r, c.g, c.b, c.a);
+        Font_BeginTranslucentTextRendering();
+        Font_SetActive(8, 0);
+        Gfx_SetEnvColor(c.r, c.g, c.b, c.a);
         Font_Printf(x, y, D_80066AD8[idx].str);
-        func_8001ABBC();
+        Font_EndTexturedTextRendering();
     }
 }
 
@@ -333,7 +333,7 @@ u8* func_800196F8(PokeModelPreview* arg0); // PORT: matches PokeIcon_RenderPrevi
 void func_8001AAE4(s32 r, s32 g, s32 b, s32 a); // PORT: matches Gfx_SetPrimColor
 void func_8001ABE8(void);
 void func_8001AC3C(void);
-void func_8001B884(s32 x1, s32 y1, s32 draw_width, s32 height, u8* texture, s32 load_width, s32 texture_spread_x_mode); // PORT: matches Gfx_DrawTextureRgba16
+void Gfx_DrawTextureRgba16(s32 x1, s32 y1, s32 draw_width, s32 height, u8* texture, s32 load_width, s32 texture_spread_x_mode); // PORT: matches Gfx_DrawTextureRgba16
 void func_80029028(s32, s32, s32, s32, Color_RGBA8);
 void Ui_DrawTexturedDivider(s32, s32, s32, u8*);
 void Ui_FillRectPrimEnvColor(s32, s32, s32, s32, Color_RGBA8, Color_RGBA8);
@@ -362,19 +362,19 @@ void PcBox_DrawMonStatusWindow(PcBoxConfirmWindow* win) {
         func_80029028(x + 120, y + 0x20, win->window.frame.width - 132, 120, D_8900A878);
         func_80029028(x, y + 244, win->window.frame.width - 12, 36, D_8900A5BC);
         Ui_FillRectPrimEnvColor(x, y + 152, win->window.frame.width - 12, 86, D_8900A87C, D_8900A880);
-        func_8001AB6C();
-        func_8001AA9C(0xFF, 0xFF, 0xFF, 0xFF); // #FFFFFFFF
-        func_8001A384(8, 0);
+        Font_BeginTranslucentTextRendering();
+        Gfx_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF); // #FFFFFFFF
+        Font_SetActive(8, 0);
         func_8001ABE8();
         func_8001AAE4(0x7F, 0xA8, 0xFF, 0xFF);
         Port_Font_FitNext(x + 10, x + 128, 0); // PORT: a full Western nickname stays left of the level label
         Font_Printf(x + 10, y + 5, (char*)win->mon->nickname);
         func_8001AC3C();
-        func_8001A384(4, -1);
-        func_8001AA9C(((u8*)&D_800734A8)[0], ((u8*)&D_800734A8)[1], ((u8*)&D_800734A8)[2], ((u8*)&D_800734A8)[3]);
+        Font_SetActive(4, -1);
+        Gfx_SetEnvColor(((u8*)&D_800734A8)[0], ((u8*)&D_800734A8)[1], ((u8*)&D_800734A8)[2], ((u8*)&D_800734A8)[3]);
         Font_Printf(x + 132, y + 9, D_89018E80);
         Font_Printf(x + 274, y + 9, D_89018E84);
-        func_8001A384(8, 0);
+        Font_SetActive(8, 0);
         Font_Printf(x + 178, y + 5, D_89018E88, win->mon->level);
         Font_Printf(x + 320, y + 5, D_89018E8C, win->mon->maxHp);
         Font_Printf(x + 136, y + 40, D_89018E90);
@@ -398,20 +398,20 @@ void PcBox_DrawMonStatusWindow(PcBoxConfirmWindow* win) {
             }
             PcBox_DrawMoveName(D_8900A884[i].x + x, D_8900A884[i].y + y, BattleMon_GetMoveIndex(win->mon, i), D_8900A884[i].centered);
         }
-        func_8001ABBC();
+        Font_EndTexturedTextRendering();
         PcBox_DrawTypeName(x + 156, y + 0x40, win->mon, 0);
         PcBox_DrawTypeName(x + 156, y + 124, win->mon, 1);
         gSPDisplayList(gDisplayListHead++, D_80060290);
         for (i = 0; i < count; i++) {
-            func_8001B884(D_8900A884[i].iconX + x, D_8900A884[i].y + y, 20, 20, (u8*)D_8900A884[i].icon, 0x14, 0x200000);
+            Gfx_DrawTextureRgba16(D_8900A884[i].iconX + x, D_8900A884[i].y + y, 20, 20, (u8*)D_8900A884[i].icon, 0x14, 0x200000);
         }
         gSPDisplayList(gDisplayListHead++, D_80060398);
         if (win->title != NULL) {
-            func_8001AB6C();
-            func_8001AA9C(((u8*)&D_800734A8)[0], ((u8*)&D_800734A8)[1], ((u8*)&D_800734A8)[2], ((u8*)&D_800734A8)[3]);
-            func_8001A384(8, 0);
+            Font_BeginTranslucentTextRendering();
+            Gfx_SetEnvColor(((u8*)&D_800734A8)[0], ((u8*)&D_800734A8)[1], ((u8*)&D_800734A8)[2], ((u8*)&D_800734A8)[3]);
+            Font_SetActive(8, 0);
             Font_Printf(win->window.frame.x + 14, win->window.frame.y + 258, win->title);
-            func_8001ABBC();
+            Font_EndTexturedTextRendering();
             Window_DrawLabeled((char*)&win->yesButton, (win->choice.cursor == 0) ? 2 : 0);
             Window_DrawLabeled((char*)&win->noButton, (win->choice.cursor == 1) ? 2 : 0);
         }
@@ -429,7 +429,7 @@ void PcBox_DrawMonStatusWindow(PcBoxConfirmWindow* win) {
             } else {
                 n = 0x10;
             }
-            func_8001B884(x, y + row + 0x20, 120, n, tex, 0x80, 0x200000);
+            Gfx_DrawTextureRgba16(x, y + row + 0x20, 120, n, tex, 0x80, 0x200000);
             tex += n << 8;
         }
         gSPDisplayList(gDisplayListHead++, D_80060398);
@@ -476,7 +476,7 @@ void Ui_FillRectHighlighted(s32, s32, s32, s32, Color_RGBA8);
 void func_8001BCB4(s32 x1, s32 y1, s32 draw_width, s32 height, u8* texture, s32 load_width, s32 texture_spread_x_mode); // PORT: matches Gfx_DrawTextureIa8
 void Ui_DrawNumberUnpadded(s32, s32, u8);
 void Font_SetColorForFlags(s32);
-void func_8001B884(s32 x1, s32 y1, s32 draw_width, s32 height, u8* texture, s32 load_width, s32 texture_spread_x_mode); // PORT: matches Gfx_DrawTextureRgba16
+void Gfx_DrawTextureRgba16(s32 x1, s32 y1, s32 draw_width, s32 height, u8* texture, s32 load_width, s32 texture_spread_x_mode); // PORT: matches Gfx_DrawTextureRgba16
 u8* PokeIcon_GetImage(s8* arg0, s32 arg1);
 /**
  * Draws one cell of the box contents grid: the Pokémon's icon, L%d and nickname.
@@ -501,14 +501,14 @@ void PcBox_DrawListCell(s32 x, s32 y, BattleMon* mon, s32 index, s32 flags, Poke
         gDPSetCombineMode(gDisplayListHead++, G_CC_DECALRGBA, G_CC_DECALRGBA);
         func_8001BCB4(x + 4, y + 0x24, 8, 0xA, D_04011A60, 8, 0);
         Ui_DrawNumberUnpadded(x + 0xE, y + 0x22, mon->level);
-        func_8001AB6C();
+        Font_BeginTranslucentTextRendering();
         Font_SetColorForFlags(flags);
-        func_8001A384(4, 0);
+        Font_SetActive(4, 0);
         Port_Font_FitNext(x + 4, x + 87, 0); // PORT: a full Western nickname fits its cell
         Font_Printf(x + 5, y + 48, (char*)mon->nickname);
-        func_8001ABBC();
+        Font_EndTexturedTextRendering();
         gSPDisplayList(gDisplayListHead++, D_80073408);
-        func_8001B884(x + 44, y + 4, 40, 40, PokeIcon_GetImage((s8*)renderer, index), 0x28, 0x200000);
+        Gfx_DrawTextureRgba16(x + 44, y + 4, 40, 40, PokeIcon_GetImage((s8*)renderer, index), 0x28, 0x200000);
         gSPDisplayList(gDisplayListHead++, D_80073438);
     }
 }
@@ -575,7 +575,7 @@ void PcBox_DrawList(PcBoxListWindow* win, s32 flags) {
 s32 GridMenu_UpdateCursor(void*);
 s32 func_8002BC14(Controller* arg0); // PORT: matches Ui_GetSelectionDirection
 M2C_UNK Audio_PlaySystemSound(M2C_UNK);
-extern struct Controller* D_800603C0; // PORT: gPlayer1Controller, a pointer
+extern struct Controller* gPlayer1Controller; // PORT: gPlayer1Controller, a pointer
 /**
  * Moves the box contents cursor. Returns -1 on cancel, the 1-based cell on confirm,
  * otherwise 0. Seen in play (2026-11-14): A on ホ opened its status window.
@@ -585,7 +585,7 @@ s32 PcBox_UpdateListCursor(PcBoxListWindow* win) {
     s32 dir;
 
     if (GridMenu_UpdateCursor(&win->menu) == 0) {
-        dir = func_8002BC14(D_800603C0);
+        dir = Ui_GetSelectionDirection(gPlayer1Controller);
         if (dir == -1) {
             Audio_PlaySystemSound(3);
             sp1C = -1;
@@ -628,8 +628,8 @@ void PcBox_DrawGbBoxRow(s32 x, s32 y, LabPCBoxEntry* entry, s32 index, s32 flags
     if (flags & 0x18) {
         Ui_FillRectHighlighted(x + 3, y + 3, 200, 22, D_8900A5BC);
     }
-    func_8001AB6C();
-    func_8001A384(8, 0);
+    Font_BeginTranslucentTextRendering();
+    Font_SetActive(8, 0);
     if (entry->box->count == 0) {
         color = D_8900A8DC[(flags & 2) ? 0 : 1];
     } else {
@@ -638,9 +638,9 @@ void PcBox_DrawGbBoxRow(s32 x, s32 y, LabPCBoxEntry* entry, s32 index, s32 flags
     if (flags & 1) {
         color.a = 0x4C;
     }
-    func_8001AA9C(color.r, color.g, color.b, color.a);
+    Gfx_SetEnvColor(color.r, color.g, color.b, color.a);
     Font_Printf(x + 8, y + 4, D_89018F08, index + 1);
-    func_8001ABBC();
+    Font_EndTexturedTextRendering();
     if (entry->box->count > 0) {
         Ui_DrawImageInStrips(&D_80073614, x + 120, y + 4);
     }
@@ -671,8 +671,8 @@ void PcBox_DrawStadiumBoxRow(s32 x, s32 y, LabPCBoxEntry* entry, s32 index, s32 
     if (flags & 0x18) {
         Ui_FillRectHighlighted(x + 3, y + 3, 254, 50, D_8900A5BC);
     }
-    func_8001AB6C();
-    func_8001A384(0x10, 0);
+    Font_BeginTranslucentTextRendering();
+    Font_SetActive(0x10, 0);
     if (entry->box->count == 0) {
         color = D_8900A8DC[(flags & 2) ? 0 : 1];
     } else {
@@ -681,12 +681,12 @@ void PcBox_DrawStadiumBoxRow(s32 x, s32 y, LabPCBoxEntry* entry, s32 index, s32 
     if (flags & 1) {
         color.a = 0x4C;
     }
-    func_8001AA9C(color.r, color.g, color.b, color.a);
+    Gfx_SetEnvColor(color.r, color.g, color.b, color.a);
     Font_Printf(x + 8, y + 0x10, D_89018F14, index + 1);
-    func_8001A384(4, -1);
-    func_8001AA9C(((u8*)&D_800734A8)[0], ((u8*)&D_800734A8)[1], ((u8*)&D_800734A8)[2], ((u8*)&D_800734A8)[3]);
+    Font_SetActive(4, -1);
+    Gfx_SetEnvColor(((u8*)&D_800734A8)[0], ((u8*)&D_800734A8)[1], ((u8*)&D_800734A8)[2], ((u8*)&D_800734A8)[3]);
     Font_Printf(x + 176, y + 20, D_89018F20, entry->box->count, 0x1E);
-    func_8001ABBC();
+    Font_EndTexturedTextRendering();
     if (entry->box->count > 0) {
         Ui_DrawImageInStrips(&D_80073634, x + 140, y + 0x10);
     }
@@ -706,7 +706,7 @@ extern char D_89018F3C[];
 extern Gfx D_80073408[];
 extern Gfx D_80073438[];
 void Ui_FillRectPrimEnvColor(s32, s32, s32, s32, Color_RGBA8, Color_RGBA8);
-void func_8001B884(s32 x1, s32 y1, s32 draw_width, s32 height, u8* texture, s32 load_width, s32 texture_spread_x_mode); // PORT: matches Gfx_DrawTextureRgba16
+void Gfx_DrawTextureRgba16(s32 x1, s32 y1, s32 draw_width, s32 height, u8* texture, s32 load_width, s32 texture_spread_x_mode); // PORT: matches Gfx_DrawTextureRgba16
 s32 func_8002BC44(s32 arg0); // PORT: matches GbSave_GameToCategoryIndex
 void Font_SetColorForFlags(s32);
 /**
@@ -725,10 +725,10 @@ void PcBox_DrawStorageLabel(s32 x, s32 y, s32 flags, s32 kind) {
     gSPDisplayList(gDisplayListHead++, D_80073408);
     switch (kind) {
         case 0:
-            func_8001B884(x + 1, y + 9, 24, 26, D_89017A80[func_8002BC44(D_89019114)], 0x18, 0x200000);
+            Gfx_DrawTextureRgba16(x + 1, y + 9, 24, 26, D_89017A80[func_8002BC44(D_89019114)], 0x18, 0x200000);
             break;
         case 1:
-            func_8001B884(x + 2, y + 9, 40, 26, D_89017A98, 0x30, 0x200000);
+            Gfx_DrawTextureRgba16(x + 2, y + 9, 40, 26, D_89017A98, 0x30, 0x200000);
             break;
     }
     gSPDisplayList(gDisplayListHead++, D_80073438);
@@ -797,8 +797,8 @@ void PcBox_InitOperationWindow(PcBoxOperationWindow* win, s32 x, s32 y, ByteMatr
     win->viewButton.highlightColor = D_8900A5BC;
     win->operationCursor.count = 6;
     win->operationCursor.cursor = 0;
-    win->operationCursor.controller = (Controller*)D_800603C0;
-    func_8000B2F4(D_800603C0);
+    win->operationCursor.controller = (Controller*)gPlayer1Controller;
+    func_8000B2F4(gPlayer1Controller);
     Menu_Init(&win->gbBoxMenu, gb_box_table, win->gbBoxFlags, (MenuDrawItemFunc)PcBox_DrawGbBoxRow, 206, 28);
     win->gbBoxMenu.options |= 0x10000;
     Menu_Init(&win->stadiumBoxMenu, (gb_box_table + 1), win->stadiumBoxFlags, (MenuDrawItemFunc)PcBox_DrawStadiumBoxRow, 260, 56);
@@ -1063,7 +1063,7 @@ s32 PcBox_UpdateOperationWindow(PcBoxOperationWindow* win) {
     switch (win->state) {
         case 1:
             if (func_8002B2B0(&win->operationCursor) == 0) {
-                r = func_8002BC14(D_800603C0);
+                r = Ui_GetSelectionDirection(gPlayer1Controller);
                 if (r == -1) {
                     Audio_PlaySystemSound(3);
                     ret = -1;
@@ -1224,7 +1224,7 @@ s32 PcBox_UpdateOperationWindow(PcBoxOperationWindow* win) {
                     win->stadiumBoxMenu.cursor = r - 8;
                 }
             } else {
-                r = func_8002BC14(D_800603C0);
+                r = Ui_GetSelectionDirection(gPlayer1Controller);
                 if (r == -1) {
                     Audio_PlaySystemSound(3);
                     back = 1;
@@ -1275,14 +1275,14 @@ s32 PcBox_UpdateOperationWindow(PcBoxOperationWindow* win) {
             if (a >= 0) {
                 win->boxCursor.count = 12;
                 win->boxCursor.cursor = a;
-                win->boxCursor.controller = (Controller*)D_800603C0;
-                func_8000B2F4(D_800603C0);
+                win->boxCursor.controller = (Controller*)gPlayer1Controller;
+                func_8000B2F4(gPlayer1Controller);
                 win->sourceMenu = &win->gbBoxMenu;
             } else {
                 win->boxCursor.cursor = b + 8;
                 win->boxCursor.count = 12;
-                win->boxCursor.controller = (Controller*)D_800603C0;
-                func_8000B2F4(D_800603C0);
+                win->boxCursor.controller = (Controller*)gPlayer1Controller;
+                func_8000B2F4(gPlayer1Controller);
                 win->sourceMenu = &win->stadiumBoxMenu;
             }
             } break;
@@ -1331,14 +1331,14 @@ void PcBox_Init(PcBoxScreen* screen) {
     screen->state = 1;
 }
 
-u32 func_80002620(u32 arg); // PORT: matches MainPool_PopState
+u32 MainPool_PopState(u32 arg); // PORT: matches MainPool_PopState
 
 /**
  * Pops the 'PBOX' pool state.
  * Seen in play (2026-11-12): B left it.
  */
 void PcBox_Free(s32 unused) {
-    func_80002620(0x50424F58);
+    MainPool_PopState(0x50424F58);
 }
 
 void Ui_DrawTintedScreenBackground(s32, s32, s32, s32, s32);
@@ -1457,12 +1457,12 @@ s32 PcBox_UpdateScreen(PcBoxScreen* screen) {
                 } else {
                     Audio_PlaySystemSound(2);
                     screen->state = 3;
-                    PcBox_InitMonStatusWindow(&screen->statusWindow, 105, 125, (BattleMon*)entry, NULL, D_800603C0, screen->monRenderer);
+                    PcBox_InitMonStatusWindow(&screen->statusWindow, 105, 125, (BattleMon*)entry, NULL, gPlayer1Controller, screen->monRenderer);
                 }
             }
             break;
         case 3:
-            r = func_8002BC14(D_800603C0);
+            r = Ui_GetSelectionDirection(gPlayer1Controller);
             if ((r == -1) || (r == 1)) {
                 Audio_PlaySystemSound(3);
                 screen->state = 2;

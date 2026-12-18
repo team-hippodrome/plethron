@@ -23,14 +23,10 @@ s32 Window_DrawAnimatedFrame(Window* arg0); // PORT: matches the definition
 s32 Pokemon_GetTypeIndex(BattleMon* arg0, s32 arg1); // PORT: matches the definition
 s32 func_8001FA30(s32 arg0); // PORT: matches LabPC_StatusToIconIndex
 void Ui_FillRectHighlighted(s32, s32, s32, s32, Color_RGBA8);
-void func_8001A384(s32 mask, s32 arg1); // PORT: matches Font_SetActive
+void Font_SetActive(s32 mask, s32 arg1); // PORT: matches Font_SetActive
 void Font_Printf(s32 x, s32 y, const char* fmt, ...);
-void func_8001AA9C(s32 r, s32 g, s32 b, s32 a); // PORT: matches Gfx_SetEnvColor
-void func_8001AAE4(s32 r, s32 g, s32 b, s32 a); // PORT: matches Gfx_SetPrimColor
-void func_8001AB6C(void);
-void func_8001ABBC(void);
-void func_8001ABE8(void);
-void func_8001AC3C(void);
+void Gfx_SetEnvColor(s32 r, s32 g, s32 b, s32 a); // PORT: matches Gfx_SetEnvColor
+void Gfx_SetPrimColor(s32 r, s32 g, s32 b, s32 a); // PORT: matches Gfx_SetPrimColor
 void func_80029028(s32, s32, s32, s32, Color_RGBA8);
 
 extern Entry80066AA0 D_80066AA0[7]; // PORT: sized (was open; the lifter needs its end)
@@ -163,10 +159,10 @@ void PartyScreen_DrawList(PartyListWindow* window, s32 mode) {
     if ((window->window.state != 2) && (Window_DrawAnimatedFrame(&window->window /* PORT: m2c dropped the argument left in a0 */) == 0)) {
         Ui_DrawTexturedDivider(window->window.frame.x, window->window.frame.y + 311, window->window.frame.width, &D_8007356C);
         Ui_FillRectPrimEnvColor(window->window.frame.x + 6, window->window.frame.y + 318, window->window.frame.width - 12, 36, D_8A203350, D_8A203354);
-        func_8001AB6C();
-        func_8001A384(0x10, 0);
+        Font_BeginTranslucentTextRendering();
+        Font_SetActive(0x10, 0);
         Font_Printf(window->window.frame.x + 54, window->window.frame.y + 324, (mode == 2) ? D_8A20335C : D_8A203358);
-        func_8001ABBC();
+        Font_EndTexturedTextRendering();
 
         x = window->window.frame.x + 6;
         y = window->window.frame.y + 6;
@@ -313,19 +309,19 @@ extern char D_8A21D8F8[];
 void MonSummary_DrawStats(s32 x, s32 y, BattleMon* mon) {
     gSPDisplayList(gDisplayListHead++, D_80060270);
     func_80029028(x, y, 244, 134, D_8A203304);
-    func_8001AB6C();
-    func_8001A384(0x10, 0);
-    func_8001AA9C(0xFF, 0xC8, 0xC8, 0xFF); // #FFC8C8FF
+    Font_BeginTranslucentTextRendering();
+    Font_SetActive(0x10, 0);
+    Gfx_SetEnvColor(0xFF, 0xC8, 0xC8, 0xFF); // #FFC8C8FF
     Font_Printf(x + 14, y + 7, D_8A21D8BC);
     Font_Printf(x + 14, y + 39, D_8A21D8C8);
     Font_Printf(x + 14, y + 71, D_8A21D8D4);
     Font_Printf(x + 14, y + 103, D_8A21D8E0);
-    func_8001AA9C(((Color_RGBA8*)&D_800734A8)->r, ((Color_RGBA8*)&D_800734A8)->g, ((Color_RGBA8*)&D_800734A8)->b, ((Color_RGBA8*)&D_800734A8)->a);
+    Gfx_SetEnvColor(((Color_RGBA8*)&D_800734A8)->r, ((Color_RGBA8*)&D_800734A8)->g, ((Color_RGBA8*)&D_800734A8)->b, ((Color_RGBA8*)&D_800734A8)->a);
     Font_Printf(x + 158, y + 7, D_8A21D8EC, mon->attack);
     Font_Printf(x + 158, y + 39, D_8A21D8F0, mon->defense);
     Font_Printf(x + 158, y + 71, D_8A21D8F4, mon->speed);
     Font_Printf(x + 158, y + 103, D_8A21D8F8, mon->special);
-    func_8001ABBC();
+    Font_EndTexturedTextRendering();
 }
 
 extern char D_8A21D8FC[];
@@ -340,23 +336,23 @@ extern char D_8A21D914[];
 void MonSummary_DrawHeader(s32 x, s32 y, BattleMon* mon) {
     gSPDisplayList(gDisplayListHead++, D_80060270);
     func_80029028(x, y, 290, 144, D_8A203304);
-    func_8001AB6C();
-    func_8001AA9C(0xFF, 0xFF, 0xFF, 0xFF); // #FFFFFFFF
+    Font_BeginTranslucentTextRendering();
+    Gfx_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF); // #FFFFFFFF
     Font_EnableTwoCycleTexturing();
-    func_8001A384(0x10, 0);
+    Font_SetActive(0x10, 0);
     Gfx_SetPrimColor(0x5A, 0x6B, 0xFF, 0xFF); // #5A6BFFFF
     Font_Printf(x + 37, y + 30, mon->nickname);
     Font_DisableTwoCycleTexturing();
-    func_8001A384(8, 0);
-    func_8001AA9C(((Color_RGBA8*)&D_800734A8)->r, ((Color_RGBA8*)&D_800734A8)->g, ((Color_RGBA8*)&D_800734A8)->b, ((Color_RGBA8*)&D_800734A8)->a);
+    Font_SetActive(8, 0);
+    Gfx_SetEnvColor(((Color_RGBA8*)&D_800734A8)->r, ((Color_RGBA8*)&D_800734A8)->g, ((Color_RGBA8*)&D_800734A8)->b, ((Color_RGBA8*)&D_800734A8)->a);
     Font_Printf(x + 9, y + 6, D_8A21D8FC, mon->species.id);
     Font_Printf(x + 201, y + 33, D_8A21D904, mon->level);
     Font_Printf(x + 69, y + 68, D_8A21D908);
     Font_Printf(x + 141, y + 88, D_8A21D90C, mon->hp, mon->maxHp);
-    func_8001AA9C(0xFF, 0xC7, 0xC7, 0xFF); // #FFC7C7FF
+    Gfx_SetEnvColor(0xFF, 0xC7, 0xC7, 0xFF); // #FFC7C7FF
     Font_Printf(x + 35, y + 116, D_8A21D914);
     MonSummary_DrawStatusCondition(x + 175, y + 116, mon);
-    func_8001ABBC();
+    Font_EndTexturedTextRendering();
     BattleHud_DrawHpBarTexture(x + 0x85, y + 0x48, 0x94, mon->hp, mon->maxHp);
 }
 
@@ -370,11 +366,11 @@ void MonSummary_DrawTypeName(s32 x, s32 y, s32 font_size, BattleMon* mon, s32 ty
 
     if (idx != -1) {
         c = D_80066AD8[idx].color;
-        func_8001AB6C();
-        func_8001A384(font_size, 0);
-        func_8001AA9C(c.r, c.g, c.b, c.a);
+        Font_BeginTranslucentTextRendering();
+        Font_SetActive(font_size, 0);
+        Gfx_SetEnvColor(c.r, c.g, c.b, c.a);
         Font_Printf(x, y, D_80066AD8[idx].str);
-        func_8001ABBC();
+        Font_EndTexturedTextRendering();
     }
 }
 
@@ -410,30 +406,30 @@ void MonSummary_DrawTrainerInfo(s32 x, s32 y, BattleMon* mon) { // PORT: mon typ
     }
     to_next = MonSummary_GetExpForLevel(mon->species.id, next_level) - mon->exp;
     Ui_FillRectPrimEnvColor(x, y, 290, 200, D_8A203370, D_8A203374);
-    func_8001AB6C();
-    func_8001A384(8, 0);
-    func_8001AA9C(0xFF, 0xDA, 0xC7, 0xFF); // #FFDAC7FF
+    Font_BeginTranslucentTextRendering();
+    Font_SetActive(8, 0);
+    Gfx_SetEnvColor(0xFF, 0xDA, 0xC7, 0xFF); // #FFDAC7FF
     Font_Printf(x + 55, y + 12, D_8A21D920);
     if (Pokemon_GetTypeIndex(mon, 1) != -1) {
         Font_Printf(x + 55, y + 40, D_8A21D92C);
     }
-    func_8001AA9C(0xFF, 0xFF, 0xC7, 0xFF); // #FFFFC7FF
+    Gfx_SetEnvColor(0xFF, 0xFF, 0xC7, 0xFF); // #FFFFC7FF
     Font_Printf(x + 0xF, y + 76, D_8A21D938);
-    func_8001AA9C(0xED, 0xFF, 0xC7, 0xFF); // #EDFFC7FF
+    Gfx_SetEnvColor(0xED, 0xFF, 0xC7, 0xFF); // #EDFFC7FF
     Font_Printf(x + 0xF, y + 104, D_8A21D940);
-    func_8001AA9C(0xDA, 0xFF, 0xC7, 0xFF); // #DAFFC7FF
+    Gfx_SetEnvColor(0xDA, 0xFF, 0xC7, 0xFF); // #DAFFC7FF
     Font_Printf(x + 0xF, y + 140, D_8A21D950);
-    func_8001AA9C(0xC7, 0xFF, 0xDA, 0xFF); // #C7FFDAFF
+    Gfx_SetEnvColor(0xC7, 0xFF, 0xDA, 0xFF); // #C7FFDAFF
     Font_Printf(x + 0xF, y + 168, D_8A21D95C);
     Font_Printf(x + 165, y + 168, D_8A21D964);
     Font_Printf(x + 195, y + 168, D_8A21D968);
-    func_8001AA9C(((Color_RGBA8*)&D_800734A8)->r, ((Color_RGBA8*)&D_800734A8)->g, ((Color_RGBA8*)&D_800734A8)->b, ((Color_RGBA8*)&D_800734A8)->a);
+    Gfx_SetEnvColor(((Color_RGBA8*)&D_800734A8)->r, ((Color_RGBA8*)&D_800734A8)->g, ((Color_RGBA8*)&D_800734A8)->b, ((Color_RGBA8*)&D_800734A8)->a);
     Font_Printf(x + 175, y + 76, D_8A21D96C, mon->otId);
     Font_Printf(x + 175, y + 104, (char*)mon->otName); // PORT: was (char*)mon + 0x40
     Font_Printf(x + 135, y + 140, D_8A21D974, mon->exp);
     Font_Printf(x + 0x40, y + 168, D_8A21D978, to_next);
     Font_Printf(x + 215, y + 168, D_8A21D97C, next_level);
-    func_8001ABBC();
+    Font_EndTexturedTextRendering();
     MonSummary_DrawTypeName(x + 175, y + 12, 8, mon, 0);
     MonSummary_DrawTypeName(x + 175, y + 40, 8, mon, 1);
 }
@@ -501,16 +497,16 @@ void MonSummary_DrawMoveList(s32 base_x, s32 base_y, BattleMon* mon, s32 selecte
         }
         Ui_DrawImageInStrips(D_8A203384[i].icon, D_8A203384[i].iconX + base_x, D_8A203384[i].iconY + base_y);
         move = BattleMon_GetMoveIndex((u8*)mon, i);
-        func_8001AB6C();
+        Font_BeginTranslucentTextRendering();
         if (move == -2) {
             str = D_8A21D980;
-            func_8001AA9C(((Color_RGBA8*)&D_800734A8)->r, ((Color_RGBA8*)&D_800734A8)->g, ((Color_RGBA8*)&D_800734A8)->b, ((Color_RGBA8*)&D_800734A8)->a);
+            Gfx_SetEnvColor(((Color_RGBA8*)&D_800734A8)->r, ((Color_RGBA8*)&D_800734A8)->g, ((Color_RGBA8*)&D_800734A8)->b, ((Color_RGBA8*)&D_800734A8)->a);
         } else {
             c = D_80066AD8[D_8006A9D4[move].type].color;
-            func_8001AA9C(c.r, c.g, c.b, c.a);
+            Gfx_SetEnvColor(c.r, c.g, c.b, c.a);
             str = D_8006A9D4[move].name;
         }
-        func_8001A384(8, 0);
+        Font_SetActive(8, 0);
         x = D_8A203384[i].nameX + base_x;
         if (D_8A203384[i].center) {
             x = x - (strlen(str) >> 1) * 0x14 + 0x8C;
@@ -520,7 +516,7 @@ void MonSummary_DrawMoveList(s32 base_x, s32 base_y, BattleMon* mon, s32 selecte
             Port_Font_FitNext(x, D_8A203384[i].boxX + base_x + 208 - 8, 0); // PORT: fits inside its move box
         }
         Font_Printf(x, D_8A203384[i].nameY + base_y, str);
-        func_8001ABBC();
+        Font_EndTexturedTextRendering();
         if (move != -2) {
             cur = mon->pp[i]; // PORT: was ((u8*)mon)[i + 0x20]
             step = gMoveData[move].pp / 5;
@@ -528,11 +524,11 @@ void MonSummary_DrawMoveList(s32 base_x, s32 base_y, BattleMon* mon, s32 selecte
                 step = 7;
             }
             max = gMoveData[move].pp + step * (cur >> 6);
-            func_8001AB6C();
-            func_8001A384(4, 0);
+            Font_BeginTranslucentTextRendering();
+            Font_SetActive(4, 0);
             Font_SetColorForFlags(hl);
             Font_Printf(D_8A203384[i].ppX + base_x, D_8A203384[i].ppY + base_y, D_8A21D990, cur & 0x3F, max);
-            func_8001ABBC();
+            Font_EndTexturedTextRendering();
         }
     }
 }
@@ -545,18 +541,18 @@ void MonSummary_DrawMoveList(s32 base_x, s32 base_y, BattleMon* mon, s32 selecte
 void MonSummary_DrawMovesHeader(s32 x, s32 y, BattleMon* mon) {
     gSPDisplayList(gDisplayListHead++, D_80060270);
     func_80029028(x, y, 290, 78, D_8A203304);
-    func_8001AB6C();
-    func_8001AA9C(0xFF, 0xFF, 0xFF, 0xFF); // #FFFFFFFF
-    func_8001ABE8();
-    func_8001A384(0x10, 0);
-    func_8001AAE4(0x5A, 0x6B, 0xFF, 0xFF);
+    Font_BeginTranslucentTextRendering();
+    Gfx_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF); // #FFFFFFFF
+    Font_EnableTwoCycleTexturing();
+    Font_SetActive(0x10, 0);
+    Gfx_SetPrimColor(0x5A, 0x6B, 0xFF, 0xFF);
     Font_Printf(x + 37, y + 30, D_80064C5C[mon->species.id - 1].name);
-    func_8001AC3C();
-    func_8001A384(8, 0);
-    func_8001AA9C(((Color_RGBA8*)&D_800734A8)->r, ((Color_RGBA8*)&D_800734A8)->g, ((Color_RGBA8*)&D_800734A8)->b, ((Color_RGBA8*)&D_800734A8)->a);
+    Font_DisableTwoCycleTexturing();
+    Font_SetActive(8, 0);
+    Gfx_SetEnvColor(((Color_RGBA8*)&D_800734A8)->r, ((Color_RGBA8*)&D_800734A8)->g, ((Color_RGBA8*)&D_800734A8)->b, ((Color_RGBA8*)&D_800734A8)->a);
     Font_Printf(x + 9, y + 6, "No.%03d", mon->species.id);
     Font_Printf(x + 201, y + 33, "L%d", mon->level);
-    func_8001A384(4, 0);
+    Font_SetActive(4, 0);
     Font_Printf(x + 9, y + 60, "タイプ"); // "Type"
     Font_Printf(x + 79, y + 60, "1/");
     if (Pokemon_GetTypeIndex(mon, 1) != -1) {
@@ -564,5 +560,5 @@ void MonSummary_DrawMovesHeader(s32 x, s32 y, BattleMon* mon) {
     }
     MonSummary_DrawTypeName(x + 111, y + 60, 4, mon, 0);
     MonSummary_DrawTypeName(x + 217, y + 60, 4, mon, 1);
-    func_8001ABBC();
+    Font_EndTexturedTextRendering();
 }

@@ -104,7 +104,7 @@ void PcSort_DisableRow(PcSortMenuWindow* win, s32 row) {
 }
 
 void Ui_FillRectHighlighted(s32, s32, s32, s32, Color_RGBA8);
-void func_8001AA9C(s32 r, s32 g, s32 b, s32 a); // PORT: matches Gfx_SetEnvColor
+void Gfx_SetEnvColor(s32 r, s32 g, s32 b, s32 a); // PORT: matches Gfx_SetEnvColor
 extern Color_RGBA8 D_8900A5BC;
 extern Color_RGBA8 D_8900A730[];
 extern Color_RGBA8 D_800734B0[];
@@ -133,7 +133,7 @@ void PcSort_DrawMenuRow(s32 x, s32 y, char* str, UNUSED s32 index, s32 flags) {
     } else {
         color = ((Color_RGBA8*)&D_800734A8)[(flags & 2) ? 0 : 1];
     }
-    func_8001AA9C(color.r, color.g, color.b, color.a);
+    Gfx_SetEnvColor(color.r, color.g, color.b, color.a);
     Font_SetActive(8, 0);
     Font_Printf(x + 8, y + 4, str);
     Font_EndTexturedTextRendering();
@@ -175,9 +175,9 @@ void PcSort_DrawMenu(PcSortMenuWindow* win) {
 }
 
 s32 Menu_UpdateCursorSkipDisabled(void*);
-s32 func_8002BC14(Controller* arg0); // PORT: matches Ui_GetSelectionDirection
+s32 Ui_GetSelectionDirection(Controller* arg0); // PORT: matches Ui_GetSelectionDirection
 M2C_UNK Audio_PlaySystemSound(M2C_UNK);
-extern struct Controller* D_800603C0; // PORT: gPlayer1Controller, a pointer
+extern struct Controller* gPlayer1Controller; // PORT: gPlayer1Controller, a pointer
 /**
  * Moves the menu cursor. Returns -1 on cancel, the 1-based row on confirm, otherwise 0.
  * Seen in play (2026-11-12): picked GBのボックス1 as the destination.
@@ -187,7 +187,7 @@ s32 PcSort_UpdateMenuCursor(PcSortMenuWindow* win) {
     s32 dir;
 
     if (Menu_UpdateCursorSkipDisabled(&win->menu) == 0) {
-        dir = func_8002BC14(D_800603C0);
+        dir = Ui_GetSelectionDirection(gPlayer1Controller);
         if (dir == -1) {
             Audio_PlaySystemSound(3);
             sp1C = -1;
@@ -221,7 +221,7 @@ void PcSort_DrawMonRow(s32 x, s32 y, u8* row, s32 index, s32 flags) {
         Font_BeginTranslucentTextRendering();
         Font_SetActive(8, 0);
         if ((mon->species.id > 0) && (mon->species.id < 152) && (D_80064C5C[mon->species.id - 1].cupEligibilityFlags & 1)) {
-            func_8001AA9C(0xFF, 0xC8, 0xA0, 0xFF); // #FFC8A0FF
+            Gfx_SetEnvColor(0xFF, 0xC8, 0xA0, 0xFF); // #FFC8A0FF
         } else {
             Font_SetColorForFlags(flags);
         }
@@ -297,7 +297,7 @@ s32 PcSort_UpdateMonList(PcSortMonList* menu, u32 flags) {
         moved = ScrollList_UpdateCursor(menu);
     }
     if (moved == 0) {
-        action = func_8002BC14(D_800603C0);
+        action = Ui_GetSelectionDirection(gPlayer1Controller);
         if (action == -1) {
             Audio_PlaySystemSound(3);
             result = -1;
@@ -381,11 +381,11 @@ void PcSort_InitOrganizeWindow(PcSortOrganizeWindow* win, s32 x, s32 y, ByteMatr
     win->state = 1;
 }
 
-void func_8001A384(s32 mask, s32 arg1); // PORT: matches Font_SetActive
+void Font_SetActive(s32 mask, s32 arg1); // PORT: matches Font_SetActive
 void Font_Printf(s32 x, s32 y, const char* fmt, ...);
-void func_8001AB6C(void); // PORT: matches Font_BeginTranslucentTextRendering
-void func_8001ABBC(void); // PORT: matches Font_EndTexturedTextRendering
-void func_8001B884(s32 x1, s32 y1, s32 draw_width, s32 height, u8* texture, s32 load_width, s32 texture_spread_x_mode); // PORT: matches Gfx_DrawTextureRgba16
+void Font_BeginTranslucentTextRendering(void); // PORT: matches Font_BeginTranslucentTextRendering
+void Font_EndTexturedTextRendering(void); // PORT: matches Font_EndTexturedTextRendering
+void Gfx_DrawTextureRgba16(s32 x1, s32 y1, s32 draw_width, s32 height, u8* texture, s32 load_width, s32 texture_spread_x_mode); // PORT: matches Gfx_DrawTextureRgba16
 void Font_SetColorForFlags(s32);
 void Ui_FillRectPrimEnvColor(s32, s32, s32, s32, Color_RGBA8, Color_RGBA8);
 s32 func_8002BC44(s32 arg0); // PORT: matches GbSave_GameToCategoryIndex
@@ -422,21 +422,21 @@ void PcSort_DrawBoxTab(s32 win, s32 x, s32 y, s32 flags, u32 idx) {
             case 6:
             case 7:
             case 8:
-                func_8001B884(x + 0x10, y + 2, 24, 26, D_89017A80[func_8002BC44(D_89019114)], 0x18, 0x200000);
+                Gfx_DrawTextureRgba16(x + 0x10, y + 2, 24, 26, D_89017A80[func_8002BC44(D_89019114)], 0x18, 0x200000);
                 break;
             case 9:
             case 10:
             case 11:
             case 12:
-                func_8001B884(x + 2, y + 2, 40, 26, D_89017A98, 0x30, 0x200000);
+                Gfx_DrawTextureRgba16(x + 2, y + 2, 40, 26, D_89017A98, 0x30, 0x200000);
                 break;
         }
         gSPDisplayList(gDisplayListHead++, D_80073438);
-        func_8001AB6C();
+        Font_BeginTranslucentTextRendering();
         Font_SetColorForFlags(flags);
-        func_8001A384(8, 0);
+        Font_SetActive(8, 0);
         Font_Printf(x + 43, y + 5, D_8900A758[idx]);
-        func_8001ABBC();
+        Font_EndTexturedTextRendering();
     }
 }
 
@@ -476,13 +476,13 @@ void PcSort_DrawMonStats(s32 x, s32 y, u8* mon) {
 
     count = BattleMon_CountMoves(mon);
     Font_BeginTranslucentTextRendering();
-    func_8001AA9C(0xFF, 0xC8, 0xC8, 0xFF); // #FFC8C8FF
+    Gfx_SetEnvColor(0xFF, 0xC8, 0xC8, 0xFF); // #FFC8C8FF
     Font_SetActive(4, 0);
     Font_Printf(x + 6, y + 86, D_89018AC4);
     Font_Printf(x + 145, y + 86, D_89018AD0);
     Font_Printf(x + 284, y + 86, D_89018ADC);
     Font_Printf(x + 423, y + 86, D_89018AE8);
-    func_8001AA9C(D_800734A8[0], D_800734A8[1], D_800734A8[2], D_800734A8[3]);
+    Gfx_SetEnvColor(D_800734A8[0], D_800734A8[1], D_800734A8[2], D_800734A8[3]);
     Font_SetActive(8, 0);
     if ((mon[0] <= 0) || (mon[0] >= 152)) {
         name = D_89018AF4;
@@ -508,17 +508,17 @@ void PcSort_DrawMonStats(s32 x, s32 y, u8* mon) {
     Font_EndTexturedTextRendering();
     gSPDisplayList(gDisplayListHead++, D_80060290);
     for (i = 0; i < count; i++) {
-        func_8001B884(D_8900A79C[i].iconX + x, D_8900A79C[i].y + y, 20, 20, D_8900A79C[i].tex, 0x14, 0x200000);
+        Gfx_DrawTextureRgba16(D_8900A79C[i].iconX + x, D_8900A79C[i].y + y, 20, 20, D_8900A79C[i].tex, 0x14, 0x200000);
     }
     gSPDisplayList(gDisplayListHead++, D_80060398);
 }
 
-void func_8001A384(s32 mask, s32 arg1); // PORT: matches Font_SetActive
+void Font_SetActive(s32 mask, s32 arg1); // PORT: matches Font_SetActive
 void Font_Printf(s32 x, s32 y, const char* fmt, ...);
-void func_8001AA9C(s32 r, s32 g, s32 b, s32 a); // PORT: matches Gfx_SetEnvColor
+void Gfx_SetEnvColor(s32 r, s32 g, s32 b, s32 a); // PORT: matches Gfx_SetEnvColor
 void Font_SetLineHeight(s32 arg0);                     /* extern */
-void func_8001AB6C(void); // PORT: matches Font_BeginTranslucentTextRendering
-void func_8001ABBC(void); // PORT: matches Font_EndTexturedTextRendering
+void Font_BeginTranslucentTextRendering(void); // PORT: matches Font_BeginTranslucentTextRendering
+void Font_EndTexturedTextRendering(void); // PORT: matches Font_EndTexturedTextRendering
 extern u8 D_800734A8[];
 
 /**
@@ -526,12 +526,12 @@ extern u8 D_800734A8[];
  * Seen in play (2026-11-12): the small 03/06 and 00/30 counts.
  */
 void PcSort_DrawSmallText(s32 x, s32 y, char* text) { // PORT: text typed (was s32)
-    func_8001AB6C();
-    func_8001A384(0x10, 0);
-    func_8001AA9C(D_800734A8[0], D_800734A8[1], D_800734A8[2], D_800734A8[3]);
+    Font_BeginTranslucentTextRendering();
+    Font_SetActive(0x10, 0);
+    Gfx_SetEnvColor(D_800734A8[0], D_800734A8[1], D_800734A8[2], D_800734A8[3]);
     Font_SetLineHeight(44);
     Font_Printf(x + 12, y + 20, text);
-    func_8001ABBC();
+    Font_EndTexturedTextRendering();
 }
 
 extern char* D_8900A7EC[]; // PORT: a table of string pointers (was s32)
@@ -737,7 +737,7 @@ s32 PcSort_UpdateOrganizeWindow(PcSortOrganizeWindow* win) {
     switch (win->state) {
         case 1:
             if (GridMenu_UpdateCursor(&win->operationMenu) == 0) {
-                res = func_8002BC14(D_800603C0);
+                res = Ui_GetSelectionDirection(gPlayer1Controller);
                 if (res == -1) {
                     Audio_PlaySystemSound(3);
                     ret = -1;
@@ -971,14 +971,14 @@ void PcSort_Init(PcSortScreen* screen, s32 title) {
     screen->state = 1;
 }
 
-u32 func_80002620(u32 arg); // PORT: matches MainPool_PopState
+u32 MainPool_PopState(u32 arg); // PORT: matches MainPool_PopState
 
 /**
  * Pops the 'OTPC' pool state.
  * Seen in play (2026-11-12): B left it for the せいとん menu.
  */
 void PcSort_Free(s32 unused) {
-    func_80002620(0x4F545043);
+    MainPool_PopState(0x4F545043);
 }
 
 void Ui_DrawTintedScreenBackground(s32, s32, s32, s32, s32);
@@ -1139,12 +1139,12 @@ s32 PcSort_UpdateScreen(PcSortScreen* screen) {
                 mon = screen->organizeWindow.leftList.list.cursor * 0x50 + *(u8**)screen->organizeWindow.leftList.list.items;
                 screen->state = 3;
                 PcBox_InitMonStatusWindow(&screen->statusWindow, 105, 125, (BattleMon*)mon, NULL,
-                              D_800603C0, screen->monRenderer);
+                              gPlayer1Controller, screen->monRenderer);
             } else if (res == 3) {
                 mon = screen->organizeWindow.leftList.list.cursor * 0x50 + *(u8**)screen->organizeWindow.leftList.list.items;
                 screen->state = 4;
                 PcBox_InitMonStatusWindow(&screen->statusWindow, 105, 125, (BattleMon*)mon,
-                              (char*)D_89018DBC, D_800603C0, screen->monRenderer);
+                              (char*)D_89018DBC, gPlayer1Controller, screen->monRenderer);
                 screen->statusWindow.choice.cursor = 1;
             }
             break;
@@ -1167,7 +1167,7 @@ s32 PcSort_UpdateScreen(PcSortScreen* screen) {
             }
             break;
         case 3:
-            res = func_8002BC14(D_800603C0);
+            res = Ui_GetSelectionDirection(gPlayer1Controller);
             if ((res == -1) || (res == 1)) {
                 Audio_PlaySystemSound(3);
                 screen->state = 1;

@@ -25,7 +25,7 @@ void func_8000B2F4(Controller* arg0); // PORT: matches Input_SetRepeatController
 extern Color_RGBA8 D_8900A5C0;
 extern char D_89018460[];
 extern char D_89018468[];
-extern struct Controller* D_800603C0; // PORT: gPlayer1Controller, a pointer
+extern struct Controller* gPlayer1Controller; // PORT: gPlayer1Controller, a pointer
 void Font_Printf(s32 x, s32 y, const char* fmt, ...);
 void Ui_DrawTexturedDivider(s32, s32, s32, void*);
 void Ui_FillRectPrimEnvColor(s32, s32, s32, s32, Color_RGBA8, Color_RGBA8);
@@ -37,11 +37,11 @@ extern Gfx D_80060270[];
 extern Color_RGBA8 D_8900A5C4;
 extern Color_RGBA8 D_8900A5C8;
 extern Color_RGBA8 D_8900A5CC;
-s32 func_8002B390(UiSelection* arg0); // PORT: matches Ui_HandleHorizontalSelectionInput
-s32 func_8002BC14(Controller* arg0); // PORT: matches Ui_GetSelectionDirection
-extern struct Controller* D_800603C0; // PORT: gPlayer1Controller, a pointer
+s32 Ui_HandleHorizontalSelectionInput(UiSelection* arg0); // PORT: matches Ui_HandleHorizontalSelectionInput
+s32 Ui_GetSelectionDirection(Controller* arg0); // PORT: matches Ui_GetSelectionDirection
+extern struct Controller* gPlayer1Controller; // PORT: gPlayer1Controller, a pointer
 extern Color_RGBA8 D_8900A5BC;
-void func_8001B884(s32 x1, s32 y1, s32 draw_width, s32 height, u8* texture, s32 load_width, s32 texture_spread_x_mode); // PORT: matches Gfx_DrawTextureRgba16
+void Gfx_DrawTextureRgba16(s32 x1, s32 y1, s32 draw_width, s32 height, u8* texture, s32 load_width, s32 texture_spread_x_mode); // PORT: matches Gfx_DrawTextureRgba16
 void Font_DrawCharAt(s32 x, s32 y, s32 chr);
 void Font_SetColorForFlags(s32);
 void Ui_DrawRoundedFrame(s32, s32, s32, s32, Color_RGBA8);
@@ -54,10 +54,10 @@ extern u8 D_04002238[];
 extern u8 D_04002340[];
 extern u8 D_04002448[];
 extern char D_89018470[];
-extern struct Controller* D_800603C0; // PORT: gPlayer1Controller, a pointer
+extern struct Controller* gPlayer1Controller; // PORT: gPlayer1Controller, a pointer
 extern M2C_UNK D_89018474;
 void Ui_FillRectHighlighted(s32, s32, s32, s32, Color_RGBA8);
-void func_8001AA9C(s32 r, s32 g, s32 b, s32 a); // PORT: matches Gfx_SetEnvColor
+void Gfx_SetEnvColor(s32 r, s32 g, s32 b, s32 a); // PORT: matches Gfx_SetEnvColor
 extern Color_RGBA8 D_8900A5D4[];
 extern M2C_UNK D_800734A8;
 void Window_SetRect(s8*, s32, s32, s32, s32);
@@ -71,7 +71,7 @@ extern Color_RGBA8 D_8900A5EC[];
 extern char D_8901848C[];
 char* func_8001FDC8(s32 arg0, char* arg1); // PORT: matches Text_GetTmHmName
 s32 func_80031C24(s32 arg0); // PORT: matches LabItem_IsQuantitylessItem
-s32 func_80031CC8(s32 arg0); // PORT: matches LabItem_IsQuantitylessItemForOperation
+s32 LabItem_IsQuantitylessItemForOperation(s32 arg0); // PORT: matches LabItem_IsQuantitylessItemForOperation
 void Font_SetColorForFlags(s32);
 void ScrollList_Init(ScrollList* arg0, ByteMatrix* arg1, u16* arg2, s32 arg3, MenuDrawItemFunc arg4, s32 arg5, s32 arg6); // PORT: matches the definition
 void LabItem_DrawItemCountRow(s32 x, s32 y, u8* row, s32 index, s32 flags); // PORT: matches the definition
@@ -89,7 +89,6 @@ extern u8* D_89017A80[];
 extern u8 D_89017A98[];
 extern Gfx D_80073408[];
 extern Gfx D_80073438[];
-void Gfx_DrawTextureRgba16(s32, s32, s32, s32, u8*, s32, s32);
 void Font_SetColorForFlags(s32);
 s32 func_8002BC44(s32 arg0); // PORT: matches GbSave_GameToCategoryIndex
 void Font_Printf(s32 x, s32 y, const char* fmt, ...);
