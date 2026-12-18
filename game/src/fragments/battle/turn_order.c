@@ -11,7 +11,6 @@ extern s32 pad_D_84390290[4];
 extern u8 sBattleMoveFailed;
 extern u8 sBattleCritFlag;
 extern u8 D_82199F4E;
-extern u16 sBattleDamage;
 extern s32 pad_D_843C4DD0;
 extern s32 pad_D_843C4DD4;
 extern s32 pad_D_843C4DD8;
@@ -153,7 +152,6 @@ void Battle_FormatDamageComment(ActivePokemon* active_pokemon) {
 }
 
 u8 Battle_Random(void);                                /* extern */
-extern u16 D_82199F50;
 
 /**
  * Gen 1 RandomizeDamage: when the damage is at least 2, multiplies it by a random 217-255 and
@@ -162,11 +160,11 @@ extern u16 D_82199F50;
 void Battle_RandomizeDamage(void) {
     s32 temp_v0;
 
-    if ((s32) D_82199F50 >= 2) {
+    if ((s32) sBattleDamage >= 2) {
         do {
             temp_v0 = Battle_Random();
         } while (temp_v0 < 0xD9);
-        D_82199F50 = (u16) ((s32) (D_82199F50 * temp_v0) / 255);
+        sBattleDamage = (u16) ((s32) (sBattleDamage * temp_v0) / 255);
     }
 }
 

@@ -27,11 +27,7 @@ extern s32 sBattleAnimQueuedExtraMoveId;
 extern s32 sBattleAnimQueuedExtraList;
 extern s8 sBattleAnimCurrentEffectList;
 extern s16 gBattleAnimCurrentAnchor;
-extern s16 gBattleAnimDefaultAnchor;
 extern s16 sBattleAnimAlternateAnchor;
-extern ActivePokemon* gBattleAnimCurrentOwner;
-extern ActivePokemon* gBattleAnimSecondaryOwner;
-extern ActivePokemon* gBattleAnimTertiaryOwner;
 extern s32 D_811842A0;
 extern s32 D_8219A830;
 extern s8 sBattleAnimEffectCallbackIndex;
@@ -408,7 +404,6 @@ void BattleAnim_InitModel(DisplayObject* arg0, s16 arg1); // PORT: signature fro
 void BattleAnim_BindModelAnim(DisplayObject* arg0, s16 arg1);
 void BattleAnim_BindModelAnimReversed(DisplayObject* arg0, s16 arg1);
 s32 BattleAnim_IsModelAnimComplete(DisplayObject* arg0);
-void BattleAnim_UpdateEffectCallbacks(UNUSED CameraNode* arg0);
 void BattleAnim_DrawEffectCallbacks(UNUSED CameraNode* arg0);
 
 void BattleAnim_SetQueuedEffectList(u8 effect_list_index); // PORT: signature from the definition (fragments/battle/participant_models.c)
@@ -452,13 +447,12 @@ s16 BattleAnim_GetQueuedMoveId(void) {
 
 void BattleAnim_SetQueuedEffectList(u8 effect_list_index); // PORT: signature from the definition (fragments/battle/participant_models.c)
 extern s32 D_8219A7CC;
-extern s32 D_8219A7D4;
-extern s32 D_8219A7D8;
-extern s16 D_8219A80C;
-extern s16 D_8219A80E;
-extern ActivePokemon* D_8219A810; // PORT: was s32, holds a pointer
-extern ActivePokemon* D_8219A814; // PORT: was s32, holds a pointer
-extern ActivePokemon* D_8219A818; // PORT: was s32, holds a pointer
+extern s32 sBattleAnimQueuedMoveId;
+extern s32 sBattleAnimQueuedEffectListMode;
+extern s16 sBattleAnimAlternateAnchor;
+extern ActivePokemon* gBattleAnimCurrentOwner; // PORT: was s32, holds a pointer
+extern ActivePokemon* gBattleAnimSecondaryOwner; // PORT: was s32, holds a pointer
+extern ActivePokemon* gBattleAnimTertiaryOwner; // PORT: was s32, holds a pointer
 
 /**
  * Queues the animation of move arg0 with user arg1, target arg2 and anchors arg3 and arg4,
@@ -467,15 +461,15 @@ extern ActivePokemon* D_8219A818; // PORT: was s32, holds a pointer
  * @unverified Name from Stadium 1.
  */
 void BattleAnim_QueueMoveEffect(s32 arg0, ActivePokemon* arg1, ActivePokemon* arg2, s16 arg3, s16 arg4) { // PORT: arg1 was s32 PORT: arg2 was s32
-    D_8219A7D8 = 1;
-    D_8219A7D4 = arg0;
+    sBattleAnimQueuedEffectListMode = 1;
+    sBattleAnimQueuedMoveId = arg0;
     D_8219A7CC = 0;
     BattleAnim_SetQueuedEffectList(0);
-    D_8219A80C = arg3;
-    D_8219A80E = arg4;
-    D_8219A810 = arg1;
-    D_8219A814 = arg1;
-    D_8219A818 = arg2;
+    gBattleAnimDefaultAnchor = arg3;
+    sBattleAnimAlternateAnchor = arg4;
+    gBattleAnimCurrentOwner = arg1;
+    gBattleAnimSecondaryOwner = arg1;
+    gBattleAnimTertiaryOwner = arg2;
 }
 
 /**
@@ -559,9 +553,9 @@ void BattleAnim_QueueEffectList6Alt(s32 arg0, ActivePokemon* arg1) {
     BattleAnim_QueueEffectList6(arg0, arg1);
 }
 
-extern s32 D_8219A7FC;
-extern s32 D_8219A800;
-extern s32 D_8219A804;
+extern s32 sBattleAnimQueuedExtraPending;
+extern s32 sBattleAnimQueuedExtraMoveId;
+extern s32 sBattleAnimQueuedExtraList;
 
 /**
  * Queues effect list 9 with value arg0 for the next effect update.
@@ -572,15 +566,14 @@ extern s32 D_8219A804;
  * @unverified Name was previously used only by callers of this address; the definition was still func_.
  */
 void BattleAnim_QueueEffectList9(s32 arg0) {
-    D_8219A7FC = 1;
-    D_8219A804 = 9;
-    D_8219A800 = arg0;
+    sBattleAnimQueuedExtraPending = 1;
+    sBattleAnimQueuedExtraList = 9;
+    sBattleAnimQueuedExtraMoveId = arg0;
 }
 
 void BattleAnim_SetQueuedResourceListId(u8 arg0); // PORT: signature from the definition (fragments/battle/anim_effect_queue.c)
-extern s32 D_8219A7E8;
-extern s16 D_8219A80C;
-extern ActivePokemon* D_8219A810; // PORT: was s32, holds a pointer
+extern s32 sBattleAnimQueuedResourceListPending;
+extern ActivePokemon* gBattleAnimCurrentOwner; // PORT: was s32, holds a pointer
 
 /**
  * Queues effect list arg0 with user arg1. List 3 forces default anchor 7.
@@ -588,11 +581,11 @@ extern ActivePokemon* D_8219A810; // PORT: was s32, holds a pointer
  * @unverified Name from Stadium 1.
  */
 void BattleAnim_QueueEffectList(u8 arg0, ActivePokemon* arg1) { // PORT: arg1 was s32
-    D_8219A7E8 = 1;
+    sBattleAnimQueuedResourceListPending = 1;
     BattleAnim_SetQueuedResourceListId(arg0);
-    D_8219A810 = arg1;
+    gBattleAnimCurrentOwner = arg1;
     if (arg0 == 3) {
-        D_8219A80C = 7;
+        gBattleAnimDefaultAnchor = 7;
     }
 }
 
@@ -957,19 +950,13 @@ s32 BattleAnim_IsModelAnimComplete(DisplayObject* arg0) {
 }
 
 extern s32 D_8219A77C;
-extern s32 D_8219A780;
 extern s32 D_8219A784;
 extern s32 D_8219A788;
-extern s32 D_8219A78C;
-extern s32 D_8219A790;
-extern s32 D_8219A794;
 extern s32 D_8219A798;
 extern s32 D_8219A79C;
 extern s32 D_8219A7A0;
 extern s32 D_8219A7A4;
 extern s32 D_8219A7A8;
-extern s32 D_8219A7AC;
-extern s32 D_8219A7B0;
 extern s32 D_8219A7B4;
 extern s32 D_8219A7B8;
 extern s32 D_8219A7BC;
@@ -984,17 +971,17 @@ extern s32 D_8219A7C8;
  * @unverified Name guessed from the code.
  */
 void BattleAnim_AdvanceFrameCounters(void) {
-    D_8219A780++;
+    gParticleFrameCounter++;
     D_8219A77C--;
     if (D_8219A77C <= 0) {
         D_8219A77C = 0;
     }
-    D_8219A784 = D_8219A780 & 0x3F;
-    D_8219A788 = D_8219A780 & 0x1F;
-    D_8219A78C = D_8219A780 & 0xF;
-    D_8219A790 = D_8219A780 & 7;
-    D_8219A794 = D_8219A780 & 3;
-    D_8219A798 = D_8219A780 & 1;
+    D_8219A784 = gParticleFrameCounter & 0x3F;
+    D_8219A788 = gParticleFrameCounter & 0x1F;
+    gParticleFrameMod16 = gParticleFrameCounter & 0xF;
+    gParticleFrameMod8 = gParticleFrameCounter & 7;
+    gParticleFrameMod4 = gParticleFrameCounter & 3;
+    D_8219A798 = gParticleFrameCounter & 1;
     if (D_8219A784 == 0) {
         D_8219A79C++;
         D_8219A7B4 ^= 1;
@@ -1003,20 +990,20 @@ void BattleAnim_AdvanceFrameCounters(void) {
         D_8219A7A0++;
         D_8219A7B8 ^= 1;
     }
-    if (D_8219A78C == 0) {
+    if (gParticleFrameMod16 == 0) {
         D_8219A7A4++;
         D_8219A7BC ^= 1;
     }
-    if (D_8219A790 == 0) {
+    if (gParticleFrameMod8 == 0) {
         D_8219A7A8++;
         D_8219A7C0 ^= 1;
     }
-    if (D_8219A794 == 0) {
-        D_8219A7AC++;
+    if (gParticleFrameMod4 == 0) {
+        gParticleFrameDiv4++;
         D_8219A7C4 ^= 1;
     }
     if (D_8219A798 == 0) {
-        D_8219A7B0++;
+        gParticleFrameDiv2++;
         D_8219A7C8 ^= 1;
     }
 }

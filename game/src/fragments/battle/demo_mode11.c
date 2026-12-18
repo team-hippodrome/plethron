@@ -94,7 +94,6 @@ s32 ModelAnim_SetAnimation(DisplayObject* display_object, s32 id); // PORT: sign
 void ModelAnim_SetFrame(s8*, s32);
 s32 BattleScene_GetParticipantSideIndex(ActivePokemon* active_pokemon); // PORT: signature from the definition (fragments/battle/participants.c)
 void BattleCamera_StartDemoPath(CameraNode*, s8*);
-extern PokemonBattleCues* D_82189180[];
 extern s16 D_8219A50C;
 extern u8 D_8219A4F4;
 extern u8 D_8219A594;
@@ -108,7 +107,7 @@ extern u8 D_8219A594;
 void SceneMode11_StartCut(CameraNode* camera) {
     u8 sp40[6] = { POUND, FLY, ROLLING_KICK, STOMP, TAKE_DOWN, HYDRO_PUMP };
     u8 sp38[6] = { 0, 12, 14, 15, 70, 27 };
-    MovePresentationCue* cue = D_82189180[BattleScene_GetParticipantSideIndex(D_8219A590)]->moveCues + sp40[D_8219A50C] - 1;
+    MovePresentationCue* cue = sSideBattleCues[BattleScene_GetParticipantSideIndex(D_8219A590)]->moveCues + sp40[D_8219A50C] - 1;
 
     switch (D_8219A50C) {
         case 0:

@@ -6,12 +6,10 @@
 #include "matrix.h"
 #include "math.h"
 extern s32 pad_D_843C60A0;
-extern u16 D_82199F50;
 extern u16 D_82199F52;
 extern u16 D_82199F54;
 extern u16 D_82199F56;
 extern u16 D_82199F58;
-extern u8 D_82199F32;
 extern MoveData D_8219A494;
 
 #include "moves.h"
@@ -86,9 +84,9 @@ u16 BattleAi_ApplyMoveEffectDamageOverride(BattleMonRuntime* arg0, BattleMonRunt
             break;
 
         case 40:
-            D_82199F50 = arg0->hp / 2;
-            if (D_82199F50 == 0) {
-                D_82199F50 = 1;
+            sBattleDamage = arg0->hp / 2;
+            if (sBattleDamage == 0) {
+                sBattleDamage = 1;
             }
             break;
 
@@ -112,17 +110,17 @@ u16 BattleAi_ApplyMoveEffectDamageOverride(BattleMonRuntime* arg0, BattleMonRunt
                     var_v0 = (var_v0 >> 1) + (var_v0 >> 2);
             }
 
-            D_82199F50 = var_v0;
+            sBattleDamage = var_v0;
             break;
 
         default:
             if (D_8219A494.power == 0) {
-                return D_82199F50;
+                return sBattleDamage;
             }
             break;
     }
 
-    return D_82199F50;
+    return sBattleDamage;
 }
 
 /**
@@ -131,8 +129,8 @@ u16 BattleAi_ApplyMoveEffectDamageOverride(BattleMonRuntime* arg0, BattleMonRunt
  * @unverified Name guessed from the code.
  */
 void BattleAi_ClampDamageRatio(void) {
-    if (D_82199F50 >= 2) {
-        D_82199F50 = (D_82199F50 * 0xFF) / 255;
+    if (sBattleDamage >= 2) {
+        sBattleDamage = (sBattleDamage * 0xFF) / 255;
     }
 }
 
@@ -146,7 +144,7 @@ extern TypeMatchupZ D_8218AC50[];
 
 /**
  * Damage-estimate version of Battle_ApplyTypeEffectAndSTAB for any attacker and
- * defender (battle Pokemon records), working on D_82199F50.
+ * defender (battle Pokemon records), working on sBattleDamage.
  * Seen in play (2026-11-13) (tour of menus and a COM battle): ran in the battle opening and a
  * switch in battle.
  * @unverified Name and comment guessed from the code.
@@ -160,11 +158,11 @@ void BattleCalc_ApplyTypeEffectAndStab(u8* attacker, u8* defender) {
     u8 move_type = D_8219A497;
 
     if ((move_type == att_type1) || (move_type == att_type2)) {
-        D_82199F50 += D_82199F50 >> 1;
+        sBattleDamage += sBattleDamage >> 1;
     }
     for (entry = D_8218AC50; entry->attackType != 0xFF; entry++) {
         if ((entry->attackType == move_type) && ((entry->defendType == def_type1) || (entry->defendType == def_type2))) {
-            D_82199F50 = (D_82199F50 * entry->multiplier) / 10;
+            sBattleDamage = (sBattleDamage * entry->multiplier) / 10;
         }
     }
 }
@@ -187,7 +185,7 @@ void BattleAi_PrepareDamageCalcState(BattleMonRuntime* arg0, BattleMonRuntime* a
     D_8219A494.accuracy = temp_v0->accuracy;
     D_8219A494.pp = temp_v0->pp;
 
-    D_82199F50 = 0;
+    sBattleDamage = 0;
     D_82199F52 = D_8219A494.power;
     if (D_82199F52) {
         if (D_8219A494.type < TYPE_FIRE) { // physical types come before Fire
@@ -196,7 +194,7 @@ void BattleAi_PrepareDamageCalcState(BattleMonRuntime* arg0, BattleMonRuntime* a
                 D_82199F56 *= 2;
             }
 
-            if (D_82199F32 != 0) {
+            if (sBattleCritFlag != 0) {
                 D_82199F56 = arg1->unmodifiedDefense;
                 D_82199F54 = arg0->unmodifiedAttack;
             } else {
@@ -208,7 +206,7 @@ void BattleAi_PrepareDamageCalcState(BattleMonRuntime* arg0, BattleMonRuntime* a
                 D_82199F56 *= 2;
             }
 
-            if (D_82199F32 != 0) {
+            if (sBattleCritFlag != 0) {
                 D_82199F56 = arg1->unmodifiedSpecial;
                 D_82199F54 = arg0->unmodifiedSpecial;
             } else {
@@ -227,7 +225,7 @@ void BattleAi_PrepareDamageCalcState(BattleMonRuntime* arg0, BattleMonRuntime* a
         }
 
         D_82199F58 = arg0->level;
-        if (D_82199F32 != 0) {
+        if (sBattleCritFlag != 0) {
             D_82199F58 *= 2;
         }
     }
@@ -235,7 +233,7 @@ void BattleAi_PrepareDamageCalcState(BattleMonRuntime* arg0, BattleMonRuntime* a
 
 /**
  * Gen 1 base damage ((level * 2 / 5 + 2) * power * attack / defense) / 50 + 2,
- * capped at 997, added to D_82199F50.
+ * capped at 997, added to sBattleDamage.
  * Seen in play (2026-11-13) (tour of menus and a COM battle): ran in the battle opening and a
  * switch in battle.
  * @unverified Name and comment guessed from the code.
@@ -254,16 +252,15 @@ void BattleCalc_AddBaseDamage(UNUSED u8* arg0, UNUSED u8* arg1) {
         D_82199F56 = 1;
     }
 
-    D_82199F50 += (((((D_82199F58 * 2) / 5) + 2) * D_82199F52 * D_82199F54) / D_82199F56) / 50;
+    sBattleDamage += (((((D_82199F58 * 2) / 5) + 2) * D_82199F52 * D_82199F54) / D_82199F56) / 50;
 
-    if (D_82199F50 >= 0x3E5) {
-        D_82199F50 = 0x3E4;
+    if (sBattleDamage >= 0x3E5) {
+        sBattleDamage = 0x3E4;
     }
 
-    D_82199F50 += 2;
+    sBattleDamage += 2;
 }
 
-extern u8 D_82199F32;
 extern u8 D_82199F33;
 u16 BattleAi_ApplyMoveEffectDamageOverride(BattleMonRuntime* arg0, BattleMonRuntime* arg1); // PORT: signature from the definition (fragments/battle/damage_estimate.c)
 void BattleAi_ClampDamageRatio();
@@ -273,7 +270,7 @@ void BattleCalc_AddBaseDamage(u8*, u8*);
 /**
  * Runs the sequence BattleAi_PrepareDamageCalcState, BattleCalc_AddBaseDamage, BattleCalc_ApplyTypeEffectAndStab,
  * BattleAi_ClampDamageRatio and BattleAi_ApplyMoveEffectDamageOverride for the attacker/defender pair
- * (arg0, arg1). The flag D_82199F32 is saved into D_82199F33 and cleared
+ * (arg0, arg1). The flag sBattleCritFlag is saved into D_82199F33 and cleared
  * for the first four steps, and restored before the last one. arg2 is only
  * handed on to BattleAi_PrepareDamageCalcState.
  * Seen in play (2026-11-13) (tour of menus and a COM battle): ran in the battle opening and a
@@ -284,13 +281,13 @@ void BattleCalc_AddBaseDamage(u8*, u8*);
 // whatever BattleAi_ApplyMoveEffectDamageOverride left in v0. On the PC that value was garbage (12208 for a
 // ThunderShock), so the COM thought every damaging move would knock out and never picked a status move.
 u16 BattleCalc_EstimateDamage(u8* arg0, u8* arg1, u8 arg2) {
-    D_82199F33 = D_82199F32;
-    D_82199F32 = 0;
+    D_82199F33 = sBattleCritFlag;
+    sBattleCritFlag = 0;
     BattleAi_PrepareDamageCalcState(arg0, arg1, arg2);
     BattleCalc_AddBaseDamage(arg0, arg1);
     BattleCalc_ApplyTypeEffectAndStab(arg0, arg1);
     BattleAi_ClampDamageRatio();
-    D_82199F32 = D_82199F33;
+    sBattleCritFlag = D_82199F33;
     return BattleAi_ApplyMoveEffectDamageOverride(arg0, arg1);
 }
 

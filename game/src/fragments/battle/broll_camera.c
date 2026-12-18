@@ -739,11 +739,11 @@ void BattleScene_BRollWait440Frames(s32 camera) {
  * Sets the camera's clip planes to 20.0f (near) and 4000.0f (far), the same
  * call that BattleScene_InitializeBattlePresentation makes.  Then, if any of
  * the bits in 0xE03F is set in the halfword at offset 8 of the structure that
- * D_800603C0 points to, calls Audio_FadeCategoriesAndStreams(1) and stores 3 in
+ * gPlayer1Controller points to, calls Audio_FadeCategoriesAndStreams(1) and stores 3 in
  * sBattleScene.scene->winner.  What those two structures are is
  * not established from this function alone.
  */
-extern u8* D_800603C0;
+extern Controller* gPlayer1Controller;
 void Audio_FadeCategoriesAndStreams(s32 arg0);
 
 /**
@@ -753,7 +753,7 @@ void Audio_FadeCategoriesAndStreams(s32 arg0);
  */
 void BattleScene_BRollWaitForButtonToExit(CameraNode* camera) {
     BattleScene_SetCameraClipPlanes(camera, 20.0f, 4000.0f);
-    if (*(u16*)(D_800603C0 + 8) & 0xE03F) {
+    if (gPlayer1Controller->buttonPressed & 0xE03F) {
         Audio_FadeCategoriesAndStreams(1);
         sBattleScene.scene->winner = 3;
     }

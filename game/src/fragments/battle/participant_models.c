@@ -50,8 +50,6 @@ extern s32 sBattleAnimQueuedExtraPending;
 extern s32 sBattleAnimQueuedExtraMoveId;
 extern s32 sBattleAnimQueuedExtraList;
 extern s8 sBattleAnimCurrentEffectList;
-extern s16 gBattleAnimCurrentAnchor;
-extern s16 gBattleAnimDefaultAnchor;
 extern s16 sBattleAnimAlternateAnchor;
 extern ActivePokemon* gBattleAnimCurrentOwner;
 extern ActivePokemon* gBattleAnimSecondaryOwner;
@@ -1003,8 +1001,6 @@ void BattleAnim_RunEffectList(s32 arg0, s32 arg1, s32 arg2) {
     }
 }
 
-extern s16 D_8219A80A;
-extern s16 D_8219A80C;
 
 /**
  * Runs whatever effect lists were queued this frame (the move's list, the alternate list
@@ -1015,7 +1011,7 @@ extern s16 D_8219A80C;
 void BattleAnim_ProcessQueuedEffects(void) {
     if (sBattleAnimQueuedEffectListMode != BATTLE_ANIMATION_QUEUE_INACTIVE) {
         BattleAnim_ResetSpawnDelayAlias();
-        D_8219A80A = D_8219A80C;
+        gBattleAnimCurrentAnchor = gBattleAnimDefaultAnchor;
         BattleAnim_RunEffectList(sBattleAnimQueuedMoveId, sBattleAnimQueuedEffectList, sBattleAnimQueuedEffectListMode);
         sBattleAnimQueuedEffectListMode = BATTLE_ANIMATION_QUEUE_INACTIVE;
     }
@@ -1045,7 +1041,7 @@ void BattleAnim_SetQueuedEffectList(u8 effect_list_index) {
     sBattleAnimQueuedEffectList = effect_list_index;
 }
 
-extern s8 D_8219A808;
+extern s8 sBattleAnimCurrentEffectList;
 /**
  * Stores the kind of effect list that BattleAnim_RunEffectList is about to run (0-1 move scripts, 3
  * and up other lists).
@@ -1053,5 +1049,5 @@ extern s8 D_8219A808;
  */
 void BattleAnim_SetCurrentEffectListKind(u8 list_kind)
 {
-  D_8219A808 = list_kind;
+  sBattleAnimCurrentEffectList = list_kind;
 }

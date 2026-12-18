@@ -789,7 +789,7 @@ void BattleAnim_InitializeThunderWaveUse(void) {
  */
 void BattleAnim_InitializeThunderWaveHit(void) {
     BattleAnim_SpawnGlobalTintColorFadeDetach(48, 0x20, 8);
-    BattleAnim_CreateRepeatEffectSlotForCurrentOwner(0, 12, 10, &BattleAnim_RunThunderWaveHitEffect, &D_8218E6A8, 0x14, 1, 4, (s32) D_8219A80A, 0, 0);
+    BattleAnim_CreateRepeatEffectSlotForCurrentOwner(0, 12, 10, &BattleAnim_RunThunderWaveHitEffect, &D_8218E6A8, 0x14, 1, 4, (s32) gBattleAnimCurrentAnchor, 0, 0);
 }
 
 

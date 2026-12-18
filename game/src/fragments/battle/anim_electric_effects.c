@@ -22,8 +22,6 @@ void BattleAnim_InitializeThunderPunchUse(void);
 void BattleAnim_InitializeHyperBeamHitSequence(void);
 
 void BattleAnim_CallbackStart18And73Desc11ScatterRise(Particle* arg0);
-void BattleAnim_RunDeterministicRotatingBoltOfLightning(Particle* arg0);
-void BattleAnim_RunRandomRotatingBoltOfLightning(Particle* arg0);
 void BattleAnim_CallbackSharedDirectionalSprayFade(Particle* arg0);
 void BattleAnim_CallbackSharedDesc13DirSprayScaledFade(Particle* arg0);
 
