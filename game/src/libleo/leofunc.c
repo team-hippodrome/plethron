@@ -7,17 +7,11 @@
 extern const u8 LEO_ZERO_MESG[];
 extern s32 __leoResetCalled;
 extern s32 __leoQueuesCreated;
-extern OSMesgQueue LEOpost_que;
 extern OSMesg LEOpost_que_buf[1];
 extern leo_sys_form LEO_sys_data;
 extern OSThread LEOcommandThread;
-extern OSThread LEOinterruptThread;
 extern u8 LEOinterruptThreadStack[0x400];
 extern u8 LEOcommandThreadStack[0x400];
-extern OSMesgQueue LEOcommand_que;
-extern OSMesgQueue LEOevent_que;
-extern OSMesgQueue LEOcontrol_que;
-extern OSMesgQueue LEOdma_que;
 extern OSMesgQueue LEOblock_que;
 extern OSMesg LEOevent_que_buf[1];
 extern OSMesg LEOcontrol_que_buf[1];
@@ -28,35 +22,27 @@ extern OSMesg LEOdma_que_buf[2];
 s32 __leoSetReset(void);
 s32 LeoResetClear(void);
 
-extern M2C_UNK D_80100190;
 extern OSMesg D_801001A8[1]; // PORT: typed message buffer (was M2C_UNK)
 extern M2C_UNK D_80100298;
-extern M2C_UNK D_80100448;
 extern M2C_UNK D_801009F8;
-extern M2C_UNK D_80100DF8;
-extern M2C_UNK D_80100E10;
-extern M2C_UNK D_80100E28;
-extern M2C_UNK D_80100E40;
 extern M2C_UNK D_80100E58;
 extern OSMesg D_80100E70[1]; // PORT: typed message buffer (was M2C_UNK)
 extern OSMesg D_80100E74[1]; // PORT: typed message buffer (was M2C_UNK)
 extern OSMesg D_80100E78[2]; // PORT: typed message buffer (was M2C_UNK)
 extern OSMesg D_80100E80[1]; // PORT: typed message buffer (was M2C_UNK)
-extern M2C_UNK func_800487A0;
-extern M2C_UNK func_800491A0;
 
 void func_800483E0(s32 arg0, s32 arg1, M2C_UNK *arg2, M2C_UNK arg3) {
-    osCreateMesgQueue(&D_80100DF8, arg2, arg3);
-    osCreateMesgQueue(&D_80100E28, D_80100E74, 1);
-    osCreateMesgQueue(&D_80100E10, D_80100E70, 1);
-    osCreateMesgQueue(&D_80100E40, D_80100E78, 2);
+    osCreateMesgQueue(&LEOcommand_que, arg2, arg3);
+    osCreateMesgQueue(&LEOcontrol_que, D_80100E74, 1);
+    osCreateMesgQueue(&LEOevent_que, D_80100E70, 1);
+    osCreateMesgQueue(&LEOdma_que, D_80100E78, 2);
     osCreateMesgQueue(&D_80100E58, D_80100E80, 1);
-    osCreateMesgQueue(&D_80100190, D_801001A8, 1);
-    osCreateThread(&D_80100298, 1, &func_800491A0, 0, &D_801009F8, arg0);
+    osCreateMesgQueue(&LEOpost_que, D_801001A8, 1);
+    osCreateThread(&D_80100298, 1, &leomain, 0, &D_801009F8, arg0);
     osStartThread(&D_80100298);
-    osCreateThread(&D_80100448, 1, &func_800487A0, 0, &D_80100DF8, arg1);
-    osStartThread(&D_80100448);
-    osSetEventMesg(2, &D_80100E10, 0x30000);
+    osCreateThread(&LEOinterruptThread, 1, &leointerrupt, 0, &LEOcommand_que, arg1);
+    osStartThread(&LEOinterruptThread);
+    osSetEventMesg(2, &LEOevent_que, 0x30000);
     osSendMesg(&D_80100E58, 0, 0);
 }
 

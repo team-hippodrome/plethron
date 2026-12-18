@@ -11,7 +11,6 @@
 #include "string.h"
 #include "stdarg.h"
 // PORT: _Printf is declared in port_compat.h (xstdio.h is libultra-internal)
-extern FontContext* font_context;
 
 #include "m2c_macros.h"
 #include "text_lookup.h" // PORT: translations
@@ -446,30 +445,27 @@ void Gfx_SetPrimColor(s32 r, s32 g, s32 b, s32 a) {
     gDPSetPrimColor(gDisplayListHead++, 0, 0, r, g, b, a);
 }
 
-extern s8 *D_800AD200;
 /** Sets the line height used for text. */
 void Font_SetLineHeight(s32 arg0) {
-    font_context->line_height = arg0; // PORT: was M2C_FIELD(D_800AD200, s8*, 0x3A), the N64 offset
+    font_context->line_height = arg0; // PORT: was M2C_FIELD(font_context, s8*, 0x3A), the N64 offset
 }
 
-extern s8 *D_800AD200;
 
 /**
  * Makes Font_Printf draw '\n' as a character instead of breaking the line.
  * @unverified Name read from the code.
  */
 void Font_DisableNewlines(void) {
-    font_context->line_break_flag |= 4; // PORT: was M2C_FIELD(D_800AD200, u8*, 0x3B), the N64 offset
+    font_context->line_break_flag |= 4; // PORT: was M2C_FIELD(font_context, u8*, 0x3B), the N64 offset
 }
 
-extern s8 *D_800AD200;
 
 /**
  * Undoes Font_DisableNewlines.
  * @unverified Name read from the code.
  */
 void Font_EnableNewlines(void) {
-    font_context->line_break_flag &= ~4; // PORT: was M2C_FIELD(D_800AD200, u8*, 0x3B), the N64 offset
+    font_context->line_break_flag &= ~4; // PORT: was M2C_FIELD(font_context, u8*, 0x3B), the N64 offset
 }
 
 /** Begins rendering text with translucency. */

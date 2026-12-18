@@ -166,7 +166,6 @@ void LabPCList_SaveDirtyBoxes(ByteMatrix* sources) { // PORT: typed (were N64 vi
     }
 }
 
-s32 func_80025BD8(void);
 void func_80027410(ByteMatrix* arg0, void* arg1, s32 arg2, s32 arg3, s32 arg4); // PORT: matches TableView_Initialize
 void func_80027FF8(GbSavePortSummary* arg0, s32 arg1); // PORT: matches GbSave_BuildPortSummary
 s32 func_800246A8(s32 arg0, s32 arg1); // PORT: matches Deck_IsSaveEntryPresent
@@ -194,7 +193,7 @@ void LabPCList_InitDeckCategories(unk_func_8830867C_02C_154* decks, void* bag_bu
     s32 i;
 
     decks->unk_00 = 0x23;
-    decks->unk_01 = func_80025BD8();
+    decks->unk_01 = GbSave_GetActivePort();
     decks->unk_02 = 0;
     decks->unk_04 = 1;
     func_80027410(&decks[0].unk_0C, bag_buffer, 2, 0x14, 0);
@@ -402,7 +401,7 @@ s32 LabPCList_CanLearnMoveByLevelUp(s32 species, s32 tm_index) {
     return ((var_v1->tmHmLearnset[tm_index / 8] >> (tm_index % 8)) & 1) != 0;
 }
 
-u8 func_80020974(s32 tm_hm_index); // PORT: matches Move_GetIdFromTableIndex
+u8 Move_GetIdFromTableIndex(s32 tm_hm_index); // PORT: matches Move_GetIdFromTableIndex
 s32 BattleMon_CountMoves(u8* arg0);
 s32 BattleMon_GetMoveIndex(u8* arg0, s32 arg1); // PORT: matches the definition
 
@@ -433,7 +432,7 @@ void LabPCList_UpdateItemUsability(PointerList* items, u8* mon) { // PORT: items
             }
             n = BattleMon_CountMoves(mon);
             for (j = 0; j < n; j++) {
-                if (func_80020974(move) == mon[j + 9]) {
+                if (Move_GetIdFromTableIndex(move) == mon[j + 9]) {
                     break;
                 }
             }

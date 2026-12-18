@@ -2221,7 +2221,6 @@ BattleAnimEffectSlot* BattleAnim_SpawnDesc25AlphaHoldFadeOut(s32 arg0, s16 arg1,
 extern M2C_UNK D_8218E728;
 extern M2C_UNK D_8218E770;
 extern M2C_UNK D_8218E7B0;
-extern s16 D_8219A80A;
 
 /**
  * Effect init that spawns the Ember animation. Player sweep (all 165 moves used in battle): only
@@ -2231,9 +2230,9 @@ extern s16 D_8219A80A;
  */
 void BattleAnim_InitializeEmberUse(void) {
     BattleAnim_SpawnDesc25AlphaHoldFadeOut(0, 0, 0x40, 8, 0xC8);
-    BattleAnim_CreateEffectSlotForCurrentOwner(1, &BattleAnim_EmberParticleUpdateA, &D_8218E728, 0, 1, 0x10, (s32) D_8219A80A, 0, 0);
-    BattleAnim_CreateEffectSlotForCurrentOwner(2, &BattleAnim_RunEmberUseEffect, &D_8218E770, 0, 3, 0x11, (s32) D_8219A80A, 0, 0);
-    BattleAnim_CreateEffectSlotForCurrentOwner(4, &BattleAnim_RunEmberProjectile, &D_8218E7B0, 0, 1, 0x11, (s32) D_8219A80A, 0, 0);
+    BattleAnim_CreateEffectSlotForCurrentOwner(1, &BattleAnim_EmberParticleUpdateA, &D_8218E728, 0, 1, 0x10, (s32) gBattleAnimCurrentAnchor, 0, 0);
+    BattleAnim_CreateEffectSlotForCurrentOwner(2, &BattleAnim_RunEmberUseEffect, &D_8218E770, 0, 3, 0x11, (s32) gBattleAnimCurrentAnchor, 0, 0);
+    BattleAnim_CreateEffectSlotForCurrentOwner(4, &BattleAnim_RunEmberProjectile, &D_8218E7B0, 0, 1, 0x11, (s32) gBattleAnimCurrentAnchor, 0, 0);
 }
 
 extern ParticleDescriptor D_8218E588[86];
@@ -2277,7 +2276,6 @@ BattleAnimEffectSlot* BattleAnim_SpawnGlobalTintColorFadeDetach(s32 arg0, s16 ar
 BattleAnimEffectSlot* BattleAnim_SpawnCategory17MarkerSlot(s32 arg0, u8 arg1); // PORT: signature from the definition (fragments/battle/particle_pool.c)
 extern M2C_UNK D_8218E770;
 extern M2C_UNK D_8218E7F8;
-extern s16 D_8219A80A;
 
 /**
  * initializes smoke for flamethrower and fire blast
@@ -2287,9 +2285,9 @@ extern s16 D_8219A80A;
 void BattleAnim_InitializeFireBlastFlamethrowerUseSmoke(void) {
     BattleAnim_SpawnCategory17MarkerSlot(0x64, 1);
     BattleAnim_SpawnGlobalTintColorFadeDetach(0, 8, 6);
-    BattleAnim_CreateRepeatEffectSlotForCurrentOwner(0, 2, 60, &BattleAnim_RunFireBreathFlameFading, &D_8218E7F8, 0, 1, 0x11, (s32) D_8219A80A, 0, 0);
-    BattleAnim_CreateRepeatEffectSlotForCurrentOwner(0, 4, 30, &BattleAnim_CallbackFireSmokeParticle, &D_8218E770, 0, 1, 0x11, (s32) D_8219A80A, 0, 0);
-    BattleAnim_CreateRepeatEffectSlotForCurrentOwner(0, 4, 30, &BattleAnim_FlameRotatingFallColorCycle, &D_8218E7F8, 0, 1, 0x11, (s32) D_8219A80A, 0, 0);
+    BattleAnim_CreateRepeatEffectSlotForCurrentOwner(0, 2, 60, &BattleAnim_RunFireBreathFlameFading, &D_8218E7F8, 0, 1, 0x11, (s32) gBattleAnimCurrentAnchor, 0, 0);
+    BattleAnim_CreateRepeatEffectSlotForCurrentOwner(0, 4, 30, &BattleAnim_CallbackFireSmokeParticle, &D_8218E770, 0, 1, 0x11, (s32) gBattleAnimCurrentAnchor, 0, 0);
+    BattleAnim_CreateRepeatEffectSlotForCurrentOwner(0, 4, 30, &BattleAnim_FlameRotatingFallColorCycle, &D_8218E7F8, 0, 1, 0x11, (s32) gBattleAnimCurrentAnchor, 0, 0);
 }
 
 extern ParticleDescriptor D_8218E588[86];
@@ -2313,7 +2311,6 @@ BattleAnimEffectSlot* BattleAnim_CreateRepeatEffectSlotForCurrentOwner(s32 arg0,
 BattleAnimEffectSlot* BattleAnim_SpawnGlobalTintColorFadeDetach(s32 arg0, s16 arg1, u8 arg2); // PORT: signature from the definition (fragments/battle/particle_pool.c)
 extern M2C_UNK D_8218E770;
 extern M2C_UNK D_8218E7F8;
-extern s16 D_8219A80A;
 
 /**
  * Effect init that spawns the Dragon Rage animation. Player sweep (all 165 moves used in battle):
@@ -2323,9 +2320,9 @@ extern s16 D_8219A80A;
  */
 void BattleAnim_InitializeDragonRageUse(void) {
     BattleAnim_SpawnGlobalTintColorFadeDetach(0, 8, 6);
-    BattleAnim_CreateRepeatEffectSlotForCurrentOwner(0, 2, 60, &BattleAnim_RunFireBreathFlameFading, &D_8218E7F8, 0, 1, 0x11, (s32) D_8219A80A, 1, 0);
-    BattleAnim_CreateRepeatEffectSlotForCurrentOwner(0, 4, 30, &BattleAnim_CallbackFireSmokeParticle, &D_8218E770, 0, 1, 0x11, (s32) D_8219A80A, 1, 0);
-    BattleAnim_CreateRepeatEffectSlotForCurrentOwner(0, 4, 30, &BattleAnim_FlameRotatingFallColorCycle, &D_8218E7F8, 0, 1, 0x11, (s32) D_8219A80A, 1, 0);
+    BattleAnim_CreateRepeatEffectSlotForCurrentOwner(0, 2, 60, &BattleAnim_RunFireBreathFlameFading, &D_8218E7F8, 0, 1, 0x11, (s32) gBattleAnimCurrentAnchor, 1, 0);
+    BattleAnim_CreateRepeatEffectSlotForCurrentOwner(0, 4, 30, &BattleAnim_CallbackFireSmokeParticle, &D_8218E770, 0, 1, 0x11, (s32) gBattleAnimCurrentAnchor, 1, 0);
+    BattleAnim_CreateRepeatEffectSlotForCurrentOwner(0, 4, 30, &BattleAnim_FlameRotatingFallColorCycle, &D_8218E7F8, 0, 1, 0x11, (s32) gBattleAnimCurrentAnchor, 1, 0);
 }
 
 extern ParticleDescriptor D_8218E588[86];
@@ -2348,7 +2345,6 @@ BattleAnimEffectSlot* BattleAnim_CreateRepeatEffectSlotForCurrentOwner(s32 arg0,
 BattleAnimEffectSlot* BattleAnim_SpawnGlobalTintColorFadeDetach(s32 arg0, s16 arg1, u8 arg2); // PORT: signature from the definition (fragments/battle/particle_pool.c)
 extern M2C_UNK D_8218E770;
 extern M2C_UNK D_8218E7F8;
-extern s16 D_8219A80A;
 
 /**
  * Effect init that spawns the Fire Spin animation. Player sweep (all 165 moves used in battle):
@@ -2358,9 +2354,9 @@ extern s16 D_8219A80A;
  */
 void BattleAnim_InitializeFireSpinUse(void) {
     BattleAnim_SpawnGlobalTintColorFadeDetach(0, 8, 6);
-    BattleAnim_CreateRepeatEffectSlotForCurrentOwner(0, 2, 80, &BattleAnim_RunFireBreathFlameFading, &D_8218E7F8, 0, 1, 0x11, (s32) D_8219A80A, 0, 0);
-    BattleAnim_CreateRepeatEffectSlotForCurrentOwner(0, 4, 40, &BattleAnim_CallbackFireSmokeParticle, &D_8218E770, 0, 1, 0x11, (s32) D_8219A80A, 0, 0);
-    BattleAnim_CreateRepeatEffectSlotForCurrentOwner(0, 4, 40, &BattleAnim_FlameRotatingFallColorCycle, &D_8218E7F8, 0, 1, 0x11, (s32) D_8219A80A, 0, 0);
+    BattleAnim_CreateRepeatEffectSlotForCurrentOwner(0, 2, 80, &BattleAnim_RunFireBreathFlameFading, &D_8218E7F8, 0, 1, 0x11, (s32) gBattleAnimCurrentAnchor, 0, 0);
+    BattleAnim_CreateRepeatEffectSlotForCurrentOwner(0, 4, 40, &BattleAnim_CallbackFireSmokeParticle, &D_8218E770, 0, 1, 0x11, (s32) gBattleAnimCurrentAnchor, 0, 0);
+    BattleAnim_CreateRepeatEffectSlotForCurrentOwner(0, 4, 40, &BattleAnim_FlameRotatingFallColorCycle, &D_8218E7F8, 0, 1, 0x11, (s32) gBattleAnimCurrentAnchor, 0, 0);
 }
 
 BattleAnimEffectSlot* BattleAnim_CreateEffectSlotForCurrentOwner(s32 arg0, func_unk_D_8140E724 arg1, ParticleDescriptor* arg2, s16 arg3, s16 arg4, u8 arg5, u8 arg6, u8 arg7, u8 arg8); // PORT: signature from the definition (fragments/battle/particle_pool.c)

@@ -204,7 +204,7 @@ void GfxImage_FillCurrent(Gfx** gfx_p, u16 fill_color);
 extern u8 D_8F908980[];
 extern u8 D_8FA08900[];
 extern u8 D_8FB08900[];
-extern Gfx D_80060398[4]; // PORT: sized (open, the data after its G_ENDDL was lifted as commands)
+extern Gfx gUiRestoreTextureDL[4]; // PORT: sized (open, the data after its G_ENDDL was lifted as commands)
 /**
  * Draws the VS scene's backdrop: one of three full-screen stadium images (D_822036A8 1 to 3),
  * otherwise a plain fill.
@@ -240,7 +240,7 @@ void VsScene_DrawBackground(void) {
         gSPTextureRectangle(gDisplayListHead++, 0, 0, 0x500, 0x200, G_TX_RENDERTILE, 0, 0, 0, 0x200);
         gSPTextureRectangle(gDisplayListHead++, 0, 0x200, 0x500, 0x3C0, G_TX_RENDERTILE, 0, 0x7E0, 0, 0);
         gDPPortWideRectsEnd(gDisplayListHead++);
-        gSPDisplayList(gDisplayListHead++, D_80060398);
+        gSPDisplayList(gDisplayListHead++, gUiRestoreTextureDL);
         return;
     }
     GfxImage_FillCurrent(&gDisplayListHead, 1);
@@ -1025,7 +1025,7 @@ s32 Tournament_RunContinuePrompt(void) {
         tex = D_8F625F00; // FAKE: temp stops the address being hoisted
         x = ((sel == 0) ? 33 : 118) + 30;
         Gfx_DrawTextureRgba16(x, 197, 24, 14, (u8*)Util_ConvertAddrToVirtAddr((uintptr_t)tex), 24, 0x200000);
-        gSPDisplayList(gDisplayListHead++, D_80060398);
+        gSPDisplayList(gDisplayListHead++, gUiRestoreTextureDL);
         BgStage_AdvanceFrame();
     } while (!(gPlayer1Controller->buttonPressed & BTN_A));
     if (sel == 1) {

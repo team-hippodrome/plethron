@@ -73,8 +73,7 @@ void BattleAnim_CallbackBoneDriftEmber(Particle* particle) {
     }
 }
 
-extern void* D_82199DE0[];
-extern ActivePokemon* D_8219A810; // PORT: matches anim_effect_queue.c
+extern ActivePokemon* gBattleAnimCurrentOwner; // PORT: matches anim_effect_queue.c
 extern s32 gNextGameState;
 extern u8 D_8218E5A0[];
 s32 BattleAnim_GetOwnerSpecies(ActivePokemon* active_pokemon); // PORT: signature from the definition (fragments/battle/participants.c)
@@ -86,9 +85,9 @@ BattleAnimEffectSlot* BattleAnim_CreateRepeatEffectSlotForCurrentOwner(s32 arg0,
  * @unverified Name guessed from the code.
  */
 void BattleAnim_SpawnCharizardBoneDriftEmbers(s32 side) {
-    D_8219A810 = D_82199DE0[side];
+    gBattleAnimCurrentOwner = sActivePokemon[side];
     if (gNextGameState == 0x8080) {
-        if (BattleAnim_GetOwnerSpecies(D_8219A810) == 6) {
+        if (BattleAnim_GetOwnerSpecies(gBattleAnimCurrentOwner) == 6) {
             BattleAnim_CreateRepeatEffectSlotForCurrentOwner(0, 0, -1, BattleAnim_CallbackBoneDriftEmber, D_8218E5A0, 0, 1, 0x11, 0xA, 0, 0);
         }
     }

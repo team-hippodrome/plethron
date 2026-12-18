@@ -1175,7 +1175,7 @@ void BattleAi_LoadBattlerFromPartyMon(BattleMonRuntime* arg0, BattleMon* arg1) {
 }
 
 typedef struct BaseStats821868E8 { u8 species; u8 hp; u8 atk; u8 def; u8 spd; u8 spc; u8 type1; u8 type2; char unk08[0xF]; } BaseStats821868E8;
-extern u8 D_80065D00[];
+extern u8 gSpeciesData[];
 s32 BattleAi_CalcDefense(s32, s32);
 s32 BattleAi_CalcSpeed(s32, s32);
 s32 BattleAi_CalcSpecial(s32, s32);
@@ -1189,7 +1189,7 @@ void BattleAi_LoadBattlerFromSpecies(BattleMonRuntime* arg0, s32 species, s32 le
 
     if (species != 0 && species < 0x98) {
         arg0->species = species;
-        stats = &((BaseStats821868E8*)D_80065D00)[species - 1];
+        stats = &((BaseStats821868E8*)gSpeciesData)[species - 1];
         arg0->hp = arg0->maxHp = BattleAi_CalcMaxHp(stats->hp, level);
         arg0->type1 = stats->type1;
         arg0->type2 = stats->type2;

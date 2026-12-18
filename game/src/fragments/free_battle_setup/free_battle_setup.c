@@ -272,7 +272,7 @@ typedef struct Rec82000594 {
     Slot82000594 slots[6];
 } Rec82000594;
 typedef struct List82000594 { Rec82000594* records; s32 unk04; s32 count; } List82000594;
-char* func_8000A460(char* dest, char* src); // PORT: matches HAL_Strcpy
+char* HAL_Strcpy(char* dest, char* src); // PORT: matches HAL_Strcpy
 uintptr_t Memmap_GetSegmentVaddr(uintptr_t mask); // PORT: matches the definition
 /**
  * Appends the 8 preset teams in D_8200AD04 (type 4, six Pokemon each, named via Memmap_GetSegmentVaddr) to
@@ -293,7 +293,7 @@ void FreeBattle_AddPresetTeams(List82000594* list) {
         rec->unk_02 = 0;
         rec->index = i;
         rec->unk_04 = ((Src82000594*)D_8200AD04)[i].unk_02;
-        func_8000A460(rec->name, (char*)Memmap_GetSegmentVaddr(((Src82000594*)D_8200AD04)[i].name)); // PORT: name is a segment address in the asset
+        HAL_Strcpy(rec->name, (char*)Memmap_GetSegmentVaddr(((Src82000594*)D_8200AD04)[i].name)); // PORT: name is a segment address in the asset
         rec->slotCount = 6;
         for (j = 0; j < 6; j++) {
             rec->slots[j].flags = 0;
@@ -334,7 +334,6 @@ void FreeBattle_BuildTeamPointers(PointerList* dest, ByteMatrix* teams) { // POR
     dest->count = teams->count;
 }
 
-char* HAL_Strcpy(char*, char*);
 
 /**
  * FreeBattle_InitNamedTeam
@@ -368,7 +367,7 @@ extern Color_RGBA8 D_8200902C;
 extern char D_82009B80[];
 extern char D_82009B88[];
 void Window_InitLabeled(LabeledButton*, s32, s32, s32, Color_RGBA8, char*); // PORT: matches the definition
-void func_8000B2F4(Controller* arg0); // PORT: matches Input_SetRepeatController
+void Input_SetRepeatController(Controller* arg0); // PORT: matches Input_SetRepeatController
 
 /**
  * Initializes the object window (size and layout not established); a sibling of
@@ -378,7 +377,7 @@ void func_8000B2F4(Controller* arg0); // PORT: matches Input_SetRepeatController
  * and window + 0x68 (string D_82009B88), both with width 0x48 and color
  * D_8200902C and positions derived from the words at 0 and 4. Then sets the
  * words at 0x58, 0x60, 0xAC and 0xA8 to 0xA, 0xC, 2 and 0, stores D_800603C0
- * and then controller in the word at 0xA4 (calling func_8000B2F4 with each), stores
+ * and then controller in the word at 0xA4 (calling Input_SetRepeatController with each), stores
  * prompt at 0xB4 and mon at 0xB0, and clears D_8200AC4C.
  * What the object is and what the constants mean is not established.
  * Seen in play: A on a rental Pokemon opens its status window with 「レンタルしますか？ はい いいえ」 and runs
@@ -397,9 +396,9 @@ void FreeBattle_InitConfirmWindow(FreeBattleMonStatusWindow* window, s32 x, s32 
     window->choice.count = 2;
     window->choice.cursor = 0;
     window->choice.controller = D_800603C0;
-    func_8000B2F4(D_800603C0);
+    Input_SetRepeatController(D_800603C0);
     window->choice.controller = controller;
-    func_8000B2F4(controller);
+    Input_SetRepeatController(controller);
     window->prompt = prompt;
     window->mon = mon;
     D_8200AC4C = 0;

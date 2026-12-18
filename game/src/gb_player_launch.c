@@ -4,7 +4,7 @@
 #include "m2c_macros.h"
 #include "gb_player_launch.h"
 
-uintptr_t func_80002C80(uintptr_t); // PORT: Util_ConvertAddrToVirtAddr
+uintptr_t Util_ConvertAddrToVirtAddr(uintptr_t); // PORT: Util_ConvertAddrToVirtAddr
 s32 SchedClient_WaitMessage(SchedClient*);
 void Sched_AddClient(SchedClient*);
 extern GbPlayerOutputBlock* D_800AAF44; // PORT: the output thread block (was s32)
@@ -18,7 +18,7 @@ extern M2C_UNK D_81106830;
 void GbPlayer_OutputThreadEntry(void* arg0) { // PORT: OSThread entry signature (was s32)
     void (*temp_s2)(GbPlayerOutputBlock*);
 
-    temp_s2 = (void (*)(GbPlayerOutputBlock*))func_80002C80((uintptr_t)&D_81106830);
+    temp_s2 = (void (*)(GbPlayerOutputBlock*))Util_ConvertAddrToVirtAddr((uintptr_t)&D_81106830);
     __osSetFpcCsr(0x01000F00);
     osCreateMesgQueue(&D_800AAF44->client.queue, D_800AAF44->client.mesgBuf, 1);
     Sched_AddClient(&D_800AAF44->client);
@@ -31,7 +31,7 @@ loop_1:
     goto loop_1; // FAKE: goto loop
 }
 
-uintptr_t func_80002C80(uintptr_t); // PORT: Util_ConvertAddrToVirtAddr
+uintptr_t Util_ConvertAddrToVirtAddr(uintptr_t); // PORT: Util_ConvertAddrToVirtAddr
 s32 SchedClient_WaitMessage(SchedClient*);
 void Sched_AddClient(SchedClient*);
 extern GbPlayerEmuBlock* D_800AAF40; // PORT: the emulator thread block (was s32)
@@ -46,8 +46,8 @@ void GbPlayer_EmulatorThreadEntry(void* arg0) { // PORT: OSThread entry signatur
     void (*temp_s1)(GbPlayerEmuBlock*);
     void (*temp_s2)(GbPlayerEmuBlock*);
 
-    temp_s1 = (void (*)(GbPlayerEmuBlock*))func_80002C80((uintptr_t)&D_811008DC);
-    temp_s2 = (void (*)(GbPlayerEmuBlock*))func_80002C80((uintptr_t)&D_81100C84);
+    temp_s1 = (void (*)(GbPlayerEmuBlock*))Util_ConvertAddrToVirtAddr((uintptr_t)&D_811008DC);
+    temp_s2 = (void (*)(GbPlayerEmuBlock*))Util_ConvertAddrToVirtAddr((uintptr_t)&D_81100C84);
     __osSetFpcCsr(0x01000F00);
     osCreateMesgQueue(&D_800AAF40->client.queue, D_800AAF40->client.mesgBuf, 1);
     Sched_AddClient(&D_800AAF40->client);
@@ -93,7 +93,7 @@ void* MainPool_Alloc(u32 size, s32 side);
 M2C_UNK Fragment_Load(s32 id, u8* romStart, u8* romEnd);
 void* BinArchive_Open(u8* romStart, u8* romEnd, s32 arg2, s32 arg3);
 void* BinArchive_GetFile(void* archive, s32 index);
-u8 func_8000C610(u8);
+u8 GbPlayer_SetPollMask(u8);
 
 /**
  * Starts a GB Player session: allocates both thread blocks, loads the emulator
@@ -118,7 +118,7 @@ void GbPlayer_Start(GbPlayerLaunchParams* arg0) {
                    D_800AAF44->stack + sizeof(D_800AAF44->stack), 17);
     osCreateThread(&D_800AAF40->thread, 8, GbPlayer_EmulatorThreadEntry, 0,
                    D_800AAF40->stack + sizeof(D_800AAF40->stack), 15);
-    D_800AAF48 = func_8000C610(0);
+    D_800AAF48 = GbPlayer_SetPollMask(0);
     osStartThread(&D_800AAF40->thread);
 }
 
@@ -126,7 +126,7 @@ extern GbPlayerEmuBlock* D_800AAF40; // PORT: was s32
 
 /**
  * Blocks until the GB Player threads post their exit message and returns it. State_GbPlayer passes a
- * nonzero result to func_800268E4 with the active port.
+ * nonzero result to Game_ShutdownAndLoadFragment with the active port.
  */
 s32 GbPlayer_WaitForExit(void) {
     OSMesg sp1C; // PORT: OSMesg-sized (was s32)
@@ -137,8 +137,8 @@ s32 GbPlayer_WaitForExit(void) {
 
 extern u8 D_800AAF48;
 void Display_ApplyPendingVideoMode(void);
-void func_80004EF0(SchedClient*); // PORT: Sched_RemoveClient
-void func_80002620(s32);
+void Sched_RemoveClient(SchedClient*); // PORT: Sched_RemoveClient
+void MainPool_PopState(s32);
 
 /**
  * Ends the session: copies the session parameters back (button bindings), restores
@@ -149,12 +149,12 @@ void func_80002620(s32);
  */
 void GbPlayer_Stop(GbPlayerLaunchParams* arg0) {
     *arg0 = D_800AAF40->params;
-    func_8000C610(D_800AAF48);
+    GbPlayer_SetPollMask(D_800AAF48);
     osViBlack(1);
     Display_ApplyPendingVideoMode();
-    func_80004EF0(&D_800AAF40->client);
-    func_80004EF0(&D_800AAF44->client);
+    Sched_RemoveClient(&D_800AAF40->client);
+    Sched_RemoveClient(&D_800AAF44->client);
     osDestroyThread(&D_800AAF40->thread);
     osDestroyThread(&D_800AAF44->thread);
-    func_80002620('GBEM');
+    MainPool_PopState('GBEM');
 }

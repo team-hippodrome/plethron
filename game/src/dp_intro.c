@@ -16,8 +16,6 @@ extern u64 D_80087B88[0x100 / sizeof(u64)];
 extern u64 D_80087C88[0x408 / sizeof(u64)];
 extern u64 D_80088090[0xC08 / sizeof(u64)];
 extern u64 D_80088C98[0x20000 / sizeof(u64)];
-void Display_ClearFramebufferLine(u16 color);
-void Display_SetBufferConfig(DisplayFrame* arg0, u8 arg1, u8 arg2, u8 arg3, u8 arg4, s32 arg5, s32 arg6, s32 arg7);
 
 #include "libnumus/player.h"
 
@@ -38,13 +36,11 @@ extern OSMesgQueue gEepromMesgQueue;
 
 #include "m2c_macros.h"
 
-void DisplayTask_Initialize(SchedTask* arg0);
 void DisplayTask_Submit(SchedTask* arg0, DisplayFrame* arg1, s32 arg2);
 u16 Display_GetFramebufferClearColor(void);
 void Display_WaitForCompletion(void);
 void Display_QueueFramebufferRequest(void* arg0);
 void Display_WaitForFrames(s32 arg0);
-void Display_SetBufferConfig(DisplayFrame* arg0, u8 arg1, u8 arg2, u8 arg3, u8 arg4, s32 arg5, s32 arg6, s32 arg7);
 u32 Audio_GetSpecialSequenceState(void);
 u8 Cont_GetControllerBits(void);
 
@@ -117,7 +113,6 @@ void Display_AcceptFrameRequest(DisplayFrame* frame) {
     D_800870D0.requestFrame.renderTargetIndex = frame->renderTargetIndex;
 }
 
-void func_8000460C(void*);
 void SchedClient_WaitMessage(void*);
 void SchedClient_PollMessage(void*);
 M2C_UNK DpIntro_SetViMode(s8, s8);
@@ -131,7 +126,7 @@ void DisplayWorker_ProcessFrame(void) {
     s32 sp20 = 0;
 
     if (D_800870D0.renderFrame.dlist != 0) {
-        func_8000460C(&D_800870D0.task);
+        Sched_WaitForTaskMessage(&D_800870D0.task);
     }
 
     if ((D_800870D0.requestFrame.dlist != 0) && (D_800870D0.shownFrame.framebuffer != D_800870D0.requestFrame.framebuffer) && (D_800870D0.shownFrame.renderTargetIndex != D_800870D0.requestFrame.renderTargetIndex)) {
@@ -208,12 +203,8 @@ void Display_ClearForReset(void) {
     SchedClient_WaitMessage(&D_800870D0.client);
 }
 
-void func_80001A30(void*, u8, u8, u8, u8, s32, s32, s32);
 void Sched_AddClient(SchedClient*);
-void func_80001140(void*);
-void func_800081E0(s32);
 void Display_AcceptFrameRequest(DisplayFrame* arg0);
-void func_80001328(void);
 void Display_ClearForReset(void);
 
 /**
@@ -225,24 +216,24 @@ void DisplayWorker_ThreadMain(UNUSED void* arg0) {
     OSMesg msg;
 
     __osSetFpcCsr(0x01000F00);
-    func_80001A30(&D_800870D0.shownFrame, 0, 1, 2, 0xFF, 0, 0, 0);
-    func_80001A30(&D_800870D0.renderFrame, 0, 1, 2, 0xFF, 0, 0, 0);
+    Display_SetBufferConfig(&D_800870D0.shownFrame, 0, 1, 2, 0xFF, 0, 0, 0);
+    Display_SetBufferConfig(&D_800870D0.renderFrame, 0, 1, 2, 0xFF, 0, 0, 0);
     osCreateMesgQueue(&D_800870D0.client.queue, D_800870D0.client.mesgBuf, 4);
     Sched_AddClient(&D_800870D0.client);
-    func_80001140(&D_800870D0.task);
+    DisplayTask_Initialize(&D_800870D0.task);
     while (1) {
         if (D_800A9710.preNmiFrames > 0) {
             Display_ClearForReset();
             continue;
         }
-        func_800081E0(0);
+        Profiler_LogThread5Time(0);
         D_800870D0.isWaitingForRequest = 1;
         osRecvMesg(&D_800870D0.frameQueue, &msg, 1);
         D_800870D0.isWaitingForRequest = 0;
-        func_800081E0(1);
-        func_800081E0(2);
+        Profiler_LogThread5Time(1);
+        Profiler_LogThread5Time(2);
         Display_AcceptFrameRequest(msg);
-        func_80001328();
+        DisplayWorker_ProcessFrame();
         osSendMesg(&D_800870D0.doneQueue, (OSMesg)0x444F4E45, 0);
     }
 }
@@ -263,7 +254,7 @@ void DisplayWorker_Initialize(void) {
 }
 
 /*
- * Display_ClearFramebufferLine (func_80001948)
+ * Display_ClearFramebufferLine (Display_ClearFramebufferLine)
  *
  * Writes `color` into 640 consecutive 16-bit entries starting at the image
  * pointer of the image object stored at D_800870D0.lineImage (the one-line,

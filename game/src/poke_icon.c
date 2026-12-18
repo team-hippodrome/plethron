@@ -74,7 +74,6 @@ PokeIconRenderer* PokeIcon_CreateRenderList(ModelLoadContext* arg0, s16 arg1, s1
     return temp_v0;
 }
 
-M2C_UNK func_800199E4(s32);                         /* extern */
 /**
  * Waits for any pending model load, then clears every slot's image and marks the slots empty. Free Battle
  * setup calls it before refilling its portraits.
@@ -89,7 +88,7 @@ void PokeIcon_ResetSlots(PokeIconRenderer* arg0) {
 
     if (arg0->flags & 1) {
         PokeIcon_WaitFrameLoad(arg0->loadContext);
-        func_800199E4((uintptr_t)arg0->displayObject);
+        ModelRenderer_ClearDisplayObject((uintptr_t)arg0->displayObject);
     }
     arg0->flags = 0U;
     arg0->nextSlot = 0;

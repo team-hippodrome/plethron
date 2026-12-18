@@ -273,7 +273,6 @@ void PokeIcon_DrawPreview(PokeModelPreview* arg0) {
 
 extern s32 D_800AC834;
 extern s32 D_800AD1C4;
-void func_80019564();
 extern char D_80079A60[];
 extern char D_80079A70[];
 
@@ -281,7 +280,7 @@ extern char D_80079A70[];
 u8* PokeIcon_RenderPreview(PokeModelPreview* arg0) {
     PokeIcon_UpdatePreview(arg0);
     GfxImage_SetRenderTarget(&gDisplayListHead, arg0->colorImage);
-    func_80019564(arg0);
+    PokeIcon_DrawPreview(arg0);
     GeoRender_AdvanceFrameCounter();
     Geo_RenderRootNode(arg0->rootNode);
 

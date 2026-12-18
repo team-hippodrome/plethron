@@ -913,8 +913,7 @@ void Battle_ResetModelToIdleAnim(ActivePokemon* active_pokemon) {
  * @unverified Name from Stadium 1.
  */
 void Battle_SetModelToHitAnim(ActivePokemon* active_pokemon) {
-    extern PokemonBattleCues* D_82189180[];
-    MovePresentationCue* hit_cue = &D_82189180[BattleScene_GetParticipantSideIndex(active_pokemon)]->hitCue;
+    MovePresentationCue* hit_cue = &sSideBattleCues[BattleScene_GetParticipantSideIndex(active_pokemon)]->hitCue;
 
     if (active_pokemon->displayObject.transformAnim.animationId != -1) {
         ModelAnim_SetFrame(&active_pokemon->displayObject, 0);

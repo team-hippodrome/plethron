@@ -5,10 +5,8 @@
 #include "gb_data.h"
 #include "moves.h"
 #include "cheats_battle.h" // PORT: cheats (src/port/enhancements)
-extern u8 sBattleMoveFailed;
 extern u8 sBattleCritFlag;
 extern u8 D_82199F4E;
-extern u16 sBattleDamage;
 extern s32 pad_D_843C4DD0;
 extern s32 pad_D_843C4DD4;
 extern s32 pad_D_843C4DD8;
@@ -21,8 +19,6 @@ extern s32 pad_D_843C4DF0[21];
 extern u8 sConfused;
 extern u8 sStatCanBeChangedFurther;
 extern s32 pad_D_843C4E48[252];
-extern BattleMonRuntime* sBattleUser;
-extern BattleMonRuntime* sBattleTarget;
 extern BattleMonRuntime D_8219A3C8[2];
 extern StatStageMultiplier gStatStageMultipliers[];
 extern u8 sTypeEffects[];
@@ -307,8 +303,6 @@ void Battle_DecrementPP(s32 arg0) {
     }
 }
 
-extern s8 *D_8219A3C0;
-extern s8 *D_8219A3C4;
 extern u8 D_8218AC34[][2];
 /**
  * Gen 1 CalcHitChance: scales the move's accuracy by the user's accuracy stage and the target's
@@ -336,10 +330,6 @@ void Battle_CalcHitChance(void) {
     sBattleUser->moveCache.accuracy = v;
 }
 
-extern s8 D_82199F31;
-extern s16 D_82199F50;
-extern s8 *D_8219A3C0;
-extern s8 *D_8219A3C4;
 
 /**
  * Marks the move as missed: clears the damage, sets the missed flag and clears the user's
@@ -348,16 +338,16 @@ extern s8 *D_8219A3C4;
 void Battle_MoveMissed(void) {
     s32 temp_v0;
 
-    D_82199F50 = 0;
+    sBattleDamage = 0;
     temp_v0 = sBattleScene.scene->mode;
     if ((temp_v0 == 5) || (temp_v0 == 9) || (temp_v0 == 6) || (temp_v0 == 0xA)) {
         if (sBattleTarget->immobilizedReason & 0x40) {
-            D_82199F31 = 1;
+            sBattleMoveFailed = 1;
         } else {
-            D_82199F31 = 0;
+            sBattleMoveFailed = 0;
         }
     } else {
-        D_82199F31 = 1;
+        sBattleMoveFailed = 1;
     }
     sBattleUser->immobilizedReason = (u8) (sBattleUser->immobilizedReason & 0xFFDF);
 }
@@ -369,7 +359,7 @@ u8 Battle_Random(void);
  * Substitute, Mist and the accuracy roll each end in Battle_MoveMissed.
  */
 void Battle_MoveHitTest(void) {
-    s8* p = D_8219A3C0;
+    s8* p = sBattleUser;
     u8 effect = M2C_FIELD(p, u8*, 0x45);
 
     if (PortCheat_ForceMiss(sBattleUser, sBattleTarget)) { // PORT: cheat Opponent never hits (cheats_battle.c)
@@ -706,9 +696,9 @@ void Battle_ApplyAttackToTarget(void) {
         case 38:
             break;
         case 40:
-            D_82199F50 = sBattleTarget->hp / 2;
-            if ((u16)D_82199F50 == 0) {
-                D_82199F50 = 1;
+            sBattleDamage = sBattleTarget->hp / 2;
+            if ((u16)sBattleDamage == 0) {
+                sBattleDamage = 1;
             }
             break;
         case 41:
@@ -737,7 +727,7 @@ void Battle_ApplyAttackToTarget(void) {
                     }
                     break;
             }
-            D_82199F50 = n;
+            sBattleDamage = n;
             break;
         default:
             if (sBattleUser->moveCache.power == 0) {
@@ -745,7 +735,7 @@ void Battle_ApplyAttackToTarget(void) {
             }
             break;
     }
-    if ((u16)D_82199F50 != 0) {
+    if ((u16)sBattleDamage != 0) {
         Battle_ApplyDamage();
     }
 }

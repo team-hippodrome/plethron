@@ -12,7 +12,7 @@
 
 // Declared here instead of in a header: the callers of these disagree on their types.
 void func_8001B5F0(void); // PORT: matches Input_ResetRepeatState
-extern struct Controller* D_800603C0; // PORT: gPlayer1Controller, a pointer
+extern struct Controller* gPlayer1Controller; // PORT: gPlayer1Controller, a pointer
 
 /**
  * Geo callback (referenced from the console model in fragment038, the 0x8F400000 model
@@ -87,7 +87,7 @@ s32 CartridgeCheck_DrawFrame(u8 arg0) { // PORT: u8 to match BgStage_RunUntilCon
     CartridgeCheck_ReadInputs();
     GeoRender_AdvanceFrameCounter();
     BgStage_DrawFrame();
-    GfxImage_ClearDepthRectangle(&D_800AA150, 0, 0, 320, 240);
+    GfxImage_ClearDepthRectangle(&gDisplayListHead, 0, 0, 320, 240);
     Geo_RenderRootNode(D_88403370);
     return 0;
 }
@@ -231,7 +231,7 @@ void CartridgeCheck_DrawPortPanel(s32 port, s32 x, s32 y) {
  * the highlight 1P → 2P → 4P → 3P → 1P.
  */
 s32 CartridgeCheck_MoveCursor(s32 cursor) {
-    if ((M2C_FIELD(D_800603C0, u16*, 8) & 0x800) && (cursor >= 2)) {
+    if ((M2C_FIELD(gPlayer1Controller, u16*, 8) & 0x800) && (cursor >= 2)) {
         if (D_88403310[cursor ^ 2].game != 0) {
             Audio_PlaySystemSound(0x25);
             cursor ^= 2;
@@ -240,7 +240,7 @@ s32 CartridgeCheck_MoveCursor(s32 cursor) {
             cursor ^= 3;
         }
     }
-    if ((M2C_FIELD(D_800603C0, u16*, 8) & 0x400) && (cursor < 2)) {
+    if ((M2C_FIELD(gPlayer1Controller, u16*, 8) & 0x400) && (cursor < 2)) {
         if (D_88403310[cursor ^ 2].game != 0) {
             Audio_PlaySystemSound(0x25);
             cursor ^= 2;
@@ -249,7 +249,7 @@ s32 CartridgeCheck_MoveCursor(s32 cursor) {
             cursor ^= 3;
         }
     }
-    if ((M2C_FIELD(D_800603C0, u16*, 8) & 0x200) && ((cursor % 2) == 1)) {
+    if ((M2C_FIELD(gPlayer1Controller, u16*, 8) & 0x200) && ((cursor % 2) == 1)) {
         if (D_88403310[cursor ^ 1].game != 0) {
             Audio_PlaySystemSound(0x25);
             cursor ^= 1;
@@ -258,7 +258,7 @@ s32 CartridgeCheck_MoveCursor(s32 cursor) {
             cursor ^= 3;
         }
     }
-    if ((M2C_FIELD(D_800603C0, u16*, 8) & 0x100) && ((cursor % 2) == 0)) {
+    if ((M2C_FIELD(gPlayer1Controller, u16*, 8) & 0x100) && ((cursor % 2) == 0)) {
         if (D_88403310[cursor ^ 1].game != 0) {
             Audio_PlaySystemSound(0x25);
             cursor ^= 1;

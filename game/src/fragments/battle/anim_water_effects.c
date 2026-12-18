@@ -42,7 +42,6 @@ void BattleAnim_InitializeTriAttackHit(void);
 void BattleAnim_RunWaterGunAndHydroPumpEmitterFade(Particle* arg0);
 void BattleAnim_RunHydroPumpBurstEmitter(Particle* arg0);
 void BattleAnim_RunWaterGunProjectile(Particle* arg0);
-void BattleAnim_RunMegaKickAndPunchProjectile(Particle* arg0);
 void BattleAnim_CallbackEndEffect86Descriptor19ModePositionedAnimFade(Particle* arg0);
 
 /**
@@ -1441,7 +1440,6 @@ void ParticleGfx_RecolorPrimFromPaletteSetB(Particle* arg0, s16 arg1); // PORT: 
 void ParticleGfx_RecolorEnvFromPaletteSetB(Particle* arg0, s16 arg1); // PORT: signature from the definition (fragments/battle/particle_palette.c)
 void ParticleGfx_RecolorPrimEnvFromPaletteSetB(Particle* arg0, s16 arg1); // PORT: signature from the definition (fragments/battle/particle_palette.c)
 void BattleAnim_SetupWeakBeamHitEffect(Particle* arg0); // PORT: signature from the definition (fragments/battle/anim_water_effects.c)
-extern s32 D_8219A790;
 
 /**
  * handles shared effect being hit by Psybeam, bubble beam, and aurora beam
@@ -1474,7 +1472,7 @@ void BattleAnim_RunWeakBeamHitEffect(Particle* arg0) {
             ParticleGfx_RecolorEnvFromPaletteSetA(arg0, ParticleMath_RandomRange(6));
             return;
         case 1:                                     /* switch 2 */
-            if (D_8219A790 == 0) {
+            if (gParticleFrameMod8 == 0) {
                 ParticleGfx_RecolorPrimFromPaletteSetB(arg0, ParticleMath_RandomRange(6));
                 ParticleGfx_RecolorEnvFromPaletteSetB(arg0, ParticleMath_RandomRange(6));
                 return;
@@ -2056,7 +2054,6 @@ void BattleAnim_StartMegaPunchEffect(void) {
 
 BattleAnimEffectSlot* BattleAnim_CreateEffectSlotForCurrentOwner(s32 arg0, func_unk_D_8140E724 arg1, ParticleDescriptor* arg2, s16 arg3, s16 arg4, u8 arg5, u8 arg6, u8 arg7, u8 arg8); // PORT: signature from the definition (fragments/battle/particle_pool.c)
 extern M2C_UNK D_8218E5C8;
-extern s16 D_8219A80A;
 
 /**
  * Effect init that spawns the Mega Kick animation. Player sweep (all 165 moves used in battle):
@@ -2065,12 +2062,11 @@ extern s16 D_8219A80A;
  * it ran for exactly Mega Kick.
  */
 void BattleAnim_InitializeMegaKickUse(void) {
-    BattleAnim_CreateEffectSlotForCurrentOwner(0, &BattleAnim_RunMegaKickAndPunchProjectile, &D_8218E5C8, 0, 4, 0x11, (s32) D_8219A80A, 0, 0);
+    BattleAnim_CreateEffectSlotForCurrentOwner(0, &BattleAnim_RunMegaKickAndPunchProjectile, &D_8218E5C8, 0, 4, 0x11, (s32) gBattleAnimCurrentAnchor, 0, 0);
 }
 
 BattleAnimEffectSlot* BattleAnim_CreateRepeatEffectSlotForCurrentOwner(s32 arg0, s32 arg1, s8 arg2, func_unk_D_8140E724 arg3, ParticleDescriptor* arg4, s16 arg5, s16 arg6, u8 arg7, u8 arg8, u8 arg9, u8 argA); // PORT: signature from the definition (fragments/battle/particle_pool.c)
 extern M2C_UNK D_8218E7A8;
-extern s16 D_8219A80A;
 
 /**
  * Effect init that spawns the Bubble animation. Player sweep (all 165 moves used in battle): only
@@ -2079,10 +2075,9 @@ extern s16 D_8219A80A;
  * it ran for exactly Bubble.
  */
 void BattleAnim_InitializeBubbleUse(void) {
-    BattleAnim_CreateRepeatEffectSlotForCurrentOwner(0, 1, 60, &BattleAnim_RunBubbleBubbles, &D_8218E7A8, 0, 1, 0x11, (s32) D_8219A80A, 0, 0);
+    BattleAnim_CreateRepeatEffectSlotForCurrentOwner(0, 1, 60, &BattleAnim_RunBubbleBubbles, &D_8218E7A8, 0, 1, 0x11, (s32) gBattleAnimCurrentAnchor, 0, 0);
 }
 
-extern ParticleDescriptor D_8218E580[86];
 extern M2C_UNK D_8218E728;
 /**
  * Effect init for the end (impact) of the Bubble animation.
@@ -2141,7 +2136,6 @@ extern M2C_UNK D_8218E5A8;
 extern M2C_UNK D_8218E5D8;
 extern M2C_UNK D_8218E650;
 extern M2C_UNK D_8218E7D8;
-extern s16 D_8219A80A;
 
 /**
  * initializes hydro pump
@@ -2150,11 +2144,11 @@ extern s16 D_8219A80A;
  */
 void BattleAnim_InitializeHydroPumpHit(void) {
     BattleAnim_SpawnBeamBoomWaterfallHueChange(4, 8, 0x33, 0x10, 0xFF);
-    BattleAnim_CreateEffectSlotForCurrentOwner(0, &BattleAnim_RunExpandingHitSpark, &D_8218E5A8, 0, 1, 0x10, (s32) D_8219A80A, 0x33, 0);
-    BattleAnim_CreateRepeatEffectSlotForCurrentOwner(0, 5, 3, &BattleAnim_RunStrongOutwardMovingLargeHitSpark, &D_8218E650, 0, 8, 0x10, (s32) D_8219A80A, 0x26, 0);
-    BattleAnim_CreateRepeatEffectSlotForCurrentOwner(10, 1, 8, &BattleAnim_CallbackSharedDesc19DelayedAnimGrowFade, &D_8218E650, 0, 3, 0x11, (s32) D_8219A80A, 0x26, 0);
+    BattleAnim_CreateEffectSlotForCurrentOwner(0, &BattleAnim_RunExpandingHitSpark, &D_8218E5A8, 0, 1, 0x10, (s32) gBattleAnimCurrentAnchor, 0x33, 0);
+    BattleAnim_CreateRepeatEffectSlotForCurrentOwner(0, 5, 3, &BattleAnim_RunStrongOutwardMovingLargeHitSpark, &D_8218E650, 0, 8, 0x10, (s32) gBattleAnimCurrentAnchor, 0x26, 0);
+    BattleAnim_CreateRepeatEffectSlotForCurrentOwner(10, 1, 8, &BattleAnim_CallbackSharedDesc19DelayedAnimGrowFade, &D_8218E650, 0, 3, 0x11, (s32) gBattleAnimCurrentAnchor, 0x26, 0);
     BattleAnim_CreateEffectSlotForCurrentOwner(12, &BattleAnim_RunHydroPumpColorShiftFade, &D_8218E7D8, 0, 1, 0xA, 0, 0x4C, 0);
-    BattleAnim_CreateRepeatEffectSlotForCurrentOwner(2, 1, 0x10, &BattleAnim_RunHydroPumpWaterGunProjectileHit, &D_8218E5D8, 0, 4, 0x11, (s32) D_8219A80A, 0x4C, 0);
+    BattleAnim_CreateRepeatEffectSlotForCurrentOwner(2, 1, 0x10, &BattleAnim_RunHydroPumpWaterGunProjectileHit, &D_8218E5D8, 0, 4, 0x11, (s32) gBattleAnimCurrentAnchor, 0x4C, 0);
 }
 
 BattleAnimEffectSlot* BattleAnim_CreateEffectSlotForCurrentOwner(s32 arg0, func_unk_D_8140E724 arg1, ParticleDescriptor* arg2, s16 arg3, s16 arg4, u8 arg5, u8 arg6, u8 arg7, u8 arg8); // PORT: signature from the definition (fragments/battle/particle_pool.c)
@@ -2163,7 +2157,6 @@ BattleAnimEffectSlot* BattleAnim_SpawnGlobalTintColorFadeDetach(s32 arg0, s16 ar
 BattleAnimEffectSlot* BattleAnim_SpawnWhiteHueChange(s32 arg0, s16 arg1, s16 arg2, u8 arg3, u8 arg4); // PORT: signature from the definition (fragments/battle/particle_pool.c)
 extern M2C_UNK D_8218E7D0;
 extern M2C_UNK D_8218E818;
-extern s16 D_8219A80A;
 
 /**
  * initializes ice beam
@@ -2173,16 +2166,15 @@ extern s16 D_8219A80A;
 void BattleAnim_InitializeIceBeamUse(void) {
     BattleAnim_SpawnWhiteHueChange(0, 0, 0x20, 8, 0xA0);
     BattleAnim_SpawnGlobalTintColorFadeDetach(0, 8, 0x33);
-    BattleAnim_CreateEffectSlotForCurrentOwner(0, &BattleAnim_RunInitialBeamEmanator, &D_8218E818, 0, 1, 0x10, (s32) D_8219A80A, 0x40, 0);
-    BattleAnim_CreateEffectSlotForCurrentOwner(6, &BattleAnim_RunPulsingBeamEmanator, &D_8218E818, 0x6E, 1, 0x10, (s32) D_8219A80A, 0x40, 1);
-    BattleAnim_CreateRepeatEffectSlotForCurrentOwner(0, 3, 30, &BattleAnim_IceBeamParticleUpdateA, &D_8218E7D0, 0, 1, 0x11, (s32) D_8219A80A, 0x13, 0);
+    BattleAnim_CreateEffectSlotForCurrentOwner(0, &BattleAnim_RunInitialBeamEmanator, &D_8218E818, 0, 1, 0x10, (s32) gBattleAnimCurrentAnchor, 0x40, 0);
+    BattleAnim_CreateEffectSlotForCurrentOwner(6, &BattleAnim_RunPulsingBeamEmanator, &D_8218E818, 0x6E, 1, 0x10, (s32) gBattleAnimCurrentAnchor, 0x40, 1);
+    BattleAnim_CreateRepeatEffectSlotForCurrentOwner(0, 3, 30, &BattleAnim_IceBeamParticleUpdateA, &D_8218E7D0, 0, 1, 0x11, (s32) gBattleAnimCurrentAnchor, 0x13, 0);
 }
 
 BattleAnimEffectSlot* BattleAnim_CreateEffectSlotForCurrentOwner(s32 arg0, func_unk_D_8140E724 arg1, ParticleDescriptor* arg2, s16 arg3, s16 arg4, u8 arg5, u8 arg6, u8 arg7, u8 arg8); // PORT: signature from the definition (fragments/battle/particle_pool.c)
 BattleAnimEffectSlot* BattleAnim_SpawnGlobalTintColorFadeDetach(s32 arg0, s16 arg1, u8 arg2); // PORT: signature from the definition (fragments/battle/particle_pool.c)
 BattleAnimEffectSlot* BattleAnim_SpawnWhiteHueChange(s32 arg0, s16 arg1, s16 arg2, u8 arg3, u8 arg4); // PORT: signature from the definition (fragments/battle/particle_pool.c)
 extern M2C_UNK D_8218E818;
-extern s16 D_8219A80A;
 
 /**
  * Effect init that spawns the Psybeam animation. Player sweep (all 165 moves used in battle):
@@ -2193,14 +2185,13 @@ extern s16 D_8219A80A;
 void BattleAnim_InitializePsybeamUse(void) {
     BattleAnim_SpawnWhiteHueChange(0, 0, 0x20, 8, 0xA0);
     BattleAnim_SpawnGlobalTintColorFadeDetach(0, 8, 6);
-    BattleAnim_CreateEffectSlotForCurrentOwner(0, &BattleAnim_RunInitialBeamEmanator, &D_8218E818, 0, 1, 0x10, (s32) D_8219A80A, 0xD, 0);
-    BattleAnim_CreateEffectSlotForCurrentOwner(6, &BattleAnim_RunPulsingBeamEmanator, &D_8218E818, 0x46, 1, 0x10, (s32) D_8219A80A, 0xD, 1);
+    BattleAnim_CreateEffectSlotForCurrentOwner(0, &BattleAnim_RunInitialBeamEmanator, &D_8218E818, 0, 1, 0x10, (s32) gBattleAnimCurrentAnchor, 0xD, 0);
+    BattleAnim_CreateEffectSlotForCurrentOwner(6, &BattleAnim_RunPulsingBeamEmanator, &D_8218E818, 0x46, 1, 0x10, (s32) gBattleAnimCurrentAnchor, 0xD, 1);
 }
 
 BattleAnimEffectSlot* BattleAnim_CreateRepeatEffectSlotForCurrentOwner(s32 arg0, s32 arg1, s8 arg2, func_unk_D_8140E724 arg3, ParticleDescriptor* arg4, s16 arg5, s16 arg6, u8 arg7, u8 arg8, u8 arg9, u8 argA); // PORT: signature from the definition (fragments/battle/particle_pool.c)
 BattleAnimEffectSlot* BattleAnim_SpawnGlobalTintColorFadeDetach(s32 arg0, s16 arg1, u8 arg2); // PORT: signature from the definition (fragments/battle/particle_pool.c)
 extern M2C_UNK D_8218E7A8;
-extern s16 D_8219A80A;
 
 /**
  * Effect init that spawns the Bubblebeam animation. Player sweep (all 165 moves used in battle):
@@ -2210,15 +2201,14 @@ extern s16 D_8219A80A;
  */
 void BattleAnim_InitializeBubbleBeamUse(void) {
     BattleAnim_SpawnGlobalTintColorFadeDetach(0, 8, 6);
-    BattleAnim_CreateRepeatEffectSlotForCurrentOwner(0, 1, 60, &BattleAnim_RunBubbleBeamBubblesFast, &D_8218E7A8, 0, 4, 0x11, (s32) D_8219A80A, 0, 0);
-    BattleAnim_CreateRepeatEffectSlotForCurrentOwner(0, 1, 60, &BattleAnim_RunBubbleBeamBubblesSlow, &D_8218E7A8, 0, 1, 0x11, (s32) D_8219A80A, 0, 0);
+    BattleAnim_CreateRepeatEffectSlotForCurrentOwner(0, 1, 60, &BattleAnim_RunBubbleBeamBubblesFast, &D_8218E7A8, 0, 4, 0x11, (s32) gBattleAnimCurrentAnchor, 0, 0);
+    BattleAnim_CreateRepeatEffectSlotForCurrentOwner(0, 1, 60, &BattleAnim_RunBubbleBeamBubblesSlow, &D_8218E7A8, 0, 1, 0x11, (s32) gBattleAnimCurrentAnchor, 0, 0);
 }
 
 BattleAnimEffectSlot* BattleAnim_CreateEffectSlotForCurrentOwner(s32 arg0, func_unk_D_8140E724 arg1, ParticleDescriptor* arg2, s16 arg3, s16 arg4, u8 arg5, u8 arg6, u8 arg7, u8 arg8); // PORT: signature from the definition (fragments/battle/particle_pool.c)
 BattleAnimEffectSlot* BattleAnim_SpawnGlobalTintColorFadeDetach(s32 arg0, s16 arg1, u8 arg2); // PORT: signature from the definition (fragments/battle/particle_pool.c)
 BattleAnimEffectSlot* BattleAnim_SpawnWhiteHueChange(s32 arg0, s16 arg1, s16 arg2, u8 arg3, u8 arg4); // PORT: signature from the definition (fragments/battle/particle_pool.c)
 extern M2C_UNK D_8218E818;
-extern s16 D_8219A80A;
 
 /**
  * Effect init that spawns the Aurora Beam animation. Player sweep (all 165 moves used in battle):
@@ -2229,8 +2219,8 @@ extern s16 D_8219A80A;
 void BattleAnim_InitializeAuroraBeamUse(void) {
     BattleAnim_SpawnWhiteHueChange(0, 0, 0x20, 8, 0xA0);
     BattleAnim_SpawnGlobalTintColorFadeDetach(0, 8, 6);
-    BattleAnim_CreateEffectSlotForCurrentOwner(0, &BattleAnim_RunInitialBeamEmanator, &D_8218E818, 0, 1, 0x10, (s32) D_8219A80A, 0x41, 0);
-    BattleAnim_CreateEffectSlotForCurrentOwner(6, &BattleAnim_RunPulsingBeamEmanator, &D_8218E818, 0x46, 1, 0x10, (s32) D_8219A80A, 0x41, 1);
+    BattleAnim_CreateEffectSlotForCurrentOwner(0, &BattleAnim_RunInitialBeamEmanator, &D_8218E818, 0, 1, 0x10, (s32) gBattleAnimCurrentAnchor, 0x41, 0);
+    BattleAnim_CreateEffectSlotForCurrentOwner(6, &BattleAnim_RunPulsingBeamEmanator, &D_8218E818, 0x46, 1, 0x10, (s32) gBattleAnimCurrentAnchor, 0x41, 1);
 }
 
 BattleAnimEffectSlot* BattleAnim_CreateEffectSlotForCurrentOwner(s32 arg0, func_unk_D_8140E724 arg1, ParticleDescriptor* arg2, s16 arg3, s16 arg4, u8 arg5, u8 arg6, u8 arg7, u8 arg8); // PORT: signature from the definition (fragments/battle/particle_pool.c)
@@ -2239,7 +2229,6 @@ BattleAnimEffectSlot* BattleAnim_SpawnWhiteHueChange(s32 arg0, s16 arg1, s16 arg
 BattleAnimEffectSlot* BattleAnim_SpawnOwnerTintRampDetach(s32 arg0, u8 arg1, s16 arg2, s16 arg3, s16 arg4); // PORT: signature from the definition (fragments/battle/particle_pool.c)
 void BattleAnim_InitializeHyperBeamUseSequence(void); // PORT: signature from the definition (fragments/battle/anim_model_effects.c)
 extern M2C_UNK D_8218E818;
-extern s16 D_8219A80A;
 
 /**
  * Effect init that spawns the Hyper Beam animation. Player sweep (all 165 moves used in battle):
@@ -2251,16 +2240,15 @@ void BattleAnim_InitializeHyperBeamUse(void) {
     BattleAnim_SpawnWhiteHueChange(0, 0, 0x20, 8, 0xA0);
     BattleAnim_SpawnOwnerTintRampDetach(0, 8, 0xFF, 0, 0x10);
     BattleAnim_SpawnGlobalTintColorFadeDetach(0, 0x20, 0xE);
-    BattleAnim_CreateEffectSlotForCurrentOwner(0, &BattleAnim_RunInitialBeamEmanator, &D_8218E818, 0, 1, 0x10, (s32) D_8219A80A, 0x2C, 0);
+    BattleAnim_CreateEffectSlotForCurrentOwner(0, &BattleAnim_RunInitialBeamEmanator, &D_8218E818, 0, 1, 0x10, (s32) gBattleAnimCurrentAnchor, 0x2C, 0);
     BattleAnim_InitializeHyperBeamUseSequence();
-    BattleAnim_CreateEffectSlotForCurrentOwner(6, &BattleAnim_RunPulsingBeamEmanator, &D_8218E818, 0x46, 1, 0x10, (s32) D_8219A80A, 0x2C, 1);
+    BattleAnim_CreateEffectSlotForCurrentOwner(6, &BattleAnim_RunPulsingBeamEmanator, &D_8218E818, 0x46, 1, 0x10, (s32) gBattleAnimCurrentAnchor, 0x2C, 1);
 }
 
 BattleAnimEffectSlot* BattleAnim_CreateEffectSlotForCurrentOwner(s32 arg0, func_unk_D_8140E724 arg1, ParticleDescriptor* arg2, s16 arg3, s16 arg4, u8 arg5, u8 arg6, u8 arg7, u8 arg8); // PORT: signature from the definition (fragments/battle/particle_pool.c)
 BattleAnimEffectSlot* BattleAnim_SpawnGlobalTintColorFadeDetach(s32 arg0, s16 arg1, u8 arg2); // PORT: signature from the definition (fragments/battle/particle_pool.c)
 BattleAnimEffectSlot* BattleAnim_SpawnWhiteHueChange(s32 arg0, s16 arg1, s16 arg2, u8 arg3, u8 arg4); // PORT: signature from the definition (fragments/battle/particle_pool.c)
 extern M2C_UNK D_8218E818;
-extern s16 D_8219A80A;
 
 /**
  * Starts a beam effect: sets the spawn and tint timing, then queues BattleAnim_RunInitialBeamEmanator at once and
@@ -2272,15 +2260,14 @@ extern s16 D_8219A80A;
 void BattleAnim_StartEffect70PulsingBeam(void) {
     BattleAnim_SpawnWhiteHueChange(0, 0, 0x20, 8, 0xA0);
     BattleAnim_SpawnGlobalTintColorFadeDetach(0, 8, 0x20);
-    BattleAnim_CreateEffectSlotForCurrentOwner(0, &BattleAnim_RunInitialBeamEmanator, &D_8218E818, 0, 1, 0x10, (s32) D_8219A80A, 0x17, 0);
-    BattleAnim_CreateEffectSlotForCurrentOwner(6, &BattleAnim_RunPulsingBeamEmanator, &D_8218E818, 0x46, 1, 0x10, (s32) D_8219A80A, 0x17, 1);
+    BattleAnim_CreateEffectSlotForCurrentOwner(0, &BattleAnim_RunInitialBeamEmanator, &D_8218E818, 0, 1, 0x10, (s32) gBattleAnimCurrentAnchor, 0x17, 0);
+    BattleAnim_CreateEffectSlotForCurrentOwner(6, &BattleAnim_RunPulsingBeamEmanator, &D_8218E818, 0x46, 1, 0x10, (s32) gBattleAnimCurrentAnchor, 0x17, 1);
 }
 
 BattleAnimEffectSlot* BattleAnim_CreateEffectSlotForCurrentOwner(s32 arg0, func_unk_D_8140E724 arg1, ParticleDescriptor* arg2, s16 arg3, s16 arg4, u8 arg5, u8 arg6, u8 arg7, u8 arg8); // PORT: signature from the definition (fragments/battle/particle_pool.c)
 BattleAnimEffectSlot* BattleAnim_SpawnGlobalTintColorFadeDetach(s32 arg0, s16 arg1, u8 arg2); // PORT: signature from the definition (fragments/battle/particle_pool.c)
 BattleAnimEffectSlot* BattleAnim_SpawnWhiteHueChange(s32 arg0, s16 arg1, s16 arg2, u8 arg3, u8 arg4); // PORT: signature from the definition (fragments/battle/particle_pool.c)
 extern M2C_UNK D_8218E818;
-extern s16 D_8219A80A;
 
 /**
  * Effect init that spawns the Tri Attack animation. Player sweep (all 165 moves used in battle):
@@ -2291,7 +2278,7 @@ extern s16 D_8219A80A;
 void BattleAnim_InitializeTriAttackUse(void) {
     BattleAnim_SpawnWhiteHueChange(0, 0, 0x20, 8, 0xA0);
     BattleAnim_SpawnGlobalTintColorFadeDetach(0, 8, 0x20);
-    BattleAnim_CreateEffectSlotForCurrentOwner(0, &BattleAnim_RunInitialBeamEmanator, &D_8218E818, 0, 1, 0x10, (s32) D_8219A80A, 0x17, 0);
+    BattleAnim_CreateEffectSlotForCurrentOwner(0, &BattleAnim_RunInitialBeamEmanator, &D_8218E818, 0, 1, 0x10, (s32) gBattleAnimCurrentAnchor, 0x17, 0);
 }
 
 BattleAnimEffectSlot* BattleAnim_CreateEffectSlotForCurrentOwner(s32 arg0, func_unk_D_8140E724 arg1, ParticleDescriptor* arg2, s16 arg3, s16 arg4, u8 arg5, u8 arg6, u8 arg7, u8 arg8); // PORT: signature from the definition (fragments/battle/particle_pool.c)
@@ -2299,7 +2286,6 @@ BattleAnimEffectSlot* BattleAnim_CreateRepeatEffectSlotForCurrentOwner(s32 arg0,
 BattleAnimEffectSlot* BattleAnim_SpawnBeamBoomWaterfallHueChange(s32 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4); // PORT: signature from the definition (fragments/battle/particle_pool.c)
 extern M2C_UNK D_8218E5A8;
 extern M2C_UNK D_8218E650;
-extern s16 D_8219A80A;
 
 /**
  * Effect init that spawns the Waterfall animation. Player sweep (all 165 moves used in battle):
@@ -2307,9 +2293,9 @@ extern s16 D_8219A80A;
  */
 void BattleAnim_InitializeWaterfallUseB(void) {
     BattleAnim_SpawnBeamBoomWaterfallHueChange(4, 8, 0x33, 0xC, 0xFF);
-    BattleAnim_CreateEffectSlotForCurrentOwner(0, &BattleAnim_RunExpandingHitSpark, &D_8218E5A8, 0, 1, 0x10, (s32) D_8219A80A, 0x33, 0);
-    BattleAnim_CreateRepeatEffectSlotForCurrentOwner(0, 5, 3, &BattleAnim_RunStrongOutwardMovingLargeHitSpark, &D_8218E650, 0, 8, 0x10, (s32) D_8219A80A, 0x26, 0);
-    BattleAnim_CreateRepeatEffectSlotForCurrentOwner(10, 1, 3, &BattleAnim_CallbackSharedDesc19DelayedAnimGrowFade, &D_8218E650, 0, 8, 0x11, (s32) D_8219A80A, 0x26, 0);
+    BattleAnim_CreateEffectSlotForCurrentOwner(0, &BattleAnim_RunExpandingHitSpark, &D_8218E5A8, 0, 1, 0x10, (s32) gBattleAnimCurrentAnchor, 0x33, 0);
+    BattleAnim_CreateRepeatEffectSlotForCurrentOwner(0, 5, 3, &BattleAnim_RunStrongOutwardMovingLargeHitSpark, &D_8218E650, 0, 8, 0x10, (s32) gBattleAnimCurrentAnchor, 0x26, 0);
+    BattleAnim_CreateRepeatEffectSlotForCurrentOwner(10, 1, 3, &BattleAnim_CallbackSharedDesc19DelayedAnimGrowFade, &D_8218E650, 0, 8, 0x11, (s32) gBattleAnimCurrentAnchor, 0x26, 0);
 }
 
 BattleAnimEffectSlot* BattleAnim_CreateEffectSlotForCurrentOwner(s32 arg0, func_unk_D_8140E724 arg1, ParticleDescriptor* arg2, s16 arg3, s16 arg4, u8 arg5, u8 arg6, u8 arg7, u8 arg8); // PORT: signature from the definition (fragments/battle/particle_pool.c)
@@ -2321,7 +2307,6 @@ extern M2C_UNK D_8218E650;
 extern M2C_UNK D_8218E770;
 extern M2C_UNK D_8218E798;
 extern M2C_UNK D_8218E820;
-extern s16 D_8219A80A;
 extern M2C_UNK BattleAnim_IceBeamParticleUpdateB;
 
 /**
@@ -2331,10 +2316,10 @@ extern M2C_UNK BattleAnim_IceBeamParticleUpdateB;
  */
 void BattleAnim_InitializeIceBeamHit(void) {
     BattleAnim_SpawnIceBeamBlizzardHitHueChange(0, 8, 0x33, 0x10, 0xDC, 0x20);
-    BattleAnim_CreateEffectSlotForCurrentOwner(3, &BattleAnim_RunExpandingHitSpark, &D_8218E5A8, 0, 1, 0x10, (s32) D_8219A80A, 0x33, 0);
-    BattleAnim_CreateRepeatEffectSlotForCurrentOwner(0, 5, 3, &BattleAnim_RunStrongOutwardMovingLargeHitSpark, &D_8218E650, 0, 8, 0x10, (s32) D_8219A80A, 0x26, 0);
-    BattleAnim_CreateRepeatEffectSlotForCurrentOwner(4, 4, 2, &BattleAnim_RunStrongBeamHitEffect, &D_8218E820, 0, 1, 0x10, (s32) D_8219A80A, 0x33, 0);
-    BattleAnim_CreateRepeatEffectSlotForCurrentOwner(12, 1, 3, &BattleAnim_CallbackSharedDesc19DelayedAnimGrowFade, &D_8218E650, 0, 8, 0x11, (s32) D_8219A80A, 0x26, 0);
+    BattleAnim_CreateEffectSlotForCurrentOwner(3, &BattleAnim_RunExpandingHitSpark, &D_8218E5A8, 0, 1, 0x10, (s32) gBattleAnimCurrentAnchor, 0x33, 0);
+    BattleAnim_CreateRepeatEffectSlotForCurrentOwner(0, 5, 3, &BattleAnim_RunStrongOutwardMovingLargeHitSpark, &D_8218E650, 0, 8, 0x10, (s32) gBattleAnimCurrentAnchor, 0x26, 0);
+    BattleAnim_CreateRepeatEffectSlotForCurrentOwner(4, 4, 2, &BattleAnim_RunStrongBeamHitEffect, &D_8218E820, 0, 1, 0x10, (s32) gBattleAnimCurrentAnchor, 0x33, 0);
+    BattleAnim_CreateRepeatEffectSlotForCurrentOwner(12, 1, 3, &BattleAnim_CallbackSharedDesc19DelayedAnimGrowFade, &D_8218E650, 0, 8, 0x11, (s32) gBattleAnimCurrentAnchor, 0x26, 0);
     BattleAnim_CreateRepeatEffectSlotForCurrentOwner(14, 4, 2, &BattleAnim_CallbackEnd67Desc3DAnimatedGravityFade, &D_8218E770, 0, 6, 0x10, 0x64, 0, 0);
     BattleAnim_CreateRepeatEffectSlotForCurrentOwner(0, 2, 6, &BattleAnim_IceBeamParticleUpdateB, &D_8218E798, 0, 8, 0x11, 9, 0x18, 0xB);
     BattleAnim_SpawnGlobalTintColorFadeDetach(48, 0x20, 8);
@@ -2347,7 +2332,6 @@ BattleAnimEffectSlot* BattleAnim_SpawnRainbowHueChange(s32 arg0, s16 arg1, s16 a
 extern M2C_UNK D_8218E650;
 extern M2C_UNK D_8218E660;
 extern M2C_UNK D_8218E820;
-extern s16 D_8219A80A;
 
 /**
  * initializes being hit by psybeam
@@ -2356,9 +2340,9 @@ extern s16 D_8219A80A;
  */
 void BattleAnim_InitializePsybeamHit(void) {
     BattleAnim_SpawnRainbowHueChange(4, 0x32, 0x20, 0xA0);
-    BattleAnim_CreateRepeatEffectSlotForCurrentOwner(4, 4, 3, &BattleAnim_RunPsybeamHitSparkFlicker, &D_8218E820, 0, 1, 0x10, (s32) D_8219A80A, 0, 0);
-    BattleAnim_CreateEffectSlotForCurrentOwner(3, &BattleAnim_RunPsybeamHitSparkDrift, &D_8218E660, 0, 1, 0x10, (s32) D_8219A80A, 0x21, 0);
-    BattleAnim_CreateRepeatEffectSlotForCurrentOwner(3, 5, 3, &BattleAnim_RunWeakBeamHitEffect, &D_8218E650, 0, 8, 0x10, (s32) D_8219A80A, 1, 0);
+    BattleAnim_CreateRepeatEffectSlotForCurrentOwner(4, 4, 3, &BattleAnim_RunPsybeamHitSparkFlicker, &D_8218E820, 0, 1, 0x10, (s32) gBattleAnimCurrentAnchor, 0, 0);
+    BattleAnim_CreateEffectSlotForCurrentOwner(3, &BattleAnim_RunPsybeamHitSparkDrift, &D_8218E660, 0, 1, 0x10, (s32) gBattleAnimCurrentAnchor, 0x21, 0);
+    BattleAnim_CreateRepeatEffectSlotForCurrentOwner(3, 5, 3, &BattleAnim_RunWeakBeamHitEffect, &D_8218E650, 0, 8, 0x10, (s32) gBattleAnimCurrentAnchor, 1, 0);
     BattleAnim_SpawnGlobalTintColorFadeDetach(48, 0x20, 8);
 }
 
@@ -2383,7 +2367,6 @@ BattleAnimEffectSlot* BattleAnim_SpawnGlobalTintColorFadeDetach(s32 arg0, s16 ar
 BattleAnimEffectSlot* BattleAnim_SpawnRainbowHueChange(s32 arg0, s16 arg1, s16 arg2, u8 arg3); // PORT: signature from the definition (fragments/battle/particle_pool.c)
 extern M2C_UNK D_8218E650;
 extern M2C_UNK D_8218E820;
-extern s16 D_8219A80A;
 
 /**
  * initialize being hit by aurora beam
@@ -2392,9 +2375,9 @@ extern s16 D_8219A80A;
  */
 void BattleAnim_InitializeAuroraBeamHit(void) {
     BattleAnim_SpawnRainbowHueChange(4, 0x32, 0x20, 0xA0);
-    BattleAnim_CreateEffectSlotForCurrentOwner(4, &BattleAnim_RunAuroraBeamHitSpark, &D_8218E820, 0, 9, 0x10, (s32) D_8219A80A, 0, 0);
-    BattleAnim_CreateRepeatEffectSlotForCurrentOwner(3, 5, 3, &BattleAnim_RunWeakBeamHitEffect, &D_8218E650, 0, 8, 0x10, (s32) D_8219A80A, 0, 0);
-    BattleAnim_CreateRepeatEffectSlotForCurrentOwner(12, 1, 3, &BattleAnim_CallbackSharedDesc19DelayedAnimGrowFade, &D_8218E650, 0, 8, 0x11, (s32) D_8219A80A, 0x39, 0);
+    BattleAnim_CreateEffectSlotForCurrentOwner(4, &BattleAnim_RunAuroraBeamHitSpark, &D_8218E820, 0, 9, 0x10, (s32) gBattleAnimCurrentAnchor, 0, 0);
+    BattleAnim_CreateRepeatEffectSlotForCurrentOwner(3, 5, 3, &BattleAnim_RunWeakBeamHitEffect, &D_8218E650, 0, 8, 0x10, (s32) gBattleAnimCurrentAnchor, 0, 0);
+    BattleAnim_CreateRepeatEffectSlotForCurrentOwner(12, 1, 3, &BattleAnim_CallbackSharedDesc19DelayedAnimGrowFade, &D_8218E650, 0, 8, 0x11, (s32) gBattleAnimCurrentAnchor, 0x39, 0);
     BattleAnim_SpawnGlobalTintColorFadeDetach(22, 0x20, 8);
 }
 

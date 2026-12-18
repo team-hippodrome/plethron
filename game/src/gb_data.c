@@ -38,10 +38,6 @@ extern GbSaveMainData D_800AD338;
 
 #include "m2c_macros.h"
 
-u16 GbData_ReadU16BE(u8* arg0);
-u32 GbData_ReadU24BE(u8* arg0);
-void GbData_WriteU16BE(u8* arg0, s32 arg1);
-void GbData_WriteU24BE(u8* arg0, s32 arg1);
 char* Text_UntranscodeFixedName(char* arg0, char* arg1);
 char* Text_CopySpeciesName(char* arg0, s32 arg1);
 char* Text_GetTmHmName(s32 arg0, char* arg1);
@@ -246,27 +242,25 @@ char* Text_GetTmHmName(s32 arg0, char* arg1) {
     return arg1;
 }
 
-s16 func_8001FAB0(s8 *);                          /* extern */
-s32 func_8001FAC8(s8 *);                          /* extern */
 
 /** Converts a Game Boy Pokémon record (big-endian, internal species index) to a battle Pokémon. */
 void Pokemon_FromGbRecord(BattleMon* arg0, GbPokemonRecord* arg1) {
     arg0->species.id = Species_FromInternalIndex(arg1->species);
     arg0->species.isRental = 0;
-    arg0->hp = func_8001FAB0(arg1->hp);
+    arg0->hp = GbData_ReadU16BE(arg1->hp);
     arg0->boxLevel = arg1->boxLevel;
     arg0->statusCondition = arg1->status;
     arg0->type1 = arg1->type1;
     arg0->type2 = arg1->type2;
     arg0->catchRate = arg1->catchRate;
-    arg0->otId = func_8001FAB0(arg1->otId);
-    arg0->exp = func_8001FAC8(arg1->exp);
-    arg0->statExp[0] = func_8001FAB0(arg1->statExp[0]);
-    arg0->statExp[1] = func_8001FAB0(arg1->statExp[1]);
-    arg0->statExp[2] = func_8001FAB0(arg1->statExp[2]);
-    arg0->statExp[3] = func_8001FAB0(arg1->statExp[3]);
-    arg0->statExp[4] = func_8001FAB0(arg1->statExp[4]);
-    arg0->dvs = func_8001FAB0(arg1->dvs);
+    arg0->otId = GbData_ReadU16BE(arg1->otId);
+    arg0->exp = GbData_ReadU24BE(arg1->exp);
+    arg0->statExp[0] = GbData_ReadU16BE(arg1->statExp[0]);
+    arg0->statExp[1] = GbData_ReadU16BE(arg1->statExp[1]);
+    arg0->statExp[2] = GbData_ReadU16BE(arg1->statExp[2]);
+    arg0->statExp[3] = GbData_ReadU16BE(arg1->statExp[3]);
+    arg0->statExp[4] = GbData_ReadU16BE(arg1->statExp[4]);
+    arg0->dvs = GbData_ReadU16BE(arg1->dvs);
     memcpy(arg0->moves, arg1->moves, 4);
     memcpy(arg0->pp, arg1->pp, 4);
 }
@@ -282,26 +276,24 @@ void Pokemon_FromGbRecordExt(BattleMon* arg0, GbPokemonRecordExt* arg1) {
     arg0->special = GbData_ReadU16BE(arg1->stats[4]);
 }
 
-M2C_UNK func_8001FAE8(s8 *, u16);                 /* extern */
-M2C_UNK func_8001FAF8(s8 *, s32);                 /* extern */
 
 /** Converts a battle Pokemon to a Game Boy Pokemon record. */
 void Pokemon_ToGbRecord(BattleMon* arg0, GbPokemonRecord* arg1) {
     arg1->species = Species_ToInternalIndex(arg0->species.id);
-    func_8001FAE8(arg1->hp, arg0->hp);
+    GbData_WriteU16BE(arg1->hp, arg0->hp);
     arg1->boxLevel = arg0->boxLevel;
     arg1->status = arg0->statusCondition;
     arg1->type1 = arg0->type1;
     arg1->type2 = arg0->type2;
     arg1->catchRate = arg0->catchRate;
-    func_8001FAE8(arg1->otId, arg0->otId);
-    func_8001FAF8(arg1->exp, arg0->exp);
-    func_8001FAE8(arg1->statExp[0], arg0->statExp[0]);
-    func_8001FAE8(arg1->statExp[1], arg0->statExp[1]);
-    func_8001FAE8(arg1->statExp[2], arg0->statExp[2]);
-    func_8001FAE8(arg1->statExp[3], arg0->statExp[3]);
-    func_8001FAE8(arg1->statExp[4], arg0->statExp[4]);
-    func_8001FAE8(arg1->dvs, arg0->dvs);
+    GbData_WriteU16BE(arg1->otId, arg0->otId);
+    GbData_WriteU24BE(arg1->exp, arg0->exp);
+    GbData_WriteU16BE(arg1->statExp[0], arg0->statExp[0]);
+    GbData_WriteU16BE(arg1->statExp[1], arg0->statExp[1]);
+    GbData_WriteU16BE(arg1->statExp[2], arg0->statExp[2]);
+    GbData_WriteU16BE(arg1->statExp[3], arg0->statExp[3]);
+    GbData_WriteU16BE(arg1->statExp[4], arg0->statExp[4]);
+    GbData_WriteU16BE(arg1->dvs, arg0->dvs);
     memcpy(arg1->moves, arg0->moves, 4);
     memcpy(arg1->pp, arg0->pp, 4);
 }

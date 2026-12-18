@@ -42,7 +42,6 @@ s32 GbEmu_PixelOpDitherA(s32 arg0, s32 arg1);
 s32 GbEmu_PixelOpDitherB(s32 arg0, s32 arg1);
 s32 GbEmu_PixelOpAverage555(s32 arg0, s32 arg1);
 s32 GbEmu_PixelOpReplace(UNUSED s32 arg0, s32 arg1);
-void GbEmu_BlitWithPixelOp(u16* dst, u16* src, s32 mode, s32 width, s32 height);
 void GbEmu_BlitTinted(u16* dst, u16* src, s32 color, s32 width, s32 height);
 void GbEmu_BlendColorWithAlphaMap(u16* dst, u8* alpha_map, s32 color, s32 width, s32 height, u32 alpha_stride);
 void GbEmu_Delay(OSTime arg0);
@@ -50,16 +49,16 @@ void GbEmu_BlendScrollingLayer(u16* arg0, u16* arg1, s16* arg2, s32 arg3, s32 ar
 
 extern M2C_UNK D_81156480;
 s32 GbPak_WriteMapperRegister(void *arg0, s32 address, s32 value);
-
 s32 GbPak_InitializeCartridgeMapper(unk_D_8122B2C0* arg0);
+
 
 /*
  * GbPak_VerifyProbeBlock
  *
  * Operates on a record arg0 that looks like the one GbPak_TransferBankedRam
- * takes (it holds a handle at 0x50 and is passed to func_81102344 in both),
+ * takes (it holds a handle at 0x50 and is passed to GbPak_SelectRamBank in both),
  * but that is inferred from those uses only. Sets the byte at 0xA2 to 2 and
- * saves then clears the byte at 0x98. Calls func_81102344(arg0, word94 >> 13) (the same
+ * saves then clears the byte at 0x98. Calls GbPak_SelectRamBank(arg0, word94 >> 13) (the same
  * bank-select helper GbPak_TransferBankedRam uses with address / 0x2000);
  * if that returns 0, calls osGbpakReadWrite with the handle at 0x50, the
  * mode 0 (GbPak_WriteMapperRegister passes 1 here), the address (word94 & 0x1FFF) | 0xA000,
@@ -75,7 +74,7 @@ s32 GbPak_InitializeCartridgeMapper(unk_D_8122B2C0* arg0);
  * `(x << 1) << 4` because a single `<< 5` (or `* 0x20`) uses one temporary
  * register fewer and does not match.
  */
-s32 func_81102344(unk_D_8122B2C0* arg0, s32 arg1); // PORT: matches GbPak_SelectRamBank
+s32 GbPak_SelectRamBank(unk_D_8122B2C0* arg0, s32 arg1); // PORT: matches GbPak_SelectRamBank
 extern M2C_UNK D_811564A0;
 extern M2C_UNK D_811564C0;
 s32 GbPak_VerifyProbeBlock(void *arg0);
@@ -83,14 +82,14 @@ s32 GbPak_VerifyProbeBlock(void *arg0);
 
 s32 GbPak_CheckCartInserted(s8 *arg0);
 
-s32 func_81101FE8(unk_D_8122B2C0* arg0); // PORT: matches GbPak_InitializeCartridgeMapper
+s32 GbPak_InitializeCartridgeMapper(unk_D_8122B2C0* arg0); // PORT: matches GbPak_InitializeCartridgeMapper
 s32 GbPak_WriteVerifiedSramBlock(s32, s32, s32);                     /* extern */
 
 /*
  * GbPak_ProbeCartridge
  *
  * Returns 0 right away when bit 0 of the byte at arg0 + 0x9B is set.
- * Otherwise runs GbPak_CheckCartInserted(arg0), then func_81101FE8(arg0) while the
+ * Otherwise runs GbPak_CheckCartInserted(arg0), then GbPak_InitializeCartridgeMapper(arg0) while the
  * result is 0, then, if bit 0 of the byte at 0x9B is (now) set and the byte
  * at 0x98 is non-zero, GbPak_VerifyProbeBlock(arg0), then
  * GbPak_WriteVerifiedSramBlock(byte 0x9C, word 0x94, byte 0x98), stopping at the first
@@ -108,23 +107,21 @@ s32 GbPak_WriteVerifiedSramBlock(s32, s32, s32);                     /* extern *
  */
 s32 GbPak_ProbeCartridge(u8 *arg0);
 
-s32 GbPak_SelectRomAddress(unk_D_8122B2C0* arg0, s32 arg1);
 
-s32 GbPak_SelectRamBank(unk_D_8122B2C0* arg0, s32 arg1);
 
 GbPakChannel D_811561C8[4];
 s32 GbPak_CheckTransferStatus(OSPfs* arg0);
 
 s32 GbPak_ProbeCartridge(u8*);
-s32 func_81102280(unk_D_8122B2C0* arg0, s32 arg1); // PORT: matches GbPak_SelectRomAddress
+s32 GbPak_SelectRomAddress(unk_D_8122B2C0* arg0, s32 arg1); // PORT: matches GbPak_SelectRomAddress
 s32 GbPak_CheckTransferStatus(OSPfs*);
+s32 GbPak_TransferBankedRam(u8* arg0, s32 arg1);
 s32 GbPak_ReadRomSummed(u8* arg0);
 
 s32 GbPak_ProbeCartridge(u8*);
-s32 func_81102344(unk_D_8122B2C0* arg0, s32 arg1); // PORT: matches GbPak_SelectRamBank
+s32 GbPak_SelectRamBank(unk_D_8122B2C0* arg0, s32 arg1); // PORT: matches GbPak_SelectRamBank
 s32 GbPak_CheckTransferStatus(OSPfs*);
 
-s32 GbPak_TransferBankedRam(u8* arg0, s32 arg1);
 
 
 
@@ -248,7 +245,7 @@ void GbPak_PrepareProbeBlock(u32* arg0, s32 arg1) {
     }
 }
 
-void func_81102EB0(u32* arg0, s32 arg1); // PORT: matches GbPak_PrepareProbeBlock
+void GbPak_PrepareProbeBlock(u32* arg0, s32 arg1); // PORT: matches GbPak_PrepareProbeBlock
 
 /**
  * Selects the SRAM bank for the address, then writes a 0x20-byte block at 0xA000 + offset and
@@ -270,13 +267,13 @@ s32 GbPak_WriteVerifiedSramBlock(s32 arg0, s32 arg1, s32 arg2) {
         return 0;
     }
     ch->unkA2 = 3;
-    ret = func_81102344((u8*)ch, arg1 / 0x2000);
+    ret = GbPak_SelectRamBank((u8*)ch, arg1 / 0x2000);
     n = 3;
     if (ret == 0) {
         entry = (u8*)&D_811564C0 + ((arg0 << 1) << 4);
         addr = (arg1 & 0x1FFF) | 0xA000;
         do {
-            func_81102EB0(entry, n);
+            GbPak_PrepareProbeBlock(entry, n);
             ret = osGbpakReadWrite(ch->pfs, 1, addr, (M2C_UNK*)entry, 0x20);
             if (ret == 0 && (ret = osGbpakReadWrite(ch->pfs, 0, addr, &D_811564A0, 0x20)) == 0 &&
                 (ret = bcmp(&D_811564A0, entry, 0x20)) == 0 && --n == 0) {
@@ -295,7 +292,7 @@ extern OSPfs D_81156018[];
 extern u8 D_81155E18[];
 extern u8 D_81155F18[];
 extern volatile u8 D_81156474;
-s32 func_81102690(u8* arg0, s32 arg1); // PORT: matches GbPak_TransferBankedRam
+s32 GbPak_TransferBankedRam(u8* arg0, s32 arg1); // PORT: matches GbPak_TransferBankedRam
 s32 GbPak_CheckGen1SaveChecksum(s8*);
 
 /**
@@ -352,7 +349,7 @@ void GbPak_IoThreadMain(void* arg0) { // PORT: OSThread entry signature (was s32
             if (GbPak_CheckCartInserted((s8*)ch) != 0) {
                 goto error;
             }
-            if (func_81101FE8((s8*)ch) != 0) {
+            if (GbPak_InitializeCartridgeMapper((s8*)ch) != 0) {
                 goto error;
             }
             if (GbPak_CheckTransferStatus(pfs) != 0) {
@@ -389,12 +386,12 @@ void GbPak_IoThreadMain(void* arg0) { // PORT: OSThread entry signature (was s32
                 }
                 break;
             case 2:
-                if (func_81102690(ch, 0) != 0) {
+                if (GbPak_TransferBankedRam(ch, 0) != 0) {
                     goto error;
                 }
                 break;
             case 3:
-                if (func_81102690(ch, 1) != 0) {
+                if (GbPak_TransferBankedRam(ch, 1) != 0) {
                     goto error;
                 }
                 break;
@@ -402,7 +399,7 @@ void GbPak_IoThreadMain(void* arg0) { // PORT: OSThread entry signature (was s32
                 if (GbPak_ProbeCartridge((u8*)ch) != 0) {
                     goto error;
                 }
-                if (func_81102344((u8*)ch, (u32)ch->addr >> 13) != 0) {
+                if (GbPak_SelectRamBank((u8*)ch, (u32)ch->addr >> 13) != 0) {
                     goto error;
                 }
                 bcopy(ch->buf, D_81155E18, 0x100);
@@ -434,7 +431,7 @@ void GbPak_IoThreadMain(void* arg0) { // PORT: OSThread entry signature (was s32
                 break;
             case 7:
             loop7:
-                if (func_81102690(ch, 0) != 0) {
+                if (GbPak_TransferBankedRam(ch, 0) != 0) {
                     goto error;
                 }
                 if (GbPak_CheckGen1SaveChecksum((s8*)ch) != 0 && ch->unkA3[0] < 3) {

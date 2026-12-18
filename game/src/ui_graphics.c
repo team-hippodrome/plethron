@@ -51,8 +51,6 @@ extern u8 D_2004320[];
 extern Gfx gUiTranslucentFillDL[];
 extern Gfx D_80060270[];
 extern Gfx D_80060290[];
-extern Gfx gUiEnvTintTextureDL[];
-extern Gfx gUiRestoreTextureDL[];
 extern Gfx D_80060990[];
 
 
@@ -257,8 +255,7 @@ void Ui_DrawBorderedPanelStyleB(s32 x1, s32 y1, s32 width, s32 height, u16 color
     gSPDisplayList(gDisplayListHead++, gUiRestoreTextureDL);
 }
 
-extern Gfx D_800602C8[];
-extern Gfx D_80060398[4]; // PORT: sized (open, the data after its G_ENDDL was lifted as commands)
+extern Gfx gUiRestoreTextureDL[4]; // PORT: sized (open, the data after its G_ENDDL was lifted as commands)
 /**
  * Draws a 282x130 YUV image (16x16 blocks of 0x200 bytes, as the JPEG decoder outputs) at (x + 6, y + 6)
  * inside a style-A border. @unverified: no callers found in the resident code.
@@ -305,9 +302,9 @@ void Ui_DrawFramedYuvImage(s32 x, s32 y, u8* image) {
     }
 
     gDPSetTextureConvert(gDisplayListHead++, G_TC_FILT);
-    gSPDisplayList(gDisplayListHead++, D_800602C8);
+    gSPDisplayList(gDisplayListHead++, gUiEnvTintTextureDL);
     Ui_DrawBorderStyleA(x, y, 294, 142);
-    gSPDisplayList(gDisplayListHead++, D_80060398);
+    gSPDisplayList(gDisplayListHead++, gUiRestoreTextureDL);
 }
 
 /** Draws a bordered panel without a fill. */
@@ -401,7 +398,6 @@ void Ui_DrawSegment1Banner(s32 x, s32 y) {
  * Verified: compiles with IDO 7.1 -O2 -mips2 (repo flags and headers) to the same words as the retail ROM, relocations compared by address.
  */
 extern Gfx D_80060290[];            /* display list that sets up texture-rectangle drawing */
-extern Gfx gUiRestoreTextureDL[];
 /* segment-1 texture addresses; rename once the textures are identified */
 extern u8 D_01006B90[];
 extern u8 D_01006AD0[];
@@ -489,8 +485,6 @@ void BattleHud_DrawHpBarTexture(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4
  *
  * Verified: compiles with IDO 7.1 -O2 -mips2 (repo flags and headers) to the same words as the retail ROM, relocations compared by address.
  */
-extern Gfx gUiEnvTintTextureDL[];
-extern Gfx gUiRestoreTextureDL[];
 /* segment-1 texture addresses; rename once the textures are identified */
 extern u8 D_01006D90[];
 extern u8 D_01006D68[];

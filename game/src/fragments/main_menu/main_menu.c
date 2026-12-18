@@ -220,7 +220,7 @@ extern struct FrameTextures D_80073554; // PORT: typed so the lifter widens its 
 void Ui_FillRectPrimColor(s32, s32, s32, s32, Color_RGBA8);
 void Ui_DrawRoundedFrame(s32, s32, s32, s32, Color_RGBA8);
 void Font_BeginTranslucentTextRendering(void);
-void func_8001AA9C(s32 r, s32 g, s32 b, s32 a); // PORT: matches Gfx_SetEnvColor
+void Gfx_SetEnvColor(s32 r, s32 g, s32 b, s32 a); // PORT: matches Gfx_SetEnvColor
 void Font_SetActive(s32, s32);
 void Font_Printf(s32 x, s32 y, const char* fmt, ...);
 void Font_EndTexturedTextRendering(void);
@@ -274,7 +274,7 @@ void MainMenu_DrawItem(s32 x, s32 y, s32 item, s32 index, s32 flags, f32* opacit
         text_color = *(Color_RGBA8*)D_800734A8;
         text_color.a = alpha;
         Font_BeginTranslucentTextRendering();
-        func_8001AA9C(text_color.r, text_color.g, text_color.b, text_color.a);
+        Gfx_SetEnvColor(text_color.r, text_color.g, text_color.b, text_color.a);
         Font_SetActive(0x10, D_8800219C[index].unk_08);
         Font_Printf(D_8800210C[index].x + D_8800219C[index].x, D_8800210C[index].y + D_8800219C[index].y, D_8800219C[index].text);
         Font_EndTexturedTextRendering();

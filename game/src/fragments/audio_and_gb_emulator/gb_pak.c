@@ -164,7 +164,7 @@ s32 GbPak_CheckCartInserted(s8 *arg0) {
     return 0;
 }
 
-s32 func_81101FE8(unk_D_8122B2C0* arg0); // PORT: matches GbPak_InitializeCartridgeMapper
+s32 GbPak_InitializeCartridgeMapper(unk_D_8122B2C0* arg0); // PORT: matches GbPak_InitializeCartridgeMapper
 s32 GbPak_WriteVerifiedSramBlock(s32, s32, s32);                     /* extern */
 
 /**
@@ -184,7 +184,7 @@ s32 GbPak_ProbeCartridge(u8 *arg0) {
     if (!(((GbPakChannel*)(arg0))->status & 1)) {
         ret = GbPak_CheckCartInserted(arg0);
         if (ret == 0) {
-            ret = func_81101FE8(arg0);
+            ret = GbPak_InitializeCartridgeMapper(arg0);
             if ((ret == 0) && (((GbPakChannel*)(arg0))->status & 1) && (((GbPakChannel*)(arg0))->unk98 != 0)) {
                 ret = GbPak_VerifyProbeBlock(arg0);
                 if (ret == 0) {
@@ -283,7 +283,7 @@ s32 GbPak_CheckTransferStatus(OSPfs* arg0) {
 }
 
 s32 GbPak_ProbeCartridge(u8*);
-s32 func_81102280(unk_D_8122B2C0* arg0, s32 arg1); // PORT: matches GbPak_SelectRomAddress
+s32 GbPak_SelectRomAddress(unk_D_8122B2C0* arg0, s32 arg1); // PORT: matches GbPak_SelectRomAddress
 s32 GbPak_CheckTransferStatus(OSPfs*);
 /**
  * Reads size bytes of cartridge ROM at addr into buf through the Transfer Pak, selecting the MBC
@@ -324,7 +324,7 @@ s32 GbPak_ReadRomSummed(u8* arg0) {
         }
     }
     while ((ret == 0) && (remaining != 0)) {
-        ret = func_81102280(arg0, addr / 0x4000);
+        ret = GbPak_SelectRomAddress(arg0, addr / 0x4000);
         if (ret == 0) {
             off = addr & 0x3FFF;
             if ((off + remaining) >= 0x4001) {

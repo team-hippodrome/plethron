@@ -590,7 +590,7 @@ void BattleMenu_UpdateSwitchMenu(ActivePokemon* active_pokemon);
  * otherwise, so the normal command menu runs.
  */
 s32 BattleScene_HandlePlayerFaintedSwitch(ActivePokemon* arg0, ActivePokemon* arg1) {
-    Controller* c1; // PORT: was u8* into D_800AAF50 (gControllers) with the N64 stride 0x24
+    Controller* c1; // PORT: was u8* into gControllers (gControllers) with the N64 stride 0x24
     Controller* c2;
     BattleSide* team; // PORT: was s8*
     ActivePokemonState* state = &arg0->state;
@@ -724,7 +724,7 @@ static void Port_Debug_WeakenCom(ActivePokemon* active_pokemon) {
 void BattleMenu_ReadCommandButtons(ActivePokemon* active_pokemon) {
     ActivePokemonState* state = &active_pokemon->state;
     ActivePokemonState* other = &sActivePokemon[BattleScene_GetParticipantSideIndex(active_pokemon) == 0]->state;
-    Controller* c1; // PORT: was u8* into D_800AAF50 (gControllers) with the N64 stride 0x24
+    Controller* c1; // PORT: was u8* into gControllers (gControllers) with the N64 stride 0x24
     Controller* c2;
     BattleSide* team; // PORT: was s8*
     s32 buttons;
@@ -1357,7 +1357,6 @@ void BattleScene_CollectPlayerAction(ActivePokemon*, ActivePokemon*);
 void BattleScene_InitializeSwitchActions(void);
 void Battle_StartTurn(void);
 extern u16 D_82199F24;
-extern u16 D_82199F50;
 
 /**
  * Gets both sides' actions for the turn: the COM AI for a COM side (party flag
@@ -1368,16 +1367,16 @@ void Battle_ChooseActions(void) {
     ActivePokemonState* state1 = &sActivePokemon[1]->state;
 
     if (sActivePokemon[0]->teamRoster->isHuman & 2 /* PORT: first byte of the roster */) {
-        D_82199F24 = D_82199F50;
+        D_82199F24 = sBattleDamage;
         BattleScene_CollectCpuAction(sActivePokemon[0], sActivePokemon[1]);
-        D_82199F50 = D_82199F24;
+        sBattleDamage = D_82199F24;
     } else {
         BattleScene_CollectPlayerAction(sActivePokemon[0], sActivePokemon[1]);
     }
     if (sActivePokemon[1]->teamRoster->isHuman & 2 /* PORT: first byte of the roster */) {
-        D_82199F24 = D_82199F50;
+        D_82199F24 = sBattleDamage;
         BattleScene_CollectCpuAction(sActivePokemon[1], sActivePokemon[0]);
-        D_82199F50 = D_82199F24;
+        sBattleDamage = D_82199F24;
     } else {
         BattleScene_CollectPlayerAction(sActivePokemon[1], sActivePokemon[0]);
     }

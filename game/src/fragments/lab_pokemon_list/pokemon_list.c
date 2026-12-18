@@ -72,7 +72,7 @@ void LabPCList_InitSources(LabPCListScreen* screen) {
     func_80027410(&screen->sourceMatrix, screen->sources, sizeof(Entry89100140), 3, 3); // PORT: typed (were N64 offsets and row sizes)
 }
 
-extern struct Controller* D_800603C0; // PORT: gPlayer1Controller, a pointer
+extern struct Controller* gPlayer1Controller; // PORT: gPlayer1Controller, a pointer
 void func_8000B2F4(Controller* arg0); // PORT: matches Input_SetRepeatController
 /**
  * Sets the header cursor's range for the current detail page (1/3: six columns, 2/3: the move block, 3/3: six stat columns).
@@ -98,8 +98,8 @@ void LabPCList_ResetHeaderCursor(LabPCListScreen* screen) {
         screen->headerCursor.cursor = 2;
     }
     screen->headerCursor.count = count + 2;
-    screen->headerCursor.controller = D_800603C0;
-    func_8000B2F4(D_800603C0);
+    screen->headerCursor.controller = gPlayer1Controller;
+    func_8000B2F4(gPlayer1Controller);
 }
 
 /**

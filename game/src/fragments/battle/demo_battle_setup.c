@@ -19,7 +19,7 @@ void DemoBattle_CopyHpToFirstMember(ActivePokemon* arg0) {
  * DemoBattle_Setup
  *
  * Resets some fields of the battle scene object (sBattleScene.scene;
- * D_82199DE0 is sActivePokemon, an array
+ * sActivePokemon is sActivePokemon, an array
  * of two pointers):
  *
  *   - BattleScene_SetCameraSubstate(1, 0) is called.
@@ -66,8 +66,6 @@ void DemoBattle_Setup(void) {
 }
 
 void Battle_ClearAllMessageQueues(void);
-extern s8 D_82199F31;
-extern s32 D_82199F78;
 extern s8 D_82199FCC;
 extern s8 D_82199FCD;
 /**
@@ -85,8 +83,8 @@ void DemoBattle_SetupDemoMove(void) {
     idx = sBattleScene.scene->actingSide;
     self = ((s8**)&D_82199DE0)[idx];
     other = (s8*)&sActivePokemon[idx == 0]->state.runtime; // PORT: was the N64 offset 0x7C6
-    D_82199F31 = 0;
-    D_82199F78 = 0x14;
+    sBattleMoveFailed = 0;
+    sTypeEffectiveness = 0x14;
     ((ActivePokemon*)self)->state.runtime.hp = 900; // PORT: was the N64 offset 0x7D2
     M2C_FIELD(other, s16*, 0xC) = 900;
     self = (s8*)&((ActivePokemon*)self)->state.runtime; // PORT: was self += 0x7C6

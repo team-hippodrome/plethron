@@ -2137,11 +2137,10 @@ void Particle_AddRotationRandomXQuarterTurnY(Particle* arg0) {
     Particle_Rotation_AddY_0A594(arg0, 0x4000);
 }
 
-extern struct ActivePokemon* D_8219A818;
 
 /**
  * Returns the Y angle from the particle's origin to the default anchor of the Pokémon in
- * D_8219A818, plus the particle's own Y rotation.
+ * gBattleAnimTertiaryOwner, plus the particle's own Y rotation.
  * Seen in play (2026-11-13): ran in the 165-move battle sweep (1 of the moves).
  * Seen in play (2026-11-14) (Metronome bench, one movie per move, 1P Onix vs Pinsir on Splash, exec
  * breakpoint): ran only for Barrage.
@@ -2151,7 +2150,7 @@ s16 BattleAnim_GetParticleAngleYToTertiaryOwner(Particle* arg0) {
     Vec3f sp24;
     s16 ret;
 
-    BattleAnim_GetOwnerDefaultAnchorPosition(D_8219A818, &sp24);
+    BattleAnim_GetOwnerDefaultAnchorPosition(gBattleAnimTertiaryOwner, &sp24);
     ret = ParticleMath_AngleYBetweenPoints(arg0->origin, sp24) + arg0->rotation.y;
     return ret;
 }
@@ -2835,36 +2834,30 @@ s32 Particle_ApproachPrimBlue(Particle* arg0, s32 arg1, s32 arg2) {
     return ParticleMath_ApproachU8((uintptr_t)&arg0->prim_b, arg1 & 0xFF, arg2 & 0xFF);
 }
 
-extern s16 D_8219A8B2;
-extern s16 D_8219A8B4;
-extern s16 D_8219A8B6;
 
 /**
- * Copies prim_r/g/b into the temporary color D_8219A8B2..D_8219A8B6.
+ * Copies prim_r/g/b into the temporary color gSavedPrimColorR..gSavedPrimColorB.
  * Seen in play (2026-11-13) (tour of menus and a COM battle): ran in the battle opening and a
  * switch in battle.
  * @unverified Name and comment guessed from the code.
  */
 void Particle_StorePrimColorInTemp(Particle* arg0) {
-    D_8219A8B2 = (s16) arg0->prim_r;
-    D_8219A8B4 = (s16) arg0->prim_g;
-    D_8219A8B6 = (s16) arg0->prim_b;
+    gSavedPrimColorR = (s16) arg0->prim_r;
+    gSavedPrimColorG = (s16) arg0->prim_g;
+    gSavedPrimColorB = (s16) arg0->prim_b;
 }
 
-extern s16 D_8219A8B2;
-extern s16 D_8219A8B4;
-extern s16 D_8219A8B6;
 
 /**
- * Copies the global tint color D_8219A8B2/B4/B6 into the particle's prim RGB.
+ * Copies the global tint color gSavedPrimColorR/B4/B6 into the particle's prim RGB.
  * Seen in play (2026-11-13) (tour of menus and a COM battle): ran in the battle opening and a
  * switch in battle.
  * @unverified Name was previously used only by callers of this address; the definition was still func_.
  */
 void BattleAnim_LoadGlobalTintToParticle(Particle* arg0) {
-    arg0->prim_r = D_8219A8B2;
-    arg0->prim_g = D_8219A8B4;
-    arg0->prim_b = D_8219A8B6;
+    arg0->prim_r = gSavedPrimColorR;
+    arg0->prim_g = gSavedPrimColorG;
+    arg0->prim_b = gSavedPrimColorB;
 }
 
 /**

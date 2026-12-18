@@ -30,7 +30,6 @@ void Leo_ResetBootStateIfReady(void);
 s32 Leo_ValidateBootDiskId(void);
 
 extern M2C_UNK D_800001A0;
-extern u32 D_80000318;
 extern M2C_UNK D_80060400;
 extern M2C_UNK D_80060404;
 extern M2C_UNK D_80084D11;
@@ -42,7 +41,7 @@ extern M2C_UNK D_80084D28;
  * @unverified Name was previously used only by callers of this address; the definition was still func_.
  */
 s32 Leo_ValidateBootDiskId(void) {
-    if ((u32) D_80000318 < 0x800000U) {
+    if ((u32) osMemSize < 0x800000U) {
         return 2;
     }
     if (bcmp(&D_80084D28, &D_80060404, 2) != 0) {

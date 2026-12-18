@@ -298,8 +298,8 @@ void BattleAnim_StartEffect137Descriptor3FRisingFade(void) {
  * @unverified Name guessed from the code.
  */
 void BattleAnim_StartEffect136Sand(void) {
-    BattleAnim_CreateRepeatEffectSlotForCurrentOwner(0, 3, 2, &BattleAnim_RunSmallSand, &D_8218E7D0, 0, 6, 0x11, (s32) D_8219A80A, 0x11, 0);
-    BattleAnim_CreateRepeatEffectSlotForCurrentOwner(0, 4, 2, &BattleAnim_RunLargeSand, &D_8218E7D0, 0, 4, 0x11, (s32) D_8219A80A, 0x11, 0);
+    BattleAnim_CreateRepeatEffectSlotForCurrentOwner(0, 3, 2, &BattleAnim_RunSmallSand, &D_8218E7D0, 0, 6, 0x11, (s32) gBattleAnimCurrentAnchor, 0x11, 0);
+    BattleAnim_CreateRepeatEffectSlotForCurrentOwner(0, 4, 2, &BattleAnim_RunLargeSand, &D_8218E7D0, 0, 4, 0x11, (s32) gBattleAnimCurrentAnchor, 0x11, 0);
 }
 
 /**
@@ -312,14 +312,14 @@ void BattleAnim_StartEffect136Sand(void) {
 void BattleAnim_InitializeScratchSlashUse(void) {
     void (*sp30)(s8*);
 
-    if (BattleAnim_GetOwnerSpecies(D_8219A814) == SCYTHER) {
+    if (BattleAnim_GetOwnerSpecies(gBattleAnimSecondaryOwner) == SCYTHER) {
         BattleAnim_InitializeCutUse();
         return;
     }
     sp30 = BattleAnim_CallbackSharedDescriptor29ScaleAnimFade;
-    BattleAnim_CreateEffectSlotForCurrentOwner(0, (M2C_UNK*)sp30, &D_8218E6D0, 0, 3, 0x10, (s32) D_8219A80A, 0xB, 0);
-    BattleAnim_CreateEffectSlotForCurrentOwner(4, (M2C_UNK*)sp30, &D_8218E6D0, 0, 3, 0x10, (s32) D_8219A80A, 0xB, 1);
-    BattleAnim_CreateEffectSlotForCurrentOwner(10, (M2C_UNK*)sp30, &D_8218E6D0, 0, 3, 0x10, (s32) D_8219A80A, 0xB, 2);
+    BattleAnim_CreateEffectSlotForCurrentOwner(0, (M2C_UNK*)sp30, &D_8218E6D0, 0, 3, 0x10, (s32) gBattleAnimCurrentAnchor, 0xB, 0);
+    BattleAnim_CreateEffectSlotForCurrentOwner(4, (M2C_UNK*)sp30, &D_8218E6D0, 0, 3, 0x10, (s32) gBattleAnimCurrentAnchor, 0xB, 1);
+    BattleAnim_CreateEffectSlotForCurrentOwner(10, (M2C_UNK*)sp30, &D_8218E6D0, 0, 3, 0x10, (s32) gBattleAnimCurrentAnchor, 0xB, 2);
     BattleAnim_CreateEffectSlotForCurrentOwner(30, &BattleAnim_RunSlashingMoveFullScreenFlash, &D_8218E6C8, 0, 1, 0x18, 0, 0xF, 0);
     BattleAnim_SpawnDesc25AlphaHoldFadeOutFullAlpha(35, 0, 0x10, 0x12);
 }
@@ -369,7 +369,7 @@ void BattleAnim_InitializeCutEffect(void) {
  */
 void BattleAnim_InitializeCutCrabhammerHit(void) {
     BattleAnim_SpawnDesc25AlphaHoldFadeOut(0, 2, 0x10, 0x12, 0xFF);
-    BattleAnim_CreateEffectSlotForCurrentOwner(3, &BattleAnim_SlashGrowFade, &D_8218E6D8, 0, 1, 0x10, (s32) D_8219A80A, 0x10, 2);
+    BattleAnim_CreateEffectSlotForCurrentOwner(3, &BattleAnim_SlashGrowFade, &D_8218E6D8, 0, 1, 0x10, (s32) gBattleAnimCurrentAnchor, 0x10, 2);
     BattleAnim_CreateEffectSlotForCurrentOwner(3, &BattleAnim_RunSlashMoveWhiteFlashOverlay, &D_8218E790, 0, 1, 0x18, 0, 0xF, 0);
 }
 
@@ -413,8 +413,8 @@ void BattleAnim_InitializeVineWhipHit(void) {
  * it ran for exactly Fire Punch.
  */
 void BattleAnim_InitializeFirePunchUse(void) {
-    BattleAnim_CreateRepeatEffectSlotForCurrentOwner(0, 1, 36, &BattleAnim_FirePunchParticleUpdate, &D_8218E7B0, 0, 1, 0x11, (s32) D_8219A80A, 0, 0);
-    BattleAnim_CreateEffectSlotForCurrentOwner(0, &BattleAnim_RunFirePunchUseEffect1, &D_8218E788, 0, 1, 0x10, (s32) D_8219A80A, 0, 0);
+    BattleAnim_CreateRepeatEffectSlotForCurrentOwner(0, 1, 36, &BattleAnim_FirePunchParticleUpdate, &D_8218E7B0, 0, 1, 0x11, (s32) gBattleAnimCurrentAnchor, 0, 0);
+    BattleAnim_CreateEffectSlotForCurrentOwner(0, &BattleAnim_RunFirePunchUseEffect1, &D_8218E788, 0, 1, 0x10, (s32) gBattleAnimCurrentAnchor, 0, 0);
 }
 
 /**
@@ -517,9 +517,9 @@ void BattleAnim_InitializePowderSporeGasMoveHit(void) {
  * it ran for exactly Sand Attack.
  */
 void BattleAnim_InitializeSandAttackUse(void) {
-    BattleAnim_CreateRepeatEffectSlotForCurrentOwner(0, 2, 3, &BattleAnim_SandAttackParticleUpdate, &D_8218E7C8, 0, 8, 0x11, (s32) D_8219A80A, 0, 0);
-    BattleAnim_CreateRepeatEffectSlotForCurrentOwner(0, 3, 2, &BattleAnim_RunSmallSand, &D_8218E7B8, 0, 6, 0x11, (s32) D_8219A80A, 0x31, 0);
-    BattleAnim_CreateRepeatEffectSlotForCurrentOwner(0, 4, 2, &BattleAnim_RunLargeSand, &D_8218E7B8, 0, 4, 0x11, (s32) D_8219A80A, 0x31, 0);
+    BattleAnim_CreateRepeatEffectSlotForCurrentOwner(0, 2, 3, &BattleAnim_SandAttackParticleUpdate, &D_8218E7C8, 0, 8, 0x11, (s32) gBattleAnimCurrentAnchor, 0, 0);
+    BattleAnim_CreateRepeatEffectSlotForCurrentOwner(0, 3, 2, &BattleAnim_RunSmallSand, &D_8218E7B8, 0, 6, 0x11, (s32) gBattleAnimCurrentAnchor, 0x31, 0);
+    BattleAnim_CreateRepeatEffectSlotForCurrentOwner(0, 4, 2, &BattleAnim_RunLargeSand, &D_8218E7B8, 0, 4, 0x11, (s32) gBattleAnimCurrentAnchor, 0x31, 0);
 }
 
 /**

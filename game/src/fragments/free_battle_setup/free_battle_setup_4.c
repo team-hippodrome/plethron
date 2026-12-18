@@ -155,7 +155,7 @@ void ScrollList_SetCursor(ScrollList*, u32);
 
 /**
  * Puts the entry list cursor on the row for the current entry mode, picks that mode's pick buffer
- * (D_800AAF50) and enters entry state 1.
+ * (gControllers) and enters entry state 1.
  * Seen in play: runs when 「エントリーポケモンのせんたく」 opens.
  * @unverified Name from the code.
  */
@@ -183,7 +183,7 @@ void FreeBattle_InitEntryListCursor(FreeBattleEntryScreen* entry) {
     if (mode == 5) {
         entry->controller = &gControllers[0];
     } else {
-        entry->controller = &gControllers[mode - 1]; // PORT: was D_800AAF50 + (mode - 1) * 0x24 (the N64 sizeof(Controller))
+        entry->controller = &gControllers[mode - 1]; // PORT: was gControllers + (mode - 1) * 0x24 (the N64 sizeof(Controller))
     }
     entry->teamChanged = 0;
     entry->teamList.controller = entry->controller;
@@ -197,7 +197,7 @@ void FreeBattle_DrawTeamRow(s32 x, s32 y, u8* item, s32 index, s32 flags, intptr
 void Window_SetRect(Window* arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 void ScrollList_Init(ScrollList* arg0, ByteMatrix* arg1, u16* arg2, s32 arg3, MenuDrawItemFunc arg4, s32 arg5, s32 arg6); // PORT: matches the definition
 void ScrollGrid_Init(ScrollGrid*, ByteMatrix*, u16*, s32, s32, MenuDrawItemFunc, s32, s32); // PORT: was (s8*, s8*, s8*, M2C_UNK, ...)
-void func_80027410(ByteMatrix* arg0, void* arg1, s32 arg2, s32 arg3, s32 arg4); // PORT: matches TableView_Initialize
+void TableView_Initialize(ByteMatrix* arg0, void* arg1, s32 arg2, s32 arg3, s32 arg4); // PORT: matches TableView_Initialize
 void PokeIcon_ResetSlots(PokeIconRenderer* arg0);
 void FreeBattle_InitEntryListCursor(FreeBattleEntryScreen*);
 
@@ -237,10 +237,10 @@ void FreeBattle_InitEntrySelect(FreeBattleEntryScreen* entry, s32 x, s32 y, Poin
     if (rule_category != 0) {
         if (rule_category == 1) {
             var_s1 = &entry->rentalItems;
-            func_80027410(var_s1, D_8200ACFC, 0x50, 40, 40);
+            TableView_Initialize(var_s1, D_8200ACFC, 0x50, 40, 40);
         } else {
             var_s1 = &entry->rentalItems;
-            func_80027410(var_s1, D_8200AD00, 0x50, 33, 33);
+            TableView_Initialize(var_s1, D_8200AD00, 0x50, 33, 33);
         }
         ScrollGrid_Init(&entry->rentalGrid, var_s1, entry->rentalItemFlags, 4, 3, (MenuDrawItemFunc)FreeBattle_DrawMonCell, 132, 50);
         entry->rentalGrid.options = entry->rentalGrid.options | 0x10000;
@@ -815,7 +815,7 @@ s32 FreeBattle_UpdateEntrySelect(FreeBattleEntryScreen* entry)
           {
             entry->team = *(FreeBattleTeam*)rec;
           }
-          func_80027410(&entry->slotItems, entry->team.slots, sizeof(TeamMonSlot), 6, 6);
+          TableView_Initialize(&entry->slotItems, entry->team.slots, sizeof(TeamMonSlot), 6, 6);
           GridMenu_Init(&entry->slotMenu, &entry->slotItems, entry->slotItemFlags, (MenuDrawItemFunc)FreeBattle_DrawSlotCell, 3, 132, 50);
           entry->rentalGrid.cursor = 0;
           entry->slotMenu.options |= 0x10000;

@@ -8,7 +8,6 @@
 #include "moves.h"
 #include "battle_enhancements.h" // PORT: hippodrome-utils enhancements
 extern u8 sBattleMoveFailed;
-extern u8 sBattleCritFlag;
 extern u8 D_82199F4E;
 extern u16 sBattleDamage;
 extern s32 pad_D_843C4DD0;
@@ -205,7 +204,6 @@ s32 Battle_Effect_Counter(void) {
     return 0;
 }
 
-extern u8 D_82199F32;
 extern u8 D_80065CED[];
 extern u8 gSpeciesData[]; // PORT: for the D_80065CED view below
 // PORT: D_80065CED is gSpeciesData - 0x13 on the N64 (base speed at species * 23); the lifted copy is separate storage
@@ -223,7 +221,7 @@ s32 Battle_CheckCriticalHit(void) {
     UNUSED s32 pad; // FAKE: stack padding
     s32 v;
 
-    D_82199F32 = 0;
+    sBattleCritFlag = 0;
     v = D_80065CED[sBattleUser->species * 23] >> 1;
     if (sBattleUser->moveCache.power == 0) {
         return 0;
@@ -247,7 +245,7 @@ s32 Battle_CheckCriticalHit(void) {
     if (Battle_Random() >= v) {
         return 0;
     }
-    D_82199F32 = 1;
+    sBattleCritFlag = 1;
     return 1;
 }
 
