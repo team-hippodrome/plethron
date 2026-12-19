@@ -44,7 +44,6 @@ f32 BattleScene_ScaleCameraDistance(ActivePokemon*, f32, f32);
 void BattleScene_EaseCameraTargetToParticipant(CameraNode*, ActivePokemon*);
 s32 BattleCamera_StepPath(CameraNode*, ActivePokemon*);
 void BattleScene_ResetCameraFrameCounter(void); // PORT: signature from the definition (fragments/battle/scene_camera.c)
-extern u8* D_800603C0;
 void Audio_FadeCategoriesAndStreams(s32 arg0);
 
 extern u8 D_8219A4F4;

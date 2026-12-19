@@ -215,7 +215,6 @@ extern u8 D_81152710[];
 extern u8 D_0015AE60[];
 extern u8 D_0015A9B0[];
 extern u8 D_0015AA60[];
-void func_8111016C(void);
 void AudioHeap_InitMainPools(s32);
 s32 AudioHeap_ResetStep(void);
 void AudioLoad_InitTable(AudioTable*, u32, u16); // PORT: was (AudioTable*, u8*, s32); the definition takes the ROM address as u32
@@ -270,7 +269,7 @@ void AudioLoad_Init(void) {
 
     D_811859B0 = 16.713f;
     D_811859B4 = 60;
-    func_8111016C();
+    AudioThread_InitMesgQueues();
 
     for (i = 0; i < 3; i++) {
         D_811859C4[i] = 160;

@@ -26,7 +26,6 @@ void BattleScene_ClearCameraOffsetVectors(void); // PORT: signature from the def
 void BattleScene_StepOrbitFraming(CameraNode* camera, ActivePokemon* active_pokemon, s16 rotation_x); // PORT: signature from the definition (fragments/battle/scene_camera_2.c)
 void BattleScene_ResetAnimationStep(void); // PORT: signature from the definition (fragments/battle/owner_animation.c)
 extern ActivePokemon* D_82199DE0; // PORT: was s32, holds a pointer
-extern u8 D_82199F31;
 void BattleScene_EnterStateRow(ActivePokemon* active_pokemon, s32 row_index); // PORT: signature from the definition (fragments/battle/move_animation.c)
 void BattleAnim_ApproachF(f32* dest, f32 value, f32 speed); // PORT: signature from the definition (fragments/battle/anim_math.c)
 void Battle_ClearMessageCursor(void); // PORT: signature from the definition (fragments/battle/message.c)
@@ -417,11 +416,10 @@ void BattleScene_UseMoveCameraRandomWithShot4(CameraNode* camera) {
     }
 }
 
-extern s32 D_8219A56C;
 /**
  * Use-move step variant 10 (BattleScene_ActionStepUseMove): the multi-hit loop. Each hit replays
  * the camera shot, enters the repeat-hit row (0x13) on the target and counts D_8219A570 down; it
- * stops early when the target faints (D_82199F31).
+ * stops early when the target faints (sBattleMoveFailed).
  * Player sweep: reached only by the ten multi-hit moves (Double Slap, Comet Punch, Double Kick,
  * Fury Attack, Twineedle, Pin Missile, Spike Cannon, Barrage, Fury Swipes, Bonemerang).
  */
@@ -442,10 +440,10 @@ void BattleScene_UseMoveStepMultiHit(CameraNode* arg0) {
                 Battle_ClearMessageCursor();
                 BattleCamera_PlayShot(sActingPokemon, arg0, D_8219A570 - 1);
                 BattleCamera_CaptureModelOrbit(sActingPokemon, arg0);
-                if (--D_8219A570 < 0 || D_82199F31 != 0) {
+                if (--D_8219A570 < 0 || sBattleMoveFailed != 0) {
                     BattleScene_SetPhaseFlag();
                     do {  // FAKE
-                        D_8219A570 = D_8219A56C;
+                        D_8219A570 = sMultihitCount;
                         sBattleScene.scene->phaseSubstep++;
                     } while (0); // FAKE
                 } else {

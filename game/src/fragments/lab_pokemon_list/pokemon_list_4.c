@@ -13,7 +13,7 @@ void LabPCList_InitDeckCategories(unk_func_8830867C_02C_154* decks, void* bag_bu
 extern char* D_8910A7F8[3]; // PORT: the source names (was s32)
 void func_80027410(ByteMatrix* arg0, void* arg1, s32 arg2, s32 arg3, s32 arg4); // PORT: matches TableView_Initialize
 
-extern struct Controller* D_800603C0; // PORT: gPlayer1Controller, a pointer
+extern struct Controller* gPlayer1Controller; // PORT: gPlayer1Controller, a pointer
 void func_8000B2F4(Controller* arg0); // PORT: matches Input_SetRepeatController
 
 void Window_SetRect(s8 *, s32, s32, s32, s32);
@@ -356,7 +356,7 @@ void LabPCList_FormatGatherPrompt(LabPCListScreen*);
 s32 LabPCList_UpdateListCursor(LabPCListScreen* screen) {
     s32 ret;
 
-    if ((screen->list.cursorY == 0) && (D_800603C0->buttonDown & 0x800)) {
+    if ((screen->list.cursorY == 0) && (gPlayer1Controller->buttonDown & 0x800)) {
         Audio_PlaySystemSound(1);
         screen->focus = 2;
         screen->headerCursor.cursor = 1;
@@ -364,7 +364,7 @@ s32 LabPCList_UpdateListCursor(LabPCListScreen* screen) {
         return 1;
     }
     ret = ScrollList_UpdateCursor(&screen->list.items) != 0;
-    if ((ret == 0) && (D_800603C0->buttonPressed & 0x8000)) {
+    if ((ret == 0) && (gPlayer1Controller->buttonPressed & 0x8000)) {
         // PORT: the species through LabPCEntry (was byte 8 of the entry, the N64 offset of mon.species.id: on a
         // 64-bit host that is the low byte of `slot`, so A did nothing on each box's first row)
         if ((screen->list.items->count > 0) && (((LabPCEntry**)((List89102344*)screen->list.items)->items)[screen->list.cursor]->mon.species.id > 0) && (((LabPCEntry**)((List89102344*)screen->list.items)->items)[screen->list.cursor]->mon.species.id < 0x98)) {
@@ -430,7 +430,7 @@ s32 LabPCList_UpdateHeaderCursor(LabPCListScreen* screen) {
             screen->focus = (screen->headerCursor.cursor < 2) ? 2 : 1;
             ret = 1;
         }
-    } else if (D_800603C0->buttonPressed & 0x8000) {
+    } else if (gPlayer1Controller->buttonPressed & 0x8000) {
         if (screen->headerCursor.cursor == 0) {
             Audio_PlaySystemSound(3);
             ret = -1;
@@ -470,7 +470,7 @@ s32 LabPCList_UpdateBrowse(LabPCListScreen* screen) {
     if (result == -1) {
         done = TRUE;
     } else if (result == 0) {
-        buttons = D_800603C0->buttonPressed;
+        buttons = gPlayer1Controller->buttonPressed;
         if (buttons & 0x4000) {
             Audio_PlaySystemSound(3);
             done = TRUE;

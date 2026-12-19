@@ -20,7 +20,7 @@ extern u8 D_80073520[];
 M2C_UNK Ui_DrawRoundedFrame(s32, s32, s32, s32, Color_RGBA8);
 extern char* D_8910A7F8[3]; // PORT: the source names (was s32)
 void func_80027410(ByteMatrix* arg0, void* arg1, s32 arg2, s32 arg3, s32 arg4); // PORT: matches TableView_Initialize
-extern struct Controller* D_800603C0; // PORT: gPlayer1Controller, a pointer
+extern struct Controller* gPlayer1Controller; // PORT: gPlayer1Controller, a pointer
 void func_8000B2F4(Controller* arg0); // PORT: matches Input_SetRepeatController
 void Window_SetRect(s8 *, s32, s32, s32, s32);
 void func_80027804(PointerList* arg0, void** arg1, s32 arg2, s32 arg3); // PORT: matches PointerList_Initialize
@@ -36,11 +36,11 @@ extern s32 D_8910A84C[]; // PORT: s32 tables (was u8), so the lifter swaps them 
 s32 LabPCList_GetColumnCursorX(LabPCListScreen* screen); // PORT: matches the definition
 extern Entry80066AD8 D_80066AD8[16]; // PORT: sized (the 16 type names and colors), so it stops at the move table
 s32 Pokemon_GetTypeIndex(u8*, s32);
-void func_8001A384(s32 mask, s32 arg1); // PORT: matches Font_SetActive
+void Font_SetActive(s32 mask, s32 arg1); // PORT: matches Font_SetActive
 void Font_Printf(s32 x, s32 y, const char* fmt, ...);
-void func_8001AA9C(s32 r, s32 g, s32 b, s32 a); // PORT: matches Gfx_SetEnvColor
-void func_8001AB6C(void); // PORT: matches Font_BeginTranslucentTextRendering
-void func_8001ABBC(void); // PORT: matches Font_EndTexturedTextRendering
+void Gfx_SetEnvColor(s32 r, s32 g, s32 b, s32 a); // PORT: matches Gfx_SetEnvColor
+void Font_BeginTranslucentTextRendering(void); // PORT: matches Font_BeginTranslucentTextRendering
+void Font_EndTexturedTextRendering(void); // PORT: matches Font_EndTexturedTextRendering
 // PORT: D_8006A9D4 is declared in global.h (MoveTableEntry)
 extern M2C_UNK D_800734A8;
 extern char D_8910DBAC[];
@@ -103,7 +103,6 @@ M2C_UNK LabPCList_ApplyFiltersAndSort(LabPCListScreen* screen); // PORT: matches
 extern char* D_8910A8DC[]; // PORT: a table of string pointers (was u8)
 extern char D_8910DD34[]; // PORT: a string (was s32)
 void TextBox_Init(TextBox* arg0, char* arg1, s32 arg2, s32 arg3, u32 arg4); // PORT: matches the definition
-extern Info891033A0 D_80065D00[];
 extern s8 D_8910DD40[];
 extern s8 D_8910DD58[];
 

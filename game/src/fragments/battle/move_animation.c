@@ -23,7 +23,6 @@ extern ModelDimensions sPokemonModelDimensions[2];
 extern BattleSceneStateTickSlot sBattleSceneStateTickSlots[7];
 extern s32 sBattleSceneStateTickSlotIndex;
 extern PokemonBattleCues* sSideBattleCues[];
-extern SpeciesModelTransform* sSidePresentationTransform[];
 extern u8 sPokemonWithAlternateSleepIdle[];
 extern u8 sPokemonWithAlternateSleepHitReactions[];
 extern u8 sPokemonWithNewHmInYellow[];
@@ -413,7 +412,6 @@ s32 BattleScene_GetParticipantSideIndex(ActivePokemon* active_pokemon); // PORT:
 extern s8 D_00434C00;
 extern u32 D_80073B30[];
 extern u8* D_82189180[];
-extern s8* D_82189188[];
 extern u8 D_0004EDA8[][0x20];
 extern u8 D_00050228[][0x10];
 extern f32 D_82199DF0[2][4]; // PORT: one row per side (declared [][4], which lifted only row 0)
@@ -452,7 +450,7 @@ void ActivePokemon_LoadSpeciesModelAssets(ActivePokemon* arg0) {
     src = (s8*)((D_80073B30[type] & 0xFFFFFF) + (u32)base);
     Dma_WriteChunks(D_82189180[side], src, src + 0x814, 0);
     if (side == 1) {
-        s8** p = &D_82189188[side];
+        s8** p = &sSidePresentationTransform[side];
 
         src = (s8*)((u32)base + ((uintptr_t)D_0004EDA8[type] & 0xFFFFFF));
         Dma_WriteChunks(*p, src, src + 0x20, 0);
@@ -466,8 +464,8 @@ void ActivePokemon_LoadSpeciesModelAssets(ActivePokemon* arg0) {
         }
     } else {
         src = (s8*)((u32)base + ((uintptr_t)D_0004EDA8[type] & 0xFFFFFF));
-        Dma_WriteChunks(D_82189188[side], src, src + 0x20, 0);
-        Port_SwapSpeciesModelTransform((SpeciesModelTransform*)D_82189188[side]);
+        Dma_WriteChunks(sSidePresentationTransform[side], src, src + 0x20, 0);
+        Port_SwapSpeciesModelTransform((SpeciesModelTransform*)sSidePresentationTransform[side]);
     }
     src = (s8*)((u32)base + ((uintptr_t)D_00050228[type] & 0xFFFFFF));
     Dma_WriteChunks(D_82199DF0[side], src, src + 0x10, 0);
@@ -817,7 +815,6 @@ void BattleScene_TickRepeatHitPlaySound(ActivePokemon* active_pokemon) {
 }
 
 void ActivePokemon_SetModelTransform(ActivePokemon*, s32, s32);
-extern s32 D_82199F78;
 /**
  * Enter callback of row 4, entered on the user: plays the target's hurt animation (cue 0xA5, 0xAF
  * for a sleeping Primeape or Exeggutor, 0xB0 while flying), or its dodge track for a weak or
@@ -839,7 +836,7 @@ void BattleScene_EnterHitReactionRow(ActivePokemon* active_pokemon) {
     }
     sActivePokemon[side]->animationTimer = 0;
     if (!(state->flags & ACTIVE_UNDERGROUND) && !(state->flags & ACTIVE_FREEZE)) {
-        if ((D_82199F78 < 0xA) || (sBattleMoveFailed != 0)) {
+        if ((sTypeEffectiveness < 0xA) || (sBattleMoveFailed != 0)) {
             cue = &sSideBattleCues[side]->moveCues[row];
             if (state->flags & ACTIVE_AIRBORNE) {
                 cue = &sSideBattleCues[side]->moveCues[0xB0];
@@ -885,7 +882,6 @@ void BattleScene_TickHitReactionEnd(ActivePokemon* active_pokemon) {
     }
 }
 
-extern u8 D_82199FCC;
 /**
  * Row 4 tick: at the end of the target's hurt cue, plays the move's hit sound (variant 1 or 5).
  * Seen in play (2026-11-13) in the 165-move sweep: it ran during the target's hurt reaction to Pay
@@ -901,7 +897,7 @@ void BattleScene_TickHitReactionPlaySound(ActivePokemon* active_pokemon) {
     other = BattleScene_GetParticipantSideIndex(active_pokemon) == 0;
     if (cue->endFrame + 1 == sActivePokemon[other]->animationTimer) {
         if (BattleAnim_IsAssetLoadBusy((s8*)active_pokemon) == 0) {
-            if (D_82199FCC == 1) {
+            if (sConfused == 1) {
                 Audio_PlayMoveSound(runtime->usedMove, sActivePokemon[other]->displayObject.objectType, 1);
             } else {
                 Audio_PlayMoveSound(runtime->usedMove, sActivePokemon[other]->displayObject.objectType, 5);
@@ -1409,7 +1405,7 @@ void BattleScene_TickQueueList3Selector2OrCFromB10(ActivePokemon* active_pokemon
 
 /**
  * Enter callback of rows 11 and 14: the target's hurt or dodge cue like
- * BattleScene_EnterHitReactionRow, keyed on D_82199FCC instead of the damage. In the per-move
+ * BattleScene_EnterHitReactionRow, keyed on sConfused instead of the damage. In the per-move
  * sweep of moves 1-33 only Sand Attack, which lowers accuracy, entered it.
  * Seen in play (2026-11-13) in the 165-move sweep: it ran for Sand Attack, Tail Whip and Leer,
  * moves that hit without damage, with row 11 in a1.
@@ -1429,7 +1425,7 @@ void BattleScene_EnterStatusHitRow(ActivePokemon* active_pokemon) {
     }
     sActivePokemon[side]->animationTimer = 0;
     if (!(state->flags & ACTIVE_UNDERGROUND) && !(state->flags & ACTIVE_FREEZE)) {
-        if ((D_82199FCC == 0) || (sBattleMoveFailed != 0)) {
+        if ((sConfused == 0) || (sBattleMoveFailed != 0)) {
             cue = &sSideBattleCues[side]->moveCues[row];
             if (state->flags & ACTIVE_AIRBORNE) {
                 cue = &sSideBattleCues[side]->moveCues[0xB0];
@@ -1500,7 +1496,6 @@ void BattleScene_TickStatDownPlayEffect(ActivePokemon* active_pokemon) {
     }
 }
 
-extern u8 D_82199FCC;
 /**
  * Row 11 tick: at the end of the user's cue, plays the move's sound on the target (variant 1 or
  * 5). In the per-move sweep row 11 ran for the 9 stat-lowering moves and the 6 damaging moves
@@ -1516,7 +1511,7 @@ void BattleScene_TickStatDownPlaySound(ActivePokemon* active_pokemon) {
     other = BattleScene_GetParticipantSideIndex(active_pokemon) == 0;
     if (cue->endFrame + 1 == sActivePokemon[other]->animationTimer) {
         if (BattleAnim_IsAssetLoadBusy((s8*)active_pokemon) == 0) {
-            if (D_82199FCC == 1) {
+            if (sConfused == 1) {
                 Audio_PlayMoveSound(runtime->usedMove, sActivePokemon[other]->displayObject.objectType, 1);
             } else {
                 Audio_PlayMoveSound(runtime->usedMove, sActivePokemon[other]->displayObject.objectType, 5);
@@ -2769,7 +2764,7 @@ void ActivePokemon_SetReplacementState(ActivePokemon*, s32);
  * @unverified Name was previously used only by callers of this address; the definition was still func_. Comment from Stadium 1.
  */
 void BattleScene_InitializeParticipantController(ActivePokemon* arg0) {
-    Controller* sp24 = &gControllers[arg0->side->teamMember[0]->controllerPort]; // PORT: was u8* into D_800AAF50 with the N64 stride 0x24
+    Controller* sp24 = &gControllers[arg0->side->teamMember[0]->controllerPort]; // PORT: was u8* into gControllers with the N64 stride 0x24
     ActivePokemonState* state = &arg0->state;
 
     ActivePokemon_SelectTeamRoster(arg0, 0);

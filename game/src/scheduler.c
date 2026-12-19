@@ -239,20 +239,20 @@ s32 Sched_TryYieldActiveTask(void) {
     return ret;
 }
 
-M2C_UNK func_8000A8BC();                            /* extern */
-M2C_UNK func_80026980();                            /* extern */
 
+M2C_UNK Audio_FadeOutForShutdown();                            /* extern */
+M2C_UNK Game_ResetStorageDevice();                            /* extern */
 /**
  * Handles the pre-NMI (reset button) message: sets D_800A9710.preNmiFrames and calls the
- * shutdown hooks func_8000A8BC and func_80026980.
+ * shutdown hooks Audio_FadeOutForShutdown and Game_ResetStorageDevice.
  * Not reached in play (2026-11-13): did not run in a tour of the main menu, Pokédex, party, Lab,
  * registration, Free Battle setup and a COM battle (opening, a switch, running, a Pound turn).
  * @unverified Name from Stadium 1, where the same call sits in the same place.
  */
 void Sched_HandlePreNMI(void) {
     D_800A9710.preNmiFrames = 1;
-    func_8000A8BC();
-    func_80026980();
+    Audio_FadeOutForShutdown();
+    Game_ResetStorageDevice();
 }
 
 /**

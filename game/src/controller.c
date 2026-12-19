@@ -11,7 +11,6 @@ extern Controller* gPlayer2Controller;
 extern Controller* gPlayer3Controller;
 extern Controller* gPlayer4Controller;
 extern Controller gControllers[4];
-extern OSMesgQueue gSIEventMesgQueue;
 extern u8 gControllerBits;
 extern u8 gEepromProbe;
 extern OSContStatus gControllerStatuses[4];
@@ -135,11 +134,10 @@ u8 Cont_SetupControllers(u8 arg0) {
     return D_800AAFF8;
 }
 
-extern M2C_UNK D_800AAFE0;
 
 /** Requests a read of the controller inputs. */
 void Cont_StartReadInputs(void) {
-    osContStartReadData(&D_800AAFE0);
+    osContStartReadData(&gSIEventMesgQueue);
 }
 
 void GbPlayer_PollPakConnection(void);

@@ -21,7 +21,6 @@ extern ActivePokemon* D_82199DE4; // PORT: was s32, holds a pointer
 // FAKE: sBattleScene.scene under a second symbol at the same address; BattleScene_MoveIntroCameraBelow
 // mixes it with sBattleScene, which is needed to match (IDO does not see the two alias).
 extern BattleScene* D_8219A5A0;
-extern u8 D_82199F31;
 s32 Audio_StopSoundByCategory(s32, u32);
 u16 Battle_GetActiveMonHp(ActivePokemon* active_pokemon); // PORT: signature from the definition (fragments/battle/participants.c)
 void Camera_ComputeEyeFromAngles(Vec3f* from, Vec3f* to, f32 dist, s16 rotation_x, s16 rotation_y); // PORT: signature from the definition (matrix.c)
@@ -588,7 +587,7 @@ s32 BattleScene_TryEnterEffectPhaseBeforeImpact(void) {
     if (temp_v0 == 16) {
         return BattleScene_TransitionToPhaseFull(16);
     }
-    if ((D_82199F31 != 0) || (temp_v0 == 8)) {
+    if ((sBattleMoveFailed != 0) || (temp_v0 == 8)) {
         return BattleScene_TransitionToPhaseFull(8);
     }
     return 0;
@@ -744,7 +743,6 @@ void BattleScene_FaintStepStart(CameraNode* arg0) {
 
 extern u8* D_82189180[];
 s32 BattleAnim_IsAssetLoadBusy(ActivePokemon* arg0);
-void BattleScene_ApproachCameraZoom(CameraNode*, ActivePokemon*);
 void Battle_ClearMessageCursor(void); // PORT: signature from the definition (fragments/battle/message.c)
 void ActivePokemon_SetStateFlags(ActivePokemon*, s32);
 u16 BattleAnim_RandomRange(s32 range); // PORT: signature from the definition (fragments/battle/anim_math.c)
@@ -1145,10 +1143,8 @@ void BattleAnim_AlignIdleLoopToFrameCount(ActivePokemon* active_pokemon, s32 fra
     ModelAnim_SetFrame(&active_pokemon->displayObject, (frame_count / frames + 1) * frames - frame_count);
 }
 
-f32 BattleScene_ScaleCameraDistance(ActivePokemon*, f32, f32);
 s16 BattleScene_GetParticipantFacingAngle(ActivePokemon* arg0);
 void BattleSound_UpdateSideHpAndStatus(ActivePokemon*);
-void BattleScene_LoadMoveResourceList(ActivePokemon*);
 s32 BattleAnim_TryRegisterAssetTables(ActivePokemon* active_pokemon); // PORT: signature from the definition (fragments/battle/move_animation.c)
 /**
  * Move intro camera variant 0: once the user's model is ready, sets camera preset 3, frames
@@ -1322,10 +1318,8 @@ void BattleScene_MoveIntroCameraFacing(CameraNode* camera) {
 }
 
 extern f32 D_FLT_8218935C[][4];
-f32 BattleScene_ScaleCameraDistance(ActivePokemon*, f32, f32);
 s16 BattleScene_GetParticipantFacingAngle(ActivePokemon* arg0);
 void BattleSound_UpdateSideHpAndStatus(ActivePokemon*);
-void BattleScene_LoadMoveResourceList(ActivePokemon*);
 s32 BattleAnim_TryRegisterAssetTables(ActivePokemon* active_pokemon); // PORT: signature from the definition (fragments/battle/move_animation.c)
 /**
  * Move intro camera variant 2: frames the user from the front, aimed 2.5 times its height
@@ -1388,10 +1382,8 @@ void BattleScene_MoveIntroCameraHigh(CameraNode* camera) {
 }
 
 extern f32 D_FLT_8218935C[][4];
-f32 BattleScene_ScaleCameraDistance(ActivePokemon*, f32, f32);
 s16 BattleScene_GetParticipantFacingAngle(ActivePokemon* arg0);
 void BattleSound_UpdateSideHpAndStatus(ActivePokemon*);
-void BattleScene_LoadMoveResourceList(ActivePokemon*);
 s32 BattleAnim_TryRegisterAssetTables(ActivePokemon* active_pokemon); // PORT: signature from the definition (fragments/battle/move_animation.c)
 /**
  * Move intro camera variant 3: like variant 2 but aimed 1.5 times the user's height below
@@ -1453,10 +1445,8 @@ void BattleScene_MoveIntroCameraLow(CameraNode* camera) {
     }
 }
 
-f32 BattleScene_ScaleCameraDistance(ActivePokemon*, f32, f32);
 s16 BattleScene_GetParticipantFacingAngle(ActivePokemon* arg0);
 void BattleSound_UpdateSideHpAndStatus(ActivePokemon*);
-void BattleScene_LoadMoveResourceList(ActivePokemon*);
 s32 BattleAnim_TryRegisterAssetTables(ActivePokemon* active_pokemon); // PORT: signature from the definition (fragments/battle/move_animation.c)
 /**
  * Move intro camera variant 4: frames the user from the front, aimed two heights below the

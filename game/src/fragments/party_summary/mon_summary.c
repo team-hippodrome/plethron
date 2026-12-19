@@ -32,11 +32,9 @@ DeckHandle* Deck_Open(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 Deck_WriteEntries(u8* arg0, s32 arg1, DeckHandle* arg2);
 s32 Deck_CloseAndFlush(DeckHandle* arg0);
 u8* func_800196F8(PokeModelPreview* arg0); // PORT: matches PokeIcon_RenderPreview
-void func_8001A384(s32 mask, s32 arg1); // PORT: matches Font_SetActive
+void Font_SetActive(s32 mask, s32 arg1); // PORT: matches Font_SetActive
 void Font_Printf(s32 x, s32 y, const char* fmt, ...);
-void func_8001AA9C(s32 r, s32 g, s32 b, s32 a); // PORT: matches Gfx_SetEnvColor
-void func_8001AB6C(void);
-void func_8001ABBC(void);
+void Gfx_SetEnvColor(s32 r, s32 g, s32 b, s32 a); // PORT: matches Gfx_SetEnvColor
 void func_80022118(s32 arg0); // PORT: matches GbSave_ValidateBeforeWrite
 void func_80022188(s32 arg0); // PORT: matches GbSave_RequirePakPresent
 void func_80029028(s32, s32, s32, s32, Color_RGBA8);
@@ -143,15 +141,15 @@ s32 MonSummary_DrawMoveInfo(s32 x, s32 y, BattleMon* mon, s32 slot) // PORT: mon
         type_id = Type_ToTableIndex(D_8006B190[move].type);
         type = &D_80066AD8[type_id];
         pp = ((((D_8006B190[move].unk04 * 100) / 255) + 2) / 5) * 5;
-        func_8001AB6C();
-        func_8001A384(4, 0);
-        func_8001AA9C(0xFF, 0xC8, 0xC8, 0xFF); // #FFC8C8FF
+        Font_BeginTranslucentTextRendering();
+        Font_SetActive(4, 0);
+        Gfx_SetEnvColor(0xFF, 0xC8, 0xC8, 0xFF); // #FFC8C8FF
         Font_Printf(x + 9, y + 4, D_8A21D9B4);
         Font_Printf(x + 153, y + 4, D_8A21D9BC);
         Font_Printf(x + 9, y + 23, D_8A21D9C8);
-        func_8001AA9C(type->color.r, type->color.g, type->color.b, type->color.a);
+        Gfx_SetEnvColor(type->color.r, type->color.g, type->color.b, type->color.a);
         Font_Printf(x + 73, y + 4, type->str);
-        func_8001AA9C(*((u8 *) (((s8 *) (&D_800734A8)) + 0)), *((u8 *) (((s8 *) (&D_800734A8)) + 1)), *((u8 *) (((s8 *) (&D_800734A8)) + 2)), *((u8 *) (((s8 *) (&D_800734A8)) + 3))); // FAKE: decomp slop, raw pointer casts stand in for struct fields
+        Gfx_SetEnvColor(*((u8 *) (((s8 *) (&D_800734A8)) + 0)), *((u8 *) (((s8 *) (&D_800734A8)) + 1)), *((u8 *) (((s8 *) (&D_800734A8)) + 2)), *((u8 *) (((s8 *) (&D_800734A8)) + 3))); // FAKE: decomp slop, raw pointer casts stand in for struct fields
         Font_SetLineHeight(20);
         if (D_8006B190[move].power >= 2)
         {
@@ -162,11 +160,11 @@ s32 MonSummary_DrawMoveInfo(s32 x, s32 y, BattleMon* mon, s32 slot) // PORT: mon
             Font_Printf(x + 233, y + 4, D_8A21D9D8, D_8006B190[move].power);
         }
         Font_Printf(x + 105, y + 23, D_8A21D9DC, pp);
-        func_8001A384(4, -1);
+        Font_SetActive(4, -1);
         Font_SetLineHeight(24);
         Port_Font_FitNext(x + 9, x + 282, 0); // PORT: translated descriptions fit the panel
         Font_Printf(x + 9, y + 58, D_8006A9D4[move].description);
-        func_8001ABBC();
+        Font_EndTexturedTextRendering();
     }
 }
 
@@ -189,7 +187,7 @@ void MonSummary_DrawModelPreview(s32 x, s32 y, BattleMon* mon) { // PORT: mon ty
         } else {
             n = 8;
         }
-        func_8001B884(x, y + i, 244, n, tex, 0x100, 0x200000);
+        Gfx_DrawTextureRgba16(x, y + i, 244, n, tex, 0x100, 0x200000);
         tex += n << 9;
     }
     gSPDisplayList(gDisplayListHead++, gUiRestoreTextureDL);

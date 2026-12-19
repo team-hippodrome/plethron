@@ -35,10 +35,10 @@ M2C_UNK StageFade_Start(M2C_UNK);
 void func_80006998(u16 color); // PORT: matches StageContext_SetClearColor
 void func_800199E4(DisplayObject* arg0); // PORT: matches ModelRenderer_ClearDisplayObject
 s32 func_80006828(u32 timer, s32 (*f)(u8)); // BgStage_RunUntilCondition
-void func_8001A384(s32 mask, s32 arg1); // PORT: matches Font_SetActive
+void Font_SetActive(s32 mask, s32 arg1); // PORT: matches Font_SetActive
 void Font_Printf(s32 x, s32 y, const char* fmt, ...);
-void func_8001AB6C(void); // PORT: matches Font_BeginTranslucentTextRendering
-void func_8001ABBC(void); // PORT: matches Font_EndTexturedTextRendering
+void Font_BeginTranslucentTextRendering(void); // PORT: matches Font_BeginTranslucentTextRendering
+void Font_EndTexturedTextRendering(void); // PORT: matches Font_EndTexturedTextRendering
 s32 Save_GetGbPlayerSettings(s8 *arg0, s32 *arg1); // PORT: matches the definition
 void* func_800023C4(u32 size, s32 side); // PORT: matches MainPool_Alloc
 GfxImage* func_800051F0(s32 fmt, s32 size, s32 width, s32 height, s32 side); // PORT: matches GfxImage_Allocate
@@ -135,12 +135,12 @@ void CartridgeCheck_ShowMessageUntilA(s8* text) { // PORT: text is a pointer (wa
     do {
         CartridgeCheck_DrawFrame(0);
         CartridgeCheck_DrawMessageWindow(30, 0x20, 260, 52);
-        func_8001AB6C();
-        func_8001A384(4, -1);
+        Font_BeginTranslucentTextRendering();
+        Font_SetActive(4, -1);
         Font_SetLineHeight(20);
         Font_Printf(46, 40, text);
         CartridgeCheck_DrawNextArrow(260, 60);
-        func_8001ABBC();
+        Font_EndTexturedTextRendering();
         BgStage_AdvanceFrame();
     } while (!(gPlayer1Controller->buttonPressed & 0x8000));
     Audio_PlaySystemSound(1);
@@ -289,7 +289,7 @@ extern char* D_88402D80;
 extern char* D_88402D84;
 extern char D_88403228[];
 extern u8 D_8F4B2B30[];
-extern Gfx D_80060398[4]; // PORT: sized (open, the data after its G_ENDDL was lifted as commands)
+extern Gfx gUiRestoreTextureDL[4]; // PORT: sized (open, the data after its G_ENDDL was lifted as commands)
 s32 CartridgeCheck_MoveCursor(s32);
 void CartridgeCheck_DrawPortPanel(s32, s32, s32);
 
@@ -328,7 +328,7 @@ void CartridgeCheck_DrawScreen(void) {
     Ui_DrawGradientPanel(190, 202, 100, 24, &top, &bottom);
     gSPDisplayList(gDisplayListHead++, gUiEnvTintTextureDL);
     Gfx_DrawTextureRgba32(200, 207, 0x10, 14, (u8*)Util_ConvertAddrToVirtAddr((uintptr_t)D_8F4B2B30), 0x10, 0);
-    gSPDisplayList(gDisplayListHead++, D_80060398);
+    gSPDisplayList(gDisplayListHead++, gUiRestoreTextureDL);
     Font_BeginTranslucentTextRendering();
     Font_SetActive(2, -1);
     Font_Printf(220, 208, D_88403228);

@@ -158,11 +158,11 @@ typedef struct Entry80066AD8 {
 } Entry80066AD8;
 extern Entry80066AD8 D_80066AD8[16]; // PORT: sized (the 16 type names and colors), so it stops at the move table
 s32 Pokemon_GetTypeIndex(u8*, s32);
-void func_8001A384(s32 mask, s32 arg1); // PORT: matches Font_SetActive
+void Font_SetActive(s32 mask, s32 arg1); // PORT: matches Font_SetActive
 void Font_Printf(s32 x, s32 y, const char* fmt, ...);
-void func_8001AA9C(s32 r, s32 g, s32 b, s32 a); // PORT: matches Gfx_SetEnvColor
+void Gfx_SetEnvColor(s32 r, s32 g, s32 b, s32 a); // PORT: matches Gfx_SetEnvColor
 void func_8001AB6C(void); // PORT: matches Font_BeginTranslucentTextRendering
-void func_8001ABBC(void); // PORT: matches Font_EndTexturedTextRendering
+void Font_EndTexturedTextRendering(void); // PORT: matches Font_EndTexturedTextRendering
 
 /**
  * Draws the colored type icon for type slot `type_slot` of Pokemon `mon`.
@@ -175,10 +175,10 @@ void LabPCList_DrawTypeIcon(s32 x, s32 y, u8* mon, s32 type_slot) {
     if ((*mon > 0) && (*mon < 152) && ((idx = Pokemon_GetTypeIndex(mon, type_slot)) != -1)) {
         c = D_80066AD8[idx].color;
         func_8001AB6C();
-        func_8001A384(4, 0);
-        func_8001AA9C(c.r, c.g, c.b, c.a);
+        Font_SetActive(4, 0);
+        Gfx_SetEnvColor(c.r, c.g, c.b, c.a);
         Font_Printf(x, y, (M2C_UNK*)D_80066AD8[idx].str);
-        func_8001ABBC();
+        Font_EndTexturedTextRendering();
     }
 }
 
@@ -209,19 +209,19 @@ void LabPCList_DrawMoveName(s32 x, s32 y, u8* mon, s32 slot) { // PORT: mon type
             str = D_8006A9D4[idx].name;
         }
         func_8001AB6C();
-        func_8001A384(4, -1);
-        func_8001AA9C(color.r, color.g, color.b, color.a);
+        Font_SetActive(4, -1);
+        Gfx_SetEnvColor(color.r, color.g, color.b, color.a);
         Font_Printf(x, y, (M2C_UNK*)str);
-        func_8001ABBC();
+        Font_EndTexturedTextRendering();
     }
 }
 
-void func_8001A384(s32 mask, s32 arg1); // PORT: matches Font_SetActive
+void Font_SetActive(s32 mask, s32 arg1); // PORT: matches Font_SetActive
 void Font_Printf(s32 x, s32 y, const char* fmt, ...);
 void Font_DrawCharAt(s32 x, s32 y, s32 chr);
-void func_8001AA9C(s32 r, s32 g, s32 b, s32 a); // PORT: matches Gfx_SetEnvColor
+void Gfx_SetEnvColor(s32 r, s32 g, s32 b, s32 a); // PORT: matches Gfx_SetEnvColor
 void func_8001AB6C(void); // PORT: matches Font_BeginTranslucentTextRendering
-void func_8001ABBC(void); // PORT: matches Font_EndTexturedTextRendering
+void Font_EndTexturedTextRendering(void); // PORT: matches Font_EndTexturedTextRendering
 extern u8 D_800734A8[];
 extern M2C_UNK D_8910DBB4;
 extern M2C_UNK D_8910DBBC;
@@ -237,31 +237,31 @@ void LabPCList_DrawLocation(s32 x, s32 y, LabPCEntry* entry) { // PORT: typed (w
     s32 temp_v0;
 
     func_8001AB6C();
-    func_8001AA9C(D_800734A8[0], D_800734A8[1], D_800734A8[2], D_800734A8[3]);
+    Gfx_SetEnvColor(D_800734A8[0], D_800734A8[1], D_800734A8[2], D_800734A8[3]);
     temp_v0 = entry->box->source->unk_04;
     switch (temp_v0) {                              /* irregular */
     case 32:
-        func_8001A384(4, 0);
+        Font_SetActive(4, 0);
         Font_Printf(x, y, &D_8910DBB4);
         break;
     case 33:
-        func_8001A384(4, -1);
+        Font_SetActive(4, -1);
         Font_DrawCharAt(x + 34, y, entry->box->index + 0x31);
-        func_8001AA9C(0xFFU, 0xC8U, 0xFFU, 0xFFU); // #FFC8FFFF
+        Gfx_SetEnvColor(0xFFU, 0xC8U, 0xFFU, 0xFFU); // #FFC8FFFF
         Font_Printf(x - 2, y, &D_8910DBBC);
         break;
     case 17:
-        func_8001A384(4, -1);
+        Font_SetActive(4, -1);
         Font_DrawCharAt(x + 34, y, entry->box->index + 0x31);
-        func_8001AA9C(0x96U, 0xDCU, 0xD2U, 0xFFU); // #96DCD2FF
+        Gfx_SetEnvColor(0x96U, 0xDCU, 0xD2U, 0xFFU); // #96DCD2FF
         Font_Printf(x - 2, y, &D_8910DBC0);
         break;
     case 19:
-        func_8001A384(4, 0);
+        Font_SetActive(4, 0);
         Font_Printf(x, y, &D_8910DBC4);
         break;
     }
-    func_8001ABBC();
+    Font_EndTexturedTextRendering();
 }
 
 /** Draws a line of plain text in a Lab PC list. */

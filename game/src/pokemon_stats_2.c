@@ -1121,13 +1121,12 @@ u8 GbSave_GetPortGame(s32 arg0) {
  * Same structure as GbSave_RefreshPlayerIdentity in the Stadium 1 decomp
  * (found by comparing the compiled donor function against Zero's
  * instruction shape); Zero's port stride is 0x48 rather than 0x58.
- * func_8001FAB0 reads a big-endian halfword (the donor calls the
+ * GbData_ReadU16BE reads a big-endian halfword (the donor calls the
  * equivalent GbData_ReadU16BE) and the copy is _bcopy(src, dst, size).
  * The index expression is repeated rather than cached in a local: caching
  * it moves the compiler's spill of the port pointer from sp+0x1C to
  * sp+0x18 and no longer matches.
  */
-s32 func_8001FAB0(u8*);
 
 /**
  * Seen in play (2026-11-13) ran during boot, before the opening (console reset, then N64 logo,
@@ -1138,7 +1137,7 @@ s32 GbSave_RefreshPlayerIdentity(s32 arg0) {
     if (!(sGbSavePorts[arg0].flags & 1)) {
         return 0;
     }
-    sGbSavePorts[arg0].identity.playerId = func_8001FAB0(sGbSavePorts[arg0].mainData->playerId);
+    sGbSavePorts[arg0].identity.playerId = GbData_ReadU16BE(sGbSavePorts[arg0].mainData->playerId);
     _bcopy(sGbSavePorts[arg0].mainData->playerName, sGbSavePorts[arg0].identity.playerName, 6);
     return 1;
 }
@@ -1168,7 +1167,7 @@ s32 GbSave_GetTrainerId(s32 arg0) {
     if (!(temp_v0->flags & 1)) {
         return -1;
     }
-    return func_8001FAB0(temp_v0->mainData->playerId);
+    return GbData_ReadU16BE(temp_v0->mainData->playerId);
 }
 
 /** Writes the trainer ID into a port's loaded save data. */

@@ -26,8 +26,6 @@ extern GraphNode sStageLayout1;
 extern GraphNode sStageLayout3;
 extern CameraNode sSide1ThumbnailCamera;
 extern CameraNode sSide2ThumbnailCamera;
-extern u8* sSide1PokemonThumbnailImage;
-extern u8* sSide2PokemonThumbnailImage;
 extern void* sStageBackdrop;
 extern GraphNode* sStageRoot;
 extern GraphNode* sSide1ThumbnailRoot;
@@ -152,7 +150,7 @@ extern s32 D_82198D1C;
 extern u8 D_8F908980[];
 extern u8 D_8FA08900[];
 extern u8 D_8FB08900[];
-extern Gfx D_80060398[4]; // PORT: sized (open, the data after its G_ENDDL was lifted as commands)
+extern Gfx gUiRestoreTextureDL[4]; // PORT: sized (open, the data after its G_ENDDL was lifted as commands)
 
 /**
  * called every frame: bug boy in GLC (Stadium 1 note; Zero has no Gym Leader Castle)
@@ -205,7 +203,7 @@ void Battle_DrawStageBackdrop(void) {
         gDPLoadTextureBlock(gDisplayListHead++, tex, G_IM_FMT_RGBA, G_IM_SIZ_32b, 4, 64, 0, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
         gSPTextureRectangle(gDisplayListHead++, left << 2, top << 2, right << 2, middle << 2, G_TX_RENDERTILE, 0, 0, 0, texture_step_y);
         gSPTextureRectangle(gDisplayListHead++, left << 2, middle << 2, right << 2, bottom << 2, G_TX_RENDERTILE, 0, 0x07E0, 0, 0);
-        gSPDisplayList(gDisplayListHead++, D_80060398);
+        gSPDisplayList(gDisplayListHead++, gUiRestoreTextureDL);
         return;
     }
     GfxImage_FillCurrent(&gDisplayListHead, 1);
@@ -486,9 +484,9 @@ s32 BattleScene_UpdatePausedFrame(s32 fade_mode) {
 }
 
 extern SessionContext* D_82198D10;
-extern s32 D_82198D30;
+extern s32 sCompletionGate;
 extern u8 D_82198D24;
-extern u8* D_800603C0;
+extern Controller* gPlayer1Controller;
 s32 Storage_GetDiskStatus(void);
 s32 Audio_GetDiskReadyStatus(u8*);
 void Leo_ResetBootStateIfReady(void);
@@ -502,22 +500,22 @@ void Leo_ResetBootStateIfReady(void);
  */
 void Battle_UpdateCompletionGate(void) {
     u8 sp1F;
-    if (D_82198D30 < 0) {
-        D_82198D30++;
-    } else if (D_82198D30 == 0) {
+    if (sCompletionGate < 0) {
+        sCompletionGate++;
+    } else if (sCompletionGate == 0) {
         if (D_82198D10->mode == 5) {
-            if (*(u16*)(D_800603C0 + 8) != 0) {
-                D_82198D30 = 1;
+            if (gPlayer1Controller->buttonPressed != 0) {
+                sCompletionGate = 1;
             }
         } else if (D_82198D10->mode == 3) {
-            if (*(u16*)(D_800603C0 + 8) != 0) {
-                D_82198D30 = 1;
+            if (gPlayer1Controller->buttonPressed != 0) {
+                sCompletionGate = 1;
             } else if (Storage_GetDiskStatus() != 0) {
                 if (Audio_GetDiskReadyStatus(&sp1F) != 8) {
                     sp1F &= 1;
                     if ((sp1F ^ D_82198D24) & D_82198D24) {
                         Leo_ResetBootStateIfReady();
-                        D_82198D30 = 1;
+                        sCompletionGate = 1;
                     }
                     D_82198D24 = sp1F;
                 }
@@ -678,19 +676,17 @@ void BattleScene_InitializeParticipantPresentation(BattleSide* side, unk_D_86002
 
 extern BattleSide* D_82198D14; // PORT: the session's two sides (was a 0x28-byte stand-in struct)
 extern s32 D_82198D1C;
-extern s32 D_82198D20;
-extern s32 D_82198D18;
+extern s32 sNextFaintBatch;
+extern s32 sIsPaused;
 extern GfxImage* D_82198CFC;
-extern GfxImage* D_82198D00;
-extern GfxImage* D_82198D04;
-extern u8* D_82198D08;
-extern u8* D_82198D0C;
-extern GraphNode* D_82198CF0;
-extern GraphNode* D_82198CF4;
-extern GraphNode* D_82198CF8;
-extern CameraNode D_82198A20;
-extern CameraNode D_82198B10;
-extern CameraNode D_82198C00;
+extern GfxImage* sSide1PokemonThumbnail;
+extern GfxImage* sSide2PokemonThumbnail;
+extern GraphNode* sStageRoot;
+extern GraphNode* sSide1ThumbnailRoot;
+extern GraphNode* sSide2ThumbnailRoot;
+extern CameraNode sStageCamera;
+extern CameraNode sSide1ThumbnailCamera;
+extern CameraNode sSide2ThumbnailCamera;
 extern u8 D_82188DD0[];
 extern u8 D_82188E90[];
 extern u8 D_82188F50[];
@@ -747,12 +743,12 @@ s32 BattleScene_Init(StageContext* arg0) { // PORT: was s32* // FAKE: s32 return
     PokeIcon_OpenModelArchives();
     D_82198CFC = MainPool_Alloc(sizeof(GfxImage), 0); // PORT: was 0x10 (the N64 size)
     GfxImage_Initialize(D_82198CFC, 0, 2, 0x4C, 0x4C, (uintptr_t)arg0->renderTargets[0]->depth_p->img_p); // PORT: was ((s32**)((s32**)arg0)[6])[3][2], N64 strides
-    D_82198D00 = GfxImage_Allocate(0, 2, 0x4C, 0x4C, 0);
-    D_82198D04 = GfxImage_Allocate(0, 2, 0x4C, 0x4C, 0);
-    GfxImage_AttachDepthBuffer(D_82198D00, D_82198CFC);
-    GfxImage_AttachDepthBuffer(D_82198D04, D_82198CFC);
-    D_82198D08 = D_82198D00->img_p;
-    D_82198D0C = D_82198D04->img_p;
+    sSide1PokemonThumbnail = GfxImage_Allocate(0, 2, 0x4C, 0x4C, 0);
+    sSide2PokemonThumbnail = GfxImage_Allocate(0, 2, 0x4C, 0x4C, 0);
+    GfxImage_AttachDepthBuffer(sSide1PokemonThumbnail, D_82198CFC);
+    GfxImage_AttachDepthBuffer(sSide2PokemonThumbnail, D_82198CFC);
+    sSide1PokemonThumbnailImage = sSide1PokemonThumbnail->img_p;
+    sSide2PokemonThumbnailImage = sSide2PokemonThumbnail->img_p;
     Fragment_Load(((u32)((uintptr_t)D_81000000 & 0x0FF00000) >> 0x14) - 0x10, D_0015B1A0, D_0015E220);
     Asset_LoadToSegment((u32)((uintptr_t)D_01000000 & 0x0F000000) >> 0x18, D_002E0BE0, D_002E2B90, 0);
     Asset_LoadToSegment((u32)((uintptr_t)D_03000000 & 0x0F000000) >> 0x18, D_003F53F0, D_003FC1A0, 0);
@@ -775,39 +771,39 @@ s32 BattleScene_Init(StageContext* arg0) { // PORT: was s32* // FAKE: s32 return
     BattleScene_InitializeParticipantPresentation(&D_82198D14[0], model);
     BattleScene_InitializeParticipantPresentation(&D_82198D14[1], model);
     Battle_ResetFaintBatches();
-    GeoNode_CreateCamera(NULL, &D_82198A20, 0, 0, 0x140, 0xF0);
-    GeoNode_CreateCamera(NULL, &D_82198B10, 0x1E, 0x50, 0x4C, 0x4C);
-    GeoNode_CreateCamera(NULL, &D_82198C00, 0xE2, 0x50, 0x4C, 0x4C);
-    GeoCamera_SetPerspective(&D_82198A20, 30.0f, 192.0f, 24576.0f);
+    GeoNode_CreateCamera(NULL, &sStageCamera, 0, 0, 0x140, 0xF0);
+    GeoNode_CreateCamera(NULL, &sSide1ThumbnailCamera, 0x1E, 0x50, 0x4C, 0x4C);
+    GeoNode_CreateCamera(NULL, &sSide2ThumbnailCamera, 0xE2, 0x50, 0x4C, 0x4C);
+    GeoCamera_SetPerspective(&sStageCamera, 30.0f, 192.0f, 24576.0f);
     ModelRenderer_InitDisplayRoots();
     BattleScene_DispatchLifecycle(0, D_82198D14);
-    BattleThumbnail_DispatchOwnerCameraLifecycle(0, &D_82198B10, &D_82198C00);
-    BattleScene_Dispatch(0, &D_82198A20);
-    BattleAnim_DispatchPresentation(0, &D_82198A20);
+    BattleThumbnail_DispatchOwnerCameraLifecycle(0, &sSide1ThumbnailCamera, &sSide2ThumbnailCamera);
+    BattleScene_Dispatch(0, &sStageCamera);
+    BattleAnim_DispatchPresentation(0, &sStageCamera);
     block = MainPool_AllocState(MainPool_GetAvailable(), 0);
     switch (D_82198D1C) {
         case 0:
-            D_82198CF0 = GeoLayout_Process(block, D_82188DD0);
+            sStageRoot = GeoLayout_Process(block, D_82188DD0);
             break;
         case 1:
-            D_82198CF0 = GeoLayout_Process(block, D_82188E90);
+            sStageRoot = GeoLayout_Process(block, D_82188E90);
             break;
         case 2:
-            D_82198CF0 = GeoLayout_Process(block, D_82188F50);
+            sStageRoot = GeoLayout_Process(block, D_82188F50);
             break;
         case 3:
-            D_82198CF0 = GeoLayout_Process(block, D_82189010);
+            sStageRoot = GeoLayout_Process(block, D_82189010);
             break;
     }
-    D_82198CF4 = GeoLayout_Process(block, D_821890D0);
-    D_82198CF8 = GeoLayout_Process(block, D_82189120);
+    sSide1ThumbnailRoot = GeoLayout_Process(block, D_821890D0);
+    sSide2ThumbnailRoot = GeoLayout_Process(block, D_82189120);
     MainPool_FinalizeAllocation(block);
     BattleScene_DispatchLifecycle(3, D_82198D14);
-    BattleThumbnail_DispatchOwnerCameraLifecycle(3, &D_82198B10, &D_82198C00);
-    BattleScene_Dispatch(3, &D_82198A20);
-    BattleAnim_DispatchPresentation(3, &D_82198A20);
-    D_82198D20 = 1;
-    D_82198D18 = 0;
+    BattleThumbnail_DispatchOwnerCameraLifecycle(3, &sSide1ThumbnailCamera, &sSide2ThumbnailCamera);
+    BattleScene_Dispatch(3, &sStageCamera);
+    BattleAnim_DispatchPresentation(3, &sStageCamera);
+    sNextFaintBatch = 1;
+    sIsPaused = 0;
 }
 
 /**

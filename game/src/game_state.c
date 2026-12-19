@@ -41,7 +41,6 @@ extern u64 D_80087B88[0x100 / sizeof(u64)];
 extern u64 D_80087C88[0x408 / sizeof(u64)];
 extern u64 D_80088090[0xC08 / sizeof(u64)];
 extern u64 D_80088C98[0x20000 / sizeof(u64)];
-void Display_ClearFramebufferLine(u16 color);
 void Display_SetBufferConfig(DisplayFrame* arg0, u8 arg1, u8 arg2, u8 arg3, u8 arg4, s32 arg5, s32 arg6, s32 arg7);
 
 #include "m2c_macros.h"
@@ -63,21 +62,15 @@ void Fragment_QueueCall(s32 arg0, u8* arg1, u8* arg2, s32 arg3, uintptr_t arg4);
 TeamRoster* Trainer_GetSlots(void);
 s32 GbSave_GetActivePort(void);
 void GbSave_SetActivePort(s32 arg0);
-void State_N64ddBootUnused(void);
 void Game_UnusedStub(void);
-void Game_ShutdownAndLoadFragment(s32 arg0, s32 arg1);
 void Game_ResetStorageDevice(void);
 void ImageGrid_Clear(void);
 
-void Display_ClearFramebufferLine(u16 color);
 void Display_WaitForFrames(s32 arg0);
 void Display_ApplyPendingVideoMode(void);
 
 typedef struct { u8 b[5]; } Unk5Bytes;
-M2C_UNK func_8001FD8C(void *, s32);                 /* extern */
-M2C_UNK func_800203FC(void *);                      /* extern */
 s32 func_8002057C(s32, s32, s32);                 /* extern */
-extern M2C_UNK D_80065D00;
 extern M2C_UNK D_8007B7B0;
 
 /**
@@ -92,8 +85,8 @@ void Pokemon_CreateDefault(BattleMon *mon, s32 species) {
     mon->species.id = species;
     mon->boxLevel = 0;
     mon->statusCondition = 0;
-    mon->type1 = ((u8 *)&D_80065D00)[species * 0x17 - 0x11];
-    mon->type2 = ((u8 *)&D_80065D00)[species * 0x17 - 0x10];
+    mon->type1 = ((u8 *)&gSpeciesData)[species * 0x17 - 0x11];
+    mon->type2 = ((u8 *)&gSpeciesData)[species * 0x17 - 0x10];
     mon->catchRate = 0;
     mon->moves[0] = 1;
     mon->moves[1] = 0;
@@ -111,14 +104,14 @@ void Pokemon_CreateDefault(BattleMon *mon, s32 species) {
     mon->pp[2] = 0;
     mon->pp[3] = 0;
     mon->exp = func_8002057C(species, 50, species);
-    func_800203FC(mon);
+    Pokemon_RecalcStats(mon);
     mon->hp = mon->maxHp;
-    func_8001FD8C(mon->nickname, species);
+    Text_CopySpeciesName((char*) mon->nickname, species); // PORT: cast for clang -Wpointer-sign
     Port_CopyLiftedWordText((char *)mon->otName, &D_8007B7B0, 5); // PORT: was a 5-byte copy of swapped words
 }
 
 typedef struct { s32 w[20]; } Unk50Bytes;
-extern u8 D_800AAF50[];
+extern Controller gControllers[4];
 extern M2C_UNK D_8007B7B8;
 
 /**
@@ -131,7 +124,7 @@ M2C_UNK Session_InitHumanTrainer(M2C_UNK port, TeamRoster *trainer, ExtendedRost
 
     trainer->isHuman = 1;
     trainer->controllerPort = port;
-    trainer->controller = (Controller *)(D_800AAF50 + port * 0x24);
+    trainer->controller = &gControllers[port];
     trainer->trainerId = 0;
     trainer->rosterInfo = roster_info;
     trainer->numberOfPokemonBrought = 1;
@@ -242,7 +235,7 @@ void Session_RestoreContinueSession(void) {
 
 typedef struct { u8 b[3]; } Unk3Bytes;
 typedef struct { u8 b[11]; } Unk11Bytes;
-M2C_UNK func_8000A460(M2C_UNK *, M2C_UNK *);
+M2C_UNK HAL_Strcpy(M2C_UNK *, M2C_UNK *);
 s32 GbSave_GetTrainerId(s32 arg0);
 extern s16 gActiveGbPort;
 extern M2C_UNK D_8007B7C0;
@@ -279,7 +272,7 @@ void Session_InitContinueTrainer(s32 is_gb_team)
   st->rosterInfo[0].trainerIndex = 0;
   bcopy(st->trainerSlots[0].pokemonPicked, st->rosterInfo[0].battleMon, 0x1E0);
   *((Unk11Bytes *) st->rosterInfo[0].title) = *((Unk11Bytes *) (&D_8007B7C4));
-  func_8000A460(st->rosterInfo[0].fullName, st->trainerSlots[0].trainerName);
+  HAL_Strcpy(st->rosterInfo[0].fullName, st->trainerSlots[0].trainerName);
   BattleSide_InitSingleTrainer(&st->battleSides[0], &st->trainerSlots[0]);
 }
 
@@ -439,13 +432,7 @@ void Save_DrawReportingScreen(void) {
     BgStage_AdvanceFrame();
 }
 
-M2C_UNK func_8000256C(M2C_UNK);                     /* extern */
-M2C_UNK func_80002620(M2C_UNK);                     /* extern */
-M2C_UNK func_80003EB8(u32, M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
-M2C_UNK func_80006724();                            /* extern */
-M2C_UNK func_8000675C();                            /* extern */
 s32 Font_Init(s32 load_size, s32 side);            /* extern */
-M2C_UNK func_8001A360();                            /* extern */
 s32 GbSave_PollCartRemoval(s32);                             /* extern */
 void Save_DrawGbReportErrorScreen(s32);
 void Save_DrawReportingScreen(void);
@@ -464,10 +451,10 @@ void Save_RunGbReportErrorScreen(s32 arg0) {
     s32 temp_v0;
 
     var_s0 = 2;
-    func_8000256C(0x47424552);
+    MainPool_PushState(0x47424552);
     Font_Init(0x18, 0);
-    func_80003EB8((u32) ((uintptr_t) &D_01000000 & 0x0F000000) >> 0x18, &D_002E0BE0, &D_002E2B90, 0);
-    func_8000675C();
+    Asset_LoadToSegment((u32) ((uintptr_t) &D_01000000 & 0x0F000000) >> 0x18, &D_002E0BE0, &D_002E2B90, 0);
+    StageLoader_UpdateSegments();
     do {
         temp_v0 = GbSave_PollCartRemoval(arg0);
         if (temp_v0 == 1) {
@@ -480,9 +467,9 @@ void Save_RunGbReportErrorScreen(s32 arg0) {
     } while (temp_v0 != 2);
     Save_DrawReportingScreen();
     Save_DrawReportingScreen();
-    func_80006724();
-    func_8001A360();
-    func_80002620(0x47424552);
+    StageLoader_WaitForRetrace();
+    Font_Free();
+    MainPool_PopState(0x47424552);
 }
 
 M2C_UNK Session_InitTwoTrainers(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
@@ -638,7 +625,6 @@ extern M2C_UNK D_81800000;
 extern M2C_UNK D_82200000;
 extern M2C_UNK D_82300000;
 extern M2C_UNK D_0015FCE0;
-void func_80001948(s32);
 void _bcopy(void* src, void* dst, s32);
 
 /**
@@ -653,7 +639,7 @@ void State_Battle(void)
   s32 prev;
   TeamRoster *roster;
   ExtendedRosterInfo *info;
-  func_80001948(0xFFFF);
+  Display_ClearFramebufferLine(0xFFFF);
   if (gSessionContext.sessionFlags & 2)
   {
     Session_RestoreContinueSession();
@@ -723,13 +709,8 @@ void State_Battle(void)
 extern M2C_UNK D_81300000;
 extern M2C_UNK D_0015FCE0;
 extern s32 gPrevGameState;
-void func_8000A838(s32);
-void func_8000A8DC(void);
-void func_8000A904(void);
 void GbPlayer_Start(GbPlayerLaunchParams*);
 s32 GbPlayer_WaitForExit(void);
-void func_8000AE1C(GbPlayerLaunchParams*);
-void func_800268E4(s32, s32);
 void GbSave_ForceReloadPort(s32);
 void Save_LoadSram(void);
 void Save_SetGbPlayerButtonConfig(s32);
@@ -742,9 +723,9 @@ void State_GbPlayer(void) {
     GbPlayerLaunchParams sp24;
 
     MainPool_PushState('EMU0');
-    func_8000A838(1);
+    Audio_WaitForIdle(1);
     Display_WaitForFrames(2);
-    func_8000A8DC();
+    Audio_Disable();
 
     sp24.partyIcons = MainPool_Alloc(sizeof(*sp24.partyIcons), 0);
 
@@ -755,12 +736,12 @@ void State_GbPlayer(void) {
     sp2C = GbPlayer_WaitForExit();
     Port_GbPakSetRawMode(0); // PORT
 
-    func_8000AE1C(&sp24);
+    GbPlayer_Stop(&sp24);
     Display_WaitForFrames(2);
-    func_8000A904();
+    Audio_Enable();
 
     if (sp2C != 0) {
-        func_800268E4(gActiveGbPort, sp2C);
+        Game_ShutdownAndLoadFragment(gActiveGbPort, sp2C);
     }
 
     GbSave_ForceReloadPort(gActiveGbPort);
@@ -816,13 +797,8 @@ void Game_ResetStorageDevice(void) {
     Storage_ResetDisk();
 }
 
-void func_8000B170(s32);
-void func_8000D20C(void);
-void func_800177DC(void);
-void func_80025FDC(void);
+void PokeIcon_StartThread(void);
 void State_Battle(void);
-void func_8002677C(void);
-void func_800268A8(void);
 
 /**
  * Pushes the 'GAME' pool state and runs the top-level state machine (0x8001, 0x8010, 0x8040, 0x8050, 0x8060, 0x8080, 0xF000) forever.
@@ -834,10 +810,10 @@ void Game_RunStateLoop(s32 arg0) {
     s32 state;
 
     __osSetFpcCsr(0x01000F00);
-    func_8000B170(0);
-    func_8000D20C();
-    func_800177DC();
-    func_8000256C(0x47414D45);
+    Cont_SetupControllers(0);
+    Leo_InitializeBootState();
+    PokeIcon_StartThread();
+    MainPool_PushState(0x47414D45);
     gSessionContext.mode = 1;
     while (1) {
         state = gNextGameState;
@@ -846,7 +822,7 @@ void Game_RunStateLoop(s32 arg0) {
                 State_Boot();
                 break;
             case 0x8010:
-                func_80025FDC();
+                State_TitleScreen();
                 break;
             case 0x8040:
                 State_MainMenu();
@@ -855,13 +831,13 @@ void Game_RunStateLoop(s32 arg0) {
                 State_Battle();
                 break;
             case 0x8060:
-                func_8002677C();
+                State_GbPlayer();
                 break;
             case 0x8080:
                 State_ReturnToTitle();
                 break;
             case 0xF000:
-                func_800268A8();
+                State_N64ddBootUnused();
                 break;
         }
         gPrevGameState = state;
@@ -927,7 +903,7 @@ Gfx* ImageGrid_BuildDisplayList(s16 x, s16 y, s16 z, Vtx* vtx, Gfx* gfx, void* t
     return gfx;
 }
 
-void* func_800023C4(u32 size, s32 side); // PORT: matches MainPool_Alloc
+void* MainPool_Alloc(u32 size, s32 side); // PORT: matches MainPool_Alloc
 extern s32 sImageGridDisplayList;
 // PORT: the display list itself; sImageGridDisplayList is lifted N64 storage (an s32 with D_80073400 inside its
 // block), so it only keeps the "built" flag here.
@@ -945,8 +921,8 @@ Gfx* ImageGrid_Create(s16 x, s16 y, s16 z, void* tex, s16 width, s16 height) { /
     Vtx* sp30; // PORT: was s32
     Gfx* sp2C; // PORT: was s32
 
-    sp30 = func_800023C4(0xA00, 0);
-    sp2C = func_800023C4(0xA70 / 8 * sizeof(Gfx), 0); // PORT: 0xA70 bytes held 334 N64 commands (8 bytes each)
+    sp30 = MainPool_Alloc(0xA00, 0);
+    sp2C = MainPool_Alloc(0xA70 / 8 * sizeof(Gfx), 0); // PORT: 0xA70 bytes held 334 N64 commands (8 bytes each)
     ImageGrid_BuildDisplayList(x, y, z, sp30, sp2C, tex, width, height);
     sPortImageGridDisplayList = sp2C; // PORT: was sImageGridDisplayList = sp2C
     sImageGridDisplayList = (sp2C != NULL);

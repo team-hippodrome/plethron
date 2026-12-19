@@ -294,7 +294,6 @@ void Battle_Effect_Recoil(void) {
     sBattleScene.scene->moveEffectKind = 9;
 }
 
-extern u8 D_82199FCD;
 extern s8* D_8218C8A4; // PORT: was s32, holds a pointer
 /**
  * Side effect with a 26/256 chance to confuse the target for 2 to 5 turns, unless it
@@ -305,7 +304,7 @@ extern s8* D_8218C8A4; // PORT: was s32, holds a pointer
 void Battle_Effect_ConfuseChance(void) {
     if ((Battle_Random() < 26) && !(sBattleTarget->immobilizedReason & 0x80)) {
         sBattleScene.scene->hitReactionKind = 3;
-        D_82199FCD = 0;
+        sStatCanBeChangedFurther = 0;
         sBattleTarget->immobilizedReason |= 0x80;
         sBattleTarget->confusionTurnsLeft = (Battle_Random() & 3) + 2;
         BattleMessage_Format(gBattleMessageQueues->messageBuffers[6], -0x46, D_8218C8A4, ActivePokemon_GetNickname(sActivePokemon[!sBattleScene.scene->actingSide]));

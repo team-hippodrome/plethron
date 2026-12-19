@@ -139,8 +139,7 @@ typedef struct Entry8006A9D4 {
 } Entry8006A9D4; // size = 0xC
 // PORT: D_8006A9D4 is declared in global.h (MoveTableEntry)
 extern u8* D_8218AF70[];
-extern Gfx D_800602C8[];
-extern Gfx D_80060398[4]; // PORT: sized (open, the data after its G_ENDDL was lifted as commands)
+extern Gfx gUiRestoreTextureDL[4]; // PORT: sized (open, the data after its G_ENDDL was lifted as commands)
 extern char D_82195A14[];
 extern char D_82195A20[];
 extern char D_82195A2C[];
@@ -163,7 +162,7 @@ void BattleMenu_DrawMovePanel(ActivePokemon* arg0, s16 arg1, s16 arg2, s32 arg3)
 
     Battle_DrawGradientRectWrapper(arg1 + 1, arg2 + 1, 199, 56, &D_8218B008 + arg3 * 3, &D_8218B014 + arg3 * 3);
     if (arg1) {} // karodo
-    gSPDisplayList(gDisplayListHead++, D_800602C8);
+    gSPDisplayList(gDisplayListHead++, gUiEnvTintTextureDL);
     BattleHud_DrawBorderTile(arg1, arg2 - 1, 8, 8, D_030096C0);
     BattleHud_DrawBorderTile(arg1, arg2 + 5, 8, 8, D_030095C0);
     for (i = 1; i < 7; i++) {
@@ -180,7 +179,7 @@ void BattleMenu_DrawMovePanel(ActivePokemon* arg0, s16 arg1, s16 arg2, s32 arg3)
         BattleHud_DrawBorderTile(arg1 + i * 8, arg2 - 1, 8, 8, D_03009940);
         BattleHud_DrawBorderTile(arg1 + i * 8, arg2 + 51, 8, 8, D_030098C0);
     }
-    gSPDisplayList(gDisplayListHead++, D_80060398);
+    gSPDisplayList(gDisplayListHead++, gUiRestoreTextureDL);
 
     for (i = 0; i < 4; i++) {
         if (runtime->uniqueStatusFlags & 8) {
@@ -233,8 +232,8 @@ void BattleMenu_DrawMovePanel(ActivePokemon* arg0, s16 arg1, s16 arg2, s32 arg3)
     Gfx_DrawTextureRgba16Ia8(arg1 + 93, arg2 + 38, 16, 14, D_03007380, D_03007540, 16, 0x100000);
     Gfx_DrawTextureRgba16Ia8(arg1 + 78, arg2 + 22, 16, 14, D_3007620, D_030077E0, 16, 0x100000);
 
-    gSPDisplayList(gDisplayListHead++, D_80060398);
-    gSPDisplayList(gDisplayListHead++, D_800602C8);
+    gSPDisplayList(gDisplayListHead++, gUiRestoreTextureDL);
+    gSPDisplayList(gDisplayListHead++, gUiEnvTintTextureDL);
 
     if (runtime->uniqueStatusFlags & 8) {
         if (runtime->moves[0] && (runtime->moves[0] < 166)) {
@@ -264,7 +263,7 @@ void BattleMenu_DrawMovePanel(ActivePokemon* arg0, s16 arg1, s16 arg2, s32 arg3)
         }
     }
 
-    gSPDisplayList(gDisplayListHead++, D_80060398);
+    gSPDisplayList(gDisplayListHead++, gUiRestoreTextureDL);
 
     Font_BeginTranslucentTextRendering();
     Font_SetActive(1, 0);
@@ -549,8 +548,7 @@ typedef struct Colors8211B900 {
 Colors8211B900 D_8218B104 = { { (s8*)D_8218B02C, (s8*)D_8218B044, (s8*)D_8218B05C, (s8*)D_8218B074 } };
 Colors8211B900 D_8218B114 = { { (s8*)D_8218B038, (s8*)D_8218B050, (s8*)D_8218B068, (s8*)D_8218B080 } };
 extern u8* D_8218AFF8[];
-extern Gfx D_800602C8[];
-extern Gfx D_80060398[4]; // PORT: sized (open, the data after its G_ENDDL was lifted as commands)
+extern Gfx gUiRestoreTextureDL[4]; // PORT: sized (open, the data after its G_ENDDL was lifted as commands)
 
 /**
  * Draws the Pokemon (switch) menu panel: the trainer name and one row per Pokemon brought,
@@ -607,9 +605,9 @@ void BattleMenu_DrawSwitchPanel(ActivePokemon* arg0, s16 arg1, s16 arg2, s32 arg
     Battle_DrawGradientRectWrapper(arg1 + 1, arg2 + 0x2D, 0xC8, 0x1D, a.p[arg3] + 6, b.p[arg3] + 6);
     Battle_DrawGradientRectWrapper(arg1 + 1, arg2 + 0x4A, 0xC8, 0x1D, a.p[arg3] + 9, b.p[arg3] + 9);
     BattleHud_DrawPlainText(arg1 + 0x2C, arg2 + 3, roster->trainerName);
-    gSPDisplayList(gDisplayListHead++, D_800602C8);
+    gSPDisplayList(gDisplayListHead++, gUiEnvTintTextureDL);
     Gfx_DrawTextureRgba16(arg1 + 1, arg2, 24, 16, D_8218AFF8[arg3], 24, 0);
-    gSPDisplayList(gDisplayListHead++, D_80060398);
+    gSPDisplayList(gDisplayListHead++, gUiRestoreTextureDL);
     if (roster->numberOfPokemonBrought > 0) {
         BattleMenu_DrawSwitchPanelEntry(roster, m0, arg1 + 1, arg2 + 0x10, 0);
     }
@@ -628,7 +626,7 @@ void BattleMenu_DrawSwitchPanel(ActivePokemon* arg0, s16 arg1, s16 arg2, s32 arg
     if (roster->numberOfPokemonBrought >= 6) {
         BattleMenu_DrawSwitchPanelEntry(roster, m5, arg1 + 102, arg2 + 74, 5);
     }
-    gSPDisplayList(gDisplayListHead++, D_800602C8);
+    gSPDisplayList(gDisplayListHead++, gUiEnvTintTextureDL);
     BattleHud_DrawBorderTile(arg1, arg2 - 1, 8, 8, D_030096C0);
     for (n = 1; n < 14; n++) {
         BattleHud_DrawBorderTile(arg1, arg2 + n * 7, 8, 8, D_030095C0);
@@ -641,7 +639,7 @@ void BattleMenu_DrawSwitchPanel(ActivePokemon* arg0, s16 arg1, s16 arg2, s32 arg
         BattleHud_DrawBorderTile(arg1 + n * 7, arg2 - 1, 8, 8, D_03009940);
         BattleHud_DrawBorderTile(arg1 + n * 7, arg2 + 96, 8, 8, D_030098C0);
     }
-    gSPDisplayList(gDisplayListHead++, D_80060398);
+    gSPDisplayList(gDisplayListHead++, gUiRestoreTextureDL);
     BattleHud_DrawTranslucentShadowRect(arg1 - 2, arg2 - 2, 206, 106, 0);
 }
 
@@ -840,8 +838,7 @@ void BattleHud_DrawActingPokemonNickname(void) {
     Font_EndTexturedTextRendering();
 }
 
-extern Gfx D_800602C8[];
-extern Gfx D_80060398[4]; // PORT: sized (open, the data after its G_ENDDL was lifted as commands)
+extern Gfx gUiRestoreTextureDL[4]; // PORT: sized (open, the data after its G_ENDDL was lifted as commands)
 extern u8 D_03003EC0[];
 extern u8 D_03006C40[];
 
@@ -853,14 +850,14 @@ void Battle_DrawSpectatorModeBackgroundPanel(void) {
     s32 i;
     u8* tex;
 
-    gSPDisplayList(gDisplayListHead++, D_800602C8);
+    gSPDisplayList(gDisplayListHead++, gUiEnvTintTextureDL);
     // Keep on one line: IDO schedules the setup differently otherwise.
     tex = D_03003EC0; i = 0x17; do {
         Gfx_DrawTextureRgba32(0x1E, i, 0x68, 1, tex, 0x68, 0);
         tex += 0x1A0;
         i++;
     } while (tex != D_03006C40);
-    gSPDisplayList(gDisplayListHead++, D_80060398);
+    gSPDisplayList(gDisplayListHead++, gUiRestoreTextureDL);
 }
 
 extern s8 D_8219A4A0[];
@@ -1100,7 +1097,7 @@ extern u8 D_8219A731;
 extern s8 D_8219A732;
 extern u8 D_0300A500[];
 extern u8 D_0300A7A0[];
-extern Gfx D_80060398[4]; // PORT: sized (open, the data after its G_ENDDL was lifted as commands)
+extern Gfx gUiRestoreTextureDL[4]; // PORT: sized (open, the data after its G_ENDDL was lifted as commands)
 /**
  * Draws a list panel at (x, y): a translucent black box, the entries from D_8218B13C
  * (dimmed when D_8219A730 is set) and the cursor next to entry D_8219A732.
@@ -1128,7 +1125,7 @@ void BattleMenu_DrawListPanelUnused(s16 x, s16 y) {
     Font_EndTexturedTextRendering();
     gSPDisplayList(gDisplayListHead++, D_80060308);
     Gfx_DrawTextureRgba16Ia8(x + 2, y + D_8219A732 * 12 + 3, 24, 14, D_0300A500, D_0300A7A0, 24, 0x100000);
-    gSPDisplayList(gDisplayListHead++, D_80060398);
+    gSPDisplayList(gDisplayListHead++, gUiRestoreTextureDL);
 }
 
 // PORT: D_82199DE0 is sActivePokemon (battle.h); its uses below go through the typed array

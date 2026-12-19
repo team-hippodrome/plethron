@@ -12,7 +12,6 @@ extern struct MainPool sMemPool;
 
 void MainPool_Init(void* start, void* end);
 void* MainPool_AllocFromPool(u32 size, u32 side);
-u32 MainPool_Free(void* addr, u32 runBlockFunc);
 void* MainPool_AllocWithFunc(u32 size, s32 side, s32 arg, AllocateFunc func);
 void* MainPool_Alloc(u32 size, s32 side);
 void* MainPool_Realloc(void* addr, size_t size);

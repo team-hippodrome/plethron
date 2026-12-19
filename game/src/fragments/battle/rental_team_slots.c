@@ -37,7 +37,6 @@ void BattleScene_SetCameraEyeFromPosition(CameraNode* arg0, Vec3f arg1, s16 arg2
 extern f32 D_FLT_821960A8;
 void BattleScene_EaseCameraTargetToParticipant(CameraNode*, ActivePokemon*);
 void BattleScene_ResetCameraFrameCounter(void); // PORT: signature from the definition (fragments/battle/scene_camera.c)
-extern u8* D_800603C0;
 
 void BattleScene_BRollCameraUpdateArenaOrbit(CameraNode*);
 void BattleScene_BRollCameraUpdateRotatingArenaOverview(CameraNode*);
