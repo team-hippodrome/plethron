@@ -22,7 +22,7 @@ To fix or add a translation, please see the [translation](https://github.com/tea
 ## Philosophy
 Plethron's main goal is *preservation*. Stadium Zero was essentially a training kit for the Nintendo cup tournaments and thus has very little in the way of content. By default all non-graphical enhancements are turned off and we do not plan on adding fixes for the various bits of "jank" in Zero's animations and gameplay (which is more true to gen 1 game boy mechanics than Stadium).
 
-This repo is not intended for excessive modification like our (future) ports of Stadium 1 and 2 in accordance with this mission. 
+This repo is not intended for excessive modification like our ports of Stadium 1 and 2 in accordance with this mission. 
 
 ## Features
 - Full transfer pak support for all official version of the Generation 1 games.
@@ -30,8 +30,7 @@ This repo is not intended for excessive modification like our (future) ports of 
 - Widescreen support.
 - Anti-aliasing.
 - Frame interpolation to 60 FPS.
-- The analog stick works as the D-pad in every menu (on by default; launcher > Controls > Stick as D-Pad). On a Pokémon's colour card (Hue choice, below) it turns the colour instead.
-- An extra LZ button on the left trigger (Z stays on the right trigger). Zero has no use for it yet; it can be rebound in launcher > Controls.
+- The analog stick works as the D-pad in every menu (on by default; launcher > Controls > Stick as D-Pad). On a Pokémon's color card (Hue choice, below) it turns the colour instead.
 - Optional enhancements from [hippodrome-utils](https://github.com/team-hippodrome/hippodrome-utils), all off by default (launcher > Graphics > Enhancements):
   - Summary bars: both parties beside the game's picture during battles (HP, status, the moves seen, the opponent's estimated Speed). They need room beside the picture: a 4:3 picture in a wide window, or 16:9 on an ultrawide screen.
   - Trainer memory: the tournament trainers' teams, moves and Speed you have seen, on a C button at the cup select.
