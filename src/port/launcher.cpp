@@ -2044,7 +2044,7 @@ class LauncherWindow : public Ship::GuiWindow {
             c = Choice("hue", { "Restricted", "Unrestricted", "Off" }, chosen, cx, ry, 96);
             Text(lx, ry + 33,
                  "Pick each Pokémon's colours on the entry screen (party and rental select): L / R (15° steps), D-Pad left / right (1°) or\n"
-                 "the stick (smooth) on a Pokémon's card (Z opens one on a party row or a rental), Z for the game's own. Restricted: only the hues the game\n"
+                 "the stick (smooth) on a Pokémon's card (Z opens one on a party row or a rental, A with Rental navigation), Z for the game's own. Restricted: only the hues the game\n"
                  "can give that species (its nickname range). Kept in a file beside the save.",
                  gFonts.small, Theme::dim);
             ry += 84;
@@ -2061,6 +2061,12 @@ class LauncherWindow : public Ship::GuiWindow {
                 "buttons; Z takes it back, L goes back a step.",
                 Port_Enh_OrderQueueEnabled() != 0);
         if (c >= 0) Port_Enh_SetOrderQueueEnabled(c == 0);
+        c = row("Rental navigation", "rentalnav",
+                "On the rental grid: B takes the highlighted party Pokémon out, Z / LZ move along the\n"
+                "party, Start enters with 3 or more, C-Up / C-Down a page, C-Right A-Z order and\n"
+                "C-Left the trainer memory (tournaments).",
+                Port_Enh_RentalNavigationEnabled() != 0);
+        if (c >= 0) Port_Enh_SetRentalNavigationEnabled(c == 0);
     }
 
     // A dropdown in the launcher's style (as ResolutionCombo): `labels[cur]` shown, the picked index returned (-1

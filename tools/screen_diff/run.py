@@ -5,6 +5,7 @@ Usage: tools/screen_diff/run.py <route file> <out dir> [--port-only | --ares-onl
 
 The route (tools/screen_diff/routes/*.route) is a list of tokens, counted in VI frames from power-on, as tools/tour.py:
   A B Z START L R UP DOWN LEFT RIGHT CU CD CL CR, A+B ...   tap (held 6 frames, then 1 idle)
+  LZ                                                       the port's LZ button (the left trigger; ares runs get none)
   hold:A:30                                                hold 30 frames (then 1 idle)
   press:UP:60                                              hold 60 frames from here without moving on: the next
                                                            tokens (taps, waits, shots) happen while it is held
@@ -55,7 +56,7 @@ import os, shutil, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 BUTTONS = {"A": 0x8000, "B": 0x4000, "Z": 0x2000, "START": 0x1000, "UP": 0x0800, "DOWN": 0x0400, "LEFT": 0x0200,
-           "RIGHT": 0x0100, "L": 0x0020, "R": 0x0010, "CU": 0x0008, "CD": 0x0004, "CL": 0x0002, "CR": 0x0001}
+           "RIGHT": 0x0100, "L": 0x0020, "LZ": 0x0040, "R": 0x0010, "CU": 0x0008, "CD": 0x0004, "CL": 0x0002, "CR": 0x0001}
 
 
 def parse_route(path):

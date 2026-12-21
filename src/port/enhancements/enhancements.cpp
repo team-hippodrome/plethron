@@ -127,6 +127,14 @@ extern "C" void Port_Enh_SetOrderQueueEnabled(int on) {
     SetSetting("gEnhancements.OrderQueue", on);
 }
 
+extern "C" int Port_Enh_RentalNavigationEnabled(void) {
+    return Setting("PORT_RENTAL_NAVIGATION", "gEnhancements.RentalNavigation");
+}
+
+extern "C" void Port_Enh_SetRentalNavigationEnabled(int on) {
+    SetSetting("gEnhancements.RentalNavigation", on);
+}
+
 extern "C" int Port_Enh_SeededLv50Enabled(void) {
     return Setting("PORT_SEEDED_LV50", "gEnhancements.SeededLv50");
 }

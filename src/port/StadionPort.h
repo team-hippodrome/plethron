@@ -89,9 +89,11 @@ int Port_ControllerBits(void);
 void Port_Input_StickIsAnalog(void);
 // 1 while the stick stands in for the D-pad (the setting, or a replayed recording's own).
 int Port_Input_AnalogToDigital(void);
-// LZ (LZ_BUTTON): a button of the port's own, on the left trigger (Z stays on the right one). Zero has no use for it
-// yet; it never reaches the game's button bits. 1 while controller `pad` (0-3) holds it.
+// LZ (LZ_BUTTON): a button of the port's own, on the left trigger (Z stays on the right one). The game sees it as a
+// second Z, except on a screen whose enhancement uses it: that screen calls Port_Input_ClaimLz every frame it does,
+// and reads it with Port_Input_LzDown (1 while controller `pad` (0-3) holds it, claimed or not).
 int Port_Input_LzDown(int pad);
+void Port_Input_ClaimLz(void);
 #define PORT_BTN_LZ 0x0040 // (the bit libultraship reports it in; unused by the N64's pads)
 // Bracket a multi-page flash write (save_data.c): the save file is written once, at the end, if anything changed.
 void Port_BeginFlashBankWrite(void);

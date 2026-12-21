@@ -5,6 +5,7 @@
 #include "free_battle_setup.h"
 #include "game_state.h"
 #include "battle_enhancements.h" // PORT: hippodrome-utils enhancements
+#include "enhancements.h" // PORT: Port_Enh_RentalNavigationEnabled
 
 
 
@@ -242,6 +243,15 @@ void FreeBattle_DrawTagOpponentSelect(FreeBattleTeamOpponentWindow*);
 void FreeBattle_DrawCupSelect(FreeBattleCupWindow*, s32);
 void FreeBattle_DrawRentalScreen(FreeBattleEntryScreen*);
 void BlinkingTextBox_Draw(BlinkingTextBox*);
+// PORT: better rental navigation: on a tournament's rental grid (entry state 8) C-Left opens the trainer memory of the
+// cup being entered. Returns the setup screen state that memory belongs to (7 Lv. 50-55, 9 Lv. 1-30), 0 elsewhere.
+static s32 PortEnh_RentalMemoryState(FreeBattleScreen* screen) {
+    if (!Port_Enh_RentalNavigationEnabled() || screen->state != 10 || screen->entry.state != 8 || screen->unk_4370 == 0) {
+        return 0;
+    }
+    return (screen->unk_4374 == 1) ? 7 : 9;
+}
+
 /**
  * Draws the battle setup screen for its current state.
  * Seen in play: runs every frame on the battle menu screens.
@@ -301,8 +311,13 @@ M2C_UNK FreeBattle_DrawScreen(FreeBattleScreen* screen) {
             BlinkingTextBox_Draw(&base->textBox);
             break;
     }
-    // PORT: the trainer memory screen over the cup select (enhancement, off by default; battle_enhancements.h)
-    PortEnh_MemoryScreenDraw(base->state, base->cupWindow.menu.cursor);
+    // PORT: the trainer memory screen over the cup select (enhancement, off by default; battle_enhancements.h), and
+    // over the rental grid with better rental navigation (C-Left)
+    if (PortEnh_RentalMemoryState(base) != 0) {
+        PortEnh_MemoryScreenDrawEx(PortEnh_RentalMemoryState(base), base->cupWindow.menu.cursor, 1);
+    } else {
+        PortEnh_MemoryScreenDraw(base->state, base->cupWindow.menu.cursor);
+    }
     PortEnh_Lv50SeedDraw(base->state); // PORT: the seeded Lv. 50 tournament's seed window and its hint
 }
 
@@ -339,7 +354,17 @@ s32 FreeBattle_UpdateScreen(FreeBattleScreen* screen) {
     if (PortEnh_Lv50SeedUpdate(screen->state, screen->pendingState != 0)) {
         return 0;
     }
-    if (PortEnh_MemoryScreenUpdate(screen->state, screen->cupWindow.menu.cursor)) {
+    if (PortEnh_RentalMemoryState(screen) != 0) {
+        static s32 sRentalMemoryWasOpen;
+        s32 open = PortEnh_MemoryScreenUpdateEx(PortEnh_RentalMemoryState(screen), screen->cupWindow.menu.cursor, 0x0002);
+        if (sRentalMemoryWasOpen && !open) {
+            FreeBattle_ClearIndices(D_8200AC58, 0, 40); // it borrowed the icon renderer's slots: the grid draws its own again
+        }
+        sRentalMemoryWasOpen = open;
+        if (open) {
+            return 0;
+        }
+    } else if (PortEnh_MemoryScreenUpdate(screen->state, screen->cupWindow.menu.cursor)) {
         return 0;
     }
     ret = 0;
