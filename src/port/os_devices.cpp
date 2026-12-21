@@ -1102,7 +1102,7 @@ void Port::PublishPads(const void* pads) {
 // bits; the stick itself is left as it is. Off for a frame or two after a screen calls Port_Input_StickIsAnalog (the
 // entry screen's hue card, where the stick turns the hue). On or off: AnalogToDigital, above.
 // LZ (LZ_BUTTON): libultraship reports it in bit 0x0040, which the N64's pads never set; it is taken out of the game's
-// button bits and kept for Port_Input_LzDown.
+// button bits and kept for Port_Input_LzDown. Where no enhancement claims it (Port_Input_ClaimLz) it is a second Z.
 #include <hippodrome/analog_dpad.h>
 
 namespace {
@@ -1110,14 +1110,19 @@ uint64_t gPadReads = 0;            // game thread: port_osContGetReadData calls
 uint64_t gStickAnalogAt = 0;       // the read count when a screen last said it uses the stick (0 never)
 hu_analog_dpad gStickDpad[MAXCONTROLLERS];
 bool gLzDown[MAXCONTROLLERS];
+hu_input_claims gLzClaims; // only the LZ part is used here (the stick's exception is gStickAnalogAt)
 
 void FilterPads(OSContPad* pads) {
     const bool on = AnalogToDigital();
     const bool analogScreen = gStickAnalogAt != 0 && gPadReads - gStickAnalogAt <= 2;
+    const bool lzClaimed = hu_input_claims_read(&gLzClaims).lz_claimed;
     gPadReads++;
     for (int i = 0; i < MAXCONTROLLERS; i++) {
         gLzDown[i] = (pads[i].button & PORT_BTN_LZ) != 0;
         pads[i].button &= (u16)~PORT_BTN_LZ;
+        if (gLzDown[i] && !lzClaimed) {
+            pads[i].button |= Z_TRIG; // LZ is a second Z wherever no enhancement uses it
+        }
         if (!on || analogScreen) {
             hu_analog_dpad_reset(&gStickDpad[i]);
             continue;
@@ -1138,6 +1143,10 @@ extern "C" int Port_Input_AnalogToDigital(void) {
 
 extern "C" void Port_Input_StickIsAnalog(void) {
     gStickAnalogAt = gPadReads;
+}
+
+extern "C" void Port_Input_ClaimLz(void) {
+    hu_lz_claim(&gLzClaims);
 }
 
 extern "C" int Port_Input_LzDown(int pad) {

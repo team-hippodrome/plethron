@@ -56,7 +56,7 @@ class MemoryScreenWindow : public Ship::GuiWindow {
         mFont = Port_Enh_CardFont();
 
         if (!v.open) {
-            DrawHint();
+            DrawHint(v.hintCLeft != 0);
             return;
         }
         // the frame grows from its middle, then the contents fade in
@@ -105,8 +105,9 @@ class MemoryScreenWindow : public Ship::GuiWindow {
         }
     }
 
-    void DrawHint() {
-        const char* hint = Str("PORT_MEMORY_HINT", "C：トレーナーの きおく", "C: Trainer memory");
+    void DrawHint(bool cLeft) {
+        const char* hint = cLeft ? Str("PORT_MEMORY_HINT_CLEFT", "Cひだり：トレーナーの きおく", "C-Left: Trainer memory")
+                                 : Str("PORT_MEMORY_HINT", "C：トレーナーの きおく", "C: Trainer memory");
         const float w = TextW(14.0f, hint);
         Rect(620.0f - w - 12.0f, 426.0f, w + 12.0f, 22.0f, Rgba(0, 0, 0, 0xA0), 4.0f);
         Txt(620.0f - w - 6.0f, 429.0f, 14.0f, 0, hint, Rgba(0xFF, 0xFF, 0xFF, 0xFF));

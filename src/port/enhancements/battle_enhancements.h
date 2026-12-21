@@ -22,6 +22,11 @@ void PortEnh_OrderEnd(void);
 s32 PortEnh_MemoryScreenUpdate(s32 state, s32 cup_cursor);
 void PortEnh_MemoryScreenDraw(s32 state, s32 cup_cursor);
 s32 PortEnh_MemoryScreenOpen(void); // 1 while it is shown
+// The same, on the screen state the trainer memory belongs to (SETUP_STATE_*: 7 the Lv. 50-55 menu, 9 the Lv. 1-30 cup
+// select) from another screen: only `open_buttons` open it (the rental grid: C-Left, better rental navigation), and the
+// hint says so.
+s32 PortEnh_MemoryScreenUpdateEx(s32 state, s32 cup_cursor, s32 open_buttons);
+void PortEnh_MemoryScreenDrawEx(s32 state, s32 cup_cursor, s32 hint_c_left);
 
 // Seeded Lv. 50 tournament (lv50_seed.c). The seed window on the Lv. 50-55 menu (state 7), from FreeBattle_UpdateScreen
 // before the trainer memory screen (`busy`: the setup screen is changing state) and FreeBattle_DrawScreen; Update

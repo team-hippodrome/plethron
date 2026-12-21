@@ -42,6 +42,11 @@ int Port_Enh_MoveDescriptionsEnabled(void);
 void Port_Enh_SetMoveDescriptionsEnabled(int on);
 int Port_Enh_OrderQueueEnabled(void);
 void Port_Enh_SetOrderQueueEnabled(int on);
+// Better rental navigation (BETTER_RENTAL_NAVIGATION): extra buttons on the rental grid of the entry screen (B takes
+// the hovered Pokémon out, Z / LZ move the hovered slot, Start enters, C-Up / C-Down page, C-Right A-Z, C-Left trainer
+// memory). gEnhancements.RentalNavigation, PORT_RENTAL_NAVIGATION=0/1. The game side is in free_battle_setup_4.c.
+int Port_Enh_RentalNavigationEnabled(void);
+void Port_Enh_SetRentalNavigationEnabled(int on);
 
 // Seeded Lv. 50 tournament (game_specific/0/SEEDED_LV_50_TOURNAMENT; the game side is lv50_seed.c): gEnhancements.SeededLv50
 // (PORT_SEEDED_LV50=0/1) and the seed, gEnhancements.SeededLv50.Seed (-1 = none, kept between runs). A seed is a state
@@ -121,6 +126,7 @@ typedef struct PortEnhMemoryMon {
 } PortEnhMemoryMon;
 typedef struct PortEnhMemoryView {
     int32_t open;     // 0: only the hint shows
+    int32_t hintCLeft; // the hint names C-Left (the rental grid, where the other C buttons do other things)
     float size, fill; // the window's animation (hu_window_anim_size / _fill)
     int32_t rows, cursor;
     char rowNames[PORT_MEM_ROWS][PORT_MEM_TEXT]; // a trainer's name once reached, else "Not met yet"

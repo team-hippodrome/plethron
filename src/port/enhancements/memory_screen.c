@@ -175,6 +175,10 @@ s32 PortEnh_MemoryScreenOpen(void) {
 }
 
 s32 PortEnh_MemoryScreenUpdate(s32 state, s32 cup_cursor) {
+    return PortEnh_MemoryScreenUpdateEx(state, cup_cursor, MS_BTN_CANY);
+}
+
+s32 PortEnh_MemoryScreenUpdateEx(s32 state, s32 cup_cursor, s32 open_buttons) {
     s32 division, rows;
     s32 cup = ScreenCup(state, cup_cursor, &division, &rows);
     u16 pressed;
@@ -189,7 +193,7 @@ s32 PortEnh_MemoryScreenUpdate(s32 state, s32 cup_cursor) {
     Port_Enh_SaveMemory(); // what the last battle learned (writes only when something changed)
     pressed = D_800603C0->buttonPressed;
     if (!hu_window_anim_visible(&sAnim)) {
-        if (pressed & MS_BTN_CANY) {
+        if (pressed & open_buttons) {
             hu_window_anim_set(&sAnim, true);
             hu_window_anim_tick(&sAnim);
             sCursor = 0;
@@ -268,6 +272,10 @@ static void PublishTeam(const ZeroTmView* v, PortEnhMemoryView* out) {
 }
 
 void PortEnh_MemoryScreenDraw(s32 state, s32 cup_cursor) {
+    PortEnh_MemoryScreenDrawEx(state, cup_cursor, 0);
+}
+
+void PortEnh_MemoryScreenDrawEx(s32 state, s32 cup_cursor, s32 hint_c_left) {
     static PortEnhMemoryView v;
     s32 division, rows;
     s32 cup = ScreenCup(state, cup_cursor, &division, &rows);
@@ -280,6 +288,7 @@ void PortEnh_MemoryScreenDraw(s32 state, s32 cup_cursor) {
     tm = Port_Enh_Memory();
     memset(&v, 0, sizeof v);
     v.open = hu_window_anim_visible(&sAnim);
+    v.hintCLeft = hint_c_left;
     v.size = hu_window_anim_size(&sAnim);
     v.fill = hu_window_anim_fill(&sAnim);
     v.rows = (rows < PORT_MEM_ROWS) ? rows : PORT_MEM_ROWS;

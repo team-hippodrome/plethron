@@ -1,12 +1,16 @@
 /* Fixed-layout split (from FreeBattle_EnterEntryScreenState); original translation-unit boundaries remain unconfirmed. */
 
+#include <stdio.h> // PORT: snprintf (better rental navigation)
+
 #include "global.h"
 #include "m2c_macros.h"
 #include "free_battle_setup.h"
 #include "game_state.h"
 #include "battle_enhancements.h" // PORT: hue choice enhancement
 #include "enhancements.h"
-#include "StadionPort.h" // PORT: Port_Input_StickIsAnalog
+#include "StadionPort.h" // PORT: Port_Input_StickIsAnalog, Port_Input_ClaimLz
+#include "text_lookup.h" // PORT: better rental navigation (the names its A-Z order goes by)
+#include <hippodrome/rental_nav.h> // PORT: better rental navigation
 
 
 // PORT: the decomp called these without a prototype (IDO allows it; clang does not).
@@ -707,7 +711,9 @@ static s32 PortEnh_EntryHue(FreeBattleEntryScreen* entry) {
             }
             break;
         case 8:
-            if (pressed & HUE_BTN_Z) {
+            // (with better rental navigation on, Z moves the hovered party slot here; the rental's own card, A, still
+            // takes L / R / the D-pad for its hue)
+            if ((pressed & HUE_BTN_Z) && !Port_Enh_RentalNavigationEnabled()) {
                 sHueTeam = NULL;
                 PortEnh_HueOpenCard(entry, &((BattleMon*)entry->rentalGrid.items->rows)[entry->rentalGrid.cursor]);
                 return 1;
@@ -745,6 +751,239 @@ static void PortEnh_EntryHueDraw(FreeBattleEntryScreen* entry, s32 own_card) {
     }
 }
 
+
+// PORT: better rental navigation (hippodrome-utils docs/specs/BETTER_RENTAL_NAVIGATION.md; off by default). On the
+// rental grid (entry state 8: after picking a Game Boy party, a registered team or the レンタルポケモン row) the party
+// slot the next rental goes into is the hovered slot (slotMenu.cursor, highlighted on the party row):
+//   B        takes the hovered Pokémon out of the party, the ones after it move left; on an empty slot B leaves the grid
+//            as before
+//   Z / LZ   move the hovered slot right / left (over the filled slots and the first empty one; no wrap in Zero)
+//   Start    enters with the party as it is, once it holds at least three Pokémon (Zero brings three to each battle);
+//            the game's own checks follow (the Lv. 50-55 level sum, then 「このデータでエントリーします。」)
+//   C-Up / C-Down  a page (the three rows the grid shows) up / down
+//   C-Right  the rentals in alphabetical order of their names in the current language, and back
+//   C-Left   the trainer memory screen (tournaments; free_battle_setup_5.c opens it)
+// A is the game's own (「レンタルしますか？」, then the rental goes into the hovered slot). L / R do nothing here (Zero has
+// one rental box).
+#define RN_BTN_A 0x8000
+#define RN_BTN_B 0x4000
+#define RN_BTN_Z 0x2000
+#define RN_BTN_START 0x1000
+#define RN_BTN_CUP 0x0008
+#define RN_BTN_CDOWN 0x0004
+#define RN_BTN_CRIGHT 0x0001
+#define RN_BROUGHT 3 // Pokémon each battle brings in every Zero mode
+
+void ScrollGrid_SetCursor(ScrollGrid* menu, s32 cursor); // menu.c
+
+static s32 sRnLzWasDown;
+static s32 sRnSorted;                 // C-Right: the rentals in A-Z order
+static BattleMon sRnSortedRentals[40]; // the order the grid shows while sRnSorted
+static s32 sRnSortedLanguage = -1;    // the language that order is for
+
+// Slots filled from the first (the hover reaches these and the first empty one).
+static s32 PortEnh_RnFilled(FreeBattleEntryScreen* entry) {
+    s32 i;
+    for (i = 0; i < 6; i++) {
+        if (entry->team.slots[i].flags & 1) {
+            break;
+        }
+    }
+    return i;
+}
+
+// The rental grid's flags (rentals in the party greyed) and cursor for the hovered slot, as the game does when it opens
+// the grid (FreeBattle_EnterEntryScreenState, state 8).
+static void PortEnh_RnRefreshGrid(FreeBattleEntryScreen* entry) {
+    TeamMonSlot* hovered = &entry->team.slots[entry->slotMenu.cursor];
+    FreeBattle_MarkPickedRentals((FlagOwner*)&entry->rentalGrid, entry->team.slots,
+                                 (hovered->flags != 0) ? -1 : hovered->mon.species.id);
+    ScrollGrid_SyncCursor((FlagOwner*)&entry->rentalGrid);
+}
+
+// Zero's level sum rule (Lv. 50-55: three of the party must add up to 155 or less), over the filled slots only (the
+// game's own check, FreeBattle_AllTriosOverLevelLimit, reads all six).
+static s32 PortEnh_RnTriosOverLimit(FreeBattleEntryScreen* entry) {
+    s32 lv[6];
+    s32 n = 0;
+    s32 i, j, k;
+    for (i = 0; i < 6; i++) {
+        if (entry->team.slots[i].flags == 0) {
+            lv[n++] = entry->team.slots[i].mon.level;
+        }
+    }
+    for (i = 0; i < n; i++) {
+        for (j = i + 1; j < n; j++) {
+            for (k = j + 1; k < n; k++) {
+                if (lv[i] + lv[j] + lv[k] < 156) {
+                    return 0;
+                }
+            }
+        }
+    }
+    return 1;
+}
+
+// The rentals this rule category shows, in the game's order.
+static BattleMon* PortEnh_RnVanillaRentals(FreeBattleEntryScreen* entry, s32* count) {
+    *count = (entry->ruleCategory == 1) ? 40 : 33;
+    return (entry->ruleCategory == 1) ? D_8200ACFC : D_8200AD00;
+}
+
+// Shows the rentals in A-Z order (sorted) or the game's own, keeping the cursor on the same Pokémon.
+static void PortEnh_RnApplyOrder(FreeBattleEntryScreen* entry, s32 sorted) {
+    static char sNames[40][64];
+    const char* names[40];
+    s32 order[40];
+    s32 count, i;
+    BattleMon* vanilla = PortEnh_RnVanillaRentals(entry, &count);
+    BattleMon* rows = (BattleMon*)entry->rentalGrid.items->rows;
+    u8 species = 0;
+    s32 cursor = 0;
+
+    if (vanilla == NULL) {
+        return;
+    }
+    if (entry->rentalGrid.cursor >= 0 && entry->rentalGrid.cursor < entry->rentalItems.count) {
+        species = rows[entry->rentalGrid.cursor].species.id;
+    }
+    if (sorted) {
+        for (i = 0; i < count; i++) {
+            snprintf(sNames[i], sizeof sNames[i], "%s", Port_Text_Display((const char*)vanilla[i].nickname));
+            names[i] = sNames[i];
+        }
+        hu_rn_sort_order(names, count, order);
+        for (i = 0; i < count; i++) {
+            sRnSortedRentals[i] = vanilla[order[i]];
+        }
+        rows = sRnSortedRentals;
+        sRnSortedLanguage = Port_Text_GetLanguage();
+    } else {
+        rows = vanilla;
+    }
+    for (i = 0; i < count; i++) {
+        if (rows[i].species.id == species) {
+            cursor = i;
+            break;
+        }
+    }
+    TableView_Initialize(&entry->rentalItems, rows, 0x50, count, count);
+    FreeBattle_ClearIndices(D_8200AC58, 24, 16); // the grid's icons are kept by cell (FreeBattle_DrawRentalTitleWindow)
+    entry->rentalGrid.cursor = cursor;
+    PortEnh_RnRefreshGrid(entry);
+}
+
+// Returns 1 when it took this frame's input.
+static s32 PortEnh_RentalNav(FreeBattleEntryScreen* entry) {
+    ScrollGrid* grid = &entry->rentalGrid;
+    s32 on = Port_Enh_RentalNavigationEnabled();
+    s32 sortedRows;
+    s32 lz, lzPressed, pad;
+    u16 pressed;
+
+    if (entry->ruleCategory == 0 || entry->rentalItems.rows == NULL) {
+        return 0; // Free Battle has no rental grid
+    }
+    // the A-Z order outlives the grid being rebuilt (FreeBattle_InitEntrySelect) and follows the language
+    sortedRows = entry->rentalItems.rows == (u8*)sRnSortedRentals;
+    if (entry->state == 8 || entry->state == 6) {
+        if ((!on || !sRnSorted) && sortedRows) {
+            PortEnh_RnApplyOrder(entry, 0);
+        } else if (on && sRnSorted && (!sortedRows || sRnSortedLanguage != Port_Text_GetLanguage())) {
+            PortEnh_RnApplyOrder(entry, 1);
+        }
+    }
+    if (!on || entry->state != 8 || entry->controller == NULL) {
+        sRnLzWasDown = 1; // a held LZ does not count as a press when the grid opens
+        return 0;
+    }
+    Port_Input_ClaimLz(); // LZ is this screen's own (not a second Z) while the grid shows
+    pad = entry->controller - gControllers;
+    lz = Port_Input_LzDown(pad);
+    lzPressed = lz && !sRnLzWasDown;
+    sRnLzWasDown = lz;
+    if (entry->pendingState != 0) {
+        return 0;
+    }
+    pressed = entry->controller->buttonPressed;
+
+    // Z / LZ: the hovered slot
+    if ((pressed & RN_BTN_Z) || lzPressed) {
+        s32 from = entry->slotMenu.cursor;
+        s32 to = hu_rn_hover_step(from, (pressed & RN_BTN_Z) ? 1 : -1, PortEnh_RnFilled(entry), 6, false);
+        if (to != from) {
+            entry->slotMenu.cursor = to;
+            PortEnh_RnRefreshGrid(entry);
+            Audio_PlaySystemSound(1);
+        }
+        return 1;
+    }
+    // B on a Pokémon: out of the party
+    if ((pressed & RN_BTN_B) && !(entry->team.slots[entry->slotMenu.cursor].flags & 1)) {
+        s32 i;
+        hu_rn_remove_slot(entry->team.slots, 6, sizeof(TeamMonSlot), entry->slotMenu.cursor);
+        entry->team.slots[5].flags = 1;
+        for (i = 0; i < 6; i++) {
+            entry->slotMenu.itemFlags[i] = 0;
+        }
+        FreeBattle_MarkIneligibleSlots(&entry->slotMenu);
+        FreeBattle_MarkSlotsToReplace(&entry->slotMenu);
+        if (entry->slotMenu.cursor > PortEnh_RnFilled(entry)) {
+            entry->slotMenu.cursor = PortEnh_RnFilled(entry);
+        }
+        entry->teamChanged = 1;
+        entry->teamFlags |= 1;
+        FreeBattle_ClearIndices(D_8200AC58, (entry->teamList.cursor * 6) % 24, 6); // the party row's icons, by slot
+        PortEnh_RnRefreshGrid(entry);
+        Audio_PlaySystemSound(3);
+        return 1;
+    }
+    // Start: enter with the party as it is
+    if (pressed & RN_BTN_START) {
+        s32 i, n = 0;
+        for (i = 0; i < 6; i++) {
+            if (entry->team.slots[i].flags == 0) {
+                n++;
+            }
+        }
+        if (n < RN_BROUGHT) {
+            Audio_PlaySystemSound(8);
+            return 1;
+        }
+        Audio_PlaySystemSound(2);
+        entry->replacing = 0;
+        if (entry->ruleCategory == 1 && PortEnh_RnTriosOverLimit(entry)) {
+            FreeBattle_SetEntryScreenState(entry, (entry->teamFlags & 2) ? 6 : 5, 0);
+        } else {
+            FreeBattle_SetEntryScreenState(entry, 10, 0);
+        }
+        return 1;
+    }
+    // C-Up / C-Down: a page
+    if (pressed & (RN_BTN_CUP | RN_BTN_CDOWN)) {
+        if (grid->scrollFlags == 0 && grid->cellHeight > 0) {
+            hu_rn_grid g = { grid->cursor, grid->scrollY / grid->cellHeight };
+            hu_rn_grid to = hu_rn_page(g, grid->items->count, grid->columns, grid->visibleRows,
+                                       (pressed & RN_BTN_CDOWN) ? 1 : -1);
+            if (to.cursor != g.cursor || to.first_row != g.first_row) {
+                ScrollGrid_SetCursor(grid, to.cursor);
+                grid->scrollY = to.first_row * grid->cellHeight;
+                grid->pageTargetY = grid->scrollY;
+                Audio_PlaySystemSound(1);
+            }
+        }
+        return 1;
+    }
+    // C-Right: A-Z and back
+    if (pressed & RN_BTN_CRIGHT) {
+        sRnSorted = !sRnSorted;
+        PortEnh_RnApplyOrder(entry, sRnSorted);
+        Audio_PlaySystemSound(2);
+        return 1;
+    }
+    return 0;
+}
+
 /**
  * Runs the entry Pokemon list: pick, rental, confirm and warnings.
  * Seen in play: runs while 1P picks a team on 「エントリーポケモンのせんたく」.
@@ -775,6 +1014,10 @@ s32 FreeBattle_UpdateEntrySelect(FreeBattleEntryScreen* entry)
     {
       return 0;
     }
+  }
+  if (PortEnh_RentalNav(entry)) // PORT: better rental navigation enhancement
+  {
+    return 0;
   }
   if (PortEnh_EntryHue(entry)) // PORT: hue choice enhancement
   {
