@@ -1,4 +1,5 @@
 #include "launcher_files.h"
+#include "launcher_text.h"
 #include "file_io.h"
 #include "zero_sram.h"
 
@@ -44,7 +45,7 @@ bool CopyWesternSideFile(const fs::path& save, const fs::path& destination, std:
     const auto target = fs::u8path(ZeroSram::WesternSidePath(PathUtf8(destination)));
     fs::copy_file(side, target, fs::copy_options::overwrite_existing, ec);
     if (ec) {
-        error = "Could not copy the Western names file (" + PathUtf8(side.filename()) + "): " + ec.message();
+        error = LTF("Could not copy the Western names file ({1}): {2}", PathUtf8(side.filename()), ec.message());
         return false;
     }
     return true;
@@ -54,13 +55,13 @@ bool ImportZeroSave(const fs::path& source, const fs::path& directory, std::stri
     imported.clear();
     std::ifstream file(source, std::ios::binary | std::ios::ate);
     if (!file || file.tellg() != static_cast<std::streamoff>(ZeroSram::kSize)) {
-        error = "Cannot read a raw 32 KiB Pocket Monsters Stadium SRAM save (.sra) from that file.";
+        error = LT("Cannot read a raw 32 KiB Pocket Monsters Stadium SRAM save (.sra) from that file.");
         return false;
     }
     std::vector<uint8_t> data(ZeroSram::kSize), normalized;
     file.seekg(0);
     if (!file.read(reinterpret_cast<char*>(data.data()), data.size())) {
-        error = "Could not read the complete save file.";
+        error = LT("Could not read the complete save file.");
         return false;
     }
     if (!NormalizeZeroSave(data, normalized, error)) return false;
@@ -68,7 +69,7 @@ bool ImportZeroSave(const fs::path& source, const fs::path& directory, std::stri
     std::error_code ec;
     fs::create_directories(saves, ec);
     if (ec) {
-        error = "Cannot create the saves folder beside the launcher: " + ec.message();
+        error = LTF("Cannot create the saves folder beside the launcher: {1}", ec.message());
         return false;
     }
     for (unsigned n = 1; n <= 10000; n++) {
@@ -79,14 +80,14 @@ bool ImportZeroSave(const fs::path& source, const fs::path& directory, std::stri
         FILE* out = OpenFileUtf8(PathUtf8(destination).c_str(), "wbx");
         if (out == nullptr) {
             if (errno == EEXIST) continue;
-            error = "Cannot write the imported save beside the launcher.";
+            error = LT("Cannot write the imported save beside the launcher.");
             return false;
         }
         const bool written = fwrite(normalized.data(), 1, normalized.size(), out) == normalized.size();
         const bool closed = fclose(out) == 0;
         if (!written || !closed) {
             fs::remove(destination, ec);
-            error = "Could not finish writing the imported save.";
+            error = LT("Could not finish writing the imported save.");
             return false;
         }
         if (!CopyWesternSideFile(source, destination, error)) {
@@ -96,7 +97,7 @@ bool ImportZeroSave(const fs::path& source, const fs::path& directory, std::stri
         imported = PathUtf8(destination);
         return true;
     }
-    error = "Too many imports with this name. Choose another save filename.";
+    error = LT("Too many imports with this name. Choose another save filename.");
     return false;
 }
 } // namespace Port

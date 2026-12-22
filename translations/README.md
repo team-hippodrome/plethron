@@ -9,6 +9,7 @@ at runtime by key. Nothing here contains the original game text, except the kana
 | `ai.csv` | Machine-assisted translations. Every language column is filled here first. |
 | `human.csv` | Human translations and fixes. It has a row for every string with empty language cells; any cell you fill wins over `ai.csv`. |
 | `localized.csv` | The localized form of the name rows (see [Names](#names-localized-or-transliterated)). Edit it directly, by hand or by AI. |
+| `launcher.csv` | The launcher's own text (not the game's), keyed by its English. See [Launcher](#launcher). |
 | `rom-text/` | **Gitignored.** Your own ROM's text, written by `tools/text/show_kana.py`. Never commit it. |
 
 The three tables (and the fonts: the text fonts from `hippodrome-utils/assets/font/`, shared with the other ports,
@@ -177,3 +178,26 @@ the COM trainer tables. Text the game builds at runtime (`sprintf`, string
 concatenation) has no fixed key. The port logs every lookup miss (md5 and raw
 bytes) to a gitignored file in the user data folder; send those to us and we'll
 add rows.
+
+## Launcher
+
+`launcher.csv` holds the in-window launcher's text (`src/port/launcher*.cpp`), apart from the game's tables:
+
+```
+id,en,ja,es,de,pt,ko,fr,it,note
+```
+
+- `en` is the key: the code writes the English text as `LT("Load ROM")`, `LTF("Player {1}", n)` (`{1}`, `{2}`
+  are filled in at runtime; keep them in every column) or `N_("...")` for a table translated where it is drawn
+  (`src/port/launcher_text.h`). A `##id` suffix in the code is not part of the key.
+- An empty cell shows the English. Line breaks in `en` are only where the English fits; a longer translation is drawn
+  up to a fifth smaller and reflowed, so translate the paragraph and keep the line breaks only where they help.
+- `python3 tools/text/check_launcher_text.py` lists strings the code uses that have no row, rows nothing uses and
+  empty cells; `--write` adds the missing rows.
+- The launcher's language is its own (the game's is picked in the game's Options). It follows the picker in the
+  launcher's header (Files & help on handhelds), else the system's preferred-language list: the first entry that is
+  one of the eight languages, exactly or without its region (`pt-BR` → `pt`); if none is, the first entry whose
+  language CLDR's `languageMatch` data matches to one of them (`ca`, `gl`, `eu` → Spanish, `gsw`, `lb` → German,
+  `br`, `oc` → French, ...); else English. Test with `PORT_LAUNCHER_LANGUAGE=ko` (forces a language) or
+  `PORT_LOCALE=ca-ES,en` (stands in for the system list).
+

@@ -106,6 +106,7 @@ set(PORT_MAIN_SOURCES
   src/port/pacing.cpp
   src/port/interp.cpp
   src/port/launcher.cpp
+  src/port/launcher_text.cpp
   src/port/pad_assign.cpp
   src/port/launcher_files.cpp
   src/port/gb_cart_art.cpp
@@ -153,6 +154,7 @@ else()
     COMMAND ${CMAKE_COMMAND} -E make_directory $<TARGET_FILE_DIR:plethron>/translations
     COMMAND ${CMAKE_COMMAND} -E copy_if_different ${CMAKE_CURRENT_SOURCE_DIR}/translations/ai.csv
             ${CMAKE_CURRENT_SOURCE_DIR}/translations/human.csv ${CMAKE_CURRENT_SOURCE_DIR}/translations/localized.csv
+            ${CMAKE_CURRENT_SOURCE_DIR}/translations/launcher.csv
             $<TARGET_FILE_DIR:plethron>/translations/
     # the Unicode glyphs for translated text (src/port/unicode_font.cpp): hippodrome-utils' Unifont subset and the
     # prototype Plethron Pop outlines, the "Text font" option (hippodrome-utils/tools/font), shared with the other ports
