@@ -1,0 +1,639 @@
+id,en,ja,es,de,pt,ko,fr,it,note
+LAUNCHER_MATCH_WINDOW,Match window,ウィンドウに合わせる,Ajustar a la ventana,An Fenster anpassen,Ajustar à janela,창에 맞추기,Taille de la fenêtre,Adatta alla finestra,
+LAUNCHER_NATIVE,Native,ネイティブ,Nativa,Nativ,Nativa,원본,Native,Nativa,
+LAUNCHER_INFINITE_HP,Infinite HP,HP無限,PS infinitos,Unendlich KP,PS infinito,HP 무한,PV infinis,PS infiniti,
+LAUNCHER_YOUR_POK_MON_TAKE_NO_DAMAGE_AND_ARE_KEPT,Your Pokémon take no damage and are kept at full HP (Self-Destruct and Explosion still faint them),ポケモンがダメージを受けず、HPが満タンのまま（じばく・だいばくはつではひんしになる）,Tus Pokémon no reciben daño y mantienen los PS al máximo (Autodestrucción y Explosión aún los debilitan),Deine Pokémon nehmen keinen Schaden und behalten volle KP (Finale und Explosion besiegen sie trotzdem),Seus Pokémon não sofrem dano e ficam com PS cheio (Self-Destruct e Explosion ainda os nocauteiam),내 포켓몬이 데미지를 받지 않고 HP가 가득 찬 상태로 유지된다 (자폭과 대폭발로는 여전히 기절한다),Vos Pokémon ne subissent aucun dégât et gardent tous leurs PV (Destruction et Explosion les mettent quand même K.O.),I tuoi Pokémon non subiscono danni e restano con tutti i PS (Autodistruzione ed Esplosione li mandano comunque KO),
+LAUNCHER_INFINITE_PP,Infinite PP,PP無限,PP infinitos,Unendlich AP,PP infinito,PP 무한,PP infinis,PP infiniti,
+LAUNCHER_YOUR_MOVES_USE_NO_PP,Your moves use no PP,わざのPPが減らない,Tus movimientos no gastan PP,Deine Attacken verbrauchen keine AP,Seus golpes não gastam PP,기술의 PP가 줄지 않는다,Vos capacités n'utilisent pas de PP,Le tue mosse non usano PP,
+LAUNCHER_STATUS_ALWAYS_GOOD,Status always good,状態異常なし,Siempre sin estado,Nie Statusprobleme,Sempre sem status,항상 상태 이상 없음,Jamais de statut,Mai problemi di stato,
+LAUNCHER_SLEEP_POISON_BURN_FREEZE_PARALYSIS_AND_C,"Sleep, poison, burn, freeze, paralysis and confusion are cured as soon as they hit your Pokémon",ねむり・どく・やけど・こおり・まひ・こんらんは、かかった瞬間に治る,"El sueño, el veneno, las quemaduras, la congelación, la parálisis y la confusión se curan en cuanto afectan a tus Pokémon","Schlaf, Gift, Verbrennung, Einfrieren, Paralyse und Verwirrung werden geheilt, sobald sie deine Pokémon treffen","Sono, veneno, queimadura, congelamento, paralisia e confusão são curados assim que atingem seus Pokémon","잠듦, 독, 화상, 얼음, 마비, 혼란은 내 포켓몬에게 걸리자마자 회복된다","Sommeil, poison, brûlure, gel, paralysie et confusion sont soignés dès qu'ils touchent vos Pokémon","Sonno, avvelenamento, scottatura, congelamento, paralisi e confusione guariscono appena colpiscono i tuoi Pokémon",
+LAUNCHER_YOUR_MOVES_NEVER_MISS,Your moves never miss,わざが必ず当たる,Tus movimientos nunca fallan,Deine Attacken treffen immer,Seus golpes nunca erram,내 기술이 반드시 맞는다,Vos capacités ne ratent jamais,Le tue mosse non falliscono mai,
+LAUNCHER_YOUR_MOVES_SKIP_THE_ACCURACY_ROLL_A_POK,"Your moves skip the accuracy roll (a Pokémon underground or in the air, Mist and Dream Eater on an awake target still fail)",命中判定をしない（地中や空中のポケモン、しろいきり、起きている相手へのゆめくいは失敗する）,"Tus movimientos se saltan la tirada de precisión (un Pokémon bajo tierra o en el aire, Neblina y Come Sueños sobre un objetivo despierto siguen fallando)","Deine Attacken überspringen die Genauigkeitsprüfung (ein Pokémon unter der Erde oder in der Luft, Weißnebel und Traumfresser gegen ein waches Ziel scheitern weiterhin)","Seus golpes pulam o teste de precisão (um Pokémon debaixo da terra ou no ar, Mist e Dream Eater num alvo acordado ainda falham)","명중 판정을 건너뛴다 (땅속이나 공중에 있는 포켓몬, 흰안개, 깨어 있는 상대에게 쓴 꿈먹기는 여전히 실패한다)","Vos capacités sautent le jet de précision (un Pokémon sous terre ou dans les airs, Brume et Dévorêve sur une cible éveillée échouent toujours)","Le tue mosse saltano il controllo di precisione (un Pokémon sottoterra o in volo, Nebbia e Mangiasogni su un bersaglio sveglio falliscono comunque)",
+LAUNCHER_OPPONENT_NEVER_HITS,Opponent never hits,相手のわざが当たらない,El rival nunca acierta,Gegner trifft nie,O oponente nunca acerta,상대 기술이 맞지 않음,L'adversaire ne touche jamais,L'avversario non colpisce mai,
+LAUNCHER_EVERY_MOVE_AIMED_AT_YOUR_POK_MON_MISSES,Every move aimed at your Pokémon misses,自分のポケモンをねらったわざはすべて外れる,Todo movimiento dirigido a tus Pokémon falla,Jede Attacke gegen deine Pokémon geht daneben,Todo golpe mirado nos seus Pokémon erra,내 포켓몬을 노린 기술은 모두 빗나간다,Toute capacité visant vos Pokémon rate,Ogni mossa diretta ai tuoi Pokémon fallisce,
+LAUNCHER_ALWAYS_YOUR_TURN_FIRST,Always your turn first,いつも先に行動,Siempre actúas primero,Immer zuerst am Zug,Sempre age primeiro,항상 먼저 행동,Toujours le premier,Sempre tu per primo,
+LAUNCHER_YOU_ACT_FIRST_EVERY_TURN_WHATEVER_THE_SP,"You act first every turn, whatever the Speed or Quick Attack",すばやさやでんこうせっかに関係なく、毎ターン先に行動する,"Actúas primero en cada turno, sea cual sea la Velocidad o Ataque Rápido","Du handelst in jeder Runde zuerst, egal welche Initiative oder Ruckzuckhieb","Você age primeiro em todo turno, seja qual for a Velocidade ou Quick Attack",스피드나 전광석화와 관계없이 매 턴 먼저 행동한다,"Vous agissez en premier à chaque tour, quelle que soit la Vitesse ou Vive-Attaque","Agisci per primo a ogni turno, qualunque siano la Velocità o Attacco Rapido",
+LAUNCHER_PERFECT_STATS,Perfect stats,最高の能力,Características perfectas,Perfekte Werte,Atributos perfeitos,완벽한 능력치,Stats parfaites,Statistiche perfette,
+LAUNCHER_YOUR_POK_MON_BATTLE_WITH_PERFECT_DVS_AND,"Your Pokémon battle with perfect DVs and stat experience: Attack, Defense, Speed and Special as high as their level allows (HP is unchanged)",個体値と基礎ポイントが最大になり、こうげき・ぼうぎょ・すばやさ・とくしゅがレベルの上限まで上がる（HPは変わらない）,"Tus Pokémon combaten con VI y experiencia de características perfectos: Ataque, Defensa, Velocidad y Especial tan altos como permite su nivel (los PS no cambian)","Deine Pokémon kämpfen mit perfekten DVs und Statuswert-Erfahrung: Angriff, Verteidigung, Initiative und Spezial so hoch, wie ihr Level erlaubt (KP bleiben gleich)","Seus Pokémon batalham com DVs e experiência de atributos perfeitos: Ataque, Defesa, Velocidade e Especial tão altos quanto o nível permite (o PS não muda)","내 포켓몬이 최고의 개체값과 기초 포인트로 싸운다: 공격, 방어, 스피드, 특수가 레벨이 허락하는 최대치 (HP는 그대로)","Vos Pokémon combattent avec des DV et une expérience de stats parfaits : Attaque, Défense, Vitesse et Spécial aussi hauts que leur niveau le permet (les PV ne changent pas)","I tuoi Pokémon lottano con DV ed esperienza statistiche perfetti: Attacco, Difesa, Velocità e Speciale alti quanto il livello permette (i PS non cambiano)",
+LAUNCHER_OPPONENT_MINIMUM_STATS,Opponent minimum stats,相手の能力を最低に,Características mínimas del rival,Minimale Werte des Gegners,Atributos mínimos do oponente,상대 능력치 최저,Stats minimales adverses,Statistiche minime avversarie,
+LAUNCHER_YOUR_OPPONENTS_POK_MON_BATTLE_WITH_ZERO,"Your opponents' Pokémon battle with zero DVs and stat experience: the lowest Attack, Defense, Speed and Special for their level",相手のポケモンの個体値と基礎ポイントが0になり、こうげき・ぼうぎょ・すばやさ・とくしゅがレベルの最低値になる,"Los Pokémon de tus rivales combaten con VI y experiencia de características a cero: el Ataque, la Defensa, la Velocidad y el Especial más bajos para su nivel","Die Pokémon deiner Gegner kämpfen mit DVs und Statuswert-Erfahrung von null: der niedrigste Angriff, Verteidigung, Initiative und Spezial für ihr Level","Os Pokémon dos oponentes batalham com DVs e experiência de atributos zerados: o menor Ataque, Defesa, Velocidade e Especial para o nível","상대 포켓몬이 개체값과 기초 포인트 0으로 싸운다: 레벨에 맞는 가장 낮은 공격, 방어, 스피드, 특수","Les Pokémon adverses combattent avec des DV et une expérience de stats à zéro : l'Attaque, la Défense, la Vitesse et le Spécial les plus bas pour leur niveau","I Pokémon avversari lottano con DV ed esperienza statistiche a zero: Attacco, Difesa, Velocità e Speciale più bassi per il loro livello",
+LAUNCHER_ERROR_1,Error: {1},エラー：{1},Error: {1},Fehler: {1},Erro: {1},오류: {1},Erreur : {1},Errore: {1},
+LAUNCHER_NOTICE_1,Notice: {1},注意：{1},Aviso: {1},Hinweis: {1},Aviso: {1},알림: {1},Remarque : {1},Avviso: {1},
+LAUNCHER_ALL_SELECTED_FILES_AND_SAVE_LOCATIONS_AR,All selected files and save locations are ready.,選んだファイルとセーブの保存先はすべて準備できています。,Todos los archivos elegidos y las ubicaciones de guardado están listos.,Alle gewählten Dateien und Speicherorte sind bereit.,Todos os arquivos escolhidos e locais de salvamento estão prontos.,선택한 파일과 세이브 위치가 모두 준비되었습니다.,Tous les fichiers choisis et les emplacements de sauvegarde sont prêts.,Tutti i file scelti e le posizioni dei salvataggi sono pronti.,
+LAUNCHER_CHECK_LAUNCHER_SETTINGS,Check launcher settings,ランチャーの設定を確認してください,Revisa los ajustes del lanzador,Launcher-Einstellungen prüfen,Verifique as configurações do inicializador,런처 설정을 확인하세요,Vérifiez les réglages du lanceur,Controlla le impostazioni del launcher,
+LAUNCHER_BACK,Back,戻る,Volver,Zurück,Voltar,돌아가기,Retour,Indietro,
+LAUNCHER_PLAY_ANYWAY,Play anyway,このまま遊ぶ,Jugar de todos modos,Trotzdem spielen,Jogar mesmo assim,그래도 플레이,Jouer quand même,Gioca comunque,
+LAUNCHER_CHECK_CARTRIDGE_SAVES,Check cartridge saves,カートリッジのセーブを確認してください,Revisa las partidas de los cartuchos,Modul-Spielstände prüfen,Verifique os saves dos cartuchos,카트리지 세이브를 확인하세요,Vérifiez les sauvegardes des cartouches,Controlla i salvataggi delle cassette,
+LAUNCHER_FOLDER_1,Folder: {1},フォルダ：{1},Carpeta: {1},Ordner: {1},Pasta: {1},폴더: {1},Dossier : {1},Cartella: {1},
+LAUNCHER_OPEN_THIS_LOCATION_IN_YOUR_SYSTEM_S_FILE,"Open this location in your system's file browser. On Android, use your file manager's app-files view.",この場所をシステムのファイルブラウザで開いてください。Androidではファイルマネージャーのアプリファイル表示を使ってください。,"Abre esta ubicación en el explorador de archivos del sistema. En Android, usa la vista de archivos de apps de tu gestor de archivos.",Öffne diesen Ort im Dateibrowser deines Systems. Unter Android die App-Dateien-Ansicht deines Dateimanagers verwenden.,"Abra este local no navegador de arquivos do sistema. No Android, use a visão de arquivos de apps do seu gerenciador de arquivos.",이 위치를 시스템 파일 탐색기에서 여세요. Android에서는 파일 관리자의 앱 파일 보기를 사용하세요.,"Ouvrez cet emplacement dans l'explorateur de fichiers du système. Sur Android, utilisez la vue des fichiers d'applis de votre gestionnaire de fichiers.","Apri questa posizione nel gestore file del sistema. Su Android, usa la vista dei file delle app del tuo gestore file.",
+LAUNCHER_LAUNCHER_FILES,Launcher files,ランチャーのファイル,Archivos del lanzador,Launcher-Dateien,Arquivos do inicializador,런처 파일,Fichiers du lanceur,File del launcher,
+LAUNCHER_NO_ROM_LOADED,No ROM loaded,ROMが読み込まれていません,No se ha cargado ninguna ROM,Keine ROM geladen,Nenhuma ROM carregada,ROM이 로드되지 않았습니다,Aucune ROM chargée,Nessuna ROM caricata,
+LAUNCHER_CANNOT_OPEN_THE_FILE,Cannot open the file,ファイルを開けません,No se puede abrir el archivo,Datei kann nicht geöffnet werden,Não é possível abrir o arquivo,파일을 열 수 없습니다,Impossible d'ouvrir le fichier,Impossibile aprire il file,
+LAUNCHER_NOT_AN_N64_ROM,Not an N64 ROM,N64のROMではありません,No es una ROM de N64,Keine N64-ROM,Não é uma ROM de N64,N64 ROM이 아닙니다,Pas une ROM N64,Non è una ROM N64,
+LAUNCHER_BYTE_SWAPPED_V64_USE_Z64,Byte-swapped (.v64): use .z64,バイトスワップ形式（.v64）：.z64を使ってください,Bytes intercambiados (.v64): usa .z64,Byte-vertauscht (.v64): .z64 verwenden,Bytes trocados (.v64): use .z64,바이트 교환 형식 (.v64): .z64를 사용하세요,Octets inversés (.v64) : utilisez .z64,Byte scambiati (.v64): usa .z64,
+LAUNCHER_LITTLE_ENDIAN_N64_USE_Z64,Little-endian (.n64): use .z64,リトルエンディアン形式（.n64）：.z64を使ってください,Little-endian (.n64): usa .z64,Little-Endian (.n64): .z64 verwenden,Little-endian (.n64): use .z64,리틀 엔디언 형식 (.n64): .z64를 사용하세요,Little-endian (.n64) : utilisez .z64,Little-endian (.n64): usa .z64,
+LAUNCHER_NOT_POCKET_MONSTERS_STADIUM_JAPAN,Not Pocket Monsters Stadium (Japan),ポケモンスタジアム（日本版）ではありません,No es Pocket Monsters Stadium (Japón),Nicht Pocket Monsters Stadium (Japan),Não é Pocket Monsters Stadium (Japão),포켓몬 스타디움 (일본판)이 아닙니다,Pas Pocket Monsters Stadium (Japon),Non è Pocket Monsters Stadium (Giappone),
+LAUNCHER_NOT_A_GAME_BOY_ROM,Not a Game Boy ROM,ゲームボーイのROMではありません,No es una ROM de Game Boy,Keine Game-Boy-ROM,Não é uma ROM de Game Boy,게임보이 ROM이 아닙니다,Pas une ROM Game Boy,Non è una ROM Game Boy,
+LAUNCHER_UNKNOWN_CARTRIDGE,Unknown cartridge,不明なカートリッジ,Cartucho desconocido,Unbekanntes Modul,Cartucho desconhecido,알 수 없는 카트리지,Cartouche inconnue,Cassetta sconosciuta,
+LAUNCHER_CANNOT_CREATE_THE_APP_S_IMPORTED_FILES_F,Cannot create the app's imported-files folder.,アプリの取り込みフォルダを作れません。,No se puede crear la carpeta de archivos importados de la app.,Der Ordner für importierte Dateien der App kann nicht erstellt werden.,Não é possível criar a pasta de arquivos importados do app.,앱의 가져온 파일 폴더를 만들 수 없습니다.,Impossible de créer le dossier des fichiers importés de l'appli.,Impossibile creare la cartella dei file importati dell'app.,
+LAUNCHER_CANNOT_CREATE_A_SEPARATE_COPY_OF_THE_SEL,Cannot create a separate copy of the selected file.,選んだファイルのコピーを作れません。,No se puede crear una copia aparte del archivo elegido.,Es kann keine eigene Kopie der gewählten Datei erstellt werden.,Não é possível criar uma cópia separada do arquivo escolhido.,선택한 파일의 별도 사본을 만들 수 없습니다.,Impossible de créer une copie séparée du fichier choisi.,Impossibile creare una copia separata del file scelto.,
+LAUNCHER_COULD_NOT_COPY_THE_COMPLETE_SELECTED_FIL,Could not copy the complete selected file into the app's files.,選んだファイルをアプリのファイルに完全にコピーできませんでした。,No se pudo copiar el archivo elegido completo en los archivos de la app.,Die gewählte Datei konnte nicht vollständig in die App-Dateien kopiert werden.,Não foi possível copiar o arquivo escolhido inteiro para os arquivos do app.,선택한 파일을 앱 파일로 완전히 복사하지 못했습니다.,Impossible de copier entièrement le fichier choisi dans les fichiers de l'appli.,Impossibile copiare tutto il file scelto nei file dell'app.,
+LAUNCHER_COULD_NOT_EXPORT_DOCUMENT,Could not export document,書き出せませんでした,No se pudo exportar el documento,Dokument konnte nicht exportiert werden,Não foi possível exportar o documento,문서를 내보내지 못했습니다,Impossible d'exporter le document,Impossibile esportare il documento,
+LAUNCHER_EXPORT_COMPLETE,Export complete,書き出し完了,Exportación completada,Export abgeschlossen,Exportação concluída,내보내기 완료,Export terminé,Esportazione completata,
+LAUNCHER_THE_DOCUMENT_WAS_SAVED_TO_THE_SELECTED_L,The document was saved to the selected location. The local copy and active save were kept.,選んだ場所に保存しました。ローカルのコピーと使用中のセーブはそのまま残っています。,El documento se guardó en la ubicación elegida. Se conservaron la copia local y la partida activa.,Das Dokument wurde am gewählten Ort gespeichert. Die lokale Kopie und der aktive Spielstand bleiben erhalten.,O documento foi salvo no local escolhido. A cópia local e o save ativo foram mantidos.,선택한 위치에 문서를 저장했습니다. 로컬 사본과 사용 중인 세이브는 그대로 있습니다.,Le document a été enregistré à l'emplacement choisi. La copie locale et la sauvegarde active ont été conservées.,Il documento è stato salvato nella posizione scelta. La copia locale e il salvataggio attivo sono stati conservati.,
+LAUNCHER_COULD_NOT_IMPORT_SELECTED_FILE,Could not import selected file,選んだファイルを取り込めませんでした,No se pudo importar el archivo elegido,Gewählte Datei konnte nicht importiert werden,Não foi possível importar o arquivo escolhido,선택한 파일을 가져오지 못했습니다,Impossible d'importer le fichier choisi,Impossibile importare il file scelto,
+LAUNCHER_COULD_NOT_IMPORT_STADIUM_SAVE,Could not import Stadium save,スタジアムのセーブを取り込めませんでした,No se pudo importar la partida de Stadium,Stadium-Spielstand konnte nicht importiert werden,Não foi possível importar o save do Stadium,스타디움 세이브를 가져오지 못했습니다,Impossible d'importer la sauvegarde de Stadium,Impossibile importare il salvataggio di Stadium,
+LAUNCHER_N64_ROM_Z64,N64 ROM (.z64),N64 ROM（.z64）,ROM de N64 (.z64),N64-ROM (.z64),ROM de N64 (.z64),N64 ROM (.z64),ROM N64 (.z64),ROM N64 (.z64),
+LAUNCHER_ALL_FILES,All files,すべてのファイル,Todos los archivos,Alle Dateien,Todos os arquivos,모든 파일,Tous les fichiers,Tutti i file,
+LAUNCHER_N64_SRAM_SAVE_SRA,N64 SRAM save (.sra),N64 SRAMセーブ（.sra）,Partida SRAM de N64 (.sra),N64-SRAM-Spielstand (.sra),Save SRAM de N64 (.sra),N64 SRAM 세이브 (.sra),Sauvegarde SRAM N64 (.sra),Salvataggio SRAM N64 (.sra),
+LAUNCHER_GAME_BOY_ROM,Game Boy ROM,ゲームボーイROM,ROM de Game Boy,Game-Boy-ROM,ROM de Game Boy,게임보이 ROM,ROM Game Boy,ROM Game Boy,
+LAUNCHER_GAME_BOY_SAVE_SAV,Game Boy save (.sav),ゲームボーイのセーブ（.sav）,Partida de Game Boy (.sav),Game-Boy-Spielstand (.sav),Save de Game Boy (.sav),게임보이 세이브 (.sav),Sauvegarde Game Boy (.sav),Salvataggio Game Boy (.sav),
+LAUNCHER_COULD_NOT_OPEN_THE_SYSTEM_SAVE_AS_PICKER,Could not open the system Save as picker. The local export was kept.,システムの「名前を付けて保存」を開けませんでした。ローカルの書き出しは残っています。,No se pudo abrir el selector «Guardar como» del sistema. Se conservó la exportación local.,Der „Speichern unter“-Dialog des Systems konnte nicht geöffnet werden. Der lokale Export bleibt erhalten.,"Não foi possível abrir o seletor ""Salvar como"" do sistema. A exportação local foi mantida.",시스템의 '다른 이름으로 저장' 창을 열지 못했습니다. 로컬 내보내기는 그대로 있습니다.,Impossible d'ouvrir la fenêtre « Enregistrer sous » du système. L'export local a été conservé.,"Impossibile aprire la finestra ""Salva con nome"" del sistema. L'esportazione locale è stata conservata.",
+LAUNCHER_THE_SELECTED_DOCUMENT_COULD_NOT_BE_COMPL,The selected document could not be completely written; it may be incomplete. The local export and active save were kept. Try another location.,選んだファイルに最後まで書き込めませんでした（不完全な可能性があります）。ローカルの書き出しと使用中のセーブは残っています。別の場所を試してください。,No se pudo escribir el documento elegido por completo; puede estar incompleto. Se conservaron la exportación local y la partida activa. Prueba otra ubicación.,Das gewählte Dokument konnte nicht vollständig geschrieben werden und ist eventuell unvollständig. Der lokale Export und der aktive Spielstand bleiben erhalten. Versuche einen anderen Ort.,Não foi possível gravar o documento escolhido por completo; ele pode estar incompleto. A exportação local e o save ativo foram mantidos. Tente outro local.,선택한 문서를 끝까지 쓰지 못했습니다. 불완전할 수 있습니다. 로컬 내보내기와 사용 중인 세이브는 그대로 있습니다. 다른 위치를 시도하세요.,Le document choisi n'a pas pu être entièrement écrit ; il est peut-être incomplet. L'export local et la sauvegarde active ont été conservés. Essayez un autre emplacement.,Impossibile scrivere tutto il documento scelto; potrebbe essere incompleto. L'esportazione locale e il salvataggio attivo sono stati conservati. Prova un'altra posizione.,
+LAUNCHER_EXPORT_SAVED_LOCALLY,Export saved locally,ローカルに書き出しました,Exportación guardada localmente,Export lokal gespeichert,Exportação salva localmente,로컬에 내보냈습니다,Export enregistré localement,Esportazione salvata in locale,
+LAUNCHER_CLOSE_THE_EXISTING_FILE_PICKER_BEFORE_EX,Close the existing file picker before exporting another document. The local export was kept.,ほかのファイルを書き出す前に、開いているファイル選択を閉じてください。ローカルの書き出しは残っています。,Cierra el selector de archivos abierto antes de exportar otro documento. Se conservó la exportación local.,"Schließe die offene Dateiauswahl, bevor du ein weiteres Dokument exportierst. Der lokale Export bleibt erhalten.",Feche o seletor de arquivos aberto antes de exportar outro documento. A exportação local foi mantida.,다른 문서를 내보내기 전에 열려 있는 파일 선택 창을 닫으세요. 로컬 내보내기는 그대로 있습니다.,Fermez la fenêtre de choix de fichier ouverte avant d'exporter un autre document. L'export local a été conservé.,Chiudi la finestra di scelta file aperta prima di esportare un altro documento. L'esportazione locale è stata conservata.,
+LAUNCHER_DIAGNOSTIC_REPORT_TXT,Diagnostic report (.txt),調査用レポート（.txt）,Informe de diagnóstico (.txt),Diagnosebericht (.txt),Relatório de diagnóstico (.txt),진단 보고서 (.txt),Rapport de diagnostic (.txt),Rapporto diagnostico (.txt),
+LAUNCHER_NO_SAVE_YET_START_THE_GAME_ONCE,No save yet: start the game once,セーブがまだありません：一度ゲームを起動してください,Aún no hay partida: inicia el juego una vez,Noch kein Spielstand: starte das Spiel einmal,Ainda não há save: inicie o jogo uma vez,아직 세이브가 없습니다: 게임을 한 번 시작하세요,Pas encore de sauvegarde : lancez le jeu une fois,Ancora nessun salvataggio: avvia il gioco una volta,
+LAUNCHER_PLAYER_1,Player {1},プレイヤー{1},Jugador {1},Spieler {1},Jogador {1},플레이어 {1},Joueur {1},Giocatore {1},
+LAUNCHER_CANNOT_OPEN_THE_SAVE_1,Cannot open the save: {1},セーブを開けません：{1},No se puede abrir la partida: {1},Spielstand kann nicht geöffnet werden: {1},Não é possível abrir o save: {1},세이브를 열 수 없습니다: {1},Impossible d'ouvrir la sauvegarde : {1},Impossibile aprire il salvataggio: {1},
+LAUNCHER_VANILLA,Vanilla,オリジナル,Original,Original,Original,원작,D'origine,Originale,
+LAUNCHER_CASUAL,Casual,カジュアル,Casual,Locker,Casual,캐주얼,Détente,Rilassato,
+LAUNCHER_EASY,Easy,やさしい,Fácil,Leicht,Fácil,쉬움,Facile,Facile,
+LAUNCHER_MEDIUM,Medium,ふつう,Medio,Mittel,Médio,보통,Moyen,Medio,
+LAUNCHER_HARD,Hard,むずかしい,Difícil,Schwer,Difícil,어려움,Difficile,Difficile,
+LAUNCHER_KAIZO,Kaizo,Kaizo,Kaizo,Kaizo,Kaizo,Kaizo,Kaizo,Kaizo,
+LAUNCHER_CUSTOM,Custom,カスタム,Personalizado,Eigener Wert,Personalizado,사용자 지정,Personnalisé,Personalizzato,
+LAUNCHER_START,Start,スタート,Start,Start,Start,스타트,Start,Start,
+LAUNCHER_D_PAD_UP,D-Pad Up,十字キー上,Cruceta arriba,Steuerkreuz oben,Direcional cima,십자 버튼 위,Croix haut,Croce su,
+LAUNCHER_D_PAD_DOWN,D-Pad Down,十字キー下,Cruceta abajo,Steuerkreuz unten,Direcional baixo,십자 버튼 아래,Croix bas,Croce giù,
+LAUNCHER_D_PAD_LEFT,D-Pad Left,十字キー左,Cruceta izquierda,Steuerkreuz links,Direcional esquerda,십자 버튼 왼쪽,Croix gauche,Croce sinistra,
+LAUNCHER_D_PAD_RIGHT,D-Pad Right,十字キー右,Cruceta derecha,Steuerkreuz rechts,Direcional direita,십자 버튼 오른쪽,Croix droite,Croce destra,
+LAUNCHER_C_UP,C Up,C上,C arriba,C oben,C cima,C 위,C haut,C su,
+LAUNCHER_C_DOWN,C Down,C下,C abajo,C unten,C baixo,C 아래,C bas,C giù,
+LAUNCHER_C_LEFT,C Left,C左,C izquierda,C links,C esquerda,C 왼쪽,C gauche,C sinistra,
+LAUNCHER_C_RIGHT,C Right,C右,C derecha,C rechts,C direita,C 오른쪽,C droite,C destra,
+LAUNCHER_STICK_UP,Stick Up,スティック上,Palanca arriba,Stick oben,Analógico cima,스틱 위,Stick haut,Levetta su,
+LAUNCHER_STICK_DOWN,Stick Down,スティック下,Palanca abajo,Stick unten,Analógico baixo,스틱 아래,Stick bas,Levetta giù,
+LAUNCHER_STICK_LEFT,Stick Left,スティック左,Palanca izquierda,Stick links,Analógico esquerda,스틱 왼쪽,Stick gauche,Levetta sinistra,
+LAUNCHER_STICK_RIGHT,Stick Right,スティック右,Palanca derecha,Stick rechts,Analógico direita,스틱 오른쪽,Stick droite,Levetta destra,
+LAUNCHER_UP,Up,上,Arriba,Oben,Cima,위,Haut,Su,
+LAUNCHER_DOWN,Down,下,Abajo,Unten,Baixo,아래,Bas,Giù,
+LAUNCHER_LEFT,Left,左,Izquierda,Links,Esquerda,왼쪽,Gauche,Sinistra,
+LAUNCHER_RIGHT,Right,右,Derecha,Rechts,Direita,오른쪽,Droite,Destra,
+LAUNCHER_POCKET_MONSTERS_STADIUM_LAUNCHER,Pocket Monsters Stadium — Launcher,ポケモンスタジアム — ランチャー,Pocket Monsters Stadium — Lanzador,Pocket Monsters Stadium — Launcher,Pocket Monsters Stadium — Inicializador,포켓몬 스타디움 — 런처,Pocket Monsters Stadium — Lanceur,Pocket Monsters Stadium — Launcher,
+LAUNCHER_POCKET_MONSTERS_STADIUM_PC_PORT_TRANSFER,Pocket Monsters Stadium PC port · Transfer Pak,ポケモンスタジアム PC版 · 64GBパック,Pocket Monsters Stadium para PC · Transfer Pak,Pocket Monsters Stadium für PC · Transfer Pak,Pocket Monsters Stadium para PC · Transfer Pak,포켓몬 스타디움 PC판 · 64GB팩,Pocket Monsters Stadium sur PC · Transfer Pak,Pocket Monsters Stadium per PC · Transfer Pak,
+LAUNCHER_SYSTEM_LANGUAGE,System language,システムの言語,Idioma del sistema,Systemsprache,Idioma do sistema,시스템 언어,Langue du système,Lingua di sistema,
+LAUNCHER_THE_LAUNCHER_S_LANGUAGE_THE_GAME_S_TEXT,The launcher's language. The game's text language is picked in the game (Options).,ランチャーの言語です。ゲームの文字の言語はゲーム内（オプション）で選びます。,El idioma del lanzador. El idioma del texto del juego se elige en el juego (Opciones).,Die Sprache des Launchers. Die Textsprache des Spiels wählst du im Spiel (Optionen).,O idioma do inicializador. O idioma do texto do jogo é escolhido no jogo (Opções).,런처의 언어입니다. 게임 텍스트의 언어는 게임 안(옵션)에서 고릅니다.,La langue du lanceur. La langue du texte du jeu se choisit dans le jeu (Options).,La lingua del launcher. La lingua del testo del gioco si sceglie nel gioco (Opzioni).,
+LAUNCHER_FILES_HELP,Files & help,ファイルとヘルプ,Archivos y ayuda,Dateien & Hilfe,Arquivos e ajuda,파일 및 도움말,Fichiers et aide,File e aiuto,
+LAUNCHER_SETTINGS_FOLDER_1,Settings folder: {1},設定フォルダ：{1},Carpeta de ajustes: {1},Einstellungsordner: {1},Pasta de configurações: {1},설정 폴더: {1},Dossier des réglages : {1},Cartella impostazioni: {1},
+LAUNCHER_ACTIVE_STADIUM_SAVE_1,Active Stadium save: {1},使用中のスタジアムのセーブ：{1},Partida de Stadium activa: {1},Aktiver Stadium-Spielstand: {1},Save ativo do Stadium: {1},사용 중인 스타디움 세이브: {1},Sauvegarde de Stadium active : {1},Salvataggio di Stadium attivo: {1},
+LAUNCHER_CHECK_SETUP,Check setup,設定をチェック,Comprobar configuración,Einrichtung prüfen,Verificar configuração,설정 확인,Vérifier l'installation,Controlla configurazione,
+LAUNCHER_STADIUM_ROM_1,Stadium ROM: {1},スタジアムのROM：{1},ROM de Stadium: {1},Stadium-ROM: {1},ROM do Stadium: {1},스타디움 ROM: {1},ROM de Stadium : {1},ROM di Stadium: {1},
+LAUNCHER_SAVE_EDITOR,Save editor,セーブエディタ,Editor de partidas,Spielstand-Editor,Editor de saves,세이브 편집기,Éditeur de sauvegarde,Editor salvataggi,
+LAUNCHER_CHEATS_ON,Cheats (on),チート（オン）,Trucos (activos),Cheats (an),Trapaças (ligadas),치트 (켜짐),Codes (actifs),Trucchi (attivi),
+LAUNCHER_CHEATS,Cheats,チート,Trucos,Cheats,Trapaças,치트,Codes,Trucchi,
+LAUNCHER_LAUNCHER_LANGUAGE_1,Launcher language: {1},ランチャーの言語：{1},Idioma del lanzador: {1},Launcher-Sprache: {1},Idioma do inicializador: {1},런처 언어: {1},Langue du lanceur : {1},Lingua del launcher: {1},
+LAUNCHER_OPEN_SETTINGS_FOLDER,Open settings folder,設定フォルダを開く,Abrir carpeta de ajustes,Einstellungsordner öffnen,Abrir pasta de configurações,설정 폴더 열기,Ouvrir le dossier des réglages,Apri cartella impostazioni,
+LAUNCHER_OPEN_SAVES_FOLDER,Open saves folder,セーブフォルダを開く,Abrir carpeta de partidas,Spielstandordner öffnen,Abrir pasta de saves,세이브 폴더 열기,Ouvrir le dossier des sauvegardes,Apri cartella salvataggi,
+LAUNCHER_EXPORT_N64_SAVE,Export N64 save,N64のセーブを書き出す,Exportar partida de N64,N64-Spielstand exportieren,Exportar save de N64,N64 세이브 내보내기,Exporter la sauvegarde N64,Esporta salvataggio N64,
+LAUNCHER_EXPORTED_1,Exported: {1},書き出しました：{1},Exportado: {1},Exportiert: {1},Exportado: {1},내보냄: {1},Exporté : {1},Esportato: {1},
+LAUNCHER_THE_ACTIVE_SAVE_WAS_KEPT_UNCHANGED,The active save was kept unchanged.,使用中のセーブは変更されていません。,La partida activa no se ha modificado.,Der aktive Spielstand wurde nicht verändert.,O save ativo não foi alterado.,사용 중인 세이브는 바뀌지 않았습니다.,La sauvegarde active n'a pas été modifiée.,Il salvataggio attivo non è stato modificato.,
+LAUNCHER_EXPORT_DIAGNOSTICS,Export diagnostics,調査用の情報を書き出す,Exportar diagnóstico,Diagnose exportieren,Exportar diagnóstico,진단 정보 내보내기,Exporter le diagnostic,Esporta diagnostica,
+LAUNCHER_REVIEW_THE_REPORT_BEFORE_SHARING_IT,Review the report before sharing it.,共有する前にレポートの内容を確認してください。,Revisa el informe antes de compartirlo.,"Prüfe den Bericht, bevor du ihn teilst.",Revise o relatório antes de compartilhá-lo.,공유하기 전에 보고서를 확인하세요.,Relisez le rapport avant de le partager.,Controlla il rapporto prima di condividerlo.,
+LAUNCHER_DEBUG_COM_POK_MON_AT_1_HP_ONE_HIT_WINS_A,Debug: COM Pokémon at 1 HP (one hit wins a round),デバッグ：COMのポケモンをHP1に（1発で1戦勝てる）,Depuración: Pokémon de la CPU con 1 PS (un golpe gana una ronda),Debug: COM-Pokémon mit 1 KP (ein Treffer gewinnt eine Runde),Depuração: Pokémon da CPU com 1 PS (um golpe vence uma rodada),디버그: COM 포켓몬 HP 1 (한 방에 한 판 승리),Débogage : Pokémon de l'ordinateur à 1 PV (un coup gagne une manche),Debug: Pokémon della CPU a 1 PS (un colpo vince un round),
+LAUNCHER_DISABLE_AUTO_PLAY,Disable Auto-play,自動プレイをオフにする,Desactivar inicio automático,Autostart ausschalten,Desligar início automático,자동 플레이 끄기,Désactiver le lancement auto,Disattiva avvio automatico,
+LAUNCHER_AUTO_PLAY_DISABLED,Auto-play disabled.,自動プレイをオフにしました。,Inicio automático desactivado.,Autostart ausgeschaltet.,Início automático desligado.,자동 플레이를 끔.,Lancement auto désactivé.,Avvio automatico disattivato.,
+LAUNCHER_USE_SAFE_RENDERER_NEXT_START,Use safe renderer next start,次回は安全なレンダラーで起動,Usar el renderizador seguro al iniciar,Beim nächsten Start sicheren Renderer verwenden,Usar renderizador seguro no próximo início,다음 시작 때 안전한 렌더러 사용,Moteur de rendu sûr au prochain lancement,Usa il renderer sicuro al prossimo avvio,
+LAUNCHER_AUTO_PLAY_DISABLED_AND_SAFE_RENDERER_SEL,Auto-play disabled and safe renderer selected. Restart to apply.,自動プレイをオフにし、安全なレンダラーを選びました。再起動すると反映されます。,Inicio automático desactivado y renderizador seguro elegido. Reinicia para aplicarlo.,Autostart ausgeschaltet und sicherer Renderer gewählt. Zum Übernehmen neu starten.,Início automático desligado e renderizador seguro escolhido. Reinicie para aplicar.,자동 플레이를 끄고 안전한 렌더러를 골랐습니다. 다시 시작하면 적용됩니다.,Lancement auto désactivé et moteur de rendu sûr choisi. Redémarrez pour l'appliquer.,Avvio automatico disattivato e renderer sicuro scelto. Riavvia per applicare.,
+LAUNCHER_RECOVERY_START_WITH_LAUNCHER_TO_BYPASS_A,"Recovery: start with --launcher to bypass Auto-play, or --safe-mode to reset the renderer. Saves and controller mappings are kept.",復旧：--launcher を付けて起動すると自動プレイを飛ばし、--safe-mode を付けるとレンダラーを戻します。セーブとコントローラーの設定は残ります。,"Recuperación: inicia con --launcher para saltarte el inicio automático, o con --safe-mode para restablecer el renderizador. Se conservan las partidas y la asignación de controles.","Wiederherstellung: Mit --launcher startest du ohne Autostart, mit --safe-mode setzt du den Renderer zurück. Spielstände und Tastenbelegungen bleiben erhalten.","Recuperação: inicie com --launcher para pular o início automático, ou com --safe-mode para redefinir o renderizador. Os saves e o mapeamento dos controles são mantidos.","복구: --launcher로 시작하면 자동 플레이를 건너뛰고, --safe-mode로 시작하면 렌더러를 초기화합니다. 세이브와 컨트롤러 설정은 유지됩니다.","Dépannage : lancez avec --launcher pour ignorer le lancement auto, ou avec --safe-mode pour réinitialiser le moteur de rendu. Les sauvegardes et les touches sont conservées.","Ripristino: avvia con --launcher per saltare l'avvio automatico, o con --safe-mode per reimpostare il renderer. Salvataggi e comandi restano.",
+LAUNCHER_FIVE_PREVIOUS_SESSION_SAVES_ARE_KEPT_IN,Five previous session saves are kept in <save>.backups. Exports are under exports/; reports under diagnostics/.,以前の5回分のセーブは <save>.backups に保存されます。書き出しは exports/、レポートは diagnostics/ にあります。,Se guardan las cinco partidas de sesiones anteriores en <save>.backups. Las exportaciones están en exports/ y los informes en diagnostics/.,"Die Spielstände der fünf letzten Sitzungen liegen in <save>.backups. Exporte liegen in exports/, Berichte in diagnostics/.",Os saves das cinco sessões anteriores ficam em <save>.backups. As exportações ficam em exports/; os relatórios em diagnostics/.,"이전 다섯 세션의 세이브는 <save>.backups에 보관됩니다. 내보낸 파일은 exports/, 보고서는 diagnostics/에 있습니다.","Les sauvegardes des cinq sessions précédentes sont gardées dans <save>.backups. Les exports sont dans exports/, les rapports dans diagnostics/.","I salvataggi delle cinque sessioni precedenti sono in <save>.backups. Le esportazioni sono in exports/, i rapporti in diagnostics/.",
+LAUNCHER_BACK_TO_PLAYERS,Back to players,プレイヤーに戻る,Volver a los jugadores,Zurück zu den Spielern,Voltar aos jogadores,플레이어로 돌아가기,Retour aux joueurs,Torna ai giocatori,
+LAUNCHER_PLAYER_1_2,PLAYER {1},プレイヤー{1},JUGADOR {1},SPIELER {1},JOGADOR {1},플레이어 {1},JOUEUR {1},GIOCATORE {1},
+LAUNCHER_ON,On,オン,Sí,An,Lig.,켜기,Oui,Sì,
+LAUNCHER_LOAD_ROM,Load ROM,ROMを読み込む,Cargar ROM,ROM laden,Carregar ROM,ROM 불러오기,Charger la ROM,Carica ROM,
+LAUNCHER_CHANGE_ROM,Change ROM,ROMを変更,Cambiar ROM,ROM ändern,Trocar ROM,ROM 변경,Changer de ROM,Cambia ROM,
+LAUNCHER_NO_CARTRIDGE,No cartridge,カートリッジなし,Sin cartucho,Kein Modul,Sem cartucho,카트리지 없음,Pas de cartouche,Nessuna cassetta,
+LAUNCHER_TRAINER,Trainer,トレーナー,Entrenador,Trainer,Treinador,트레이너,Dresseur,Allenatore,
+LAUNCHER_SAVE,Save,セーブ,Partida,Spielstand,Save,세이브,Sauvegarde,Salvataggio,
+LAUNCHER_CHANGE,Change,変更,Cambiar,Ändern,Trocar,변경,Changer,Cambia,
+LAUNCHER_TRANSFER_PAK_CONTROLLER_1,Transfer Pak · controller {1},64GBパック · コントローラー{1},Transfer Pak · mando {1},Transfer Pak · Controller {1},Transfer Pak · controle {1},64GB팩 · 컨트롤러 {1},Transfer Pak · manette {1},Transfer Pak · controller {1},
+LAUNCHER_EDIT_SAVE,Edit save,セーブを編集,Editar partida,Spielstand bearbeiten,Editar save,세이브 편집,Modifier,Modifica,
+LAUNCHER_CONTROLS,CONTROLS,操作,CONTROLES,STEUERUNG,CONTROLES,조작,COMMANDES,COMANDI,
+LAUNCHER_INPUT_COMING_IN,input coming in,入力を受信中,recibiendo señal,Eingabe kommt an,recebendo entrada,입력 들어오는 중,signal reçu,segnale in arrivo,
+LAUNCHER_PRESS_A_BUTTON_TO_TEST,press a button to test,ボタンを押してテスト,pulsa un botón para probar,zum Testen eine Taste drücken,aperte um botão para testar,버튼을 눌러 테스트,appuyez sur un bouton pour tester,premi un pulsante per provare,
+LAUNCHER_KEYBOARD,Keyboard,キーボード,Teclado,Tastatur,Teclado,키보드,Clavier,Tastiera,
+LAUNCHER_NO_CONTROLLER_CONNECTED,no controller connected,コントローラー未接続,ningún mando conectado,kein Controller verbunden,nenhum controle conectado,연결된 컨트롤러 없음,aucune manette connectée,nessun controller collegato,
+LAUNCHER_PLUGGED_IN,Plugged in,接続する,Conectado,Eingesteckt,Conectado,연결됨,Branchée,Collegato,
+LAUNCHER_NO_CONTROLLER_THE_GAME_SEES_CONTROLLER_1,No controller: the game sees controller {1} anyway (for 2-4 player battles),コントローラーがなくても、ゲームにはコントローラー{1}がつながっているように見えます（2〜4人対戦用）,Sin mando: el juego ve el mando {1} igualmente (para combates de 2 a 4 jugadores),Kein Controller: Das Spiel sieht Controller {1} trotzdem (für Kämpfe mit 2–4 Spielern),Sem controle: o jogo vê o controle {1} mesmo assim (para batalhas de 2 a 4 jogadores),컨트롤러 없음: 게임은 그래도 컨트롤러 {1}이 있다고 봅니다 (2~4인 배틀용),Sans manette : le jeu voit quand même la manette {1} (pour les combats à 2-4 joueurs),Senza controller: il gioco vede comunque il controller {1} (per lotte da 2-4 giocatori),
+LAUNCHER_USE_A_CONTROLLER,Use a controller,コントローラーを使う,Usar un mando,Controller verwenden,Usar um controle,컨트롤러 사용,Utiliser une manette,Usa un controller,
+LAUNCHER_GIVE_PLAYER_1_2_THE_PLAYER_WHO_HAD_IT_GE,Give player {1} {2} (the player who had it gets this one's place),プレイヤー{1}に{2}を割り当てる（使っていたプレイヤーと入れ替わります）,Dar al jugador {1} el mando {2} (el jugador que lo tenía ocupa el lugar de este),"Spieler {1} bekommt {2} (der Spieler, der ihn hatte, bekommt diesen Platz)",Dar ao jogador {1} o controle {2} (o jogador que o tinha fica com o lugar deste),플레이어 {1}에게 {2} 할당 (가지고 있던 플레이어는 이 자리로 갑니다),Donner {2} au joueur {1} (le joueur qui l'avait prend la place de celui-ci),Dai al giocatore {1} {2} (il giocatore che lo aveva prende il posto di questo),
+LAUNCHER_RESET_TO_DEFAULTS,Reset to defaults,初期設定に戻す,Restablecer,Zurücksetzen,Restaurar padrão,기본값으로,Par défaut,Ripristina,
+LAUNCHER_KEYBOARD_AND_CONTROLLER_DEFAULTS_THE_SAM,Keyboard and controller defaults (the same as pokemonStadiumRecomp's),キーボードとコントローラーの初期設定（pokemonStadiumRecompと同じ）,Valores predeterminados de teclado y mando (los mismos que pokemonStadiumRecomp),Standardbelegung für Tastatur und Controller (wie in pokemonStadiumRecomp),Padrões de teclado e controle (os mesmos do pokemonStadiumRecomp),키보드와 컨트롤러 기본값 (pokemonStadiumRecomp와 같음),Réglages par défaut du clavier et de la manette (les mêmes que pokemonStadiumRecomp),Comandi predefiniti di tastiera e controller (gli stessi di pokemonStadiumRecomp),
+LAUNCHER_CONTROLLER_DEFAULTS_THE_KEYBOARD_PLAYS_P,Controller defaults (the keyboard plays player 1),コントローラーの初期設定（キーボードはプレイヤー1用）,Valores predeterminados del mando (el teclado juega como jugador 1),Standardbelegung für Controller (die Tastatur spielt Spieler 1),Padrões do controle (o teclado joga como jogador 1),컨트롤러 기본값 (키보드는 플레이어 1용),Réglages par défaut de la manette (le clavier joue le joueur 1),Comandi predefiniti del controller (la tastiera è il giocatore 1),
+LAUNCHER_DONE,Done,完了,Listo,Fertig,Pronto,완료,OK,Fatto,
+LAUNCHER_1_IS_CONNECTED_BUT_NOT_RECOGNIZED_ITS_BU,"""{1}"" is connected but not recognized: its buttons are unknown.",「{1}」がつながっていますが認識されていません：ボタンが分かりません。,«{1}» está conectado pero no se reconoce: sus botones son desconocidos.,"„{1}“ ist verbunden, wird aber nicht erkannt: seine Tasten sind unbekannt.","""{1}"" está conectado mas não foi reconhecido: seus botões são desconhecidos.","""{1}""이 연결되어 있지만 인식되지 않습니다: 버튼을 알 수 없습니다.",« {1} » est connectée mais pas reconnue : ses boutons sont inconnus.,"""{1}"" è collegato ma non riconosciuto: i suoi pulsanti sono sconosciuti.",
+LAUNCHER_SET_IT_UP,Set it up,設定する,Configurarlo,Einrichten,Configurar,설정하기,La configurer,Configuralo,
+LAUNCHER_CLICK_A_BINDING_TO_CHANGE_IT_RIGHT_CLICK,"Click a binding to change it, right-click to remove it, + to add one. Grey: keyboard, blue: controller.",割り当てをクリックで変更、右クリックで削除、＋で追加。灰色：キーボード、青：コントローラー。,"Haz clic en una asignación para cambiarla, clic derecho para quitarla, + para añadir otra. Gris: teclado, azul: mando.","Belegung anklicken zum Ändern, Rechtsklick zum Entfernen, + zum Hinzufügen. Grau: Tastatur, blau: Controller.","Clique num mapeamento para trocá-lo, clique direito para removê-lo, + para adicionar. Cinza: teclado, azul: controle.","할당을 클릭해 변경, 오른쪽 클릭으로 삭제, +로 추가. 회색: 키보드, 파란색: 컨트롤러.","Cliquez sur une touche pour la changer, clic droit pour la retirer, + pour en ajouter une. Gris : clavier, bleu : manette.","Clicca un comando per cambiarlo, clic destro per rimuoverlo, + per aggiungerne uno. Grigio: tastiera, blu: controller.",
+LAUNCHER_STICK_AS_D_PAD,Stick as D-Pad,スティックを十字キーに,Palanca como cruceta,Stick als Steuerkreuz,Analógico como direcional,스틱을 십자 버튼으로,Stick comme croix,Levetta come croce,
+LAUNCHER_THE_STICK_ALSO_MOVES_THE_MENUS_CURSORS_A,"The stick also moves the menus' cursors, as the D-Pad does (on by default).
+On a Pokémon's colour card it turns the colour instead.","スティックでも十字キーと同じようにメニューのカーソルが動きます（初期設定はオン）。
+ポケモンの色カードでは色を変えます。","La palanca también mueve los cursores de los menús, como la cruceta (activado por defecto).
+En la tarjeta de color de un Pokémon cambia el color.","Der Stick bewegt die Menücursor auch wie das Steuerkreuz (standardmäßig an).
+Auf der Farbkarte eines Pokémon ändert er stattdessen die Farbe.","O analógico também move os cursores dos menus, como o direcional (ligado por padrão).
+No cartão de cor de um Pokémon, ele muda a cor.","스틱으로도 십자 버튼처럼 메뉴 커서를 움직입니다 (기본값 켜짐).
+포켓몬의 색 카드에서는 대신 색을 바꿉니다.","Le stick déplace aussi les curseurs des menus, comme la croix (activé par défaut).
+Sur la carte de couleur d'un Pokémon, il change la couleur.","La levetta muove anche i cursori dei menu, come la croce direzionale (attivo di default).
+Sulla carta colore di un Pokémon cambia invece il colore.",
+LAUNCHER_PRESS_A_KEY_OR_CONTROLLER_INPUT_FOR_1,Press a key or controller input for {1},{1}に割り当てるキーかコントローラーの入力を押してください,Pulsa una tecla o un control del mando para {1},Drücke eine Taste oder Controller-Eingabe für {1},Aperte uma tecla ou entrada do controle para {1},{1}에 쓸 키나 컨트롤러 입력을 누르세요,Appuyez sur une touche ou une commande de manette pour {1},Premi un tasto o un comando del controller per {1},
+LAUNCHER_ESC_CANCELS,Esc cancels,Escでキャンセル,Esc cancela,Esc bricht ab,Esc cancela,Esc로 취소,Échap annule,Esc annulla,
+LAUNCHER_CONTROLLER,controller,コントローラー,mando,Controller,controle,컨트롤러,manette,controller,
+LAUNCHER_KEYBOARD_2,keyboard,キーボード,teclado,Tastatur,teclado,키보드,clavier,tastiera,
+LAUNCHER_PRESS_THE_BOTTOM_FACE_BUTTON_N64_A,Press the bottom face button (N64 A),下側のボタンを押してください（N64のA）,Pulsa el botón frontal inferior (A de N64),Drücke die untere Aktionstaste (N64-A),Aperte o botão frontal de baixo (A do N64),아래쪽 버튼을 누르세요 (N64 A),Appuyez sur le bouton du bas (A de la N64),Premi il pulsante frontale in basso (A del N64),
+LAUNCHER_PRESS_THE_RIGHT_FACE_BUTTON_N64_B,Press the right face button (N64 B),右側のボタンを押してください（N64のB）,Pulsa el botón frontal derecho (B de N64),Drücke die rechte Aktionstaste (N64-B),Aperte o botão frontal da direita (B do N64),오른쪽 버튼을 누르세요 (N64 B),Appuyez sur le bouton de droite (B de la N64),Premi il pulsante frontale a destra (B del N64),
+LAUNCHER_PRESS_THE_LEFT_FACE_BUTTON,Press the left face button,左側のボタンを押してください,Pulsa el botón frontal izquierdo,Drücke die linke Aktionstaste,Aperte o botão frontal da esquerda,왼쪽 버튼을 누르세요,Appuyez sur le bouton de gauche,Premi il pulsante frontale a sinistra,
+LAUNCHER_PRESS_THE_TOP_FACE_BUTTON,Press the top face button,上側のボタンを押してください,Pulsa el botón frontal superior,Drücke die obere Aktionstaste,Aperte o botão frontal de cima,위쪽 버튼을 누르세요,Appuyez sur le bouton du haut,Premi il pulsante frontale in alto,
+LAUNCHER_PRESS_START,Press Start,スタートを押してください,Pulsa Start,Drücke Start,Aperte Start,스타트를 누르세요,Appuyez sur Start,Premi Start,
+LAUNCHER_PRESS_SELECT_BACK_SHARE,Press Select / Back / Share,セレクト／バック／シェアを押してください,Pulsa Select / Back / Share,Drücke Select / Back / Share,Aperte Select / Back / Share,셀렉트 / 뒤로 / 공유를 누르세요,Appuyez sur Select / Back / Share,Premi Select / Back / Share,
+LAUNCHER_PRESS_THE_LEFT_SHOULDER_BUTTON_L,Press the left shoulder button (L),左のショルダーボタン（L）を押してください,Pulsa el botón superior izquierdo (L),Drücke die linke Schultertaste (L),Aperte o botão de ombro esquerdo (L),왼쪽 어깨 버튼(L)을 누르세요,Appuyez sur la gâchette haute gauche (L),Premi il dorsale sinistro (L),
+LAUNCHER_PRESS_THE_RIGHT_SHOULDER_BUTTON_R,Press the right shoulder button (R),右のショルダーボタン（R）を押してください,Pulsa el botón superior derecho (R),Drücke die rechte Schultertaste (R),Aperte o botão de ombro direito (R),오른쪽 어깨 버튼(R)을 누르세요,Appuyez sur la gâchette haute droite (R),Premi il dorsale destro (R),
+LAUNCHER_PRESS_THE_LEFT_TRIGGER_Z,Press the left trigger (Z),左のトリガー（Z）を押してください,Pulsa el gatillo izquierdo (Z),Drücke den linken Trigger (Z),Aperte o gatilho esquerdo (Z),왼쪽 트리거(Z)를 누르세요,Appuyez sur la gâchette gauche (Z),Premi il grilletto sinistro (Z),
+LAUNCHER_PRESS_THE_RIGHT_TRIGGER,Press the right trigger,右のトリガーを押してください,Pulsa el gatillo derecho,Drücke den rechten Trigger,Aperte o gatilho direito,오른쪽 트리거를 누르세요,Appuyez sur la gâchette droite,Premi il grilletto destro,
+LAUNCHER_PRESS_D_PAD_UP,Press D-pad up,十字キーの上を押してください,Pulsa arriba en la cruceta,Drücke Steuerkreuz oben,Aperte cima no direcional,십자 버튼 위를 누르세요,Appuyez sur la croix vers le haut,Premi su sulla croce,
+LAUNCHER_PRESS_D_PAD_DOWN,Press D-pad down,十字キーの下を押してください,Pulsa abajo en la cruceta,Drücke Steuerkreuz unten,Aperte baixo no direcional,십자 버튼 아래를 누르세요,Appuyez sur la croix vers le bas,Premi giù sulla croce,
+LAUNCHER_PRESS_D_PAD_LEFT,Press D-pad left,十字キーの左を押してください,Pulsa izquierda en la cruceta,Drücke Steuerkreuz links,Aperte esquerda no direcional,십자 버튼 왼쪽을 누르세요,Appuyez sur la croix vers la gauche,Premi sinistra sulla croce,
+LAUNCHER_PRESS_D_PAD_RIGHT,Press D-pad right,十字キーの右を押してください,Pulsa derecha en la cruceta,Drücke Steuerkreuz rechts,Aperte direita no direcional,십자 버튼 오른쪽을 누르세요,Appuyez sur la croix vers la droite,Premi destra sulla croce,
+LAUNCHER_PUSH_THE_LEFT_STICK_TO_THE_RIGHT,Push the left stick to the right,左スティックを右に倒してください,Mueve la palanca izquierda a la derecha,Drücke den linken Stick nach rechts,Mova o analógico esquerdo para a direita,왼쪽 스틱을 오른쪽으로 미세요,Poussez le stick gauche vers la droite,Spingi la levetta sinistra a destra,
+LAUNCHER_PUSH_THE_LEFT_STICK_DOWN,Push the left stick down,左スティックを下に倒してください,Mueve la palanca izquierda hacia abajo,Drücke den linken Stick nach unten,Mova o analógico esquerdo para baixo,왼쪽 스틱을 아래로 미세요,Poussez le stick gauche vers le bas,Spingi la levetta sinistra in giù,
+LAUNCHER_PUSH_THE_RIGHT_STICK_TO_THE_RIGHT_C_BUTT,Push the right stick to the right (C-buttons),右スティックを右に倒してください（Cボタン）,Mueve la palanca derecha a la derecha (botones C),Drücke den rechten Stick nach rechts (C-Tasten),Mova o analógico direito para a direita (botões C),오른쪽 스틱을 오른쪽으로 미세요 (C 버튼),Poussez le stick droit vers la droite (boutons C),Spingi la levetta destra a destra (pulsanti C),
+LAUNCHER_PUSH_THE_RIGHT_STICK_DOWN,Push the right stick down,右スティックを下に倒してください,Mueve la palanca derecha hacia abajo,Drücke den rechten Stick nach unten,Mova o analógico direito para baixo,오른쪽 스틱을 아래로 미세요,Poussez le stick droit vers le bas,Spingi la levetta destra in giù,
+LAUNCHER_1_IS_SET_UP_IT_NOW_PLAYS_LIKE_ANY_OTHER,{1} is set up: it now plays like any other controller.,{1}の設定が終わりました：ほかのコントローラーと同じように使えます。,{1} está configurado: ahora funciona como cualquier otro mando.,{1} ist eingerichtet: Er spielt jetzt wie jeder andere Controller.,{1} está configurado: agora funciona como qualquer outro controle.,{1} 설정 완료: 이제 다른 컨트롤러처럼 쓸 수 있습니다.,{1} est configurée : elle fonctionne maintenant comme toute autre manette.,{1} è configurato: ora funziona come qualsiasi altro controller.,
+LAUNCHER_THE_CONTROLLER_WAS_DISCONNECTED,The controller was disconnected.,コントローラーが外れました。,Se desconectó el mando.,Der Controller wurde getrennt.,O controle foi desconectado.,컨트롤러 연결이 끊겼습니다.,La manette a été déconnectée.,Il controller è stato scollegato.,
+LAUNCHER_SET_UP_1,Set up {1},{1}の設定,Configurar {1},{1} einrichten,Configurar {1},{1} 설정,Configurer {1},Configura {1},
+LAUNCHER_STEP_1_OF_2,Step {1} of {2},ステップ {1}/{2},Paso {1} de {2},Schritt {1} von {2},Passo {1} de {2},{1}/{2} 단계,Étape {1} sur {2},Passo {1} di {2},
+LAUNCHER_RELEASE_ALL_BUTTONS,Release all buttons...,すべてのボタンを離してください…,Suelta todos los botones...,Alle Tasten loslassen...,Solte todos os botões...,모든 버튼에서 손을 떼세요...,Relâchez tous les boutons...,Rilascia tutti i pulsanti...,
+LAUNCHER_SKIP,Skip,スキップ,Saltar,Überspringen,Pular,건너뛰기,Passer,Salta,
+LAUNCHER_CANCEL,Cancel,キャンセル,Cancelar,Abbrechen,Cancelar,취소,Annuler,Annulla,
+LAUNCHER_GRAPHICS,GRAPHICS,グラフィック,GRÁFICOS,GRAFIK,GRÁFICOS,그래픽,GRAPHISMES,GRAFICA,
+LAUNCHER_CHANGES_APPLY_AT_ONCE_AND_ARE_KEPT_FOR_T,Changes apply at once and are kept for the next start.,変更はすぐに反映され、次回の起動でも保たれます。,Los cambios se aplican al momento y se mantienen en el próximo inicio.,Änderungen gelten sofort und bleiben für den nächsten Start.,As mudanças valem na hora e ficam para o próximo início.,변경 사항은 바로 적용되고 다음 시작 때도 유지됩니다.,Les changements s'appliquent tout de suite et sont gardés pour le prochain lancement.,Le modifiche valgono subito e restano al prossimo avvio.,
+LAUNCHER_ENHANCEMENTS,Enhancements,拡張機能,Mejoras,Erweiterungen,Melhorias,확장 기능,Améliorations,Migliorie,
+LAUNCHER_OPTIONAL_ADDITIONS_TO_THE_GAME_SUMMARY_B,"Optional additions to the game: summary bars, trainer memory (all off by default)",ゲームへの追加機能：サマリーバー、トレーナーの記憶など（初期設定はすべてオフ）,"Añadidos opcionales al juego: barras de resumen, memoria de Entrenadores (todos desactivados por defecto)","Optionale Zusätze zum Spiel: Übersichtsleisten, Trainer-Gedächtnis (alle standardmäßig aus)","Adições opcionais ao jogo: barras de resumo, memória de Treinadores (todas desligadas por padrão)","게임에 더하는 선택 기능: 요약 바, 트레이너의 기억 (모두 기본값 꺼짐)","Ajouts optionnels au jeu : barres de résumé, mémoire des Dresseurs (tous désactivés par défaut)","Aggiunte facoltative al gioco: barre di riepilogo, memoria degli Allenatori (tutte disattivate di default)",
+LAUNCHER_OFF,Off,オフ,No,Aus,Desl.,끄기,Non,No,
+LAUNCHER_DISPLAY,Display,表示,Pantalla,Anzeige,Tela,화면 표시,Affichage,Schermo,
+LAUNCHER_FULLSCREEN_IS_BORDERLESS_F11_SWITCHES_IN,"Fullscreen is borderless;
+F11 switches in-game.","フルスクリーンはボーダーレス。
+ゲーム中はF11で切り替え。","La pantalla completa es sin bordes;
+F11 cambia durante el juego.","Vollbild ist randlos;
+F11 wechselt im Spiel.","Tela cheia é sem bordas;
+F11 alterna durante o jogo.","전체 화면은 테두리 없음.
+게임 중에는 F11로 전환.","Le plein écran est sans bordure ;
+F11 bascule en jeu.","Lo schermo intero è senza bordi;
+F11 cambia durante il gioco.",
+LAUNCHER_WINDOWED,Windowed,ウィンドウ,Ventana,Fenster,Janela,창 모드,Fenêtré,Finestra,
+LAUNCHER_FULLSCREEN,Fullscreen,フルスクリーン,Pantalla completa,Vollbild,Tela cheia,전체 화면,Plein écran,Schermo intero,
+LAUNCHER_TALLER_THAN_THIS_DISPLAY_1_LINES_SLOWER,"Taller than this display ({1} lines):
+slower, hardly sharper. Try {2}p.","この画面より高い（{1}ライン）：
+重いわりに鮮明にならない。{2}pがおすすめ。","Más alta que esta pantalla ({1} líneas):
+más lenta y apenas más nítida. Prueba {2}p.","Höher als diese Anzeige ({1} Zeilen):
+langsamer, kaum schärfer. Versuche {2}p.","Mais alta que esta tela ({1} linhas):
+mais lenta, quase nada mais nítida. Tente {2}p.","이 화면보다 높음 ({1}줄):
+느리고 거의 선명해지지 않음. {2}p를 써 보세요.","Plus haute que cet écran ({1} lignes) :
+plus lente, à peine plus nette. Essayez {2}p.","Più alta di questo schermo ({1} righe):
+più lenta, poco più nitida. Prova {2}p.",
+LAUNCHER_DRAWS_1_X_2_LOWER_IT_IF_THE_GAME_IS_SLOW,"Draws {1} x {2}.
+Lower it if the game is slow.","{1} x {2}で描画。
+ゲームが重いときは下げてください。","Dibuja a {1} x {2}.
+Bájala si el juego va lento.","Zeichnet {1} x {2}.
+Senken, wenn das Spiel langsam ist.","Desenha em {1} x {2}.
+Diminua se o jogo estiver lento.","{1} x {2}로 그립니다.
+게임이 느리면 낮추세요.","Dessine en {1} x {2}.
+Baissez-la si le jeu est lent.","Disegna a {1} x {2}.
+Abbassala se il gioco è lento.",
+LAUNCHER_LOWER_IT_IF_THE_GAME_IS_SLOW,Lower it if the game is slow.,ゲームが重いときは下げてください。,Bájala si el juego va lento.,"Senken, wenn das Spiel langsam ist.",Diminua se o jogo estiver lento.,게임이 느리면 낮추세요.,Baissez-la si le jeu est lent.,Abbassala se il gioco è lento.,
+LAUNCHER_INTERNAL_RESOLUTION,Internal resolution,内部解像度,Resolución interna,Interne Auflösung,Resolução interna,내부 해상도,Résolution interne,Risoluzione interna,
+LAUNCHER_SCALING,Scaling,拡大方法,Escalado,Skalierung,Escala,확대 방식,Mise à l'échelle,Scalatura,
+LAUNCHER_HOW_THE_PICTURE_IS_STRETCHED_TO_THE_WIND,"How the picture is stretched to the window.
+Integer: largest whole multiple, black borders.","画面をウィンドウに広げる方法。
+整数倍：最大の整数倍、黒い余白つき。","Cómo se estira la imagen en la ventana.
+Entero: mayor múltiplo entero, con bordes negros.","Wie das Bild auf das Fenster gestreckt wird.
+Ganzzahlig: größtes ganzes Vielfaches, schwarze Ränder.","Como a imagem é esticada na janela.
+Inteira: maior múltiplo inteiro, bordas pretas.","화면을 창에 늘리는 방식.
+정수배: 가장 큰 정수배, 검은 테두리.","Comment l'image est étirée dans la fenêtre.
+Entière : plus grand multiple entier, bordures noires.","Come l'immagine viene adattata alla finestra.
+Intera: il multiplo intero più grande, bordi neri.",
+LAUNCHER_NOT_USED_THE_PICTURE_ALREADY_MATCHES_THE,"Not used: the picture already
+matches the window.","使われません：画面はすでに
+ウィンドウと同じサイズです。","No se usa: la imagen ya
+coincide con la ventana.","Nicht verwendet: Das Bild passt
+bereits zum Fenster.","Não usada: a imagem já
+corresponde à janela.","사용 안 함: 화면이 이미
+창과 같습니다.","Inutilisée : l'image correspond
+déjà à la fenêtre.","Non usata: l'immagine corrisponde
+già alla finestra.",
+LAUNCHER_INTEGER,Integer,整数倍,Entero,Ganzzahlig,Inteira,정수배,Entière,Intera,
+LAUNCHER_SHARP,Sharp,シャープ,Nítido,Scharf,Nítida,선명,Nette,Nitida,
+LAUNCHER_SMOOTH,Smooth,なめらか,Suave,Weich,Suave,부드럽게,Lisse,Morbida,
+LAUNCHER_ANTI_ALIASING,Anti-aliasing,アンチエイリアス,Antialiasing,Kantenglättung,Antisserrilhamento,안티에일리어싱,Anticrénelage,Antialiasing,
+LAUNCHER_SMOOTHS_JAGGED_EDGES_COSTS_SPEED_ON_WEAK,"Smooths jagged edges.
+Costs speed on weak chips.","ギザギザをなめらかにします。
+性能の低いチップでは重くなります。","Suaviza los bordes dentados.
+Cuesta rendimiento en chips débiles.","Glättet gezackte Kanten.
+Kostet Leistung auf schwachen Chips.","Suaviza bordas serrilhadas.
+Custa desempenho em chips fracos.","들쭉날쭉한 가장자리를 부드럽게.
+약한 칩에서는 느려집니다.","Lisse les bords en escalier.
+Coûte en vitesse sur les puces faibles.","Ammorbidisce i bordi seghettati.
+Rallenta i chip deboli.",
+LAUNCHER_VSYNC,VSync,垂直同期,VSync,VSync,VSync,수직 동기화,VSync,VSync,
+LAUNCHER_STOPS_TEARING,Stops tearing.,画面のちらつきを防ぎます。,Evita el tearing.,Verhindert Tearing.,Evita tearing.,화면 찢김을 막습니다.,Évite le déchirement.,Evita il tearing.,
+LAUNCHER_SMOOTH_MOTION,Smooth motion,なめらかな動き,Movimiento fluido,Flüssige Bewegung,Movimento suave,부드러운 움직임,Mouvement fluide,Movimento fluido,
+LAUNCHER_IN_BETWEEN_FRAMES_FOR_THE_3D_SCENES_THE,"In-between frames for the 3D scenes the game
+draws at 30 or 20 per second.","ゲームが毎秒30や20コマで描く3D場面に
+中間フレームを補います。","Fotogramas intermedios para las escenas 3D que el juego
+dibuja a 30 o 20 por segundo.","Zwischenbilder für die 3D-Szenen, die das Spiel
+mit 30 oder 20 Bildern pro Sekunde zeichnet.","Quadros intermediários para as cenas 3D que o jogo
+desenha a 30 ou 20 por segundo.","게임이 초당 30 또는 20프레임으로 그리는
+3D 장면에 중간 프레임을 넣습니다.","Images intermédiaires pour les scènes 3D que le jeu
+dessine à 30 ou 20 par seconde.","Fotogrammi intermedi per le scene 3D che il gioco
+disegna a 30 o 20 al secondo.",
+LAUNCHER_KEEP_FULL_SPEED,Keep full speed,フルスピードを保つ,Mantener la velocidad,Volle Geschwindigkeit,Manter velocidade,최고 속도 유지,Pleine vitesse,Piena velocità,
+LAUNCHER_SKIPS_FRAMES_RATHER_THAN_SLOWING_THE_GAM,"Skips frames rather than
+slowing the game down.","ゲームを遅くするかわりに
+フレームを飛ばします。","Salta fotogramas en lugar de
+ralentizar el juego.","Überspringt Bilder, statt das
+Spiel zu verlangsamen.","Pula quadros em vez de
+deixar o jogo lento.","게임을 느리게 하는 대신
+프레임을 생략합니다.","Saute des images au lieu
+de ralentir le jeu.","Salta fotogrammi invece di
+rallentare il gioco.",
+LAUNCHER_TEXT_FONT,Text font,文字フォント,Fuente del texto,Textschrift,Fonte do texto,텍스트 글꼴,Police du texte,Font del testo,
+LAUNCHER_LETTERS_OF_THE_TRANSLATIONS_POP_IS_A_PRO,"Letters of the translations.
+Pop is a prototype.","翻訳の文字。
+Popは試作版です。","Letras de las traducciones.
+Pop es un prototipo.","Buchstaben der Übersetzungen.
+Pop ist ein Prototyp.","Letras das traduções.
+Pop é um protótipo.","번역 문자의 글꼴.
+Pop은 시제품입니다.","Lettres des traductions.
+Pop est un prototype.","Lettere delle traduzioni.
+Pop è un prototipo.",
+LAUNCHER_SMALL_TEXT,Small text,小さい文字,Texto pequeño,Kleiner Text,Texto pequeno,작은 글자,Petit texte,Testo piccolo,
+LAUNCHER_TRANSLATED_TEXT_UNDER_16_PX_THE_GAME_S_S,"Translated text under 16 px.
+The game's small kana have no outline.","16px未満の翻訳文字。
+ゲームの小さいかなには縁取りがありません。","Texto traducido de menos de 16 px.
+Los kana pequeños del juego no tienen contorno.","Übersetzter Text unter 16 px.
+Die kleinen Kana des Spiels haben keine Kontur.","Texto traduzido abaixo de 16 px.
+Os kana pequenos do jogo não têm contorno.","16px 미만의 번역 텍스트.
+게임의 작은 가나에는 테두리가 없습니다.","Texte traduit de moins de 16 px.
+Les petits kana du jeu n'ont pas de contour.","Testo tradotto sotto i 16 px.
+I kana piccoli del gioco non hanno contorno.",
+LAUNCHER_OUTLINE,Outline,縁取り,Contorno,Kontur,Contorno,테두리,Contour,Contorno,
+LAUNCHER_PLAIN,Plain,なし,Simple,Schlicht,Simples,없음,Simple,Semplice,
+LAUNCHER_BOLD,Bold,太字,Negrita,Fett,Negrito,굵게,Gras,Grassetto,
+LAUNCHER_EDGED,Edged,エッジ,Bordes,Kanten,Bordas,가장자리,Bordé,Bordato,
+LAUNCHER_PRESET,Preset:,プリセット：,Ajuste:,Profil:,Predefinição:,프리셋:,Préréglage :,Preimpostazione:,
+LAUNCHER_RECOMMENDED,Recommended,おすすめ,Recomendado,Empfohlen,Recomendado,권장,Recommandé,Consigliato,
+LAUNCHER_MATCH_WINDOW_4X_ANTI_ALIASING_VSYNC_SMOO,"Match window, 4x anti-aliasing, VSync, Smooth motion and Keep full speed on.",ウィンドウに合わせる、4xアンチエイリアス、垂直同期、なめらかな動き、フルスピードを保つ：オン。,"Ajustar a la ventana, antialiasing 4x, VSync, Movimiento fluido y Mantener la velocidad activados.","An Fenster anpassen, 4x Kantenglättung, VSync, Flüssige Bewegung und Volle Geschwindigkeit an.","Ajustar à janela, antisserrilhamento 4x, VSync, Movimento suave e Manter velocidade ligados.","창에 맞추기, 4x 안티에일리어싱, 수직 동기화, 부드러운 움직임, 최고 속도 유지 켜짐.","Taille de la fenêtre, anticrénelage 4x, VSync, Mouvement fluide et Pleine vitesse activés.","Adatta alla finestra, antialiasing 4x, VSync, Movimento fluido e Piena velocità attivi.",
+LAUNCHER_LOW_POWER,Low-power,低負荷,Bajo consumo,Stromsparend,Baixo consumo,저전력,Économie,Basso consumo,
+LAUNCHER_FOR_INTEGRATED_GRAPHICS_SUCH_AS_INTEL_HD,"For integrated graphics such as Intel HD 520: 2x (640 x 480), Smooth scaling,
+anti-aliasing and Smooth motion off, VSync and Keep full speed on.","Intel HD 520などのオンボードグラフィック向け：2x（640 x 480）、なめらかな拡大、
+アンチエイリアスとなめらかな動きはオフ、垂直同期とフルスピードを保つはオン。","Para gráficos integrados como Intel HD 520: 2x (640 x 480), escalado Suave,
+antialiasing y Movimiento fluido desactivados, VSync y Mantener la velocidad activados.","Für integrierte Grafik wie Intel HD 520: 2x (640 x 480), weiche Skalierung,
+Kantenglättung und Flüssige Bewegung aus, VSync und Volle Geschwindigkeit an.","Para gráficos integrados como Intel HD 520: 2x (640 x 480), escala Suave,
+antisserrilhamento e Movimento suave desligados, VSync e Manter velocidade ligados.","Intel HD 520 같은 내장 그래픽용: 2x (640 x 480), 부드러운 확대,
+안티에일리어싱과 부드러운 움직임 끄기, 수직 동기화와 최고 속도 유지 켜기.","Pour les puces graphiques intégrées comme Intel HD 520 : 2x (640 x 480), mise à l'échelle Lisse,
+anticrénelage et Mouvement fluide désactivés, VSync et Pleine vitesse activés.","Per grafica integrata come Intel HD 520: 2x (640 x 480), scalatura Morbida,
+antialiasing e Movimento fluido disattivati, VSync e Piena velocità attivi.",
+LAUNCHER_CURRENT_1,Current: {1},現在：{1},Actual: {1},Aktuell: {1},Atual: {1},현재: {1},Actuel : {1},Attuale: {1},
+LAUNCHER_ENHANCEMENTS_2,ENHANCEMENTS,拡張機能,MEJORAS,ERWEITERUNGEN,MELHORIAS,확장 기능,AMÉLIORATIONS,MIGLIORIE,
+LAUNCHER_ADDITIONS_TO_THE_ORIGINAL_GAME_ALL_ARE_O,Additions to the original game. All are off by default.,オリジナルのゲームへの追加機能。初期設定はすべてオフです。,Añadidos al juego original. Todos están desactivados por defecto.,Zusätze zum Originalspiel. Alle sind standardmäßig aus.,Adições ao jogo original. Todas desligadas por padrão.,원작 게임에 더하는 기능. 모두 기본값 꺼짐입니다.,Ajouts au jeu d'origine. Tous sont désactivés par défaut.,Aggiunte al gioco originale. Sono tutte disattivate di default.,
+LAUNCHER_STAT_EXP_VANILLA,Stat Exp: Vanilla,基礎ポイント：オリジナル,Exp. de características: original,Statuswert-EP: Original,Exp. de atributos: original,기초 포인트: 원작,Exp. de stats : d'origine,Esp. statistiche: originale,
+LAUNCHER_STAT_EXP_CHANGED,Stat Exp: Changed,基礎ポイント：変更あり,Exp. de características: cambiada,Statuswert-EP: Geändert,Exp. de atributos: alterada,기초 포인트: 변경됨,Exp. de stats : modifiée,Esp. statistiche: modificata,
+LAUNCHER_STAT_EXP_DIFFICULTY_THE_LOWEST_AND_HIGHE,"Stat Exp difficulty: the lowest and highest Stat Exp of your rentals and of the
+opponents in tournaments, each a preset (Casual to Kaizo) or your own value.
+Vanilla by default.","基礎ポイントの難易度：大会でのレンタルポケモンと相手の基礎ポイントの
+最低値と最高値。それぞれプリセット（カジュアル〜Kaizo）か自分で決めた値。
+初期設定はオリジナル。","Dificultad de la experiencia de características: la mínima y la máxima de tus Pokémon de Alquiler
+y de los rivales en los torneos, cada una un ajuste (de Casual a Kaizo) o tu propio valor.
+Original por defecto.","Statuswert-EP-Schwierigkeit: die niedrigste und höchste Statuswert-Erfahrung deiner Leih-Pokémon und
+der Gegner in Turnieren, jeweils ein Profil (Locker bis Kaizo) oder ein eigener Wert.
+Standardmäßig Original.","Dificuldade da experiência de atributos: a menor e a maior experiência de atributos dos seus Pokémon de Aluguel e dos
+oponentes nos torneios, cada uma uma predefinição (de Casual a Kaizo) ou um valor seu.
+Original por padrão.","기초 포인트 난이도: 대회에서 내 렌탈 포켓몬과 상대의 기초 포인트
+최저값과 최고값. 각각 프리셋(캐주얼~Kaizo) 또는 직접 정한 값.
+기본값은 원작.","Difficulté de l'expérience de stats : la plus basse et la plus haute expérience de stats de vos Pokémon de location et des
+adversaires en tournoi, chacune un préréglage (de Détente à Kaizo) ou votre propre valeur.
+D'origine par défaut.","Difficoltà dell'esperienza statistiche: la più bassa e la più alta esperienza statistiche dei tuoi Pokémon a noleggio e
+degli avversari nei tornei, ciascuna una preimpostazione (da Rilassato a Kaizo) o un tuo valore.
+Originale di default.",
+LAUNCHER_SEEDED_LV_50_ON,Seeded Lv. 50: On,シード付きL50：オン,Nv. 50 con semilla: Sí,Lv. 50 mit Seed: An,Nv. 50 com semente: Lig.,시드 Lv.50: 켜짐,Niv. 50 à graine : Oui,Liv. 50 con seme: Sì,
+LAUNCHER_SEEDED_LV_50_OFF,Seeded Lv. 50: Off,シード付きL50：オフ,Nv. 50 con semilla: No,Lv. 50 mit Seed: Aus,Nv. 50 com semente: Desl.,시드 Lv.50: 꺼짐,Niv. 50 à graine : Non,Liv. 50 con seme: No,
+LAUNCHER_SEEDED_LV_50_TOURNAMENT_PRESS_Z_ON_THE_L,"Seeded Lv. 50 tournament: press Z on the Lv. 50-55 Tournament menu (before you pick
+your Pokémon) to enter a seed, 0 to 3FFFFFFF. The same seed always gives the same
+order of the eight opponents; Z in the seed window goes back to the random order.
+Off by default.","シード付きL50大会：L50〜55でのトーナメントのメニューで（ポケモンを選ぶ前に）Zを押して
+シード（0〜3FFFFFFF）を入力します。同じシードなら8人の相手の順番はいつも同じ。
+シード入力画面でZを押すとランダムな順番に戻ります。
+初期設定はオフ。","Torneo Nv. 50 con semilla: pulsa Z en el menú del Torneo Nv. 50–55 (antes de elegir
+tus Pokémon) para introducir una semilla, de 0 a 3FFFFFFF. La misma semilla da siempre el mismo
+orden de los ocho rivales; Z en la ventana de la semilla vuelve al orden aleatorio.
+Desactivado por defecto.","Lv.-50-Turnier mit Seed: Drücke Z im Menü des Lv.-50–55-Turniers (bevor du deine Pokémon
+wählst), um einen Seed von 0 bis 3FFFFFFF einzugeben. Derselbe Seed ergibt immer dieselbe
+Reihenfolge der acht Gegner; Z im Seed-Fenster kehrt zur zufälligen Reihenfolge zurück.
+Standardmäßig aus.","Torneio Nv. 50 com semente: aperte Z no menu do Torneio Nv. 50–55 (antes de escolher
+seus Pokémon) para digitar uma semente, de 0 a 3FFFFFFF. A mesma semente sempre dá a mesma
+ordem dos oito oponentes; Z na janela da semente volta à ordem aleatória.
+Desligado por padrão.","시드 Lv.50 대회: Lv.50~55 대회 메뉴에서 (포켓몬을 고르기 전에) Z를 눌러
+시드를 입력합니다 (0~3FFFFFFF). 같은 시드는 언제나 8명의 상대를 같은 순서로
+만듭니다. 시드 입력 창에서 Z를 누르면 무작위 순서로 돌아갑니다.
+기본값 꺼짐.","Tournoi Niv. 50 à graine : appuyez sur Z dans le menu du Tournoi Niv. 50–55 (avant de choisir
+vos Pokémon) pour saisir une graine, de 0 à 3FFFFFFF. La même graine donne toujours le même
+ordre des huit adversaires ; Z dans la fenêtre de la graine revient à l'ordre aléatoire.
+Désactivé par défaut.","Torneo Liv. 50 con seme: premi Z nel menu del Torneo Liv. 50–55 (prima di scegliere
+i tuoi Pokémon) per inserire un seme, da 0 a 3FFFFFFF. Lo stesso seme dà sempre lo stesso
+ordine degli otto avversari; Z nella finestra del seme torna all'ordine casuale.
+Disattivato di default.",
+LAUNCHER_SUMMARY_BARS,Summary bars,サマリーバー,Barras de resumen,Übersichtsleisten,Barras de resumo,요약 바,Barres de résumé,Barre di riepilogo,
+LAUNCHER_BOTH_PARTIES_BESIDE_THE_GAME_S_PICTURE_D,"Both parties beside the game's picture during battles: HP, status, the moves seen
+and the opponent's estimated Speed. Shown only when the window is wider than the
+picture (4:3 in a wide window, or 16:9 on an ultrawide screen).","バトル中、ゲーム画面の横に両方の手持ちを表示：HP、状態、見えたわざ、
+相手の推定すばやさ。ウィンドウがゲーム画面より横長のときだけ表示
+（横長ウィンドウで4:3、またはウルトラワイド画面で16:9）。","Ambos equipos junto a la imagen del juego en los combates: PS, estado, los movimientos vistos
+y la Velocidad estimada del rival. Solo se muestran si la ventana es más ancha que la
+imagen (4:3 en una ventana ancha, o 16:9 en una pantalla ultrapanorámica).","Beide Teams neben dem Spielbild während der Kämpfe: KP, Status, gesehene Attacken
+und die geschätzte Initiative des Gegners. Nur sichtbar, wenn das Fenster breiter ist als das
+Bild (4:3 in einem breiten Fenster oder 16:9 auf einem Ultrawide-Bildschirm).","As duas equipes ao lado da imagem do jogo nas batalhas: PS, status, os golpes vistos
+e a Velocidade estimada do oponente. Só aparecem quando a janela é mais larga que a
+imagem (4:3 numa janela larga, ou 16:9 numa tela ultrawide).","배틀 중 게임 화면 옆에 양쪽 포켓몬을 표시: HP, 상태, 본 기술,
+상대의 추정 스피드. 창이 게임 화면보다 넓을 때만 표시
+(넓은 창에서 4:3, 또는 울트라와이드 화면에서 16:9).","Les deux équipes à côté de l'image du jeu pendant les combats : PV, statut, capacités vues
+et Vitesse estimée de l'adversaire. Affichées seulement si la fenêtre est plus large que
+l'image (4:3 dans une fenêtre large, ou 16:9 sur un écran ultra-large).","Entrambe le squadre accanto all'immagine del gioco durante le lotte: PS, stato, mosse viste
+e Velocità stimata dell'avversario. Visibili solo se la finestra è più larga
+dell'immagine (4:3 in una finestra larga, o 16:9 su uno schermo ultrawide).",
+LAUNCHER_TRAINER_MEMORY,Trainer memory,トレーナーの記憶,Memoria de Entrenadores,Trainer-Gedächtnis,Memória de Treinadores,트레이너의 기억,Mémoire des Dresseurs,Memoria degli Allenatori,
+LAUNCHER_REMEMBERS_THE_TOURNAMENT_TRAINERS_TEAMS,"Remembers the tournament trainers' teams, moves and Speed (a file beside the save).
+Press a C button on the cup select (Lv. 50: the tournament menu) to see it.
+It also shows what you learned about the opponent on the summary bars.","大会のトレーナーの手持ち、わざ、すばやさを記憶します（セーブの横のファイル）。
+カップ選択（L50：大会のメニュー）でCボタンを押すと見られます。
+サマリーバーにも相手について分かったことを表示します。","Recuerda los equipos, movimientos y Velocidad de los Entrenadores del torneo (un archivo junto a la partida).
+Pulsa un botón C en la elección de copa (Nv. 50: el menú del torneo) para verla.
+También muestra en las barras de resumen lo que sabes del rival.","Merkt sich Teams, Attacken und Initiative der Turnier-Trainer (eine Datei neben dem Spielstand).
+Drücke eine C-Taste bei der Cup-Auswahl (Lv. 50: im Turniermenü), um es zu sehen.
+Zeigt auch in den Übersichtsleisten, was du über den Gegner erfahren hast.","Lembra as equipes, golpes e Velocidade dos Treinadores dos torneios (um arquivo ao lado do save).
+Aperte um botão C na escolha da copa (Nv. 50: o menu do torneio) para vê-la.
+Também mostra nas barras de resumo o que você descobriu sobre o oponente.","대회 트레이너의 포켓몬, 기술, 스피드를 기억합니다 (세이브 옆의 파일).
+컵 선택 화면(Lv.50: 대회 메뉴)에서 C 버튼을 누르면 볼 수 있습니다.
+요약 바에도 상대에 대해 알아낸 것을 보여 줍니다.","Retient les équipes, capacités et Vitesse des Dresseurs des tournois (un fichier à côté de la sauvegarde).
+Appuyez sur un bouton C au choix de la coupe (Niv. 50 : le menu du tournoi) pour la voir.
+Montre aussi sur les barres de résumé ce que vous savez de l'adversaire.","Ricorda squadre, mosse e Velocità degli Allenatori dei tornei (un file accanto al salvataggio).
+Premi un pulsante C nella scelta della coppa (Liv. 50: il menu del torneo) per vederla.
+Mostra anche sulle barre di riepilogo ciò che sai dell'avversario.",
+LAUNCHER_HUE_CHOICE,Hue choice,色の選択,Elegir el tono,Farbwahl,Escolha de cor,색 선택,Choix de teinte,Scelta del colore,
+LAUNCHER_RESTRICTED,Restricted,制限あり,Limitado,Begrenzt,Restrita,제한,Limitée,Limitata,
+LAUNCHER_UNRESTRICTED,Unrestricted,制限なし,Libre,Unbegrenzt,Livre,제한 없음,Libre,Libera,
+LAUNCHER_PICK_EACH_POK_MON_S_COLOURS_ON_THE_ENTRY,"Pick each Pokémon's colours on the entry screen (party and rental select): L / R (15° steps), D-Pad left / right (1°) or
+the stick (smooth) on a Pokémon's card (Z opens one on a party row or a rental, A with Rental navigation), Z for the game's own. Restricted: only the hues the game
+can give that species (its nickname range). Kept in a file beside the save.","エントリー画面（手持ちとレンタルの選択）で各ポケモンの色を選べます：ポケモンのカードでL／R（15°ずつ）、十字キー左右（1°）、
+スティック（なめらか）（カードは手持ちの列やレンタルでZ、レンタルナビではAで開く）、Zでゲーム本来の色。制限あり：その種類に
+ゲームが付けられる色（ニックネームの範囲）だけ。セーブの横のファイルに保存します。","Elige los colores de cada Pokémon en la pantalla de inscripción (equipo y Alquiler): L / R (pasos de 15°), cruceta izquierda / derecha (1°) o
+la palanca (suave) en la tarjeta de un Pokémon (Z abre una en una fila del equipo o en un Pokémon de Alquiler, A con la Navegación de Alquiler), Z para el del juego. Limitado: solo los tonos que el juego
+puede dar a esa especie (el rango de su mote). Se guarda en un archivo junto a la partida.","Wähle die Farben jedes Pokémon im Anmeldebildschirm (Team- und Leihauswahl): L / R (15°-Schritte), Steuerkreuz links / rechts (1°) oder
+der Stick (stufenlos) auf der Karte eines Pokémon (Z öffnet eine in einer Teamzeile oder bei einem Leih-Pokémon, A mit Leih-Navigation), Z für die des Spiels. Begrenzt: nur Farbtöne, die das Spiel
+dieser Art geben kann (ihr Spitznamenbereich). In einer Datei neben dem Spielstand gespeichert.","Escolha as cores de cada Pokémon na tela de inscrição (equipe e Aluguel): L / R (passos de 15°), direcional esquerda / direita (1°) ou
+o analógico (suave) no cartão do Pokémon (Z abre um numa linha da equipe ou num Pokémon de Aluguel, A com a Navegação de Aluguel), Z para a do jogo. Restrita: só as cores que o jogo
+pode dar àquela espécie (a faixa do apelido). Guardado num arquivo ao lado do save.","엔트리 화면(지닌 포켓몬과 렌탈 선택)에서 각 포켓몬의 색을 고릅니다: 포켓몬 카드에서 L / R (15°씩), 십자 버튼 좌우 (1°),
+스틱 (부드럽게) (카드는 지닌 포켓몬 줄이나 렌탈에서 Z, 렌탈 내비게이션에서는 A로 열기), Z로 게임 원래 색. 제한: 게임이 그 종류에
+줄 수 있는 색(닉네임 범위)만. 세이브 옆의 파일에 저장합니다.","Choisissez les couleurs de chaque Pokémon à l'écran d'inscription (équipe et location) : L / R (pas de 15°), croix gauche / droite (1°) ou
+le stick (fluide) sur la carte d'un Pokémon (Z en ouvre une sur une ligne d'équipe ou un Pokémon de location, A avec la Navigation location), Z pour celle du jeu. Limitée : seulement les teintes que le jeu
+peut donner à cette espèce (sa plage de surnom). Gardé dans un fichier à côté de la sauvegarde.","Scegli i colori di ogni Pokémon nella schermata d'iscrizione (squadra e noleggio): L / R (passi di 15°), croce sinistra / destra (1°) o
+la levetta (fluida) sulla carta di un Pokémon (Z ne apre una su una riga della squadra o un Pokémon a noleggio, A con la Navigazione noleggio), Z per quello del gioco. Limitata: solo le tinte che il gioco
+può dare a quella specie (l'intervallo del soprannome). Salvato in un file accanto al salvataggio.",
+LAUNCHER_MOVE_DESCRIPTIONS,Move descriptions,わざの説明,Descripción de movimientos,Attackenbeschreibungen,Descrição dos golpes,기술 설명,Description des capacités,Descrizione mosse,
+LAUNCHER_IN_BATTLE_HOLD_A_CONTROL_PAD_DIRECTION_I,"In battle, hold a Control Pad direction in the move menu to read the move on the
+C button of that direction: type, power, accuracy and what it does.","バトル中、わざメニューで方向キーを押し続けると、その方向のCボタンの
+わざの説明を読めます：タイプ、いりょく、めいちゅう、効果。","En combate, mantén una dirección de la cruceta en el menú de movimientos para leer el movimiento
+del botón C de esa dirección: tipo, potencia, precisión y lo que hace.","Halte im Kampf im Attackenmenü eine Richtung des Steuerkreuzes, um die Attacke auf der
+C-Taste dieser Richtung zu lesen: Typ, Stärke, Genauigkeit und Wirkung.","Na batalha, segure uma direção do direcional no menu de golpes para ler o golpe do
+botão C daquela direção: tipo, poder, precisão e o que faz.","배틀 중 기술 메뉴에서 방향 버튼을 누르고 있으면 그 방향의 C 버튼에 있는
+기술을 읽을 수 있습니다: 타입, 위력, 명중률, 효과.","En combat, maintenez une direction de la croix dans le menu des capacités pour lire la capacité
+du bouton C de cette direction : type, puissance, précision et effet.","In lotta, tieni premuta una direzione della croce nel menu mosse per leggere la mossa
+del pulsante C di quella direzione: tipo, potenza, precisione ed effetto.",
+LAUNCHER_ORDER_QUEUEING,Order queueing,指示の先行入力,Órdenes anticipadas,Befehle vormerken,Ordens antecipadas,명령 미리 입력,Ordres anticipés,Ordini in anticipo,
+LAUNCHER_WHILE_THE_TURN_PLAYS_OUT_PRESS_Z_TO_PICK,"While the turn plays out, press Z to pick your next move or Pokémon (A / B, then
+its button). It is entered when your menu comes up, as fast as mashing the
+buttons; Z takes it back, L goes back a step.","ターンの進行中にZを押すと、次のわざやポケモンを選べます（A／Bのあと
+そのボタン）。メニューが出た瞬間に、連打と同じ速さで入力されます。
+Zで取り消し、Lで一つ戻ります。","Mientras se juega el turno, pulsa Z para elegir tu próximo movimiento o Pokémon (A / B y
+luego su botón). Se introduce en cuanto aparece tu menú, tan rápido como machacar los
+botones; Z lo anula, L retrocede un paso.","Während die Runde läuft, drücke Z, um deine nächste Attacke oder dein nächstes Pokémon zu wählen (A / B,
+dann seine Taste). Es wird eingegeben, sobald dein Menü erscheint, so schnell wie
+Tastenhämmern; Z nimmt es zurück, L geht einen Schritt zurück.","Enquanto o turno acontece, aperte Z para escolher seu próximo golpe ou Pokémon (A / B e
+depois o botão dele). Ele entra assim que seu menu aparece, tão rápido quanto apertar
+sem parar; Z desfaz, L volta um passo.","턴이 진행되는 동안 Z를 눌러 다음 기술이나 포켓몬을 고릅니다 (A / B 다음
+그 버튼). 메뉴가 나오자마자 연타만큼 빠르게 입력됩니다.
+Z로 취소, L로 한 단계 뒤로.","Pendant le tour, appuyez sur Z pour choisir votre prochaine capacité ou Pokémon (A / B, puis
+son bouton). Il est entré dès que votre menu apparaît, aussi vite qu'en martelant les
+boutons ; Z l'annule, L revient d'une étape.","Mentre il turno si svolge, premi Z per scegliere la prossima mossa o il prossimo Pokémon (A / B, poi
+il suo pulsante). Viene inserito appena compare il tuo menu, veloce come premere i
+pulsanti a raffica; Z lo annulla, L torna indietro di un passo.",
+LAUNCHER_RENTAL_NAVIGATION,Rental navigation,レンタルナビ,Navegación de Alquiler,Leih-Navigation,Navegação de Aluguel,렌탈 내비게이션,Navigation location,Navigazione noleggio,
+LAUNCHER_ON_THE_RENTAL_GRID_B_TAKES_THE_HIGHLIGHT,"On the rental grid: B takes the highlighted party Pokémon out, Z / LZ move along the
+party, Start enters with 3 or more, C-Up / C-Down a page, C-Right A-Z order and
+C-Left the trainer memory (tournaments).","レンタル画面：Bで選択中の手持ちのポケモンを外す、Z／LZで手持ちを移動、
+3匹以上でスタートを押すと決定、C上／C下でページ送り、C右でA〜Z順、
+C左でトレーナーの記憶（大会）。","En la cuadrícula de Alquiler: B quita al Pokémon del equipo resaltado, Z / LZ recorren el
+equipo, Start confirma con 3 o más, C arriba / C abajo cambian de página, C derecha ordena de la A a la Z y
+C izquierda abre la memoria de Entrenadores (torneos).","Im Leih-Raster: B nimmt das markierte Team-Pokémon heraus, Z / LZ gehen durch das
+Team, Start bestätigt ab 3, C oben / C unten blättern, C rechts sortiert A–Z und
+C links öffnet das Trainer-Gedächtnis (Turniere).","Na grade de Aluguel: B tira o Pokémon da equipe destacado, Z / LZ andam pela
+equipe, Start confirma com 3 ou mais, C cima / C baixo mudam de página, C direita ordena de A a Z e
+C esquerda abre a memória de Treinadores (torneios).","렌탈 화면: B로 선택한 지닌 포켓몬 빼기, Z / LZ로 지닌 포켓몬 이동,
+3마리 이상이면 스타트로 결정, C 위 / C 아래로 페이지 넘기기, C 오른쪽으로 가나다순,
+C 왼쪽으로 트레이너의 기억 (대회).","Sur la grille de location : B retire le Pokémon d'équipe en surbrillance, Z / LZ parcourent
+l'équipe, Start valide à partir de 3, C haut / C bas changent de page, C droite trie de A à Z et
+C gauche ouvre la mémoire des Dresseurs (tournois).","Nella griglia del noleggio: B toglie il Pokémon della squadra evidenziato, Z / LZ scorrono la
+squadra, Start conferma con 3 o più, C su / C giù cambiano pagina, C destra ordina dalla A alla Z e
+C sinistra apre la memoria degli Allenatori (tornei).",
+LAUNCHER_STAT_EXP_DIFFICULTY,STAT EXP DIFFICULTY,基礎ポイントの難易度,DIFICULTAD DE EXP. DE CARACTERÍSTICAS,STATUSWERT-EP-SCHWIERIGKEIT,DIFICULDADE DA EXP. DE ATRIBUTOS,기초 포인트 난이도,DIFFICULTÉ DE L'EXP. DE STATS,DIFFICOLTÀ ESP. STATISTICHE,
+LAUNCHER_TOURNAMENTS_ONLY_HARDER_MORE_STAT_EXP_FO,"Tournaments only. Harder: more Stat Exp for opponents, less for rentals.",大会のみ。難しくするには相手の基礎ポイントを上げ、レンタルの基礎ポイントを下げます。,"Solo torneos. Más difícil: más experiencia para los rivales, menos para tus Pokémon de Alquiler.","Nur Turniere. Schwerer: mehr Statuswert-EP für Gegner, weniger für Leih-Pokémon.","Só torneios. Mais difícil: mais experiência para os oponentes, menos para os Pokémon de Aluguel.","대회 전용. 어렵게: 상대 기초 포인트는 많이, 렌탈은 적게.","Tournois seulement. Plus dur : plus d'expérience pour les adversaires, moins pour vos Pokémon de location.","Solo tornei. Più difficile: più esperienza agli avversari, meno ai Pokémon a noleggio.",
+LAUNCHER_RENTAL_POK_MON,Rental Pokémon,レンタルポケモン,Pokémon de Alquiler,Leih-Pokémon,Pokémon de Aluguel,렌탈 포켓몬,Pokémon de location,Pokémon a noleggio,
+LAUNCHER_OPPONENT_POK_MON,Opponent Pokémon,相手のポケモン,Pokémon rivales,Gegnerische Pokémon,Pokémon do oponente,상대 포켓몬,Pokémon adverses,Pokémon avversari,
+LAUNCHER_YOUR_RENTALS_IN_TOURNAMENTS_FREE_BATTLE,"Your rentals in tournaments (Free Battle keeps
+the game's own). The entry screen's cards
+show the game's own stats.","大会でのあなたのレンタルポケモン
+（フリーバトルはゲーム本来のまま）。エントリー画面の
+カードはゲーム本来の能力を表示します。","Tus Pokémon de Alquiler en los torneos (el Combate Libre
+usa los del juego). Las tarjetas de la pantalla de inscripción
+muestran las características originales.","Deine Leih-Pokémon in Turnieren (Freier Kampf
+behält die des Spiels). Die Karten im Anmeldebildschirm
+zeigen die Werte des Spiels.","Seus Pokémon de Aluguel nos torneios (a Batalha Livre
+mantém os do jogo). Os cartões da tela de inscrição
+mostram os atributos do jogo.","대회에서 내 렌탈 포켓몬 (프리 배틀은
+게임 원래대로). 엔트리 화면의 카드는
+게임 원래 능력치를 보여 줍니다.","Vos Pokémon de location en tournoi (le Combat Libre
+garde ceux du jeu). Les cartes de l'écran d'inscription
+montrent les stats du jeu.","I tuoi Pokémon a noleggio nei tornei (la Lotta Libera
+tiene quelli del gioco). Le carte della schermata
+d'iscrizione mostrano le statistiche del gioco.",
+LAUNCHER_THE_TOURNAMENT_TRAINERS_TEAMS_FREE_BATTL,"The tournament trainers' teams (Free Battle
+keeps the game's own).","大会のトレーナーの手持ち
+（フリーバトルはゲーム本来のまま）。","Los equipos de los Entrenadores del torneo (el Combate
+Libre usa los del juego).","Die Teams der Turnier-Trainer (Freier Kampf
+behält die des Spiels).","As equipes dos Treinadores dos torneios (a Batalha
+Livre mantém as do jogo).","대회 트레이너의 포켓몬 (프리 배틀은
+게임 원래대로).","Les équipes des Dresseurs des tournois (le Combat
+Libre garde celles du jeu).","Le squadre degli Allenatori dei tornei (la Lotta
+Libera tiene quelle del gioco).",
+LAUNCHER_MIN,Min,最低,Mín.,Min.,Mín.,최저,Min.,Min.,
+LAUNCHER_MAX,Max,最高,Máx.,Max.,Máx.,최고,Max.,Max.,
+LAUNCHER_EACH_STAT_EXP_VALUE_IS_KEPT_BETWEEN_1_AN,"Each Stat Exp value is kept between {1} and {2}
+(out of 65535). DVs are not changed.","基礎ポイントはそれぞれ{1}〜{2}の範囲に
+収めます（最大65535）。個体値は変わりません。","Cada valor de experiencia de características se mantiene entre {1} y {2}
+(de 65535). Los VI no cambian.","Jede Statuswert-Erfahrung bleibt zwischen {1} und {2}
+(von 65535). DVs werden nicht verändert.","Cada valor de experiência de atributos fica entre {1} e {2}
+(de 65535). Os DVs não mudam.","각 기초 포인트를 {1}~{2} 사이로 유지
+(최대 65535). 개체값은 바뀌지 않습니다.","Chaque valeur d'expérience de stats reste entre {1} et {2}
+(sur 65535). Les DV ne changent pas.","Ogni valore di esperienza statistiche resta tra {1} e {2}
+(su 65535). I DV non cambiano.",
+LAUNCHER_THE_GAME_S_OWN_STAT_EXP,The game's own Stat Exp.,ゲーム本来の基礎ポイント。,La experiencia de características del juego.,Die Statuswert-Erfahrung des Spiels.,A experiência de atributos do jogo.,게임 원래의 기초 포인트.,L'expérience de stats du jeu.,L'esperienza statistiche del gioco.,
+LAUNCHER_SOUND,SOUND,サウンド,SONIDO,SOUND,SOM,사운드,SON,AUDIO,
+LAUNCHER_OFF_2,off,オフ,no,aus,desl.,끄기,non,no,
+LAUNCHER_MASTER,Master,マスター,General,Gesamt,Geral,전체,Général,Generale,
+LAUNCHER_ALL_SOUND_THE_GAME_BOY_INCLUDED,"All sound, the Game Boy included",すべての音（ゲームボーイを含む）,"Todo el sonido, incluida la Game Boy","Aller Sound, Game Boy inklusive","Todo o som, incluindo o Game Boy",모든 소리 (게임보이 포함),"Tout le son, Game Boy compris","Tutto l'audio, Game Boy compreso",
+LAUNCHER_MUSIC,Music,音楽,Música,Musik,Música,음악,Musique,Musica,
+LAUNCHER_THE_GAME_S_SONGS,The game's songs,ゲームの曲,Las canciones del juego,Die Lieder des Spiels,As músicas do jogo,게임의 곡,Les morceaux du jeu,I brani del gioco,
+LAUNCHER_SOUND_EFFECTS,Sound effects,効果音,Efectos de sonido,Soundeffekte,Efeitos sonoros,효과음,Effets sonores,Effetti sonori,
+LAUNCHER_MENUS_MOVES_AND_THE_OTHER_EFFECTS,"Menus, moves and the other effects",メニュー、わざなどの効果音,"Menús, movimientos y demás efectos","Menüs, Attacken und die übrigen Effekte","Menus, golpes e os outros efeitos","메뉴, 기술 등의 효과음","Menus, capacités et autres effets","Menu, mosse e gli altri effetti",
+LAUNCHER_VOICES,Voices,声,Voces,Stimmen,Vozes,목소리,Voix,Voci,
+LAUNCHER_POK_MON_CRIES_AND_THE_ANNOUNCER,Pokémon cries and the announcer,ポケモンの鳴き声と実況,Gritos de los Pokémon y el comentarista,Pokémon-Rufe und der Kommentator,Gritos dos Pokémon e o narrador,포켓몬 울음소리와 실황,Cris des Pokémon et commentateur,Versi dei Pokémon e telecronista,
+LAUNCHER_GAME_BOY,Game Boy,ゲームボーイ,Game Boy,Game Boy,Game Boy,게임보이,Game Boy,Game Boy,
+LAUNCHER_THE_GAME_BOY_GAMES_IN_THE_GB_PLAYER,The Game Boy games in the GB Player,GBプレイヤーで遊ぶゲームボーイのゲーム,Los juegos de Game Boy en el GB Player,Die Game-Boy-Spiele im GB Player,Os jogos de Game Boy no GB Player,GB 플레이어의 게임보이 게임,Les jeux Game Boy dans le GB Player,I giochi Game Boy nel GB Player,
+LAUNCHER_SOUND_2,Sound,サウンド,Sonido,Sound,Som,사운드,Son,Audio,
+LAUNCHER_OFF_SILENCES_EVERYTHING_THE_GAME_RUNS_AS,Off silences everything (the game runs as before).,オフにするとすべての音が消えます（ゲームは変わらず進みます）。,No silencia todo (el juego sigue igual).,Aus schaltet alles stumm (das Spiel läuft wie bisher).,Desl. silencia tudo (o jogo continua como antes).,끄면 모든 소리가 꺼집니다 (게임은 그대로 진행).,Non coupe tout le son (le jeu tourne comme avant).,No silenzia tutto (il gioco va avanti come prima).,
+LAUNCHER_IN_THE_BACKGROUND,In the background,バックグラウンド,En segundo plano,Im Hintergrund,Em segundo plano,백그라운드,En arrière-plan,In secondo piano,
+LAUNCHER_SILENT_WHILE_ANOTHER_WINDOW_IS_IN_FRONT,Silent while another window is in front.,ほかのウィンドウが前にあるときは消音。,Silencio mientras otra ventana está delante.,"Stumm, solange ein anderes Fenster vorne ist.",Mudo enquanto outra janela está na frente.,다른 창이 앞에 있으면 음소거.,Muet tant qu'une autre fenêtre est devant.,Muto mentre un'altra finestra è davanti.,
+LAUNCHER_PLAY,Play,再生,Sonar,Abspielen,Tocar,재생,Jouer,Suona,
+LAUNCHER_MUTE,Mute,消音,Silenciar,Stumm,Mudo,음소거,Muet,Muto,
+LAUNCHER_SOUND_DELAY,Sound delay,音の遅延,Retardo del sonido,Sound-Verzögerung,Atraso do som,소리 지연,Délai du son,Ritardo audio,
+LAUNCHER_LONG_HELPS_WHEN_THE_SOUND_CRACKLES_ON_A,"Long helps when the sound crackles on a slow PC.
+Applies when the game starts.","遅いPCで音がとぎれるときは「長い」に。
+ゲームの起動時に反映されます。","Largo ayuda si el sonido chisporrotea en un PC lento.
+Se aplica al iniciar el juego.","Lang hilft, wenn der Ton auf einem langsamen PC knackt.
+Gilt ab dem Spielstart.","Longo ajuda quando o som estala num PC lento.
+Vale ao iniciar o jogo.","느린 PC에서 소리가 끊기면 '길게'.
+게임을 시작할 때 적용됩니다.","Long aide quand le son grésille sur un PC lent.
+S'applique au lancement du jeu.","Lungo aiuta se l'audio gracchia su un PC lento.
+Vale all'avvio del gioco.",
+LAUNCHER_SHORT,Short,短い,Corto,Kurz,Curto,짧게,Court,Breve,
+LAUNCHER_NORMAL,Normal,ふつう,Normal,Normal,Normal,보통,Normal,Normale,
+LAUNCHER_LONG,Long,長い,Largo,Lang,Longo,길게,Long,Lungo,
+LAUNCHER_DEFAULTS,Defaults,初期設定,Predeterminado,Standard,Padrão,기본값,Par défaut,Predefiniti,
+LAUNCHER_STEREO_OR_MONO_THE_GAME_S_OWN_OPTIONS_ME,Stereo or mono: the game's own Options menu.,ステレオ／モノラル：ゲーム内のオプションで設定します。,Estéreo o mono: en el menú de Opciones del juego.,Stereo oder Mono: im Optionsmenü des Spiels.,Estéreo ou mono: no menu Opções do próprio jogo.,스테레오/모노: 게임 안의 옵션 메뉴에서.,Stéréo ou mono : dans le menu Options du jeu.,Stereo o mono: nel menu Opzioni del gioco.,
+LAUNCHER_CHEATS_2,CHEATS,チート,TRUCOS,CHEATS,TRAPAÇAS,치트,CODES,TRUCCHI,
+LAUNCHER_ALL_OFF_UNLESS_TICKED_KEPT_FOR_THE_NEXT,All off unless ticked. Kept for the next start; never written to the N64 save.,チェックしたものだけオン。次回の起動でも保たれ、N64のセーブには書き込まれません。,Todo desactivado salvo lo marcado. Se mantiene en el próximo inicio; nunca se escribe en la partida de N64.,"Alles aus, außer angehakt. Bleibt für den nächsten Start; wird nie in den N64-Spielstand geschrieben.",Tudo desligado a menos que marcado. Fica para o próximo início; nunca é gravado no save de N64.,체크한 것만 켜짐. 다음 시작 때도 유지되며 N64 세이브에는 절대 쓰이지 않습니다.,Tout est désactivé sauf ce qui est coché. Gardé pour le prochain lancement ; jamais écrit dans la sauvegarde N64.,Tutto disattivato tranne ciò che è spuntato. Resta al prossimo avvio; mai scritto nel salvataggio N64.,
+LAUNCHER_ALL_OFF,All off,すべてオフ,Desactivar todo,Alle aus,Desligar tudo,모두 끄기,Tout désactiver,Disattiva tutto,
+LAUNCHER_STADIUM_BATTLES,Stadium battles,スタジアムのバトル,Combates de Stadium,Stadium-Kämpfe,Batalhas do Stadium,스타디움 배틀,Combats de Stadium,Lotte di Stadium,
+LAUNCHER_1_P,{1}P,{1}P,J{1},{1}P,J{1},{1}P,J{1},G{1},
+LAUNCHER_1_FOR_PLAYER_2,{1} for player {2},{1}（プレイヤー{2}）,{1} para el jugador {2},{1} für Spieler {2},{1} para o jogador {2},{1} (플레이어 {2}),{1} pour le joueur {2},{1} per il giocatore {2},
+LAUNCHER_PLAYERS_BY_CONTROLLER_PORT_THE_COM_NEVER,Players by controller port. The COM never gets them.,プレイヤーはコントローラーの差し込み口の順。COMには効きません。,Jugadores según el puerto del mando. La CPU nunca los recibe.,Spieler nach Controller-Anschluss. Der COM bekommt sie nie.,Jogadores pela porta do controle. A CPU nunca as recebe.,플레이어는 컨트롤러 포트 순서. COM에는 적용되지 않습니다.,Joueurs selon le port de manette. L'ordinateur ne les reçoit jamais.,Giocatori in base alla porta del controller. La CPU non li riceve mai.,
+LAUNCHER_GAME_BOY_GAMESHARK_CODES,Game Boy (GameShark codes),ゲームボーイ（GameSharkコード）,Game Boy (códigos GameShark),Game Boy (GameShark-Codes),Game Boy (códigos GameShark),게임보이 (GameShark 코드),Game Boy (codes GameShark),Game Boy (codici GameShark),
+LAUNCHER_PAK_1,Pak {1},パック{1},Pak {1},Pak {1},Pak {1},팩 {1},Pak {1},Pak {1},
+LAUNCHER_01VVLLHH_CODES_SEPARATED_BY_SPACES,"01VVLLHH codes, separated by spaces",01VVLLHH形式のコード（スペース区切り）,"Códigos 01VVLLHH, separados por espacios","01VVLLHH-Codes, durch Leerzeichen getrennt","Códigos 01VVLLHH, separados por espaços","01VVLLHH 코드, 공백으로 구분","Codes 01VVLLHH, séparés par des espaces","Codici 01VVLLHH, separati da spazi",
+LAUNCHER_NOT_USED_1_CODES_ARE_01VVLLHH_ADDRESS_C0,"Not used: {1}. Codes are 01VVLLHH, address C000-DFFF.",使われていません：{1}。コードは01VVLLHH、アドレスはC000〜DFFFです。,"Sin usar: {1}. Los códigos son 01VVLLHH, dirección C000-DFFF.","Nicht verwendet: {1}. Codes sind 01VVLLHH, Adresse C000-DFFF.","Não usado: {1}. Os códigos são 01VVLLHH, endereço C000-DFFF.","사용 안 함: {1}. 코드는 01VVLLHH, 주소는 C000-DFFF.","Inutilisé : {1}. Les codes sont 01VVLLHH, adresse C000-DFFF.","Non usato: {1}. I codici sono 01VVLLHH, indirizzo C000-DFFF.",
+LAUNCHER_1_CODE_FOR_THE_CARTRIDGE_IN_TRANSFER_PAK,{1} code for the cartridge in Transfer Pak {2},64GBパック{2}のカートリッジに{1}個のコード,{1} código para el cartucho del Transfer Pak {2},{1} Code für das Modul im Transfer Pak {2},{1} código para o cartucho no Transfer Pak {2},64GB팩 {2}의 카트리지용 코드 {1}개,{1} code pour la cartouche du Transfer Pak {2},{1} codice per la cassetta nel Transfer Pak {2},
+LAUNCHER_1_CODES_FOR_THE_CARTRIDGE_IN_TRANSFER_PA,{1} codes for the cartridge in Transfer Pak {2},64GBパック{2}のカートリッジに{1}個のコード,{1} códigos para el cartucho del Transfer Pak {2},{1} Codes für das Modul im Transfer Pak {2},{1} códigos para o cartucho no Transfer Pak {2},64GB팩 {2}의 카트리지용 코드 {1}개,{1} codes pour la cartouche du Transfer Pak {2},{1} codici per la cassetta nel Transfer Pak {2},
+LAUNCHER_WRITTEN_TO_THE_GAME_BOY_S_WORK_RAM_EVERY,"Written to the Game Boy's work RAM every frame while the GB Player
+runs that cartridge. If you save in the Game Boy game, what they
+changed (money, items, badges...) is kept in its cartridge save.","GBプレイヤーがそのカートリッジを動かしている間、毎フレーム
+ゲームボーイのワークRAMに書き込みます。ゲームボーイのゲームで
+セーブすると、変わった内容（お金、道具、バッジなど）はカートリッジのセーブに残ります。","Se escribe en la RAM de trabajo de la Game Boy en cada fotograma mientras el GB Player
+ejecuta ese cartucho. Si guardas en el juego de Game Boy, lo que cambien
+(dinero, objetos, medallas...) se queda en la partida del cartucho.","Wird in jedem Bild in den Arbeitsspeicher des Game Boy geschrieben, solange der GB Player
+dieses Modul ausführt. Wenn du im Game-Boy-Spiel speicherst, bleibt, was sie
+geändert haben (Geld, Items, Orden...), im Spielstand des Moduls.","Gravado na RAM de trabalho do Game Boy a cada quadro enquanto o GB Player
+roda esse cartucho. Se você salvar no jogo de Game Boy, o que eles
+mudaram (dinheiro, itens, insígnias...) fica no save do cartucho.","GB 플레이어가 그 카트리지를 실행하는 동안 매 프레임 게임보이의
+작업 RAM에 씁니다. 게임보이 게임에서 저장하면 바뀐 것
+(돈, 도구, 배지...)이 카트리지 세이브에 남습니다.","Écrit dans la RAM de travail de la Game Boy à chaque image pendant que le GB Player
+fait tourner cette cartouche. Si vous sauvegardez dans le jeu Game Boy, ce qu'ils ont
+changé (argent, objets, badges...) reste dans la sauvegarde de la cartouche.","Scritti nella RAM di lavoro del Game Boy a ogni fotogramma mentre il GB Player
+esegue quella cassetta. Se salvi nel gioco Game Boy, ciò che hanno
+cambiato (soldi, strumenti, medaglie...) resta nel salvataggio della cassetta.",
+LAUNCHER_POCKET_MONSTERS_STADIUM_JAPAN,Pocket Monsters Stadium (Japan),ポケモンスタジアム（日本版）,Pocket Monsters Stadium (Japón),Pocket Monsters Stadium (Japan),Pocket Monsters Stadium (Japão),포켓몬 스타디움 (일본판),Pocket Monsters Stadium (Japon),Pocket Monsters Stadium (Giappone),
+LAUNCHER_NO_STADIUM_ROM,No Stadium ROM,スタジアムのROMなし,Sin ROM de Stadium,Keine Stadium-ROM,Sem ROM do Stadium,스타디움 ROM 없음,Pas de ROM de Stadium,Nessuna ROM di Stadium,
+LAUNCHER_ROM_OK,ROM OK,ROM OK,ROM correcta,ROM OK,ROM OK,ROM 정상,ROM OK,ROM OK,
+LAUNCHER_SAVE_1,Save: {1},セーブ：{1},Partida: {1},Spielstand: {1},Save: {1},세이브: {1},Sauvegarde : {1},Salvataggio: {1},
+LAUNCHER_IMPORT_SAVE,Import save,セーブを取り込む,Importar partida,Spielstand importieren,Importar save,세이브 가져오기,Importer,Importa,
+LAUNCHER_IMPORT_A_RAW_32_KIB_POCKET_MONSTERS_STAD,"Import a raw 32 KiB Pocket Monsters Stadium SRAM save (.sra, any emulator byte order). A working copy is saved beside the launcher with its Western names file; the original is kept.",32KiBのポケモンスタジアムのSRAMセーブ（.sra、どのエミュレーターのバイト順でも可）を取り込みます。作業用のコピーを海外版の名前ファイルと一緒にランチャーの横に保存し、元のファイルは残します。,"Importa una partida SRAM de 32 KiB de Pocket Monsters Stadium (.sra, con el orden de bytes de cualquier emulador). Se guarda una copia de trabajo junto al lanzador con su archivo de nombres occidentales; el original se conserva.","Importiert einen rohen 32-KiB-SRAM-Spielstand von Pocket Monsters Stadium (.sra, Bytereihenfolge eines beliebigen Emulators). Eine Arbeitskopie wird mit ihrer Datei für westliche Namen neben dem Launcher gespeichert; das Original bleibt erhalten.","Importa um save SRAM bruto de 32 KiB do Pocket Monsters Stadium (.sra, em qualquer ordem de bytes de emulador). Uma cópia de trabalho é salva ao lado do inicializador com seu arquivo de nomes ocidentais; o original é mantido.","32KiB 포켓몬 스타디움 SRAM 세이브(.sra, 어떤 에뮬레이터의 바이트 순서든 가능)를 가져옵니다. 작업용 사본을 서양판 이름 파일과 함께 런처 옆에 저장하고 원본은 그대로 둡니다.","Importe une sauvegarde SRAM brute de 32 Kio de Pocket Monsters Stadium (.sra, dans l'ordre d'octets de n'importe quel émulateur). Une copie de travail est enregistrée à côté du lanceur avec son fichier de noms occidentaux ; l'original est conservé.","Importa un salvataggio SRAM grezzo da 32 KiB di Pocket Monsters Stadium (.sra, nell'ordine dei byte di qualsiasi emulatore). Una copia di lavoro viene salvata accanto al launcher con il suo file dei nomi occidentali; l'originale resta.",
+LAUNCHER_DEBUG,Debug,デバッグ,Depuración,Debug,Depuração,디버그,Débogage,Debug,
+LAUNCHER_PLAYERS,Players,プレイヤー,Jugadores,Spieler,Jogadores,플레이어,Joueurs,Giocatori,
+LAUNCHER_VOLUME_OF_MUSIC_SOUND_EFFECTS_VOICES_AND,"Volume of music, sound effects, voices and the Game Boy; mute in the background",音楽、効果音、声、ゲームボーイの音量。バックグラウンドでの消音,"Volumen de la música, los efectos, las voces y la Game Boy; silencio en segundo plano","Lautstärke von Musik, Soundeffekten, Stimmen und Game Boy; stumm im Hintergrund","Volume da música, efeitos sonoros, vozes e do Game Boy; mudo em segundo plano","음악, 효과음, 목소리, 게임보이 음량. 백그라운드 음소거","Volume de la musique, des effets, des voix et de la Game Boy ; muet en arrière-plan","Volume di musica, effetti, voci e Game Boy; muto in secondo piano",
+LAUNCHER_GRAPHICS_2,Graphics,グラフィック,Gráficos,Grafik,Gráficos,그래픽,Graphismes,Grafica,
+LAUNCHER_RESOLUTION_ANTI_ALIASING_VSYNC_SMOOTH_MO,"Resolution, anti-aliasing, VSync, Smooth motion; a preset for slow graphics chips",解像度、アンチエイリアス、垂直同期、なめらかな動き。性能の低いグラフィックチップ向けプリセット,"Resolución, antialiasing, VSync, Movimiento fluido; un ajuste para chips gráficos lentos","Auflösung, Kantenglättung, VSync, Flüssige Bewegung; ein Profil für langsame Grafikchips","Resolução, antisserrilhamento, VSync, Movimento suave; uma predefinição para chips gráficos lentos","해상도, 안티에일리어싱, 수직 동기화, 부드러운 움직임. 느린 그래픽 칩용 프리셋","Résolution, anticrénelage, VSync, Mouvement fluide ; un préréglage pour les puces graphiques lentes","Risoluzione, antialiasing, VSync, Movimento fluido; una preimpostazione per chip grafici lenti",
+LAUNCHER_CONTROLS_2,Controls,操作,Controles,Steuerung,Controles,조작,Commandes,Comandi,
+LAUNCHER_CHEATS_ARE_ON_THEY_ARE_KEPT_FOR_THE_NEXT,Cheats are on (they are kept for the next start). Click to see or turn them off.,チートがオンです（次回の起動でも保たれます）。クリックで確認・オフにできます。,Hay trucos activos (se mantienen en el próximo inicio). Haz clic para verlos o desactivarlos.,"Cheats sind an (sie bleiben für den nächsten Start). Klicken, um sie zu sehen oder auszuschalten.",As trapaças estão ligadas (ficam para o próximo início). Clique para vê-las ou desligá-las.,치트가 켜져 있습니다 (다음 시작 때도 유지). 클릭해서 보거나 끌 수 있습니다.,Des codes sont actifs (gardés pour le prochain lancement). Cliquez pour les voir ou les désactiver.,I trucchi sono attivi (restano al prossimo avvio). Clicca per vederli o disattivarli.,
+LAUNCHER_BATTLE_CHEATS_FOR_EACH_PLAYER_AND_GAME_B,Battle cheats for each player and Game Boy GameShark codes (all off),プレイヤーごとのバトルのチートと、ゲームボーイのGameSharkコード（すべてオフ）,Trucos de combate para cada jugador y códigos GameShark de Game Boy (todo desactivado),Kampf-Cheats für jeden Spieler und GameShark-Codes für den Game Boy (alle aus),Trapaças de batalha para cada jogador e códigos GameShark do Game Boy (todas desligadas),플레이어별 배틀 치트와 게임보이 GameShark 코드 (모두 꺼짐),Codes de combat pour chaque joueur et codes GameShark Game Boy (tous désactivés),Trucchi di lotta per ogni giocatore e codici GameShark per Game Boy (tutti disattivati),
+LAUNCHER_SCREEN,Screen,画面,Imagen,Bild,Tela,화면,Image,Schermo,
+LAUNCHER_THE_N64_S_PICTURE_SHAPE,The N64's picture shape,N64の画面の形,La forma de la imagen de la N64,Die Bildform des N64,O formato da imagem do N64,N64의 화면 비율,La forme de l'image de la N64,La forma dell'immagine del N64,
+LAUNCHER_WIDESCREEN_3D_SCENES_SHOW_MORE_AT_THE_SI,Widescreen: 3D scenes show more at the sides,ワイド画面：3D場面の左右が広く見えます,Panorámica: las escenas 3D muestran más por los lados,Breitbild: 3D-Szenen zeigen mehr an den Seiten,Widescreen: as cenas 3D mostram mais dos lados,와이드: 3D 장면의 양옆이 더 보입니다,Écran large : les scènes 3D montrent plus sur les côtés,Panoramico: le scene 3D mostrano di più ai lati,
+LAUNCHER_RENDERER_1,Renderer: {1},レンダラー：{1},Renderizador: {1},Renderer: {1},Renderizador: {1},렌더러: {1},Rendu : {1},Renderer: {1},
+LAUNCHER_THE_GRAPHICS_API_THE_GAME_DRAWS_WITH_A_C,The graphics API the game draws with. A change applies the next time the game starts.,ゲームの描画に使うグラフィックAPI。変更は次回の起動から反映されます。,La API gráfica con la que dibuja el juego. Un cambio se aplica la próxima vez que se inicie el juego.,"Die Grafik-API, mit der das Spiel zeichnet. Eine Änderung gilt beim nächsten Spielstart.",A API gráfica com que o jogo desenha. Uma mudança vale da próxima vez que o jogo iniciar.,게임이 그리는 데 쓰는 그래픽 API. 변경은 다음에 게임을 시작할 때 적용됩니다.,L'API graphique avec laquelle le jeu dessine. Un changement s'applique au prochain lancement du jeu.,L'API grafica con cui il gioco disegna. Una modifica vale al prossimo avvio del gioco.,
+LAUNCHER_1_COULD_NOT_START_ON_THIS_COMPUTER_NO_DR,{1} could not start on this computer (no driver for it): the game uses {2}.,このコンピューターでは{1}を起動できませんでした（ドライバーがありません）：ゲームは{2}を使います。,{1} no pudo iniciarse en este ordenador (no hay controlador para él): el juego usa {2}.,{1} konnte auf diesem Computer nicht starten (kein Treiber dafür): Das Spiel verwendet {2}.,{1} não pôde iniciar neste computador (sem driver para ele): o jogo usa {2}.,이 컴퓨터에서 {1}을 시작할 수 없습니다 (드라이버 없음): 게임은 {2}을 사용합니다.,{1} n'a pas pu démarrer sur cet ordinateur (pas de pilote) : le jeu utilise {2}.,{1} non si è potuto avviare su questo computer (nessun driver): il gioco usa {2}.,
+LAUNCHER_NOW_1,Now: {1}.,現在：{1}。,Ahora: {1}.,Jetzt: {1}.,Agora: {1}.,현재: {1}.,Maintenant : {1}.,Ora: {1}.,
+LAUNCHER_ACTIVE_1,Active: {1},使用中：{1},Activo: {1},Aktiv: {1},Ativo: {1},사용 중: {1},Actif : {1},Attivo: {1},
+LAUNCHER_SELECTED_UNAVAILABLE,Selected unavailable,選択したものは使えません,El elegido no está disponible,Gewählter nicht verfügbar,O escolhido não está disponível,선택한 것은 사용할 수 없음,Choix indisponible,Scelta non disponibile,
+LAUNCHER_RESTART_AND_APPLY,Restart and apply,再起動して反映,Reiniciar y aplicar,Neu starten und übernehmen,Reiniciar e aplicar,다시 시작해 적용,Redémarrer et appliquer,Riavvia e applica,
+LAUNCHER_PLAY_2,PLAY,プレイ,JUGAR,SPIELEN,JOGAR,플레이,JOUER,GIOCA,
+LAUNCHER_AUTO_PLAY,Auto-play,自動プレイ,Inicio automático,Autostart,Início automático,자동 플레이,Lancement auto,Avvio automatico,
+LAUNCHER_START_THE_GAME_DIRECTLY_NEXT_TIME_HOLD_S,Start the game directly next time (hold Shift while starting to see this launcher),次回はゲームを直接起動します（起動中にShiftを押し続けるとこのランチャーが出ます）,Inicia el juego directamente la próxima vez (mantén Mayús al iniciar para ver este lanzador),"Das Spiel nächstes Mal direkt starten (beim Start Umschalt gedrückt halten, um diesen Launcher zu sehen)",Inicia o jogo direto da próxima vez (segure Shift ao iniciar para ver este inicializador),다음에는 게임을 바로 시작합니다 (시작할 때 Shift를 누르고 있으면 이 런처가 나옵니다),Lancer directement le jeu la prochaine fois (maintenez Maj au démarrage pour voir ce lanceur),Avvia direttamente il gioco la prossima volta (tieni premuto Maiusc all'avvio per vedere questo launcher),
+LAUNCHER_TRANSFER_PAK,Transfer Pak,64GBパック,Transfer Pak,Transfer Pak,Transfer Pak,64GB팩,Transfer Pak,Transfer Pak,
+LAUNCHER_A_SELECT_D_PAD_MOVE_TOUCH_WORKS_TOO,A  select     D-pad  move     touch works too,A 決定     十字キー 移動     タッチ操作も可,A  elegir     Cruceta  mover     también táctil,A  wählen     Steuerkreuz  bewegen     Touch geht auch,A  escolher     Direcional  mover     toque também funciona,A  선택     십자 버튼  이동     터치도 가능,A  choisir     Croix  déplacer     le tactile marche aussi,A  scegli     Croce  sposta     funziona anche il tocco,
+LAUNCHER_A_SELECT_D_PAD_MOVE_B_BACK,A  select     D-pad  move     B  back,A 決定     十字キー 移動     B 戻る,A  elegir     Cruceta  mover     B  volver,A  wählen     Steuerkreuz  bewegen     B  zurück,A  escolher     Direcional  mover     B  voltar,A  선택     십자 버튼  이동     B  뒤로,A  choisir     Croix  déplacer     B  retour,A  scegli     Croce  sposta     B  indietro,
+LAUNCHER_TRANSFER_PAK_OFF,Transfer Pak · off,64GBパック · オフ,Transfer Pak · no,Transfer Pak · aus,Transfer Pak · desl.,64GB팩 · 꺼짐,Transfer Pak · non,Transfer Pak · no,
+LAUNCHER_TRANSFER_PAK_1_ON,Transfer Pak · {1} on,64GBパック · {1}個オン,Transfer Pak · {1} activos,Transfer Pak · {1} an,Transfer Pak · {1} lig.,64GB팩 · {1}개 켜짐,Transfer Pak · {1} actifs,Transfer Pak · {1} attivi,
+LAUNCHER_SCREEN_16_9,Screen · 16:9,画面 · 16:9,Imagen · 16:9,Bild · 16:9,Tela · 16:9,화면 · 16:9,Image · 16:9,Schermo · 16:9,
+LAUNCHER_SCREEN_4_3,Screen · 4:3,画面 · 4:3,Imagen · 4:3,Bild · 4:3,Tela · 4:3,화면 · 4:3,Image · 4:3,Schermo · 4:3,
+LAUNCHER_SMOOTH_MOTION_ON,Smooth motion · on,なめらかな動き · オン,Movimiento fluido · sí,Flüssige Bewegung · an,Movimento suave · lig.,부드러운 움직임 · 켜짐,Mouvement fluide · oui,Movimento fluido · sì,
+LAUNCHER_SMOOTH_MOTION_OFF,Smooth motion · off,なめらかな動き · オフ,Movimiento fluido · no,Flüssige Bewegung · aus,Movimento suave · desl.,부드러운 움직임 · 꺼짐,Mouvement fluide · non,Movimento fluido · no,
+LAUNCHER_TEXT_FONT_POP_TEST,Text font · Pop (test),文字フォント · Pop（試作）,Fuente · Pop (prueba),Textschrift · Pop (Test),Fonte · Pop (teste),텍스트 글꼴 · Pop (테스트),Police · Pop (test),Font · Pop (prova),
+LAUNCHER_TEXT_FONT_UNIFONT,Text font · Unifont,文字フォント · Unifont,Fuente · Unifont,Textschrift · Unifont,Fonte · Unifont,텍스트 글꼴 · Unifont,Police · Unifont,Font · Unifont,
+LAUNCHER_16_9_3D_SCENES_SHOW_MORE_AT_THE_SIDES,16:9: 3D scenes show more at the sides.,16:9：3D場面の左右が広く見えます。,16:9: las escenas 3D muestran más por los lados.,16:9: 3D-Szenen zeigen mehr an den Seiten.,16:9: as cenas 3D mostram mais dos lados.,16:9: 3D 장면의 양옆이 더 보입니다.,16:9 : les scènes 3D montrent plus sur les côtés.,16:9: le scene 3D mostrano di più ai lati.,
+LAUNCHER_4_3_THE_N64_S_PICTURE_SHAPE,4:3: the N64's picture shape.,4:3：N64の画面の形。,4:3: la forma de la imagen de la N64.,4:3: die Bildform des N64.,4:3: o formato da imagem do N64.,4:3: N64의 화면 비율.,4:3 : la forme de l'image de la N64.,4:3: la forma dell'immagine del N64.,
+LAUNCHER_SMOOTH_MOTION_DRAWS_IN_BETWEEN_FRAMES_ON,Smooth motion draws in-between frames (one frame of extra delay).,なめらかな動きは中間フレームを描きます（1フレーム分の遅延が増えます）。,El Movimiento fluido dibuja fotogramas intermedios (un fotograma más de retraso).,Flüssige Bewegung zeichnet Zwischenbilder (ein Bild mehr Verzögerung).,O Movimento suave desenha quadros intermediários (um quadro a mais de atraso).,부드러운 움직임은 중간 프레임을 그립니다 (1프레임 지연 추가).,Le Mouvement fluide dessine des images intermédiaires (une image de délai en plus).,Il Movimento fluido disegna fotogrammi intermedi (un fotogramma di ritardo in più).,
+LAUNCHER_COULD_NOT_COPY_THE_WESTERN_NAMES_FILE_1,Could not copy the Western names file ({1}): {2},海外版の名前ファイル（{1}）をコピーできませんでした：{2},No se pudo copiar el archivo de nombres occidentales ({1}): {2},Die Datei für westliche Namen ({1}) konnte nicht kopiert werden: {2},Não foi possível copiar o arquivo de nomes ocidentais ({1}): {2},서양판 이름 파일({1})을 복사하지 못했습니다: {2},Impossible de copier le fichier de noms occidentaux ({1}) : {2},Impossibile copiare il file dei nomi occidentali ({1}): {2},
+LAUNCHER_CANNOT_READ_A_RAW_32_KIB_POCKET_MONSTERS,Cannot read a raw 32 KiB Pocket Monsters Stadium SRAM save (.sra) from that file.,そのファイルから32KiBのポケモンスタジアムのSRAMセーブ（.sra）を読み込めません。,No se puede leer una partida SRAM de 32 KiB de Pocket Monsters Stadium (.sra) en ese archivo.,Aus dieser Datei kann kein roher 32-KiB-SRAM-Spielstand von Pocket Monsters Stadium (.sra) gelesen werden.,Não é possível ler um save SRAM bruto de 32 KiB do Pocket Monsters Stadium (.sra) desse arquivo.,그 파일에서 32KiB 포켓몬 스타디움 SRAM 세이브(.sra)를 읽을 수 없습니다.,Impossible de lire une sauvegarde SRAM brute de 32 Kio de Pocket Monsters Stadium (.sra) dans ce fichier.,Impossibile leggere un salvataggio SRAM grezzo da 32 KiB di Pocket Monsters Stadium (.sra) da quel file.,
+LAUNCHER_COULD_NOT_READ_THE_COMPLETE_SAVE_FILE,Could not read the complete save file.,セーブファイルを最後まで読み込めませんでした。,No se pudo leer el archivo de partida completo.,Die Spielstanddatei konnte nicht vollständig gelesen werden.,Não foi possível ler o arquivo de save inteiro.,세이브 파일을 끝까지 읽지 못했습니다.,Impossible de lire tout le fichier de sauvegarde.,Impossibile leggere tutto il file di salvataggio.,
+LAUNCHER_CANNOT_CREATE_THE_SAVES_FOLDER_BESIDE_TH,Cannot create the saves folder beside the launcher: {1},ランチャーの横にセーブフォルダを作れません：{1},No se puede crear la carpeta de partidas junto al lanzador: {1},Der Spielstandordner neben dem Launcher kann nicht erstellt werden: {1},Não é possível criar a pasta de saves ao lado do inicializador: {1},런처 옆에 세이브 폴더를 만들 수 없습니다: {1},Impossible de créer le dossier des sauvegardes à côté du lanceur : {1},Impossibile creare la cartella dei salvataggi accanto al launcher: {1},
+LAUNCHER_CANNOT_WRITE_THE_IMPORTED_SAVE_BESIDE_TH,Cannot write the imported save beside the launcher.,取り込んだセーブをランチャーの横に書き込めません。,No se puede escribir la partida importada junto al lanzador.,Der importierte Spielstand kann nicht neben den Launcher geschrieben werden.,Não é possível gravar o save importado ao lado do inicializador.,가져온 세이브를 런처 옆에 쓸 수 없습니다.,Impossible d'écrire la sauvegarde importée à côté du lanceur.,Impossibile scrivere il salvataggio importato accanto al launcher.,
+LAUNCHER_COULD_NOT_FINISH_WRITING_THE_IMPORTED_SA,Could not finish writing the imported save.,取り込んだセーブを最後まで書き込めませんでした。,No se pudo terminar de escribir la partida importada.,Der importierte Spielstand konnte nicht fertig geschrieben werden.,Não foi possível terminar de gravar o save importado.,가져온 세이브를 끝까지 쓰지 못했습니다.,Impossible de finir d'écrire la sauvegarde importée.,Impossibile finire di scrivere il salvataggio importato.,
+LAUNCHER_TOO_MANY_IMPORTS_WITH_THIS_NAME_CHOOSE_A,Too many imports with this name. Choose another save filename.,この名前の取り込みが多すぎます。別のセーブファイル名を選んでください。,Demasiadas importaciones con este nombre. Elige otro nombre de archivo.,Zu viele Importe mit diesem Namen. Wähle einen anderen Dateinamen.,Importações demais com este nome. Escolha outro nome de arquivo.,이 이름으로 가져온 파일이 너무 많습니다. 다른 세이브 파일 이름을 고르세요.,Trop d'imports portant ce nom. Choisissez un autre nom de fichier.,Troppe importazioni con questo nome. Scegli un altro nome per il file.,
+LAUNCHER_CANNOT_CREATE_FILE_1,Cannot create file: {1},ファイルを作れません：{1},No se puede crear el archivo: {1},Datei kann nicht erstellt werden: {1},Não é possível criar o arquivo: {1},파일을 만들 수 없습니다: {1},Impossible de créer le fichier : {1},Impossibile creare il file: {1},
+LAUNCHER_COULD_NOT_FINISH_WRITING_1,Could not finish writing: {1},最後まで書き込めませんでした：{1},No se pudo terminar de escribir: {1},Konnte nicht fertig geschrieben werden: {1},Não foi possível terminar de gravar: {1},끝까지 쓰지 못했습니다: {1},Impossible de finir l'écriture : {1},Impossibile finire di scrivere: {1},
+LAUNCHER_CANNOT_CREATE_FOLDER_1,Cannot create folder: {1},フォルダを作れません：{1},No se puede crear la carpeta: {1},Ordner kann nicht erstellt werden: {1},Não é possível criar a pasta: {1},폴더를 만들 수 없습니다: {1},Impossible de créer le dossier : {1},Impossibile creare la cartella: {1},
+LAUNCHER_FILE_IS_NOT_WRITABLE_1,File is not writable: {1},ファイルに書き込めません：{1},No se puede escribir en el archivo: {1},Datei ist nicht beschreibbar: {1},O arquivo não pode ser gravado: {1},파일에 쓸 수 없습니다: {1},Le fichier n'est pas modifiable : {1},Il file non è scrivibile: {1},
+LAUNCHER_CANNOT_REMOVE_TEMPORARY_FILE_IN_1,Cannot remove temporary file in: {1},一時ファイルを削除できません：{1},No se puede eliminar el archivo temporal en: {1},Temporäre Datei kann nicht entfernt werden in: {1},Não é possível remover o arquivo temporário em: {1},임시 파일을 지울 수 없습니다: {1},Impossible de supprimer le fichier temporaire dans : {1},Impossibile rimuovere il file temporaneo in: {1},
+LAUNCHER_SETTINGS_1,Settings: {1},設定：{1},Ajustes: {1},Einstellungen: {1},Configurações: {1},설정: {1},Réglages : {1},Impostazioni: {1},
+LAUNCHER_CHOOSE_A_SAVE_LOCATION,Choose a save location.,セーブの保存先を選んでください。,Elige dónde guardar la partida.,Wähle einen Speicherort für den Spielstand.,Escolha um local para o save.,세이브 위치를 고르세요.,Choisissez un emplacement de sauvegarde.,Scegli dove salvare.,
+LAUNCHER_NO_BATTERY_SAVE_YET_A_NEW_GAME_WILL_STAR,No battery save yet; a new game will start. Transfer Pak features require saved progress.,まだ電池バックアップのセーブがありません。新しいゲームが始まります。64GBパックの機能を使うにはセーブされた進行状況が必要です。,Aún no hay partida en la pila; empezará una partida nueva. Las funciones del Transfer Pak necesitan progreso guardado.,Noch kein Batterie-Spielstand; ein neues Spiel beginnt. Transfer-Pak-Funktionen brauchen gespeicherten Fortschritt.,Ainda não há save na bateria; um jogo novo vai começar. Os recursos do Transfer Pak precisam de progresso salvo.,아직 배터리 세이브가 없습니다. 새 게임이 시작됩니다. 64GB팩 기능을 쓰려면 저장된 진행 상황이 필요합니다.,Pas encore de sauvegarde sur pile ; une nouvelle partie va commencer. Les fonctions du Transfer Pak demandent une progression sauvegardée.,Ancora nessun salvataggio a batteria; inizierà una nuova partita. Le funzioni del Transfer Pak richiedono progressi salvati.,
+LAUNCHER_SAVE_HAS_THE_WRONG_SIZE_OR_CANNOT_BE_REA,Save has the wrong size or cannot be read: {1},セーブのサイズが違うか読み込めません：{1},La partida tiene un tamaño incorrecto o no se puede leer: {1},Der Spielstand hat die falsche Größe oder ist nicht lesbar: {1},O save tem o tamanho errado ou não pode ser lido: {1},세이브 크기가 다르거나 읽을 수 없습니다: {1},La sauvegarde n'a pas la bonne taille ou est illisible : {1},Il salvataggio ha la dimensione sbagliata o non si può leggere: {1},
+LAUNCHER_INVALID_CARTRIDGE_SAVE_1_USE_IMPORT_SAVE,Invalid cartridge save: {1} Use Import save to select a working copy. {2},カートリッジのセーブが不正です：{1} 「セーブを取り込む」で使えるコピーを選んでください。{2},Partida de cartucho no válida: {1} Usa Importar partida para elegir una copia que funcione. {2},Ungültiger Modul-Spielstand: {1} Wähle mit „Spielstand importieren“ eine funktionierende Kopie. {2},Save de cartucho inválido: {1} Use Importar save para escolher uma cópia que funcione. {2},잘못된 카트리지 세이브: {1} '세이브 가져오기'로 쓸 수 있는 사본을 고르세요. {2},Sauvegarde de cartouche invalide : {1} Utilisez Importer pour choisir une copie qui fonctionne. {2},Salvataggio della cassetta non valido: {1} Usa Importa per scegliere una copia funzionante. {2},
+LAUNCHER_THE_SAVE_IS_IN_1_THE_GAME_REWRITES_IT_IN,The save is in {1}; the game rewrites it in N64 byte order when it starts (the original is kept in <save>.backups).,セーブは{1}です。ゲームは起動時にN64のバイト順で書き直します（元のファイルは <save>.backups に残ります）。,La partida está en {1}; el juego la reescribe en el orden de bytes de N64 al iniciarse (el original se guarda en <save>.backups).,Der Spielstand liegt in {1} vor; das Spiel schreibt ihn beim Start in N64-Bytereihenfolge um (das Original bleibt in <save>.backups).,O save está em {1}; o jogo o regrava na ordem de bytes do N64 ao iniciar (o original fica em <save>.backups).,세이브가 {1}입니다. 게임이 시작할 때 N64 바이트 순서로 다시 씁니다 (원본은 <save>.backups에 남습니다).,La sauvegarde est en {1} ; le jeu la réécrit dans l'ordre d'octets de la N64 au lancement (l'original est gardé dans <save>.backups).,Il salvataggio è in {1}; il gioco lo riscrive nell'ordine dei byte del N64 all'avvio (l'originale resta in <save>.backups).,
+LAUNCHER_TRAINER_CHECKSUM_IS_NOT_VALID_THE_SAVE_M,"Trainer checksum is not valid; the save may be blank, damaged or incompatible with this cartridge.",トレーナーのチェックサムが正しくありません。セーブが空か、壊れているか、このカートリッジに合っていない可能性があります。,"La suma de verificación del Entrenador no es válida; la partida puede estar vacía, dañada o no ser compatible con este cartucho.","Die Trainer-Prüfsumme ist ungültig; der Spielstand ist eventuell leer, beschädigt oder passt nicht zu diesem Modul.","A soma de verificação do Treinador não é válida; o save pode estar vazio, danificado ou não ser compatível com este cartucho.","트레이너 체크섬이 올바르지 않습니다. 세이브가 비었거나, 손상되었거나, 이 카트리지와 맞지 않을 수 있습니다.","La somme de contrôle du Dresseur n'est pas valide ; la sauvegarde est peut-être vide, abîmée ou incompatible avec cette cartouche.","Il checksum dell'Allenatore non è valido; il salvataggio potrebbe essere vuoto, danneggiato o non compatibile con questa cassetta.",
+LAUNCHER_STADIUM_SAVE,Stadium save: ,スタジアムのセーブ：,Partida de Stadium: ,Stadium-Spielstand: ,Save do Stadium: ,스타디움 세이브: ,Sauvegarde de Stadium : ,Salvataggio di Stadium: ,
+LAUNCHER_PLAYER_1_3,Player {1}: ,プレイヤー{1}：,Jugador {1}: ,Spieler {1}: ,Jogador {1}: ,플레이어 {1}: ,Joueur {1} : ,Giocatore {1}: ,
+LAUNCHER_CHOOSE_A_READABLE_GAME_BOY_ROM,Choose a readable Game Boy ROM.,読み込めるゲームボーイのROMを選んでください。,Elige una ROM de Game Boy legible.,Wähle eine lesbare Game-Boy-ROM.,Escolha uma ROM de Game Boy legível.,읽을 수 있는 게임보이 ROM을 고르세요.,Choisissez une ROM Game Boy lisible.,Scegli una ROM Game Boy leggibile.,
+LAUNCHER_GAME_BOY_ROM_HEADER_OR_SIZE_IS_INVALID_C,Game Boy ROM header or size is invalid. Choose a complete cartridge dump.,ゲームボーイのROMのヘッダーかサイズが不正です。完全なカートリッジのダンプを選んでください。,La cabecera o el tamaño de la ROM de Game Boy no son válidos. Elige un volcado completo del cartucho.,Header oder Größe der Game-Boy-ROM ist ungültig. Wähle einen vollständigen Modul-Dump.,O cabeçalho ou o tamanho da ROM de Game Boy é inválido. Escolha um dump completo do cartucho.,게임보이 ROM의 헤더나 크기가 잘못되었습니다. 완전한 카트리지 덤프를 고르세요.,L'en-tête ou la taille de la ROM Game Boy n'est pas valide. Choisissez un dump complet de la cartouche.,L'intestazione o la dimensione della ROM Game Boy non è valida. Scegli un dump completo della cassetta.,
+LAUNCHER_THIS_CARTRIDGE_IS_NOT_A_RECOGNIZED_RED_G,"This cartridge is not a recognized Red, Green, Blue or Yellow release; Stadium compatibility is not assured.",このカートリッジは赤・緑・青・ピカチュウとして認識されません。スタジアムとの互換性は保証されません。,"Este cartucho no es una edición Roja, Verde, Azul o Amarilla reconocida; no se garantiza la compatibilidad con Stadium.","Dieses Modul ist keine erkannte Rote, Grüne, Blaue oder Gelbe Edition; die Kompatibilität mit Stadium ist nicht gesichert.","Este cartucho não é uma versão Red, Green, Blue ou Yellow reconhecida; a compatibilidade com o Stadium não é garantida.","이 카트리지는 레드, 그린, 블루, 옐로로 인식되지 않습니다. 스타디움과의 호환은 보장되지 않습니다.","Cette cartouche n'est pas une version Rouge, Verte, Bleue ou Jaune reconnue ; la compatibilité avec Stadium n'est pas garantie.","Questa cassetta non è una versione Rossa, Verde, Blu o Gialla riconosciuta; la compatibilità con Stadium non è garantita.",
+LAUNCHER_CARTRIDGE_HAS_NO_SUPPORTED_BATTERY_RAM,Cartridge has no supported battery RAM.,カートリッジに対応する電池バックアップRAMがありません。,El cartucho no tiene una RAM con pila compatible.,Das Modul hat keinen unterstützten Batterie-RAM.,O cartucho não tem RAM com bateria suportada.,카트리지에 지원되는 배터리 RAM이 없습니다.,La cartouche n'a pas de RAM sur pile prise en charge.,La cassetta non ha una RAM a batteria supportata.,
+LAUNCHER_TWO_ACTIVE_CARTRIDGES_SHARE_THE_SAME_SAV,Two active cartridges share the same save file. Choose separate saves.,2つのカートリッジが同じセーブファイルを使っています。別々のセーブを選んでください。,Dos cartuchos activos comparten el mismo archivo de partida. Elige partidas distintas.,Zwei aktive Module teilen sich dieselbe Spielstanddatei. Wähle getrennte Spielstände.,Dois cartuchos ativos usam o mesmo arquivo de save. Escolha saves separados.,켜진 카트리지 두 개가 같은 세이브 파일을 씁니다. 다른 세이브를 고르세요.,Deux cartouches actives utilisent le même fichier de sauvegarde. Choisissez des sauvegardes séparées.,Due cassette attive usano lo stesso file di salvataggio. Scegli salvataggi separati.,
+LAUNCHER_THE_SAVE_POINTS_TO_THE_ROM_ITSELF_CHOOSE,The save points to the ROM itself. Choose a separate .sav file.,セーブがROM自体を指しています。別の.savファイルを選んでください。,La partida apunta a la propia ROM. Elige otro archivo .sav.,Der Spielstand zeigt auf die ROM selbst. Wähle eine eigene .sav-Datei.,O save aponta para a própria ROM. Escolha um arquivo .sav separado.,세이브가 ROM 자체를 가리킵니다. 별도의 .sav 파일을 고르세요.,La sauvegarde pointe vers la ROM elle-même. Choisissez un fichier .sav séparé.,Il salvataggio punta alla ROM stessa. Scegli un file .sav separato.,
+LAUNCHER_CANNOT_CREATE_SAVE_FOLDER_1,Cannot create save folder: {1},セーブフォルダを作れません：{1},No se puede crear la carpeta de partidas: {1},Spielstandordner kann nicht erstellt werden: {1},Não é possível criar a pasta de saves: {1},세이브 폴더를 만들 수 없습니다: {1},Impossible de créer le dossier des sauvegardes : {1},Impossibile creare la cartella dei salvataggi: {1},
+LAUNCHER_CANNOT_BACK_UP_THE_EXISTING_SAVE_IT_WAS,Cannot back up the existing save; it was kept unchanged: {1},既存のセーブをバックアップできません（そのまま残しています）：{1},No se puede hacer una copia de la partida existente; se ha conservado sin cambios: {1},Der vorhandene Spielstand kann nicht gesichert werden; er bleibt unverändert: {1},Não é possível fazer backup do save existente; ele foi mantido sem mudanças: {1},기존 세이브를 백업할 수 없습니다. 그대로 두었습니다: {1},Impossible de copier la sauvegarde existante ; elle n'a pas été modifiée : {1},Impossibile fare il backup del salvataggio esistente; è rimasto invariato: {1},
+LAUNCHER_CANNOT_MAINTAIN_SAVE_BACKUPS_THE_ACTIVE,Cannot maintain save backups; the active file was kept unchanged: {1},セーブのバックアップを管理できません（使用中のファイルはそのまま残しています）：{1},No se pueden mantener las copias de seguridad; el archivo activo se ha conservado sin cambios: {1},Spielstand-Sicherungen können nicht verwaltet werden; die aktive Datei bleibt unverändert: {1},Não é possível manter os backups do save; o arquivo ativo foi mantido sem mudanças: {1},세이브 백업을 관리할 수 없습니다. 사용 중인 파일은 그대로 두었습니다: {1},Impossible de gérer les copies de sauvegarde ; le fichier actif n'a pas été modifié : {1},Impossibile gestire i backup dei salvataggi; il file attivo è rimasto invariato: {1},
+LAUNCHER_COULD_NOT_REPLACE_SAVE_THE_PREVIOUS_FILE,Could not replace save; the previous file was preserved.,セーブを置き換えられませんでした。前のファイルは残っています。,No se pudo sustituir la partida; se conservó el archivo anterior.,Spielstand konnte nicht ersetzt werden; die vorherige Datei bleibt erhalten.,Não foi possível substituir o save; o arquivo anterior foi preservado.,세이브를 바꾸지 못했습니다. 이전 파일은 보존되었습니다.,Impossible de remplacer la sauvegarde ; le fichier précédent a été conservé.,Impossibile sostituire il salvataggio; il file precedente è stato conservato.,
+LAUNCHER_NO_READABLE_STADIUM_CARTRIDGE_SAVE_TO_EX,No readable Stadium cartridge save to export yet.,書き出せるスタジアムのカートリッジのセーブがまだありません。,Aún no hay ninguna partida de cartucho de Stadium legible que exportar.,Noch kein lesbarer Stadium-Modul-Spielstand zum Exportieren.,Ainda não há save de cartucho do Stadium legível para exportar.,아직 내보낼 수 있는 스타디움 카트리지 세이브가 없습니다.,Pas encore de sauvegarde de cartouche Stadium lisible à exporter.,Ancora nessun salvataggio di cassetta di Stadium leggibile da esportare.,
+LAUNCHER_CANNOT_CREATE_EXPORTS_FOLDER_1,Cannot create exports folder: {1},書き出しフォルダを作れません：{1},No se puede crear la carpeta de exportaciones: {1},Exportordner kann nicht erstellt werden: {1},Não é possível criar a pasta de exportações: {1},내보내기 폴더를 만들 수 없습니다: {1},Impossible de créer le dossier des exports : {1},Impossibile creare la cartella delle esportazioni: {1},
+LAUNCHER_CANNOT_CREATE_DIAGNOSTICS_FOLDER_1,Cannot create diagnostics folder: {1},調査用フォルダを作れません：{1},No se puede crear la carpeta de diagnóstico: {1},Diagnoseordner kann nicht erstellt werden: {1},Não é possível criar a pasta de diagnóstico: {1},진단 폴더를 만들 수 없습니다: {1},Impossible de créer le dossier de diagnostic : {1},Impossibile creare la cartella della diagnostica: {1},
+LAUNCHER_N64_BYTE_ORDER,N64 byte order,N64のバイト順,orden de bytes de N64,N64-Bytereihenfolge,ordem de bytes do N64,N64 바이트 순서,ordre d'octets N64,ordine dei byte N64,
+LAUNCHER_WORD_SWAPPED_PROJECT64_BYTE_ORDER,word-swapped (Project64) byte order,ワードスワップ（Project64）のバイト順,orden de bytes intercambiado por palabras (Project64),wortvertauschter (Project64) Bytereihenfolge,ordem de bytes trocada por palavras (Project64),워드 교환(Project64) 바이트 순서,ordre d'octets inversé par mots (Project64),ordine dei byte scambiato per parole (Project64),
+LAUNCHER_HALFWORD_SWAPPED_BYTE_ORDER,halfword-swapped byte order,ハーフワードスワップのバイト順,orden de bytes intercambiado por medias palabras,halbwortvertauschter Bytereihenfolge,ordem de bytes trocada por meias palavras,하프워드 교환 바이트 순서,ordre d'octets inversé par demi-mots,ordine dei byte scambiato per mezze parole,
+LAUNCHER_THE_BYTE_ORDER_OF_EARLIER_PORT_BUILDS,the byte order of earlier port builds,以前のポート版のバイト順,el orden de bytes de versiones anteriores del port,der Bytereihenfolge früherer Port-Versionen,ordem de bytes de versões anteriores do port,이전 포트 버전의 바이트 순서,ordre d'octets des anciennes versions du port,ordine dei byte delle versioni precedenti del port,
+LAUNCHER_A_BLANK_SAVE,a blank save,空のセーブ,una partida vacía,einem leeren Spielstand,um save vazio,빈 세이브,sauvegarde vide,salvataggio vuoto,

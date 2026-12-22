@@ -19,8 +19,11 @@ DATA_FILES = {
     "translations/ai.csv": "translations/ai.csv",
     "translations/human.csv": "translations/human.csv",
     "translations/localized.csv": "translations/localized.csv",
+    "translations/launcher.csv": "translations/launcher.csv",
     "assets/font/unifont_subset.hex": "hippodrome-utils/assets/font/unifont_subset.hex",
     "assets/font/pop_subset.ttf": "hippodrome-utils/assets/font/pop_subset.ttf",
+    # (the same Unifont glyphs as outlines: the launcher's Dear ImGui text beyond Latin-1, src/port/launcher.cpp)
+    "assets/font/unifont_subset.otf": "hippodrome-utils/assets/font/unifont_subset.otf",
     "assets/font/text3d_subset.otf": "assets/font/text3d_subset.otf",
 }
 out = pathlib.Path(args[0]) if args else root / "build/plethron.o2r"

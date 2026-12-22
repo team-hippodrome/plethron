@@ -1,4 +1,5 @@
 #include "zero_sram.h"
+#include "launcher_text.h" // N_ (the names are drawn translated by the launcher)
 
 #include <algorithm>
 #include <cstring>
@@ -20,11 +21,11 @@ const std::vector<RecordKind>& Kinds() {
 
 const char* OrderName(Order order) {
     switch (order) {
-        case Order::N64: return "N64 byte order";
-        case Order::WordSwapped: return "word-swapped (Project64) byte order";
-        case Order::HalfSwapped: return "halfword-swapped byte order";
-        case Order::HostFields: return "the byte order of earlier port builds";
-        case Order::Blank: return "a blank save";
+        case Order::N64: return N_("N64 byte order");
+        case Order::WordSwapped: return N_("word-swapped (Project64) byte order");
+        case Order::HalfSwapped: return N_("halfword-swapped byte order");
+        case Order::HostFields: return N_("the byte order of earlier port builds");
+        case Order::Blank: return N_("a blank save");
     }
     return "";
 }

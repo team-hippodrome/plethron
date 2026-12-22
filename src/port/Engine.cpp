@@ -1,4 +1,5 @@
 #include "pad_assign.h"
+#include "launcher_text.h"
 #include "Engine.h"
 #include "file_io.h"
 #include "launcher_reliability.h"
@@ -1059,11 +1060,11 @@ static void FixedSize(int mode, int value, bool wide, int* width, int* lines) {
 }
 
 std::string ResolutionLabel(int mode, int value) {
-    if (mode == kResWindow) return "Match window";
+    if (mode == kResWindow) return LT("Match window");
     int w, h;
     FixedSize(mode, value, AspectSetting() == 1, &w, &h);
     char buf[64];
-    if (mode == kResN64) snprintf(buf, sizeof buf, "%s %d x %d", value == 1 ? "Native" : (std::to_string(value) + "x").c_str(), w, h);
+    if (mode == kResN64) snprintf(buf, sizeof buf, "%s %d x %d", value == 1 ? LT("Native") : (std::to_string(value) + "x").c_str(), w, h);
     else snprintf(buf, sizeof buf, "%dp %d x %d", value, w, h);
     return buf;
 }

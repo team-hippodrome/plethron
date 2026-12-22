@@ -1,5 +1,6 @@
 // Cheat settings (cheats.h): what the launcher's Cheats panel sets and the game reads.
 #include "cheats.h"
+#include "launcher_text.h" // N_ (the launcher draws the labels and hints translated)
 
 #include <cctype>
 #include <cstdio>
@@ -20,19 +21,19 @@ void CVarClear(const char* name);
 namespace {
 
 const Port::CheatInfo kCheats[PORT_CHEAT_COUNT] = {
-    { "InfiniteHp", "Infinite HP", "Your Pokémon take no damage and are kept at full HP (Self-Destruct and Explosion "
-                                   "still faint them)" },
-    { "InfinitePp", "Infinite PP", "Your moves use no PP" },
-    { "NoStatus", "Status always good", "Sleep, poison, burn, freeze, paralysis and confusion are cured as soon as they "
-                                        "hit your Pokémon" },
-    { "NeverMiss", "Your moves never miss", "Your moves skip the accuracy roll (a Pokémon underground or in the air, "
-                                            "Mist and Dream Eater on an awake target still fail)" },
-    { "FoeNeverHits", "Opponent never hits", "Every move aimed at your Pokémon misses" },
-    { "MoveFirst", "Always your turn first", "You act first every turn, whatever the Speed or Quick Attack" },
-    { "PerfectStats", "Perfect stats", "Your Pokémon battle with perfect DVs and stat experience: Attack, Defense, "
-                                       "Speed and Special as high as their level allows (HP is unchanged)" },
-    { "FoeMinStats", "Opponent minimum stats", "Your opponents' Pokémon battle with zero DVs and stat experience: "
-                                               "the lowest Attack, Defense, Speed and Special for their level" },
+    { "InfiniteHp", N_("Infinite HP"), N_("Your Pokémon take no damage and are kept at full HP (Self-Destruct and Explosion "
+                                         "still faint them)") },
+    { "InfinitePp", N_("Infinite PP"), N_("Your moves use no PP") },
+    { "NoStatus", N_("Status always good"), N_("Sleep, poison, burn, freeze, paralysis and confusion are cured as soon as they "
+                                              "hit your Pokémon") },
+    { "NeverMiss", N_("Your moves never miss"), N_("Your moves skip the accuracy roll (a Pokémon underground or in the air, "
+                                                  "Mist and Dream Eater on an awake target still fail)") },
+    { "FoeNeverHits", N_("Opponent never hits"), N_("Every move aimed at your Pokémon misses") },
+    { "MoveFirst", N_("Always your turn first"), N_("You act first every turn, whatever the Speed or Quick Attack") },
+    { "PerfectStats", N_("Perfect stats"), N_("Your Pokémon battle with perfect DVs and stat experience: Attack, Defense, "
+                                             "Speed and Special as high as their level allows (HP is unchanged)") },
+    { "FoeMinStats", N_("Opponent minimum stats"), N_("Your opponents' Pokémon battle with zero DVs and stat experience: "
+                                                     "the lowest Attack, Defense, Speed and Special for their level") },
 };
 
 std::string Key(int cheat) {
