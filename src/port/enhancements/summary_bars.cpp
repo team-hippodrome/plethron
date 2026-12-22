@@ -36,10 +36,10 @@ ImU32 Rgba(int r, int g, int b, int a) {
     return IM_COL32(std::clamp(r, 0, 255), std::clamp(g, 0, 255), std::clamp(b, 0, 255), std::clamp(a, 0, 255));
 }
 
-const char* Str(const char* id, const char* kana, const char* en) {
+const char* Str(const char* id, const char* en) {
     const char* t = Port_Text_LookupId(id);
     if (t != nullptr && *t != '\0') return t;
-    return Port_Text_GetLanguage() == PORT_LANG_ORIGINAL ? kana : en;
+    return Port_Text_GetLanguage() == PORT_LANG_ORIGINAL ? Port_Text_KanaOr(id, en) : en;
 }
 
 // text at `size` pixels, squeezed down (to 70%) when it is wider than `maxw`, then clipped
@@ -257,7 +257,7 @@ void DrawCard(ImDrawList* dl, ImFont* f, const PortEnhBattleView& v, int s, int 
     {
         const hu_speed_range r = v.speed[s][i];
         char sp[48];
-        const char* label = Str("PORT_MEMORY_SPEED", "すばやさ", "Spe");
+        const char* label = Str("PORT_MEMORY_SPEED", "Spe");
         if (r.min == r.max) snprintf(sp, sizeof sp, "%s %u", label, r.min);
         else snprintf(sp, sizeof sp, "%s %u-%u", label, r.min, r.max);
         Text(dl, f, x, y, ts * 0.85f, tw, sp, Rgba(0x90, 0xD8, 0xFF, alpha));

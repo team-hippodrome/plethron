@@ -10,6 +10,7 @@ at runtime by key. Nothing here contains the original game text, except the kana
 | `human.csv` | Human translations and fixes. It has a row for every string with empty language cells; any cell you fill wins over `ai.csv`. |
 | `localized.csv` | The localized form of the name rows (see [Names](#names-localized-or-transliterated)). Edit it directly, by hand or by AI. |
 | `launcher.csv` | The launcher's own text (not the game's), keyed by its English. See [Launcher](#launcher). |
+| `port_kana.csv` | The port's own strings (enhancement overlays, the language select note) in kana, for the original language (にほんご). See [Port kana](#port-kana). |
 | `rom-text/` | **Gitignored.** Your own ROM's text, written by `tools/text/show_kana.py`. Never commit it. |
 
 The three tables (and the fonts: the text fonts from `hippodrome-utils/assets/font/`, shared with the other ports,
@@ -200,4 +201,17 @@ id,en,ja,es,de,pt,ko,fr,it,note
   language CLDR's `languageMatch` data matches to one of them (`ca`, `gl`, `eu` → Spanish, `gsw`, `lb` → German,
   `br`, `oc` → French, ...); else English. Test with `PORT_LAUNCHER_LANGUAGE=ko` (forces a language) or
   `PORT_LOCALE=ca-ES,en` (stands in for the system list).
+- On first launch, before the game has a language, the launcher asks (in its language, with Japanese below) how to
+  show the Japanese game: **Kanji** saves `gPort.Language` = Japanese with kanji (the port's font), **Kana only**
+  saves the original language (the ROM's font), and either skips the game's language select; **Another language**
+  leaves the choice to that screen. `PORT_LAUNCHER_JAPANESE_PROMPT=1` shows it again.
+
+## Port kana
+
+`port_kana.csv` (`id,kana,note`) holds what the port's own strings (text the ROM never had: enhancement overlays,
+the language select's note) show while the game runs in the original language. The code names them as
+`Str("PORT_ID", "English")` or `Port_Text_KanaOr("PORT_ID", fallback)`; in every other language the row's
+`ai.csv` / `human.csv` cells are used as before. Write kana and full-width signs (the ROM's text uses no kanji); a
+missing row shows the English. `python3 tools/text/check_port_kana.py` lists ids the code uses without a row and rows
+nothing uses.
 

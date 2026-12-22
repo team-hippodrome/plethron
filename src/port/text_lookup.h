@@ -56,6 +56,10 @@ const char* Port_Text_Lookup(const char* s);
 // draws itself (the language select screen) and strings it knows by name.
 const char* Port_Text_LookupId(const char* id);
 
+// The kana of the port's own string `id` (translations/port_kana.csv), shown in the original language, or `fallback`
+// when it has no row. The pointer stays valid for the run.
+const char* Port_Text_KanaOr(const char* id, const char* fallback);
+
 // The game copied string `src` into `dst` (Text_CopyString): `dst` keeps `src`'s id while it holds the same bytes, so
 // a copy of a string whose bytes have two meanings (ゴースト: HAUNTER_NAME / GHOST_TYPE_NAME) translates as its source.
 void Port_Text_NoteCopy(const char* dst, const char* src);

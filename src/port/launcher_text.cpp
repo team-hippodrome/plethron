@@ -237,17 +237,21 @@ const char* LauncherLanguageName(const std::string& code) {
 }
 
 const char* LauncherText(const char* en) {
+    return LauncherTextIn(LauncherLanguage(), en);
+}
+
+const char* LauncherTextIn(const std::string& language, const char* en) {
     if (en == nullptr) return "";
     Table& t = T();
     std::lock_guard<std::mutex> guard(t.lock);
-    const std::string cacheKey = t.language + '\0' + en;
+    const std::string cacheKey = language + '\0' + en;
     auto found = t.answers.find(cacheKey);
     if (found != t.answers.end()) return found->second->c_str();
     // "Change##pad": the label is translated, the id after ## stays
     const char* hidden = strstr(en, "##");
     const std::string key = hidden != nullptr ? std::string(en, hidden - en) : std::string(en);
     std::string answer = key;
-    auto column = t.cells.find(t.language);
+    auto column = t.cells.find(language);
     if (column != t.cells.end()) {
         auto cell = column->second.find(key);
         if (cell != column->second.end()) answer = cell->second;

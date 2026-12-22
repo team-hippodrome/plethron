@@ -33,6 +33,8 @@ const char* LauncherLanguageName(const std::string& code);
 const char* LauncherText(const char* en);
 
 // LauncherText with {1}, {2} ... replaced by `args` in that order (a translation may move them).
+// LauncherText in another of the languages ("ja" for a line shown in Japanese beside the launcher's language)
+const char* LauncherTextIn(const std::string& language, const char* en);
 std::string LauncherFormat(const char* en, std::initializer_list<std::string> args);
 
 // The non-ASCII characters the table's language columns and the language names hold, as UTF-8 (the launcher adds

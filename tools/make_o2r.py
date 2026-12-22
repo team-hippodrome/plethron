@@ -19,6 +19,7 @@ DATA_FILES = {
     "translations/ai.csv": "translations/ai.csv",
     "translations/human.csv": "translations/human.csv",
     "translations/localized.csv": "translations/localized.csv",
+    "translations/port_kana.csv": "translations/port_kana.csv",
     "translations/launcher.csv": "translations/launcher.csv",
     "assets/font/unifont_subset.hex": "hippodrome-utils/assets/font/unifont_subset.hex",
     "assets/font/pop_subset.ttf": "hippodrome-utils/assets/font/pop_subset.ttf",

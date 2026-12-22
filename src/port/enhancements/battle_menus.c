@@ -86,11 +86,11 @@ static const u16 kSwitch6[6] = { BM_BTN_CUP, BM_BTN_CLEFT, BM_BTN_B, BM_BTN_CRIG
 
 static u32 sFrame; // counts the battle's HUD frames
 
-// A port string: its translation, else the original language's kana, else English (as the memory screen's).
-static const char* Str(const char* id, const char* kana, const char* en) {
+// A port string: its translation, else (in the original language) its kana from translations/port_kana.csv, else English.
+static const char* Str(const char* id, const char* en) {
     const char* t = Port_Text_LookupId(id);
     if (t != NULL && *t != '\0') return t;
-    return (Port_Text_GetLanguage() == PORT_LANG_ORIGINAL) ? kana : en;
+    return (Port_Text_GetLanguage() == PORT_LANG_ORIGINAL) ? Port_Text_KanaOr(id, en) : en;
 }
 
 static s32 SideOf(ActivePokemon* a) {
@@ -225,10 +225,10 @@ static void DrawMoveDescription(ActivePokemon* a, s32 s, s32 slot, f32 size, f32
         const f32 th = 8.5f, ty = y + 4.0f;
         const f32 col[4] = { x + 6.0f, x + 78.0f, x + 136.0f, x + W - 5.0f };
         f32 tx;
-        tx = col[0] + Enh_Text(col[0], ty, th, 40.0f, Str("SUMMARY_TYPE", "タイプ／", "Type/"), 0xFF, 0xC8, 0xC8,
+        tx = col[0] + Enh_Text(col[0], ty, th, 40.0f, Str("SUMMARY_TYPE", "Type/"), 0xFF, 0xC8, 0xC8,
                                alpha);
         Enh_Text(tx, ty, th, col[1] - 3.0f - tx, Port_Text_Display(type->str), type->r, type->g, type->b, alpha);
-        tx = col[1] + Enh_Text(col[1], ty, th, 40.0f, Str("SUMMARY_POWER", "いりょく／", "Power/"), 0xFF, 0xC8,
+        tx = col[1] + Enh_Text(col[1], ty, th, 40.0f, Str("SUMMARY_POWER", "Power/"), 0xFF, 0xC8,
                                0xC8, alpha);
         if (data->power >= 2) {
             snprintf(buf, sizeof buf, "%d", data->power);
@@ -236,7 +236,7 @@ static void DrawMoveDescription(ActivePokemon* a, s32 s, s32 slot, f32 size, f32
             snprintf(buf, sizeof buf, "---");
         }
         Enh_Text(tx, ty, th, col[2] - 3.0f - tx, buf, 0xFF, 0xFF, 0xFF, alpha);
-        tx = col[2] + Enh_Text(col[2], ty, th, 40.0f, Str("SUMMARY_ACCURACY", "めいちゅう／", "Accuracy/"), 0xFF,
+        tx = col[2] + Enh_Text(col[2], ty, th, 40.0f, Str("SUMMARY_ACCURACY", "Accuracy/"), 0xFF,
                                0xC8, 0xC8, alpha);
         snprintf(buf, sizeof buf, "%d%%", (((data->accuracy * 100) / 255) + 2) / 5 * 5);
         Enh_Text(tx, ty, th, col[3] - tx, buf, 0xFF, 0xFF, 0xFF, alpha);
@@ -570,11 +570,11 @@ static void DrawQueuedBar(ActivePokemon* a, s32 s, f32 x, f32 y, f32 fill) {
         TeamRoster* team = a->side->teamMember[0];
         if (slot >= 0 && slot < 6) what = Port_Text_Display((const char*)team->pokemonPicked[slot].nickname);
     }
-    snprintf(line, sizeof line, "%s %s", Str("PORT_QUEUE_NEXT", "つぎ：", "Next:"), what);
+    snprintf(line, sizeof line, "%s %s", Str("PORT_QUEUE_NEXT", "Next:"), what);
     Enh_Begin();
     Enh_Text(x + 6.0f, y + 4.0f, 10.0f, 120.0f, line, 0xFF, 0xFF, 0xFF, alpha);
     {
-        const char* hint = Str("PORT_QUEUE_HINT", "L：もどる  Z：やめる", "L: Back  Z: Cancel");
+        const char* hint = Str("PORT_QUEUE_HINT", "L: Back  Z: Cancel");
         f32 tw = Enh_TextWidth(8.0f, hint);
         if (tw > 70.0f) tw = 70.0f;
         Enh_Text(x + W - 6.0f - tw, y + 5.0f, 8.0f, 70.0f, hint, 0xE0, 0xE0, 0xF0, alpha);
@@ -682,7 +682,7 @@ static void DrawQueue(ActivePokemon* a, s32 s) {
     }
     // a tab above the window says what it is for
     {
-        const char* title = Str("PORT_QUEUE_TITLE", "つぎの めいれい", "Next order");
+        const char* title = Str("PORT_QUEUE_TITLE", "Next order");
         f32 tw = Enh_TextWidth(8.0f, title);
         Enh_Begin();
         Enh_Rect(x + 4.0f, y - 11.0f, tw + 8.0f, 11.0f, 0x00, 0x00, 0x00, (u8)(0xA0 * fill));

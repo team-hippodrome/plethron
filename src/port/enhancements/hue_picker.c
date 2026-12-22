@@ -217,11 +217,11 @@ s32 PortEnh_HuePickerStick(BattleMon* mon, f32 stick_x) {
     return 1;
 }
 
-// A Port string: its translation, else the original language's kana, else English (as the memory screen's).
-static const char* Str(const char* id, const char* kana, const char* en) {
+// A port string: its translation, else (in the original language) its kana from translations/port_kana.csv, else English.
+static const char* Str(const char* id, const char* en) {
     const char* t = Port_Text_LookupId(id);
     if (t != NULL && *t != '\0') return t;
-    return (Port_Text_GetLanguage() == PORT_LANG_ORIGINAL) ? kana : en;
+    return (Port_Text_GetLanguage() == PORT_LANG_ORIGINAL) ? Port_Text_KanaOr(id, en) : en;
 }
 
 void PortEnh_HuePickerDraw(s32 x, s32 y, s32 w, BattleMon* mon) {
@@ -254,7 +254,7 @@ void PortEnh_HuePickerDraw(s32 x, s32 y, s32 w, BattleMon* mon) {
         if (hu_hue_step_in_range(shift, 1, lo, hi) == shift) keyr = 0x18;
     }
     if (hu_hue_degrees(shift) == 0) {
-        value = Str("PORT_HUE_ORIGINAL", "もとの いろ", "Original");
+        value = Str("PORT_HUE_ORIGINAL", "Original");
         snprintf(buf, sizeof buf, "%s", value);
     } else if (restricted && hi - lo < 360) {
         snprintf(buf, sizeof buf, "%+d°", hu_hue_signed(shift) / HU_HUE_UNITS_PER_DEGREE);
@@ -264,7 +264,7 @@ void PortEnh_HuePickerDraw(s32 x, s32 y, s32 w, BattleMon* mon) {
     if (!chosen && shift != 0) {
         // a nickname's own hue: say so, the player has not picked it
         snprintf(buf + strlen(buf), sizeof buf - strlen(buf), " (%s)",
-                 Str("PORT_HUE_NICKNAME", "ニックネーム", "Nickname"));
+                 Str("PORT_HUE_NICKNAME", "Nickname"));
     }
 
     // the bar sits on the bottom edge of the model's panel: L and R at its ends step the hue
@@ -281,12 +281,12 @@ void PortEnh_HuePickerDraw(s32 x, s32 y, s32 w, BattleMon* mon) {
     Enh_Text(bx + 2.0f + (keyw - Enh_TextWidth(size, "L")) * 0.5f, by + 4.0f, size, 0.0f, "L", 0xFF, 0xFF, 0xFF, 0xFF);
     Enh_Text(bx + bw - keyw - 2.0f + (keyw - Enh_TextWidth(size, "R")) * 0.5f, by + 4.0f, size, 0.0f, "R", 0xFF, 0xFF,
              0xFF, 0xFF);
-    snprintf(line, sizeof line, "%s: %s", Str("PORT_HUE_LABEL", "いろ", "Color"), buf);
+    snprintf(line, sizeof line, "%s: %s", Str("PORT_HUE_LABEL", "Color"), buf);
     tw = Enh_TextWidth(size, line);
     if (tw > bw - 2.0f * keyw - 8.0f) tw = bw - 2.0f * keyw - 8.0f;
     Enh_Text(bx + (bw - tw) * 0.5f, by + 4.0f, size, bw - 2.0f * keyw - 8.0f, line, 0xFF, 0xFF, 0xFF, 0xFF);
     if (chosen) {
-        const char* reset = Str("PORT_HUE_RESET", "Z：もとにもどす", "Z: Reset");
+        const char* reset = Str("PORT_HUE_RESET", "Z: Reset");
         f32 rs = size - 1.0f;
         tw = Enh_TextWidth(rs, reset);
         if (tw > bw - 8.0f) tw = bw - 8.0f;
@@ -298,11 +298,8 @@ void PortEnh_HuePickerDraw(s32 x, s32 y, s32 w, BattleMon* mon) {
 
 // The bottom strip of the colour card the entry screen opens with Z: what the buttons do there.
 void PortEnh_HueCardHint(s32 x, s32 y, s32 w, s32 h, s32 party) {
-    const char* hint = party ? Str("PORT_HUE_CARD_PARTY",
-                                   "じゅうじキー じょうげ：ポケモン　L・R・スティック・さゆう：いろ　B：もどる",
-                                   "Up/Down: Pokémon  L/R/Stick/Left/Right: Color  B: Back")
-                             : Str("PORT_HUE_CARD", "L・R・スティック・じゅうじキー：いろ　B：もどる",
-                                   "L/R/Stick/D-Pad: Color  B: Back");
+    const char* hint = party ? Str("PORT_HUE_CARD_PARTY", "Up/Down: Pokémon  L/R/Stick/Left/Right: Color  B: Back")
+                             : Str("PORT_HUE_CARD", "L/R/Stick/D-Pad: Color  B: Back");
     f32 size = 16.0f;
     f32 tw = Enh_TextWidth(size, hint);
     if (tw > (f32)w - 16.0f) tw = (f32)w - 16.0f;

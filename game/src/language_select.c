@@ -55,7 +55,6 @@ static s32 sLanguageAnim; // 0 closed .. LANGSEL_EXPAND + LANGSEL_FILL fully ope
 static const char sLanguagePrompt[] = "Press C◀ for AI translations";
 static const char sLanguageAiNote[] = "AI translation";
 // The note in the original kana (the tables are not used for it); PORT_LANGUAGE_OPTIONS_NOTE in the others.
-static const char sLanguageNoteKana[] = "ことばは オプションで いつでも かえられます";
 static const char sLanguageNoteFallback[] = "You can change the language anytime in Options.";
 
 static s32 LanguageSelect_ItemCount(void) {
@@ -258,7 +257,7 @@ static s32 LanguageSelect_WrapNote(const char* text, char lines[][160]) {
 }
 
 static void LanguageSelect_DrawNote(void) {
-    const char* text = (Port_Text_GetLanguage() == PORT_LANG_ORIGINAL) ? sLanguageNoteKana
+    const char* text = (Port_Text_GetLanguage() == PORT_LANG_ORIGINAL) ? Port_Text_KanaOr("PORT_LANGUAGE_OPTIONS_NOTE", NULL)
                                                                        : Port_Text_LookupId("PORT_LANGUAGE_OPTIONS_NOTE");
     char lines[LANGSEL_NOTE_MAX_LINES][160];
     s32 count, width, height, y, i;

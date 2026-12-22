@@ -106,17 +106,17 @@ class MemoryScreenWindow : public Ship::GuiWindow {
     }
 
     void DrawHint(bool cLeft) {
-        const char* hint = cLeft ? Str("PORT_MEMORY_HINT_CLEFT", "Cひだり：トレーナーの きおく", "C-Left: Trainer memory")
-                                 : Str("PORT_MEMORY_HINT", "C：トレーナーの きおく", "C: Trainer memory");
+        const char* hint = cLeft ? Str("PORT_MEMORY_HINT_CLEFT", "C-Left: Trainer memory")
+                                 : Str("PORT_MEMORY_HINT", "C: Trainer memory");
         const float w = TextW(14.0f, hint);
         Rect(620.0f - w - 12.0f, 426.0f, w + 12.0f, 22.0f, Rgba(0, 0, 0, 0xA0), 4.0f);
         Txt(620.0f - w - 6.0f, 429.0f, 14.0f, 0, hint, Rgba(0xFF, 0xFF, 0xFF, 0xFF));
     }
 
     void DrawContents(const PortEnhMemoryView& v) {
-        Txt(kWinX + 16.0f, kWinY + 8.0f, 18.0f, 400.0f, Str("PORT_MEMORY_TITLE", "トレーナーの きおく", "Trainer memory"),
+        Txt(kWinX + 16.0f, kWinY + 8.0f, 18.0f, 400.0f, Str("PORT_MEMORY_TITLE", "Trainer memory"),
             Col(0xFF, 0xFF, 0xFF, 0xFF));
-        const char* back = Str("PORT_MEMORY_BACK", "Ｂ：もどる", "B: Back");
+        const char* back = Str("PORT_MEMORY_BACK", "B: Back");
         Txt(kWinX + kWinW - 16.0f - TextW(14.0f, back), kWinY + 12.0f, 14.0f, 0, back, Col(0xC0, 0xC0, 0xC0, 0xFF));
 
         // the trainers (Lv. 50-55 lists all fifteen finalists, so its rows are closer together)
@@ -132,7 +132,7 @@ class MemoryScreenWindow : public Ship::GuiWindow {
             snprintf(num, sizeof num, "%d", i + 1);
             Txt(kWinX + 14.0f, ry, 14.0f, 0, num, Col(0xC0, 0xC0, 0xC0, a));
             Txt(kWinX + 38.0f, ry, 14.0f, kListW - 36.0f,
-                v.reached[i] ? v.rowNames[i] : Str("PORT_MEMORY_NOT_MET", "まだ あっていない", "Not met yet"),
+                v.reached[i] ? v.rowNames[i] : Str("PORT_MEMORY_NOT_MET", "Not met yet"),
                 Col(0xFF, 0xFF, 0xFF, a));
         }
         Rect(kWinX + kListW + 16.0f, kWinY + 32.0f, 2.0f, kWinH - 40.0f, Col(0x40, 0x48, 0x60, 0xFF), 0.0f);
@@ -148,7 +148,7 @@ class MemoryScreenWindow : public Ship::GuiWindow {
         }
         const float ty = y + kHeaderH;
         if (v.teamCount == 0) {
-            Txt(x, ty, 14.0f, w, Str("PORT_MEMORY_TEAM_UNKNOWN", "てもちは まだ わからない", "Team not seen yet"),
+            Txt(x, ty, 14.0f, w, Str("PORT_MEMORY_TEAM_UNKNOWN", "Team not seen yet"),
                 Col(0xA0, 0xA0, 0xA0, 0xFF));
             return;
         }
@@ -166,7 +166,7 @@ class MemoryScreenWindow : public Ship::GuiWindow {
                 Txt(tx, ry + 15.0f, 12.0f, 0, buf, Col(0xE0, 0xE0, 0xE0, 0xFF));
             }
             if (m.hasSpeed) {
-                const char* label = Str("PORT_MEMORY_SPEED", "すばやさ", "Spe");
+                const char* label = Str("PORT_MEMORY_SPEED", "Spe");
                 if (m.speed.min == m.speed.max) snprintf(buf, sizeof buf, "%s %u", label, m.speed.min);
                 else snprintf(buf, sizeof buf, "%s %u-%u", label, m.speed.min, m.speed.max);
                 Txt(tx, ry + 28.0f, 12.0f, kRowMovesX - kRowTextX - 6.0f, buf, Col(0x90, 0xD8, 0xFF, 0xFF));
