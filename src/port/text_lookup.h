@@ -60,6 +60,14 @@ const char* Port_Text_LookupId(const char* id);
 // when it has no row. The pointer stays valid for the run.
 const char* Port_Text_KanaOr(const char* id, const char* fallback);
 
+// 1 when fewer than half of the strings have a human translation in `lang` (human.csv), so it is mostly the AI's:
+// the language select marks it "Mostly AI". 0 for the original and the kanji Japanese.
+int Port_Text_MostlyAi(int lang);
+
+// The launcher's language code ("ja", "en", ...; launcher_text.h): the language select offers a Japanese launcher
+// only the two Japanese choices, and starts other launchers on their own language.
+const char* Port_LauncherLanguageCode(void);
+
 // The game copied string `src` into `dst` (Text_CopyString): `dst` keeps `src`'s id while it holds the same bytes, so
 // a copy of a string whose bytes have two meanings (ゴースト: HAUNTER_NAME / GHOST_TYPE_NAME) translates as its source.
 void Port_Text_NoteCopy(const char* dst, const char* src);

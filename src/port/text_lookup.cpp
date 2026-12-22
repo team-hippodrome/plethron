@@ -765,6 +765,21 @@ void Port_Names_SetStyle(int style) {
     CVarSave();
 }
 
+int Port_Text_MostlyAi(int lang) {
+    if (lang <= PORT_LANG_JA || lang >= PORT_LANG_COUNT) {
+        return 0; // the original has no translation; the kanji Japanese is AI by name (日本語（AI漢字化）)
+    }
+    Port_Text_Init();
+    Tables& t = T();
+    std::lock_guard<std::mutex> lock(t.mutex);
+    size_t human = 0;
+    for (const auto& [id, row] : t.ai) {
+        auto h = t.human.find(id);
+        if (h != t.human.end() && !h->second.text[lang].empty()) human++;
+    }
+    return !t.ai.empty() && human * 2 < t.ai.size();
+}
+
 const char* Port_Text_LanguageName(int lang) {
     return (lang >= 0 && lang < PORT_LANG_COUNT) ? kNames[lang] : "";
 }

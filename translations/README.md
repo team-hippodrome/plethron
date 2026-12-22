@@ -1,7 +1,9 @@
 # Translations
 
-The PC port shows the original Japanese by default (にほんご, kana). On the language
-select screen, pressing C-Left unlocks the AI translations below. Text is looked up
+The PC port shows the original Japanese by default (にほんご, kana). The language select screen offers every
+language: にほんご（オリジナル）, 日本語（AI漢字化） and the translations below; one with fewer than half of its strings
+filled in `human.csv` gets an asterisk and "Mostly AI" while it is highlighted. When the launcher is in Japanese the
+screen offers only the two Japanese choices; otherwise it starts on the launcher's language. Text is looked up
 at runtime by key. Nothing here contains the original game text, except the kana of the short names in `localized.csv` (see below).
 
 | File | What it is |
@@ -201,10 +203,6 @@ id,en,ja,es,de,pt,ko,fr,it,note
   language CLDR's `languageMatch` data matches to one of them (`ca`, `gl`, `eu` → Spanish, `gsw`, `lb` → German,
   `br`, `oc` → French, ...); else English. Test with `PORT_LAUNCHER_LANGUAGE=ko` (forces a language) or
   `PORT_LOCALE=ca-ES,en` (stands in for the system list).
-- On first launch, before the game has a language, a launcher in Japanese asks which Japanese the game shows:
-  にほんご（オリジナル） (the original kana, the ROM's font) or 日本語（AI漢字化） (the kanji translation, the port's font).
-  It saves `gPort.Language`, so the game's language select is skipped. Other launcher languages get no question (the
-  game's language select asks). `PORT_LAUNCHER_JAPANESE_PROMPT=1` shows it anyway.
 
 ## Port kana
 
