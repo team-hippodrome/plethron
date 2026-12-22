@@ -1046,7 +1046,7 @@ class LauncherWindow : public Ship::GuiWindow {
     void DrawElement() override {
         State& s = *mState;
         mChanged = ApplyPick();
-        if (mJapanesePrompt) {
+        if (JapanesePromptShown()) {
             JapanesePrompt();
             return;
         }
@@ -1120,79 +1120,48 @@ class LauncherWindow : public Ship::GuiWindow {
     }
 
   private:
-    // First launch, before the game has a language (gPort.Language): how to show the Japanese game's text. Kanji is
-    // the kanji Japanese translation in the port's font, Kana the original (にほんご, the ROM's font); either is saved
-    // as gPort.Language, so the game's language select is skipped (Options changes it). Another language saves
-    // gLauncher.JapanesePrompted and leaves the choice to the game's language select. Asked in the launcher's
-    // language with Japanese below it. PORT_LAUNCHER_JAPANESE_PROMPT=1 shows it anyway (test hook).
+    // First launch in Japanese (the launcher's language, from the system or its picker), before the game has a
+    // language (gPort.Language): にほんご (the original kana, the ROM's font) or 日本語 (the kanji Japanese translation,
+    // the port's font), saved as gPort.Language, so the game's language select is skipped (Options changes it).
+    // Other languages get no question: the game's language select asks. PORT_LAUNCHER_JAPANESE_PROMPT=1 shows it in
+    // any language (test hook).
     static bool JapanesePromptWanted() {
         if (getenv("PORT_LAUNCHER_JAPANESE_PROMPT") != nullptr) return true;
         if (getenv("PORT_LANGUAGE") != nullptr || getenv("PORT_LAUNCHER_PLAY_AFTER") != nullptr) return false;
-        return !Port_Text_LanguageChosen() && CVarGetInteger("gLauncher.JapanesePrompted", 0) == 0;
+        return !Port_Text_LanguageChosen();
     }
     bool mJapanesePrompt = JapanesePromptWanted();
-
-    // a button with two centered lines: the launcher's language above, Japanese below (one line in Japanese)
-    bool TwoLineButton(const char* id, const char* en, float x, float y, float w, float h) {
-        const bool both = Port::LauncherLanguage() != "ja";
-        const bool clicked = Button(id, x, y, w, h);
-        const std::string top = LT(en), bottom = Port::LauncherTextIn("ja", en);
-        if (both) {
-            Text(x + (w - std::min(TextW(top, gFonts.body), w - 12)) / 2, y + h / 2 - 16, top, gFonts.body, Theme::text, w - 12);
-            Text(x + (w - std::min(TextW(bottom, gFonts.small), w - 12)) / 2, y + h / 2 + 3, bottom, gFonts.small, Theme::dim, w - 12);
-        } else {
-            Text(x + (w - std::min(TextW(top, gFonts.body), w - 12)) / 2, y + h / 2 - 7, top, gFonts.body, Theme::text, w - 12);
-        }
-        return clicked;
+    bool JapanesePromptShown() const {
+        return mJapanesePrompt && (Port::LauncherLanguage() == "ja" || getenv("PORT_LAUNCHER_JAPANESE_PROMPT") != nullptr);
     }
 
     void JapanesePrompt() {
         const bool handheld = Handheld();
         if (handheld) NavBeginFrame();
         const float height = handheld ? kHandheldH : kH;
-        const bool both = Port::LauncherLanguage() != "ja";
         if (!handheld) {
             Text(16, 10, "Plethron", gFonts.title);
             ImGui::GetWindowDrawList()->AddRectFilled(P(0, 44), P(kW, 45), Hex(Theme::cardBorder));
-            LanguageList(640, 10, 150); // (the question follows the launcher's language)
+            LanguageList(640, 10, 150); // (another launcher language leaves the question to the game)
         }
-        const float bw = 680, bh = both ? 270 : 200, bx = (kW - bw) / 2, by = (handheld ? 0 : 45) + (height - (handheld ? 0 : 45) - bh) / 2;
+        const float bw = 560, bh = 186, bx = (kW - bw) / 2, by = (handheld ? 0 : 45) + (height - (handheld ? 0 : 45) - bh) / 2;
         ImDrawList* dl = ImGui::GetWindowDrawList();
         dl->AddRectFilled(P(bx, by), P(bx + bw, by + bh), Hex(Theme::card), 8 * mScale);
         dl->AddRect(P(bx, by), P(bx + bw, by + bh), Hex(Theme::cardBorder), 8 * mScale);
-        const char* const kTitle = N_("Japanese text");
-        const char* const kQuestion = N_("This is the Japanese Pocket Monsters Stadium. Show its Japanese with kanji in a custom "
-                                         "font, or keep only kana in the game's own font?");
-        const char* const kHint = N_("You can change this anytime in the game's Options.");
-        float y = by + 18;
-        Text(bx + 24, y, LT(kTitle), gFonts.game, Theme::text, bw - 48);
-        if (both) Text(bx + 34 + TextW(LT(kTitle), gFonts.game), y + 3, Port::LauncherTextIn("ja", kTitle), gFonts.body, Theme::dim);
-        y += 34;
-        ImFont* f = gFonts.body;
-        const float wrapW = (bw - 48) * mScale;
-        auto paragraph = [&](const char* text, ImFont* font, uint32_t color) {
-            const float size = font->FontSize * font->Scale * mScale;
-            dl->AddText(font, size, P(bx + 24, y), Hex(color), text, nullptr, wrapW);
-            y += font->CalcTextSizeA(size, FLT_MAX, wrapW, text).y / mScale + 10;
-        };
-        paragraph(LT(kQuestion), f, Theme::text);
-        if (both) paragraph(Port::LauncherTextIn("ja", kQuestion), gFonts.small, Theme::dim);
-        const float bwid = (bw - 48 - 2 * 12) / 3, bhgt = both ? 56 : 44, buttonsY = by + bh - (both ? 56 : 44) - bhgt;
+        // (Japanese only: the English is the key, launcher.csv's ja column the text)
+        Text(bx + 24, by + 18, Port::LauncherTextIn("ja", N_("Japanese text")), gFonts.game, Theme::text, bw - 48);
+        const char* question = Port::LauncherTextIn("ja", N_("Which Japanese should the game show?"));
+        Text(bx + 24, by + 54, question, gFonts.body, Theme::text, bw - 48);
+        const float buttonW = (bw - 48 - 12) / 2, buttonY = by + 92;
         int pick = -1;
-        if (TwoLineButton("##jp-kanji", N_("Kanji (custom font)"), bx + 24, buttonsY, bwid, bhgt)) pick = PORT_LANG_JA;
-        if (TwoLineButton("##jp-kana", N_("Kana only (game font)"), bx + 24 + bwid + 12, buttonsY, bwid, bhgt)) pick = PORT_LANG_ORIGINAL;
-        if (TwoLineButton("##jp-other", N_("Another language (choose in game)"), bx + 24 + 2 * (bwid + 12), buttonsY, bwid, bhgt)) pick = PORT_LANG_COUNT;
-        y = buttonsY + bhgt + 10;
-        Text(bx + 24, y, LT(kHint), gFonts.small, Theme::dim, bw - 48);
-        if (both) Text(bx + 24, y + 15, Port::LauncherTextIn("ja", kHint), gFonts.small, Theme::dim, bw - 48);
+        if (Button((std::string(Port::LauncherTextIn("ja", N_("Original kana"))) + "##jp-kana").c_str(), bx + 24, buttonY, buttonW, 48, gFonts.game)) pick = PORT_LANG_ORIGINAL;
+        if (Button((std::string(Port::LauncherTextIn("ja", N_("Japanese with AI kanji"))) + "##jp-kanji").c_str(), bx + 24 + buttonW + 12, buttonY, buttonW, 48, gFonts.game)) pick = PORT_LANG_JA;
+        Text(bx + 24, buttonY + 62, Port::LauncherTextIn("ja", N_("You can change this anytime in the game's Options.")),
+             gFonts.small, Theme::dim, bw - 48);
         if (pick >= 0) {
-            if (pick == PORT_LANG_COUNT) {
-                CVarSetInteger("gLauncher.JapanesePrompted", 1);
-            } else {
-                CVarSetInteger("gPort.Language", pick);
-            }
+            CVarSetInteger("gPort.Language", pick);
             CVarSave();
-            SDL_Log("[launcher] Japanese text: %s", pick == PORT_LANG_JA ? "kanji" : pick == PORT_LANG_ORIGINAL ? "kana" : "another language");
+            SDL_Log("[launcher] Japanese text: %s", pick == PORT_LANG_JA ? "kanji (AI)" : "kana (original)");
             mJapanesePrompt = false;
         }
     }

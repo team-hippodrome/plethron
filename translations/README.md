@@ -201,10 +201,10 @@ id,en,ja,es,de,pt,ko,fr,it,note
   language CLDR's `languageMatch` data matches to one of them (`ca`, `gl`, `eu` → Spanish, `gsw`, `lb` → German,
   `br`, `oc` → French, ...); else English. Test with `PORT_LAUNCHER_LANGUAGE=ko` (forces a language) or
   `PORT_LOCALE=ca-ES,en` (stands in for the system list).
-- On first launch, before the game has a language, the launcher asks (in its language, with Japanese below) how to
-  show the Japanese game: **Kanji** saves `gPort.Language` = Japanese with kanji (the port's font), **Kana only**
-  saves the original language (the ROM's font), and either skips the game's language select; **Another language**
-  leaves the choice to that screen. `PORT_LAUNCHER_JAPANESE_PROMPT=1` shows it again.
+- On first launch, before the game has a language, a launcher in Japanese asks which Japanese the game shows:
+  にほんご（オリジナル） (the original kana, the ROM's font) or 日本語（AI漢字化） (the kanji translation, the port's font).
+  It saves `gPort.Language`, so the game's language select is skipped. Other launcher languages get no question (the
+  game's language select asks). `PORT_LAUNCHER_JAPANESE_PROMPT=1` shows it anyway.
 
 ## Port kana
 
