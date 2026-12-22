@@ -192,11 +192,11 @@ static u8 sDigits[LS_DIGITS];
 #define LS_WIN_H 200.0f
 static f32 sFade = 1.0f;
 
-// A port string: its translation, else the original language's kana, else English.
-static const char* Str(const char* id, const char* kana, const char* en) {
+// A port string: its translation, else (in the original language) its kana from translations/port_kana.csv, else English.
+static const char* Str(const char* id, const char* en) {
     const char* t = Port_Text_LookupId(id);
     if (t != NULL && *t != '\0') return t;
-    return (Port_Text_GetLanguage() == PORT_LANG_ORIGINAL) ? kana : en;
+    return (Port_Text_GetLanguage() == PORT_LANG_ORIGINAL) ? Port_Text_KanaOr(id, en) : en;
 }
 
 static void SetDigits(u32 seed) {
@@ -326,11 +326,11 @@ void PortEnh_Lv50SeedDraw(s32 state) {
             return;
         }
         if (Port_Enh_Lv50Seed(&seed)) {
-            snprintf(buf, sizeof buf, "%s %08X", Str("PORT_LV50_SEED_HINT_SET", "Ｚ：シード", "Z: Seed"),
+            snprintf(buf, sizeof buf, "%s %08X", Str("PORT_LV50_SEED_HINT_SET", "Z: Seed"),
                      (unsigned)seed);
             hint = buf;
         } else {
-            hint = Str("PORT_LV50_SEED_HINT", "Ｚ：シードを いれる", "Z: Enter a seed");
+            hint = Str("PORT_LV50_SEED_HINT", "Z: Enter a seed");
         }
         w = Enh_TextWidth(14.0f, hint);
         Enh_Rect(620.0f - w - 12.0f, 400.0f, w + 12.0f, 22.0f, 0, 0, 0, 0xA0);
@@ -350,7 +350,7 @@ void PortEnh_Lv50SeedDraw(s32 state) {
             return;
         }
     }
-    LsCentered(LS_WIN_Y + 12.0f, 18.0f, Str("PORT_LV50_SEED_TITLE", "たいせんじゅんの シード", "Battle order seed"), 0xFF,
+    LsCentered(LS_WIN_Y + 12.0f, 18.0f, Str("PORT_LV50_SEED_TITLE", "Battle order seed"), 0xFF,
                0xFF, 0xFF);
     // the digits, the one being changed boxed, with arrows above and below it
     {
@@ -375,20 +375,20 @@ void PortEnh_Lv50SeedDraw(s32 state) {
     {
         u32 seed;
         if (Port_Enh_Lv50Seed(&seed)) {
-            snprintf(buf, sizeof buf, "%s %08X", Str("PORT_LV50_SEED_CURRENT", "いまの シード：", "Current seed:"),
+            snprintf(buf, sizeof buf, "%s %08X", Str("PORT_LV50_SEED_CURRENT", "Current seed:"),
                      (unsigned)seed);
             LsCentered(LS_WIN_Y + 128.0f, 14.0f, buf, 0xC0, 0xC0, 0xC0);
         } else {
             LsCentered(LS_WIN_Y + 128.0f, 14.0f,
-                       Str("PORT_LV50_SEED_NONE", "いまは シードなし（ランダム）", "No seed now (random order)"), 0xC0,
+                       Str("PORT_LV50_SEED_NONE", "No seed now (random order)"), 0xC0,
                        0xC0, 0xC0);
         }
     }
     LsCentered(LS_WIN_Y + 152.0f, 14.0f,
-               Str("PORT_LV50_SEED_KEYS1", "ひだり・みぎ：けた　うえ・した：かえる", "Left/Right: Digit  Up/Down: Change"), 0xE0, 0xE0,
+               Str("PORT_LV50_SEED_KEYS1", "Left/Right: Digit  Up/Down: Change"), 0xE0, 0xE0,
                0xE0);
     LsCentered(LS_WIN_Y + 172.0f, 14.0f,
-               Str("PORT_LV50_SEED_KEYS2", "Ａ：けってい　Ｚ：シードなし　Ｂ：もどる", "A: Set  Z: No seed  B: Back"),
+               Str("PORT_LV50_SEED_KEYS2", "A: Set  Z: No seed  B: Back"),
                0xE0, 0xE0, 0xE0);
     sFade = 1.0f;
     Enh_End();

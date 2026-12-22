@@ -347,8 +347,8 @@ extern char D_884032A0[];
 extern u8 D_8F4B2EB0[];
 
 // PORT: after Commentary come the port's localization rows. Language (every language, the original kana too) picks
-// the text's language, port setting gPort.Language: the one the first launch's language select saved. Only にほんご
-// is offered until C-Left unlocks the AI translations, as on that screen (a saved AI language has unlocked them).
+// the text's language, port setting gPort.Language: the one the first launch's language select saved. A mostly-AI
+// translation shows an asterisk and "Mostly AI" under the window, as on that screen.
 // In the translated languages a Subtitles row follows (the announcer's subtitles, game/src/subtitles.c; port
 // setting gPort.Subtitles), and in those that romanize names (all but Japanese with kanji, which keeps the kana
 // names) a Names row: COM nicknames and the finalists' names localized or transliterated (gPort.NameStyle). The
@@ -364,12 +364,12 @@ extern u8 D_8F4B2EB0[];
 static s32 sOptionsSubtitles;
 static s32 sOptionsNameStyle;
 static s32 sOptionsLanguage;
-static s32 sOptionsLanguageUnlocked;
 // The Language row in the original kana, in the ROM's EUC-JP (the tables are not used there): ことば and its value
 // にほんご. PORT_OPTIONS_LANGUAGE in the other languages.
 static const char sOptionsLanguageKana[] = "\xA4\xB3\xA4\xC8\xA4\xD0";
 static const char sOptionsLanguageKanaValue[] = "\xA4\xCB\xA4\xDB\xA4\xF3\xA4\xB4";
-static const char sOptionsLanguagePrompt[] = "Press C◀ for AI translations";
+static const char sOptionsLanguageMostlyAi[] = "Mostly AI"; // (as on the language select screen)
+static char sOptionsLanguageName[48];
 #define OPTIONS_KANA_VALUE_X 112 // where the ROM rows' values start in the original kana, from the label's x
 #define OPTIONS_PROMPT_HEIGHT 12
 
@@ -423,16 +423,19 @@ void Options_DrawMenu(s32 sel_row, u8 flags) {
             }
         } else {
             fmt = Port_Text_LookupId("PORT_OPTIONS_LANGUAGE");
-            snprintf(line, sizeof(line), (fmt != NULL) ? fmt : "Language        %s", Port_Text_LanguageName(sOptionsLanguage));
+            // PORT: a mostly-AI translation gets an asterisk (Port_Text_MostlyAi), as on the language select screen
+            snprintf(sOptionsLanguageName, sizeof(sOptionsLanguageName), "%s%s", Port_Text_LanguageName(sOptionsLanguage),
+                     Port_Text_MostlyAi(sOptionsLanguage) ? "*" : "");
+            snprintf(line, sizeof(line), (fmt != NULL) ? fmt : "Language        %s", sOptionsLanguageName);
             Port_Font_FitNext(82, 282, 0);
             Port_Font_PrintUtf8(82, 98 + sy + (20 * next), line);
         }
-        if ((row == next) && !sOptionsLanguageUnlocked) {
+        if ((row == next) && Port_Text_MostlyAi(sOptionsLanguage)) {
             // under the window, as on the language select screen
             Port_Font_SetHeight(OPTIONS_PROMPT_HEIGHT);
             Gfx_SetEnvColor(0xB0, 0xC8, 0xFF, 255);
-            Port_Font_PrintUtf8(160 - Port_Font_MeasureUtf8(sOptionsLanguagePrompt) / 2,
-                                60 + sy + 125 + (20 * OPTIONS_PORT_ROWS()) + 4, sOptionsLanguagePrompt);
+            Port_Font_PrintUtf8(160 - Port_Font_MeasureUtf8(sOptionsLanguageMostlyAi) / 2,
+                                60 + sy + 125 + (20 * OPTIONS_PORT_ROWS()) + 4, sOptionsLanguageMostlyAi);
             Port_Font_SetHeight(0);
         }
         next++;
@@ -605,7 +608,6 @@ void Options_RunMenu(void) {
     sOptionsSubtitles = Port_Subtitles_Enabled();
     sOptionsNameStyle = Port_Names_GetStyle();
     sOptionsLanguage = Port_Text_GetLanguage();
-    sOptionsLanguageUnlocked = (sOptionsLanguage != PORT_LANG_ORIGINAL) || (Port_Text_SavedLanguage() != PORT_LANG_ORIGINAL);
     do {
         pressed = gPlayer1Controller->buttonPressed;
         // PORT: the row's action: the port's rows after Commentary (Language, then Subtitles and Names when they
@@ -616,13 +618,9 @@ void Options_RunMenu(void) {
                                        : (sel - extra);
         }
         if (action == OPTIONS_ACTION_LANGUAGE) {
-            // PORT: Left/Right (and A) step through the languages; C-Left unlocks the AI ones
-            s32 count = sOptionsLanguageUnlocked ? PORT_LANG_COUNT : 1;
-            if ((pressed & 0x0002) && !sOptionsLanguageUnlocked) {
-                sOptionsLanguageUnlocked = 1;
-                Audio_PlaySystemSound(2);
-                pressed = 0;
-            } else if (pressed & 0x0200) {
+            // PORT: Left/Right (and A) step through the languages
+            s32 count = PORT_LANG_COUNT;
+            if (pressed & 0x0200) {
                 sOptionsLanguage = (sOptionsLanguage + count - 1) % count;
                 Audio_PlaySystemSound((count > 1) ? 1 : 3);
                 pressed = 0;

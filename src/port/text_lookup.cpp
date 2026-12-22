@@ -134,6 +134,8 @@ struct Tables {
     // id -> row, per file. human.csv wins over ai.csv for a non-empty cell. localized.csv holds the localized form
     // of the name rows (COM nicknames, Nintendo Cup '97 finalists) and wins over both while names are localized.
     std::unordered_map<std::string, Row> human, ai, localized;
+    // port_kana.csv: id -> the kana the port's own strings show in the original language (the ROM's font)
+    std::unordered_map<std::string, std::string> kana;
     // md5 of the original bytes -> ids with those bytes, in file order (ai.csv first). The first is the fallback.
     std::unordered_map<std::string, std::vector<std::string>> md5Ids;
     // host address of a string -> id, for strings bound through their addr column or noted copies
@@ -605,6 +607,34 @@ void Port_Text_Md5Hex(const void* data, size_t len, char hex[33]) {
     }
 }
 
+// translations/port_kana.csv (id,kana,note): the port's own strings in kana, for the original language
+void LoadKana(std::unordered_map<std::string, std::string>& into) {
+    std::string text, where;
+    if (!Port::ReadAppFile("translations/port_kana.csv", text, &where)) {
+        fprintf(stderr, "[text] port_kana.csv not found (%s)\n", where.c_str());
+        return;
+    }
+    std::string lf;
+    for (size_t i = 0; i < text.size(); i++) {
+        if (!(text[i] == '\r' && i + 1 < text.size() && text[i + 1] == '\n')) lf += text[i];
+    }
+    auto rows = ParseCsv(lf);
+    if (rows.empty()) {
+        return;
+    }
+    int idCol = -1, kanaCol = -1;
+    for (size_t c = 0; c < rows[0].size(); c++) {
+        if (rows[0][c] == "id") idCol = (int)c;
+        if (rows[0][c] == "kana") kanaCol = (int)c;
+    }
+    if (idCol < 0 || kanaCol < 0) {
+        return;
+    }
+    for (size_t r = 1; r < rows.size(); r++) {
+        if ((int)rows[r].size() > std::max(idCol, kanaCol)) into[rows[r][idCol]] = rows[r][kanaCol];
+    }
+}
+
 void Port_Text_Init(void) {
     Tables& t = T();
     std::lock_guard<std::mutex> lock(t.mutex);
@@ -617,6 +647,18 @@ void Port_Text_Init(void) {
     // Its ids are ai.csv's (tools/text/check_tables.py), so the md5 index above already has them.
     std::unordered_map<std::string, std::vector<std::string>> unused;
     LoadTable("localized.csv", t.localized, unused);
+    LoadKana(t.kana);
+}
+
+const char* Port_Text_KanaOr(const char* id, const char* fallback) {
+    if (id == nullptr) {
+        return fallback;
+    }
+    Port_Text_Init();
+    Tables& t = T();
+    std::lock_guard<std::mutex> lock(t.mutex);
+    auto it = t.kana.find(id);
+    return (it != t.kana.end() && !it->second.empty()) ? it->second.c_str() : fallback;
 }
 
 void Port_Text_SetLanguage(int lang) {
@@ -721,6 +763,21 @@ void Port_Names_SetStyle(int style) {
     CVarSetInteger("gPort.NameStyle", style == PORT_NAMES_TRANSLITERATED ? PORT_NAMES_TRANSLITERATED
                                                                          : PORT_NAMES_LOCALIZED);
     CVarSave();
+}
+
+int Port_Text_MostlyAi(int lang) {
+    if (lang <= PORT_LANG_JA || lang >= PORT_LANG_COUNT) {
+        return 0; // the original has no translation; the kanji Japanese is AI by name (日本語（AI漢字化）)
+    }
+    Port_Text_Init();
+    Tables& t = T();
+    std::lock_guard<std::mutex> lock(t.mutex);
+    size_t human = 0;
+    for (const auto& [id, row] : t.ai) {
+        auto h = t.human.find(id);
+        if (h != t.human.end() && !h->second.text[lang].empty()) human++;
+    }
+    return !t.ai.empty() && human * 2 < t.ai.size();
 }
 
 const char* Port_Text_LanguageName(int lang) {

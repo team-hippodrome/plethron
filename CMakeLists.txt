@@ -153,7 +153,7 @@ else()
   add_custom_command(TARGET plethron POST_BUILD
     COMMAND ${CMAKE_COMMAND} -E make_directory $<TARGET_FILE_DIR:plethron>/translations
     COMMAND ${CMAKE_COMMAND} -E copy_if_different ${CMAKE_CURRENT_SOURCE_DIR}/translations/ai.csv
-            ${CMAKE_CURRENT_SOURCE_DIR}/translations/human.csv ${CMAKE_CURRENT_SOURCE_DIR}/translations/localized.csv
+            ${CMAKE_CURRENT_SOURCE_DIR}/translations/human.csv ${CMAKE_CURRENT_SOURCE_DIR}/translations/localized.csv ${CMAKE_CURRENT_SOURCE_DIR}/translations/port_kana.csv
             ${CMAKE_CURRENT_SOURCE_DIR}/translations/launcher.csv
             $<TARGET_FILE_DIR:plethron>/translations/
     # the Unicode glyphs for translated text (src/port/unicode_font.cpp): hippodrome-utils' Unifont subset and the

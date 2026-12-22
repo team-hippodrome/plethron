@@ -50,11 +50,11 @@ extern u8 D_003139C0[];
 static hu_window_anim sAnim; // expands from its middle, then fills (and empties, then contracts): AGENTS.md principle 2
 static s32 sCursor;
 
-// A port string: its translation, else the original language's kana, else English.
-static const char* Str(const char* id, const char* kana, const char* en) {
+// A port string: its translation, else (in the original language) its kana from translations/port_kana.csv, else English.
+static const char* Str(const char* id, const char* en) {
     const char* t = Port_Text_LookupId(id);
     if (t != NULL && *t != '\0') return t;
-    return (Port_Text_GetLanguage() == PORT_LANG_ORIGINAL) ? kana : en;
+    return (Port_Text_GetLanguage() == PORT_LANG_ORIGINAL) ? Port_Text_KanaOr(id, en) : en;
 }
 
 // ---- the highlighted trainer's picture and its team's icons ----

@@ -303,3 +303,8 @@ std::string LauncherTextCharacters(std::initializer_list<const char*> en) {
 }
 
 } // namespace Port
+
+extern "C" const char* Port_LauncherLanguageCode(void) {
+    return Port::LauncherLanguage().c_str();
+}
+

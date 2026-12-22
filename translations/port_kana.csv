@@ -1,0 +1,28 @@
+id,kana,note
+PORT_LANGUAGE_OPTIONS_NOTE,ことばは オプションで いつでも かえられます,language select: the note after a language is picked
+PORT_QUEUE_NEXT,つぎ：,
+PORT_QUEUE_HINT,L：もどる  Z：やめる,
+PORT_QUEUE_TITLE,つぎの めいれい,
+PORT_MEMORY_HINT_CLEFT,Cひだり：トレーナーの きおく,
+PORT_MEMORY_HINT,C：トレーナーの きおく,
+PORT_MEMORY_TITLE,トレーナーの きおく,
+PORT_MEMORY_BACK,Ｂ：もどる,
+PORT_MEMORY_NOT_MET,まだ あっていない,
+PORT_MEMORY_TEAM_UNKNOWN,てもちは まだ わからない,
+PORT_MEMORY_SPEED,すばやさ,
+PORT_LV50_SEED_HINT_SET,Ｚ：シード,
+PORT_LV50_SEED_HINT,Ｚ：シードを いれる,
+PORT_LV50_SEED_TITLE,たいせんじゅんの シード,
+PORT_LV50_SEED_CURRENT,いまの シード：,
+PORT_LV50_SEED_NONE,いまは シードなし（ランダム）,
+PORT_LV50_SEED_KEYS1,ひだり・みぎ：けた　うえ・した：かえる,
+PORT_LV50_SEED_KEYS2,Ａ：けってい　Ｚ：シードなし　Ｂ：もどる,
+PORT_HUE_ORIGINAL,もとの いろ,
+PORT_HUE_NICKNAME,ニックネーム,
+PORT_HUE_LABEL,いろ,
+PORT_HUE_RESET,Z：もとにもどす,
+PORT_HUE_CARD_PARTY,じゅうじキー じょうげ：ポケモン　L・R・スティック・さゆう：いろ　B：もどる,
+PORT_HUE_CARD,L・R・スティック・じゅうじキー：いろ　B：もどる,
+SUMMARY_TYPE,タイプ／,move description header
+SUMMARY_POWER,いりょく／,move description header
+SUMMARY_ACCURACY,めいちゅう／,move description header
