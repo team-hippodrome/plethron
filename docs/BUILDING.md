@@ -82,4 +82,4 @@ build/plethron "path/to/Pocket Monsters Stadium (J).z64"
 ```
 
 The N64 save is `saves/stadium.sra` in the app folder next to the executable (32 KiB, N64 byte order), so it works in emulators too. Western nicknames are
-kept next to it in `stadium.sra.western`.
+kept next to it in `stadium.sra.western`, with the kana names of Japanese cartridges' Pokémon moved to a Western cartridge.

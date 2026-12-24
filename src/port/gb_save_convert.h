@@ -15,8 +15,15 @@
 //
 // Zero's N64 boxes hold Pokémon in the Japanese layout too. So that a Western Pokémon stored there comes back with
 // its full names, every Western Pokémon the converter sees is kept in <Zero's save>.western (OT ID, DVs, Japanese
-// names -> Western nickname and OT). The same file says which stored Pokémon came from a Western cartridge
-// (Port_GbMonIsWestern), for the main menu's region check.
+// names -> Western nickname and OT).
+//
+// Pokémon move between Japanese and Western cartridges through Zero's N64 boxes (Organize), with the rules stadion
+// and diaulos use:
+//   - Japanese cartridge's Pokémon -> Western cartridge: names in romaji (a nickname that is the species name becomes
+//     the Western species name); the kana names are kept in the same file, so Zero shows them again.
+//   - Western cartridge's Pokémon -> Japanese cartridge (JpCartFromZero): the Japanese game has no Latin letters, so
+//     the nickname becomes the Japanese species name and the OT セイヨウ ("the West"); back on a Western cartridge it
+//     gets its Western names again.
 #pragma once
 
 #include <cstdint>
@@ -28,6 +35,8 @@ namespace GbSaveConvert {
 
 // Whether `rom` is a Western Gen 1 Pokémon game (destination code 1, "POKEMON RED/BLUE/YEL..." title).
 bool IsWesternGen1(const std::vector<uint8_t>& rom);
+// Whether `rom` is a Japanese Red/Green/Blue/Yellow (destination code 0, 32 KB battery RAM).
+bool IsJapaneseGen1(const std::vector<uint8_t>& rom);
 
 struct Context {
     std::vector<std::vector<uint8_t>> speciesNames; // Western name of each internal species index (1-190), GB codes
@@ -46,9 +55,15 @@ void WestToJp(Context& ctx, const std::vector<uint8_t>& west, std::vector<uint8_
 // `west` changed.
 bool JpToWest(Context& ctx, const std::vector<uint8_t>& jp, std::vector<uint8_t>& west);
 
+// What Zero reads of a Japanese cartridge: its battery RAM as it is (and Zero's character table extended, so that a
+// Western cartridge's Pokémon in the N64 boxes shows all its letters).
+void JpCartToZero(const std::vector<uint8_t>& cart, std::vector<uint8_t>& view);
+// A Japanese cartridge's battery RAM from what Zero wrote (`view`): the same, with Western cartridges' Pokémon given
+// names the Japanese game can show, and the checksums Zero left valid kept valid. Returns whether `cart` changed.
+bool JpCartFromZero(const std::vector<uint8_t>& view, std::vector<uint8_t>& cart);
+
 } // namespace GbSaveConvert
 
-extern "C" int Port_GbMonIsWestern(unsigned otId, unsigned dvs); // OT ID and DVs as numbers, as BattleMon holds them
 extern "C" void Port_GbCharsetExtend(uint16_t* table); // the full-width Latin letters, into Zero's GB->EUC table
 // The full Western nickname, OT, player or rival name (UTF-8) for one Zero cut to 5 letters, as Zero draws it
 // (EUC-JP), or NULL. The pointer stays valid for the run.

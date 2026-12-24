@@ -144,6 +144,129 @@ std::vector<uint8_t> NameWestToJp(const Context& ctx, const std::vector<uint8_t>
     return NameWestToJp(w, IsEuropean(ctx));
 }
 
+// ---- romaji ----
+// A Japanese cartridge's names written for a Western cartridge, as diaulos does it (its gb_jp_save.cpp, same rules):
+// Hepburn romaji in capitals; a name too long for the field gets Nihon-shiki spelling (SHI -> SI, CHI -> TI,
+// TSU -> TU), and if that is still too long it is cut one letter short and ends in ".".
+// Japanese codes (pret/pokered charmap): katakana 0x80-0xAB (no ヘ or リ: the hiragana serve for both), hiragana
+// 0xB1-0xDE, voiced kana 0x05-0x48.
+const char* const kKatakana[44] = {
+    "A", "I", "U", "E", "O", "KA", "KI", "KU", "KE", "KO", "SA", "SHI", "SU", "SE", "SO", "TA", "CHI", "TSU", "TE", "TO", "NA",
+    "NI", "NU", "NE", "NO", "HA", "HI", "FU", "HO", "MA", "MI", "MU", "ME", "MO", "YA", "YU", "YO", "RA", "RU", "RE", "RO",
+    "WA", "WO", "N" };
+const char* const kHiragana[46] = {
+    "A", "I", "U", "E", "O", "KA", "KI", "KU", "KE", "KO", "SA", "SHI", "SU", "SE", "SO", "TA", "CHI", "TSU", "TE", "TO", "NA",
+    "NI", "NU", "NE", "NO", "HA", "HI", "FU", "HE", "HO", "MA", "MI", "MU", "ME", "MO", "YA", "YU", "YO", "RA", "RI", "RU",
+    "RE", "RO", "WA", "WO", "N" };
+const char* const kVoiced[15] = { "GA", "GI", "GU", "GE", "GO", "ZA", "JI", "ZU", "ZE", "ZO", "DA", "JI", "ZU", "DE", "DO" };
+
+enum class Kana { None, Syllable, Sokuon, SmallY, SmallVowel, Other };
+
+Kana ClassifyKana(uint8_t c, std::string& text) {
+    text.clear();
+    if (c >= 0x80 && c <= 0xAB) { text = kKatakana[c - 0x80]; return Kana::Syllable; }
+    if (c >= 0xB1 && c <= 0xDE) { text = kHiragana[c - 0xB1]; return Kana::Syllable; }
+    if (c >= 0x05 && c <= 0x13) { text = kVoiced[c - 0x05]; return Kana::Syllable; }
+    if (c >= 0x26 && c <= 0x34) { text = kVoiced[c - 0x26]; return Kana::Syllable; }
+    if (c >= 0x19 && c <= 0x1C) { static const char* b[] = { "BA", "BI", "BU", "BO" }; text = b[c - 0x19]; return Kana::Syllable; }
+    if (c >= 0x3A && c <= 0x3E) { static const char* b[] = { "BA", "BI", "BU", "BE", "BO" }; text = b[c - 0x3A]; return Kana::Syllable; }
+    if (c >= 0x40 && c <= 0x43) { static const char* p[] = { "PA", "PI", "PU", "PO" }; text = p[c - 0x40]; return Kana::Syllable; }
+    if (c >= 0x44 && c <= 0x48) { static const char* p[] = { "PA", "PI", "PU", "PE", "PO" }; text = p[c - 0x44]; return Kana::Syllable; }
+    switch (c) {
+        case 0xAC: case 0xDF: return Kana::Sokuon;
+        case 0xAD: case 0xE0: text = "A"; return Kana::SmallY;
+        case 0xAE: case 0xE1: text = "U"; return Kana::SmallY;
+        case 0xAF: case 0xE2: text = "O"; return Kana::SmallY;
+        case 0xE9: case 0x76: text = "A"; return Kana::SmallVowel;
+        case 0xB0: case 0x6E: text = "I"; return Kana::SmallVowel;
+        case 0xEA: case 0x6F: text = "U"; return Kana::SmallVowel;
+        case 0xEB: case 0x77: text = "E"; return Kana::SmallVowel;
+        case 0xF4: case 0x78: text = "O"; return Kana::SmallVowel;
+        case 0xE3: text = "-"; return Kana::Other;
+        case 0x7F: text = " "; return Kana::Other;
+        case 0xE6: text = "?"; return Kana::Other;
+        case 0xE7: text = "!"; return Kana::Other;
+        case 0xE8: case 0xF2: text = "."; return Kana::Other;
+        case 0xEF: text = "\x01"; return Kana::Other; // ♂
+        case 0xF5: text = "\x02"; return Kana::Other; // ♀
+        default: break;
+    }
+    if (c >= 0xF6) { text = std::string(1, (char)('0' + (c - 0xF6))); return Kana::Other; }
+    return Kana::None;
+}
+
+bool IsVowel(char c) { return c == 'A' || c == 'E' || c == 'I' || c == 'O' || c == 'U'; }
+
+std::string Romanize(const std::vector<uint8_t>& jp, bool nihonShiki) {
+    std::string out, last, text; // out: ASCII, \x01 = ♂, \x02 = ♀
+    bool sokuon = false;
+    for (uint8_t c : jp) {
+        Kana kind = ClassifyKana(c, text);
+        if (kind == Kana::Syllable && nihonShiki) {
+            if (text == "SHI") text = "SI";
+            else if (text == "CHI") text = "TI";
+            else if (text == "TSU") text = "TU";
+        }
+        switch (kind) {
+            case Kana::Syllable:
+                if (sokuon && !IsVowel(text[0])) out += text.compare(0, 2, "CH") == 0 ? 'T' : text[0];
+                sokuon = false;
+                out += text;
+                last = text;
+                break;
+            case Kana::Sokuon:
+                sokuon = true;
+                break;
+            case Kana::SmallY: // キャ -> KYA, シャ -> SHA
+                if (last.size() > 1 && last.back() == 'I') {
+                    out.pop_back();
+                    out += (last == "SHI" || last == "CHI" || last == "JI") ? text : "Y" + text;
+                } else {
+                    out += "Y" + text;
+                }
+                last.clear();
+                break;
+            case Kana::SmallVowel: // ファ -> FA
+                if (last.size() > 1 && IsVowel(out.back())) out.back() = text[0];
+                else out += text;
+                last.clear();
+                break;
+            case Kana::Other:
+                out += text;
+                last.clear();
+                break;
+            case Kana::None:
+                break;
+        }
+    }
+    return out;
+}
+
+// A Japanese name as Western GB codes in romaji, at most `maxChars` letters (10 for a nickname, 7 for a trainer).
+std::vector<uint8_t> JpNameToRomaji(const std::vector<uint8_t>& jp, size_t maxChars) {
+    std::string r = Romanize(jp, false);
+    if (r.size() > maxChars) {
+        r = Romanize(jp, true);
+        if (r.size() > maxChars) {
+            r.resize(maxChars - 1);
+            r += '.';
+        }
+    }
+    std::vector<uint8_t> w;
+    for (char c : r) {
+        if (c >= 'A' && c <= 'Z') w.push_back((uint8_t)(0x80 + (c - 'A')));
+        else if (c >= '0' && c <= '9') w.push_back((uint8_t)(0xF6 + (c - '0')));
+        else if (c == ' ') w.push_back(0x7F);
+        else if (c == '-') w.push_back(0xE3);
+        else if (c == '?') w.push_back(0xE6);
+        else if (c == '!') w.push_back(0xE7);
+        else if (c == '.') w.push_back(0xE8);
+        else if (c == '\x01') w.push_back(0xEF);
+        else if (c == '\x02') w.push_back(0xF5);
+    }
+    return w;
+}
+
 // ---- full Western names on screen ----
 // Zero holds every name in 5 Japanese letters, so a Western name is cut short ("winner" -> "winne"). In the
 // translated languages the text lookup shows the full name instead (Port_GbWesternDisplayName): the cut name as Zero
@@ -262,23 +385,32 @@ std::vector<uint8_t> NicknameWestToJp(const Context& ctx, int species, const std
     return NameWestToJp(ctx, w);
 }
 
-// A name the Western save never had (a Pokémon Zero brought from another cartridge): Latin letters and digits
-// carry over; anything else becomes the species name (nickname) or '?' (trainer).
+// A name the Western save never had (a Pokémon Zero brought from another cartridge): a nickname that is the
+// species' Japanese name becomes the species' Western name; a name of Latin letters, digits and symbols (another
+// Western cartridge's) carries over; one with kana (a Japanese cartridge's) is written in romaji.
 std::vector<uint8_t> NameJpToWest(const Context& ctx, const std::vector<uint8_t>& j, int species, bool nickname) {
     if (nickname && j == JpSpeciesName(species)) {
-        return WestSpeciesName(ctx, species);
+        auto w = WestSpeciesName(ctx, species);
+        if (!w.empty()) return w;
     }
     std::vector<uint8_t> w;
     for (uint8_t c : j) {
         uint8_t b = JpCharToWest(c);
-        if (b == 0) {
-            if (nickname) return WestSpeciesName(ctx, species);
-            b = 0xE6;
-        }
+        if (b == 0) return JpNameToRomaji(j, nickname ? W_NAME_LEN - 1 : 7);
         w.push_back(b);
     }
     return w;
 }
+
+bool IsLatinName(const std::vector<uint8_t>& j) {
+    for (uint8_t c : j) {
+        if (JpCharToWest(c) == 0) return false;
+    }
+    return true;
+}
+
+// セイヨウ ("the West"): the OT name a Western cartridge's Pokémon gets on a Japanese cartridge (diaulos' rule).
+const std::vector<uint8_t> kWestOt = { 0x8D, 0x81, 0xA4, 0x82 };
 
 // ---- Pokémon ----
 struct Mon {
@@ -304,11 +436,16 @@ std::string Key(const uint8_t* rec, const std::vector<uint8_t>& jnick, const std
 // ---- Western name store ----
 // Zero's N64 boxes keep Pokémon in the Japanese layout, so a Western Pokémon stored there has lost its full names and
 // its origin. Every Western Pokémon the converter has seen is kept in a file beside Zero's save (<save>.western):
-// its key, Western nickname and OT name. A Pokémon coming back from the N64 boxes gets its names from it, and
-// Port_GbMonIsWestern tells the region check where a stored Pokémon came from (no entry: a Japanese cartridge's).
+// its key, Western nickname and OT name. A Pokémon coming back from the N64 boxes gets its names from it, and a
+// Japanese cartridge it is moved to gets the species name and the OT セイヨウ instead of letters it cannot show
+// (Port_GbJpCartFromZero).
+// The same file keeps the other direction ("J" lines): a Japanese cartridge's Pokémon written to a Western cartridge
+// in romaji, keyed by its OT ID, DVs and romaji names -> its kana names, so that it is Japanese again when Zero
+// reads it back.
 using NameMap = std::multimap<std::string, std::pair<std::vector<uint8_t>, std::vector<uint8_t>>>;
 std::mutex gStoreLock;
 NameMap gStore;
+NameMap gJpStore; // OT ID, DVs, Western names -> Japanese nickname and OT
 bool gStoreLoaded = false;
 bool gStoreDirty = false;
 
@@ -344,6 +481,13 @@ void LoadStore() {
     char line[512], a[160], b[160], c[160];
     while (fgets(line, sizeof(line), f) != nullptr) {
         std::string k, n, o;
+        if (line[0] == 'J' && line[1] == ' ') { // (an older build skips these: "J" is not hex)
+            if (sscanf(line + 2, "%159s %159s %159s", a, b, c) == 3 && Unhex(a, k) && Unhex(b, n) && Unhex(c, o) &&
+                k.size() >= KEY_ID_LEN) {
+                gJpStore.insert({ k, { std::vector<uint8_t>(n.begin(), n.end()), std::vector<uint8_t>(o.begin(), o.end()) } });
+            }
+            continue;
+        }
         if (line[0] == '#' || sscanf(line, "%159s %159s %159s", a, b, c) != 3) continue;
         if (!Unhex(a, k) || !Unhex(b, n) || !Unhex(c, o) || k.size() < KEY_ID_LEN) continue;
         std::vector<uint8_t> nick(n.begin(), n.end()), ot(o.begin(), o.end());
@@ -369,6 +513,13 @@ void SaveStore() {
         text += Hex(k) + " " + Hex(std::string(v.first.begin(), v.first.end())) + " " +
                 Hex(std::string(v.second.begin(), v.second.end())) + "\n";
     }
+    if (!gJpStore.empty()) {
+        text += "# Japanese names of Japanese cartridges' Pokémon written to Western cartridges: J key, nickname, OT\n";
+    }
+    for (auto& [k, v] : gJpStore) {
+        text += "J " + Hex(k) + " " + Hex(std::string(v.first.begin(), v.first.end())) + " " +
+                Hex(std::string(v.second.begin(), v.second.end())) + "\n";
+    }
     std::string error;
     if (Port::WriteProtectedSave(std::filesystem::u8path(StorePath()), (const uint8_t*)text.data(), text.size(), error)) {
         gStoreDirty = false;
@@ -388,6 +539,18 @@ bool AddNames(NameMap& map, const std::string& key, const std::vector<uint8_t>& 
 }
 
 void FillJpNames(Context& ctx, Mon& m) {
+    {
+        // a Japanese cartridge's Pokémon that Zero moved here: its own kana names
+        std::lock_guard<std::mutex> g(gStoreLock);
+        LoadStore();
+        auto it = gJpStore.find(Key(m.rec.data(), m.nick, m.ot));
+        if (it != gJpStore.end()) {
+            m.jnick = it->second.first;
+            m.jot = it->second.second;
+            AddNames(ctx.names, Key(m.rec.data(), m.jnick, m.jot), m.nick, m.ot);
+            return;
+        }
+    }
     m.jnick = NicknameWestToJp(ctx, m.rec[0], m.nick);
     m.jot = NameWestToJp(ctx, m.ot);
     // as the Japanese box holds them (PutName), so the key matches when the Pokémon is read back
@@ -468,6 +631,9 @@ void FillWestNames(const Context& ctx, Mon& m) {
     } else {
         m.nick = NameJpToWest(ctx, m.jnick, m.rec[0], true);
         m.ot = NameJpToWest(ctx, m.jot, m.rec[0], false);
+        if (!IsLatinName(m.jnick) || !IsLatinName(m.jot)) { // a Japanese cartridge's: remember its kana names
+            gStoreDirty |= AddNames(gJpStore, Key(m.rec.data(), m.nick, m.ot), m.jnick, m.jot);
+        }
     }
 }
 
@@ -680,6 +846,10 @@ bool JpToWest(Context& ctx, const std::vector<uint8_t>& j, std::vector<uint8_t>&
     }
 
     ctx.base = j;
+    {
+        std::lock_guard<std::mutex> g(gStoreLock);
+        SaveStore();
+    }
     if (w == before) {
         return false;
     }
@@ -689,18 +859,97 @@ bool JpToWest(Context& ctx, const std::vector<uint8_t>& j, std::vector<uint8_t>&
 
 } // namespace GbSaveConvert
 
-// Whether a Pokémon with this OT ID and DVs (as numbers, as Zero's BattleMon holds them) was seen on a Western
-// cartridge: Zero's N64 boxes keep no origin, and one without an entry came from a Japanese cartridge.
-extern "C" int Port_GbMonIsWestern(unsigned otId, unsigned dvs) {
-    std::lock_guard<std::mutex> g(GbSaveConvert::gStoreLock);
-    GbSaveConvert::LoadStore();
-    std::string id = { (char)(otId >> 8), (char)otId, (char)(dvs >> 8), (char)dvs };
-    for (auto& entry : GbSaveConvert::gStore) {
-        if (entry.first.compare(0, GbSaveConvert::KEY_ID_LEN, id) == 0) return 1;
+namespace GbSaveConvert {
+
+bool IsJapaneseGen1(const std::vector<uint8_t>& rom) {
+    if (rom.size() < 0x8000 || rom[0x14A] != 0 || rom[0x149] != 3) {
+        return false;
     }
-    return 0;
+    const char* t = (const char*)&rom[0x134];
+    return memcmp(t, "POKEMON RED", 11) == 0 || memcmp(t, "POKEMON GREEN", 13) == 0 ||
+           memcmp(t, "POKEMON BLUE", 12) == 0 || memcmp(t, "POKEMON YELLOW", 14) == 0;
 }
 
+namespace {
+// A Western cartridge's Pokémon in a Japanese list (party or box) of `cap` Pokémon with `recSize`-byte records:
+// the species name and the OT セイヨウ. Returns whether anything changed.
+bool RenameWesternMons(uint8_t* list, int cap, int recSize) {
+    const int n = std::min<int>(list[0], cap);
+    uint8_t* recs = list + 2 + cap;
+    uint8_t* ots = recs + cap * recSize;
+    uint8_t* nicks = ots + cap * J_NAME_LEN;
+    bool changed = false;
+    for (int i = 0; i < n; i++) {
+        const uint8_t* rec = recs + i * recSize;
+        std::vector<uint8_t> jnick = Name(nicks + i * J_NAME_LEN, J_NAME_LEN);
+        std::vector<uint8_t> jot = Name(ots + i * J_NAME_LEN, J_NAME_LEN);
+        auto st = gStore.find(Key(rec, jnick, jot));
+        bool extended = false; // letters only Zero's extended table has
+        for (uint8_t c : jnick) extended |= std::find(std::begin(kFree), std::end(kFree), c) != std::end(kFree);
+        for (uint8_t c : jot) extended |= std::find(std::begin(kFree), std::end(kFree), c) != std::end(kFree);
+        if (st == gStore.end() && !extended) continue;
+        std::vector<uint8_t> nick, ot;
+        if (st != gStore.end()) {
+            nick = st->second.first;
+            ot = st->second.second;
+        } else {
+            for (uint8_t c : jnick) if (uint8_t w = JpCharToWest(c)) nick.push_back(w);
+            for (uint8_t c : jot) if (uint8_t w = JpCharToWest(c)) ot.push_back(w);
+        }
+        std::vector<uint8_t> species = JpSpeciesName(rec[0]);
+        if (species.empty()) species = jnick;
+        PutName(nicks + i * J_NAME_LEN, species, J_NAME_LEN);
+        PutName(ots + i * J_NAME_LEN, kWestOt, J_NAME_LEN);
+        // so that its Western names come back when it returns to a Western cartridge
+        gStoreDirty |= AddNames(gStore, Key(rec, species, kWestOt), nick, ot);
+        changed = true;
+    }
+    return changed;
+}
+} // namespace
+
+void JpCartToZero(const std::vector<uint8_t>& cart, std::vector<uint8_t>& view) {
+    Port_GbCharsetExtend(D_80076FD4_jp); // a Western Pokémon in the N64 boxes keeps its Latin letters on screen
+    view = cart;
+}
+
+bool JpCartFromZero(const std::vector<uint8_t>& view, std::vector<uint8_t>& cart) {
+    if (view.size() < 0x8000) {
+        return false;
+    }
+    std::vector<uint8_t> out = view;
+    std::lock_guard<std::mutex> g(gStoreLock);
+    LoadStore();
+    bool main = RenameWesternMons(&out[J_PARTY], 6, PARTY_REC);
+    main |= RenameWesternMons(&out[J_BOXDATA], J_BOX_MONS, REC);
+    bool boxes = false;
+    for (int b = 0; b < J_BOXES; b++) boxes |= RenameWesternMons(&out[JBoxAt(b)], J_BOX_MONS, REC);
+    // only where Zero left valid checksums, so a broken save stays recognisably broken
+    if (main && view[J_CHECKSUM] == Checksum(&view[J_NAME], J_CHECKSUM - J_NAME)) {
+        out[J_CHECKSUM] = Checksum(&out[J_NAME], J_CHECKSUM - J_NAME);
+    }
+    if (boxes) {
+        for (int bank = 0; bank < 2; bank++) {
+            int base = bank == 0 ? 0x4000 : 0x6000;
+            int all = base + J_BOX_SIZE * J_BOXES_PER_BANK;
+            bool bankOk = view[all] == Checksum(&view[base], J_BOX_SIZE * J_BOXES_PER_BANK);
+            for (int i = 0; i < J_BOXES_PER_BANK; i++) {
+                if (view[all + 1 + i] == Checksum(&view[base + i * J_BOX_SIZE], J_BOX_SIZE)) {
+                    out[all + 1 + i] = Checksum(&out[base + i * J_BOX_SIZE], J_BOX_SIZE);
+                }
+            }
+            if (bankOk) out[all] = Checksum(&out[base], J_BOX_SIZE * J_BOXES_PER_BANK);
+        }
+    }
+    SaveStore();
+    if (out == cart) {
+        return false;
+    }
+    cart = out;
+    return true;
+}
+
+} // namespace GbSaveConvert
 
 extern "C" void Port_GbCharsetExtend(uint16_t* table) {
     using namespace GbSaveConvert;
