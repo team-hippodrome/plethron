@@ -41,11 +41,14 @@ struct Cart {
     uint32_t ramBank = 0;
     uint32_t mbc1Mode = 0;
     bool ramDirty = false;
-    // Western Red/Blue/Yellow (gb_save_convert.h): `ram` is the Japanese-layout copy Zero reads, `westRam` the
+    // Western Red/Blue/Yellow (gb_save_convert.h): `ram` is the Japanese-layout copy Zero reads, `cartRam` the
     // cartridge's own battery RAM, which the GB Player reads and which is saved.
     bool western = false;
-    bool jpStale = false; // the GB Player changed westRam since the copy was made
-    std::vector<uint8_t> westRam;
+    // Japanese Red/Green/Blue/Yellow: `ram` is what Zero reads and wrote, `cartRam` the same with the names of
+    // Western cartridges' Pokémon made ones the Japanese game can show (GbSaveConvert::JpCartFromZero).
+    bool japanese = false;
+    bool jpStale = false; // the GB Player changed cartRam since the copy was made
+    std::vector<uint8_t> cartRam;
     GbSaveConvert::Context conv;
 };
 
@@ -55,7 +58,7 @@ bool gLoaded = false;
 bool gRawMode = false; // the GB Player is running: it sees the cartridge as it is
 
 std::vector<uint8_t>& RamFor(Cart& c) {
-    return c.western && gRawMode ? c.westRam : c.ram;
+    return (c.western || c.japanese) && gRawMode ? c.cartRam : c.ram;
 }
 
 void PatchRegion(std::vector<uint8_t>& rom) {
@@ -143,9 +146,13 @@ void LoadCarts() {
         }
         if (GbSaveConvert::IsWesternGen1(c.rom) && c.ram.size() == 0x8000) {
             c.western = true;
-            c.westRam = c.ram;
+            c.cartRam = c.ram;
             GbSaveConvert::Init(c.conv, c.rom);
             c.jpStale = true; // made on first use, once the game's tables are lifted
+        } else if (GbSaveConvert::IsJapaneseGen1(c.rom) && c.ram.size() == 0x8000) {
+            c.japanese = true;
+            c.cartRam = c.ram;
+            c.jpStale = true;
         }
         PatchRegion(c.rom);
         c.present = true;
@@ -155,8 +162,12 @@ void LoadCarts() {
 }
 
 void SyncJp(Cart& c) {
-    if (c.western && c.jpStale && !gRawMode) {
-        GbSaveConvert::WestToJp(c.conv, c.westRam, c.ram);
+    if (c.jpStale && !gRawMode) {
+        if (c.western) {
+            GbSaveConvert::WestToJp(c.conv, c.cartRam, c.ram);
+        } else if (c.japanese) {
+            GbSaveConvert::JpCartToZero(c.cartRam, c.ram);
+        }
         c.jpStale = false;
     }
 }
@@ -165,14 +176,16 @@ void FlushSave(Cart& c) {
     if (!c.ramDirty || c.savePath.empty()) {
         return;
     }
-    if (c.western) {
+    if (c.western || c.japanese) {
         if (gRawMode) {
             c.jpStale = true;
+        } else if (c.western) {
+            GbSaveConvert::JpToWest(c.conv, c.ram, c.cartRam);
         } else {
-            GbSaveConvert::JpToWest(c.conv, c.ram, c.westRam);
+            GbSaveConvert::JpCartFromZero(c.ram, c.cartRam);
         }
     }
-    const std::vector<uint8_t>& out = c.western ? c.westRam : c.ram;
+    const std::vector<uint8_t>& out = c.western || c.japanese ? c.cartRam : c.ram;
     std::string error;
     if (Port::WriteProtectedSave(std::filesystem::u8path(c.savePath), out.data(), out.size(), error)) {
         c.ramDirty = false;
@@ -416,17 +429,11 @@ void Port_GbCartWrite(int channel, uint32_t address, uint8_t value) {
 void Port_GbPakSetRawMode(int on) {
     std::lock_guard<std::mutex> g(gLock);
     for (Cart& c : gCarts) {
-        if (c.present && c.western) {
+        if (c.present && (c.western || c.japanese)) {
             FlushSave(c);
         }
     }
     gRawMode = on != 0;
-}
-// Whether controller `channel` holds a Western (non-Japanese) Gen 1 cartridge, served through the converter.
-int Port_GbCartIsWestern(int channel) {
-    std::lock_guard<std::mutex> g(gLock);
-    LoadCarts();
-    return channel >= 0 && channel < 4 && gCarts[channel].present && gCarts[channel].western;
 }
 void Port_GbCartFlush(int channel) {
     std::lock_guard<std::mutex> g(gLock);
