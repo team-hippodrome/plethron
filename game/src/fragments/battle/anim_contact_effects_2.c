@@ -559,7 +559,7 @@ void BattleAnim_CallbackDescriptor50BurstEmitter(Particle* arg0) {
             break;
 
         case 2:
-            BattleAnim_EmitParticleBurst(arg0, BattleAnim_CallbackDescriptor50BurstChild, &D_8218E580[0x50], 1);
+            BattleAnim_EmitParticleBurst(arg0, BattleAnim_CallbackDescriptor50BurstChild, &gDefaultParticleDescriptor[0x50], 1);
             Particle_DecrementParam0ToZeroThenAdvance(arg0);
             break;
 
@@ -720,7 +720,7 @@ void BattleAnim_SetupQiCharge(Particle* arg0) {
     Particle_SpawnIndex_GetS16_0C038(arg0);
     Particle_Rotation_SetY_0A2B8(arg0, ParticleMath_RandomRange(0x10000));
     Particle_SetMotionOffsetYScaled(arg0, ParticleMath_RandomSignedOffsetBySign(0x28, 0x28));
-    BattleAnim_EmitParticleBurst(arg0, BattleAnim_RunQiChargeChild, &D_8218E580[0x44], 5);
+    BattleAnim_EmitParticleBurst(arg0, BattleAnim_RunQiChargeChild, &gDefaultParticleDescriptor[0x44], 5);
     Particle_AdvanceLifecycle(arg0);
 }
 

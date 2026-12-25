@@ -31,7 +31,7 @@
 
 extern SpeciesInfo D_80064C5C[];
 extern struct Controller* D_800603C0; // gPlayer1Controller
-extern PokeIconRenderer* D_8200AC50; // the setup screen's icon renderer (40 slots of 40x40, free_battle_setup)
+extern PokeIconRenderer* sMonIconRenderer; // the setup screen's icon renderer (40 slots of 40x40, free_battle_setup)
 void PokeIcon_ResetSlots(PokeIconRenderer* renderer); // poke_icon.c
 extern u8 D_002F5940[]; // the trainer picture archive the VS screen opens (VsScene_LoadGeoLayout)
 extern u8 D_003139C0[];
@@ -124,33 +124,33 @@ static u8 sIconWait[6];    // frames left before its picture is copied, once its
 
 static void PumpTeamIcons(s32 key, const ZeroTmView* v) {
     s32 i;
-    if (D_8200AC50 == NULL) return;
+    if (sMonIconRenderer == NULL) return;
     if (key != sIconKey) {
         sIconKey = key;
-        PokeIcon_ResetSlots(D_8200AC50);
+        PokeIcon_ResetSlots(sMonIconRenderer);
         for (i = 0; i < 6; i++) {
             u8 species = (i < v->teamCount) ? v->team->team[i].species : 0;
             sIconSpecies[i] = 0;
             sIconWait[i] = 0;
             if (species != 0 && !Port_Enh_HasImage(MS_KEY_ICON(species))) {
                 // the row's colour behind the model (RGBA5551, as FreeBattle_InitUsableMonGrid passes it)
-                PokeIcon_SetSpeciesSlot(D_8200AC50, i, species,
+                PokeIcon_SetSpeciesSlot(sMonIconRenderer, i, species,
                                         ((0x20 >> 3) << 11) | ((0x28 >> 3) << 6) | ((0x40 >> 3) << 1) | 1);
                 sIconSpecies[i] = species;
             }
         }
     }
-    PokeIcon_ProcessAllSlots(D_8200AC50, 0); // renders the icons still waiting (the setup screen's call)
+    PokeIcon_ProcessAllSlots(sMonIconRenderer, 0); // renders the icons still waiting (the setup screen's call)
     for (i = 0; i < 6; i++) {
         // the render is queued in this frame's display list: the picture is in the image once the frame has been
         // drawn, so it is copied a few frames later (as the setup screen draws its icons from the next frame on)
-        if (sIconSpecies[i] == 0 || (D_8200AC50->slots[i].flags & 5)) {
+        if (sIconSpecies[i] == 0 || (sMonIconRenderer->slots[i].flags & 5)) {
             continue;
         }
         if (sIconWait[i] == 0) {
             sIconWait[i] = 4;
         } else if (--sIconWait[i] == 0) {
-            PublishRgba16(MS_KEY_ICON(sIconSpecies[i]), PokeIcon_GetImage((s8*)D_8200AC50, i), MS_ICON, MS_ICON);
+            PublishRgba16(MS_KEY_ICON(sIconSpecies[i]), PokeIcon_GetImage((s8*)sMonIconRenderer, i), MS_ICON, MS_ICON);
             sIconSpecies[i] = 0;
         }
     }

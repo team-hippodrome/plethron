@@ -263,7 +263,7 @@ void BattleAnim_MarkParticleInactive(Particle* arg0) {
  */
 void Particle_InitLifecycle(Particle* arg0) {
     arg0->lifecycle = 1;
-    arg0->descriptor = &gDefaultParticleDescriptor;
+    arg0->descriptor = gDefaultParticleDescriptor;
     arg0->updateCallback = NULL;
     arg0->pokemon = 0;
     arg0->displayObject = 0;

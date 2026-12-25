@@ -267,7 +267,7 @@ void PartyScreen_DrawActionMenu(PartyActionMenuWindow* window) {
 extern struct Controller* D_800603C0; // PORT: gPlayer1Controller, a pointer
 M2C_UNK Audio_PlaySystemSound(M2C_UNK);
 s32 Menu_UpdateCursor(s8*);
-s32 func_8002BC14(Controller* arg0); // PORT: matches Ui_GetSelectionDirection
+s32 Ui_GetSelectionDirection(Controller* arg0); // PORT: matches Ui_GetSelectionDirection
 /**
  * Action menu input: moves the cursor and returns the picked row + 1, -1 for B, else 0.
  * A disabled row (item flag bit 0) plays sound 8 and returns 0.
@@ -279,7 +279,7 @@ s32 PartyScreen_UpdateActionMenu(PartyActionMenuWindow* window) {
     s32 idx;
 
     if (Menu_UpdateCursor((s8*)&window->menu) == 0) {
-        dir = func_8002BC14(D_800603C0);
+        dir = Ui_GetSelectionDirection(D_800603C0);
         if (dir == -1) {
             sp1C = -1;
         } else if (dir == 1) {

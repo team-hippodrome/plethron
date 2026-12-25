@@ -1011,7 +1011,7 @@ s32 func_8000B30C(void); // PORT: matches Input_GetRepeatedDPad
 s32 func_8002B204(UiSelection* arg0, s32 arg1); // PORT: matches Ui_AdjustVerticalSelection
 s32 func_8002B2E4(UiSelection* arg0, s32 arg1); // PORT: matches Ui_AdjustHorizontalSelection
 s32 func_8002B4B4(UiNumberInput* arg0, s32 arg1); // PORT: matches Ui_AdjustNumericSelection
-s32 func_8002BC14(Controller* arg0); // PORT: matches Ui_GetSelectionDirection
+s32 Ui_GetSelectionDirection(Controller* arg0); // PORT: matches Ui_GetSelectionDirection
 M2C_UNK Audio_PlaySystemSound(M2C_UNK);                     /* extern */
 extern struct Controller* gPlayer1Controller; // PORT: gPlayer1Controller, a pointer
 
@@ -1056,7 +1056,7 @@ s32 LabPCList_UpdateLevelInput(LabLevelInputWindow* window) {
             break;
         }
     } else if (temp_v1 == 0) {
-        temp_v0_2 = func_8002BC14(gPlayer1Controller); // PORT: m2c passed stale a1, a2
+        temp_v0_2 = Ui_GetSelectionDirection(gPlayer1Controller); // PORT: m2c passed stale a1, a2
         if (temp_v0_2 == -1) {
             Audio_PlaySystemSound(3);
             sp1C = -1;
@@ -1633,12 +1633,12 @@ void LabPCList_DisableUnusableItems(LabItemWindow* window) { // PORT: typed (loc
     // its flags at 0x50 and each entry's reason at 0x10, the N64 offsets: on the host every item came out disabled,
     // drawn in the disabled colour, and the use prompt's はい used nothing)
     s32 i;
-    TmEntry8910A21C** entries;
+    LabUsableItem** entries;
     PointerList* table = (PointerList*)window->list.items;
 
-    entries = (TmEntry8910A21C**)table->items;
+    entries = (LabUsableItem**)table->items;
     for (i = 0; i < table->count; i++) {
-        if (entries[i]->unk_10 & 0x1F) {
+        if (entries[i]->unusableFlags & 0x1F) {
             window->list.itemFlags[i] |= 1;
         }
     }
@@ -1763,7 +1763,7 @@ u8 Move_GetIdFromTableIndex(s32 tm_hm_index); // PORT: matches Move_GetIdFromTab
 s32 LabPCList_UpdateItemWindow(LabItemWindow* window) { // PORT: typed (was s8* with N64 offsets throughout)
     s32 ret = 0;
     LabItemWindow* self = window;
-    TmEntry8910A21C* entry;
+    LabUsableItem* entry;
     s32 n;
     s32 species;
     unsigned int i;
@@ -1799,16 +1799,16 @@ s32 LabPCList_UpdateItemWindow(LabItemWindow* window) { // PORT: typed (was s8* 
                     self->mode = 0;
                 } else if (((u16*)gPlayer1Controller)[4] & 0x8000) {
                     if (self->confirmPopup.menu.cursor == 0) {
-                        entry = ((TmEntry8910A21C**)((PointerList*)self->list.items)->items)[self->list.cursor];
-                        if (entry->unk_08 >= 100) {
+                        entry = ((LabUsableItem**)((PointerList*)self->list.items)->items)[self->list.cursor];
+                        if (entry->code >= 100) {
                             n = BattleMon_CountMoves((u8*)&self->mon->mon);
                             Audio_PlaySystemSound(2);
                             if (n < 4) {
                                 self->mode = 4;
-                                if (*entry->unk_00 >= 201) {
-                                    species = *entry->unk_00 - 201;
+                                if (*entry->item >= 201) {
+                                    species = *entry->item - 201;
                                 } else {
-                                    species = *entry->unk_00 - 146;
+                                    species = *entry->item - 146;
                                 }
                                 LabMoveSelect_Init(&self->moveSelect, self->window.frame.x + 0xD5, self->window.frame.y + 0x81, (u8*)&self->mon->mon);
                                 self->moveSelect.menu.cursor = n;
@@ -1818,7 +1818,7 @@ s32 LabPCList_UpdateItemWindow(LabItemWindow* window) { // PORT: typed (was s8* 
                                 LabMoveSelect_DisableHmMoves(&self->moveSelect);
                                 self->mode = 3;
                             }
-                        } else if (entry->unk_08 >= 50) {
+                        } else if (entry->code >= 50) {
                             Audio_PlaySystemSound(2);
                             LabMoveSelect_Init(&self->moveSelect, self->window.frame.x + 0xD5, self->window.frame.y + 0x81, (u8*)&self->mon->mon);
                             for (i = 0; i < 4; i++) {
@@ -1864,14 +1864,14 @@ s32 LabPCList_UpdateItemWindow(LabItemWindow* window) { // PORT: typed (was s8* 
                     self->mode = 0;
                 } else if (((u16*)gPlayer1Controller)[4] & 0x8000) {
                     if (!(self->moveSelect.menu.itemFlags[self->moveSelect.menu.cursor] & 1)) {
-                        TmEntry8910A21C* entry2;
+                        LabUsableItem* entry2;
                         s32 sp38;
 
-                        entry2 = ((TmEntry8910A21C**)((PointerList*)self->list.items)->items)[self->list.cursor];
-                        if (*entry2->unk_00 >= 201) {
-                            sp38 = *entry2->unk_00 - 201;
+                        entry2 = ((LabUsableItem**)((PointerList*)self->list.items)->items)[self->list.cursor];
+                        if (*entry2->item >= 201) {
+                            sp38 = *entry2->item - 201;
                         } else {
-                            sp38 = *entry2->unk_00 - 146;
+                            sp38 = *entry2->item - 146;
                         }
                         Audio_PlaySystemSound(2);
                         LabMoveSelect_StartLearnAnimation(&self->moveSelect, self->moveSelect.menu.cursor, Move_GetIdFromTableIndex(sp38));

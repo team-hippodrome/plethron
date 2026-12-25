@@ -411,7 +411,6 @@ void Dma_WriteChunks(uintptr_t write_start, uintptr_t buffer_start, uintptr_t bu
 s32 BattleScene_GetParticipantSideIndex(ActivePokemon* active_pokemon); // PORT: signature from the definition (fragments/battle/participants.c)
 extern s8 D_00434C00;
 extern u32 D_80073B30[];
-extern u8* D_82189180[];
 extern u8 D_0004EDA8[][0x20];
 extern u8 D_00050228[][0x10];
 extern f32 D_82199DF0[2][4]; // PORT: one row per side (declared [][4], which lifted only row 0)
@@ -448,7 +447,7 @@ void ActivePokemon_LoadSpeciesModelAssets(ActivePokemon* arg0) {
     base = (uintptr_t)&D_00434C00;
     // FAKE: the redundant (u32) casts on base below set the addu operand order.
     src = (s8*)((D_80073B30[type] & 0xFFFFFF) + (u32)base);
-    Dma_WriteChunks(D_82189180[side], src, src + 0x814, 0);
+    Dma_WriteChunks((u8*)sSideBattleCues[side], src, src + 0x814, 0);
     if (side == 1) {
         s8** p = &sSidePresentationTransform[side];
 
@@ -1280,7 +1279,6 @@ void BattleScene_Row13PlaySequences14And21(ActivePokemon* active_pokemon) {
 }
 
 
-extern u8* D_82189180[];
 extern f32 D_FLT_82189354[];
 void ActivePokemon_PlayLandingSoundBySize(ActivePokemon*);
 
@@ -1534,7 +1532,7 @@ void BattleAnim_SetModelEventTrackFromRow(ActivePokemon*, s32);
 void BattleScene_TickRow20StartCueAnimation(ActivePokemon* active_pokemon) {
     s32 pad; // FAKE: stack padding
     MovePresentationCue* rec =
-        &((MovePresentationCue*)D_82189180[BattleScene_GetParticipantSideIndex(active_pokemon)])[D_82189190[D_8219A50C] - 1];
+        &((MovePresentationCue*)sSideBattleCues[BattleScene_GetParticipantSideIndex(active_pokemon)])[D_82189190[D_8219A50C] - 1];
 
     if (BattleAnim_TryRegisterAssetTables(active_pokemon) != 0) {
         active_pokemon->animationTimer = 0;
@@ -1572,7 +1570,7 @@ void BattleAnim_PlayMoveEffectScript(ActivePokemon*, s32);
 void BattleScene_TickRow20PlayCueEffectScript(ActivePokemon* active_pokemon) {
     MovePresentationCue* rec;
 
-    rec = (MovePresentationCue*)D_82189180[BattleScene_GetParticipantSideIndex(active_pokemon)] + (D_82189190[D_8219A50C] - 1); // PORT: the argument was passed through a0
+    rec = (MovePresentationCue*)sSideBattleCues[BattleScene_GetParticipantSideIndex(active_pokemon)] + (D_82189190[D_8219A50C] - 1); // PORT: the argument was passed through a0
     if (D_8219A50C == 5) {
         if (((rec->animationDuration + 1) == active_pokemon->animationTimer) && (BattleAnim_IsAssetLoadBusy(active_pokemon) == 0)) {
             BattleAnim_PlayMoveEffectScript((ActivePokemon*)active_pokemon, D_82189190[D_8219A50C]);
@@ -2210,7 +2208,7 @@ void BattleAnim_QueueEffectList3(s32 move_id, ActivePokemon* user, ActivePokemon
  */
 void BattleScene_TryQueueIdleCueEffect(ActivePokemon* active_pokemon) { // PORT: was s8*
     s16 id;
-    u8* cue = D_82189180[BattleScene_GetParticipantSideIndex(active_pokemon)] + 0x717; // PORT: the argument was passed through a0
+    u8* cue = (u8*)sSideBattleCues[BattleScene_GetParticipantSideIndex(active_pokemon)] + 0x717; // PORT: the argument was passed through a0
 
     if (BattleAnim_IsModelBusy(active_pokemon) != 0) {
         return;

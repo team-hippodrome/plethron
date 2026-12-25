@@ -84,8 +84,8 @@ M2C_UNK FreeBattle_BuildBattleRosters(s8 *, s8 *, s8 *, s32, s32, s32); /* exter
 
 void FreeBattle_CommitEntries(s8 *arg0);
 
-extern s32 D_8200AD2C;
-extern M2C_UNK D_8200AD30;
+extern s32 sSummaryGbPort;
+extern M2C_UNK sSummaryGbPortData;
 s32 GbSave_GetActivePort(void);
 void func_80027FF8(GbSavePortSummary* arg0, s32 arg1); // PORT: matches GbSave_BuildPortSummary
 void* Util_Malloc(s32 size); // PORT: matches the definition
@@ -102,8 +102,8 @@ s32 FreeBattle_RunFrame(FreeBattleScreen* screen); // PORT: matches the definiti
 M2C_UNK GbSave_DrawSummaryBar(M2C_UNK, M2C_UNK *, M2C_UNK *, s32); /* extern */
 M2C_UNK FreeBattle_DrawScreen(FreeBattleScreen* screen); // PORT: matches the definition
 extern char D_82009E18[]; // PORT: text (was M2C_UNK, lifted as swapped words)
-extern s32 D_8200AD2C;
-extern M2C_UNK D_8200AD30;
+extern s32 sSummaryGbPort;
+extern M2C_UNK sSummaryGbPortData;
 
 s32 FreeBattle_DrawScreenWithSummary(FreeBattleScreen* screen); // PORT: matches the definition
 

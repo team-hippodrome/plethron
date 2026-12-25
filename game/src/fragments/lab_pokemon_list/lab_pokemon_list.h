@@ -195,13 +195,13 @@ typedef struct LabPCEntry {
 } LabPCEntry; // size = 0x58
 
 /* What usable item a Pokémon can take (LabPCList_BuildUsableItemList, LabPCList_UpdateItemUsability). */
-typedef struct TmEntry8910A21C {
-    /* 0x00 */ u8* unk_00; // the item's (id, quantity) pair in its deck
-    /* 0x04 */ struct unk_func_8830867C_02C_154* unk_04; // the deck
-    /* 0x08 */ s32 unk_08; // usable-item code: 0-5 vitamins, 50 PP Up, 100+ TMs and HMs
-    /* 0x0C */ s32 unk_0C; // 0 bag, 1 Game Boy PC, 2 64 cartridge
-    /* 0x10 */ s32 unk_10; // why it cannot be used (LabPCList_UpdateItemUsability)
-} TmEntry8910A21C; // size = 0x14
+typedef struct LabUsableItem {
+    /* 0x00 */ u8* item; // the item's (id, quantity) pair in its deck
+    /* 0x04 */ struct unk_func_8830867C_02C_154* deck;
+    /* 0x08 */ s32 code; // 0-5 vitamins and Rare Candy, 50 PP Up, 100-149 TMs, 200-204 HMs (LabPCList_IsVitaminItemId, LabPCList_IsPpUpItemId, LabPCList_IsTmHmItemId)
+    /* 0x0C */ s32 source; // 0 Game Boy bag, 1 Game Boy PC, 2 64 cartridge
+    /* 0x10 */ s32 unusableFlags; // why the item cannot be used, 0 when it can (LabPCList_UpdateItemUsability)
+} LabUsableItem; // size = 0x14
 
 typedef struct Entry89100140 {
     /* 0x00 */ char* unk_00; // PORT: was s32; the source's name (D_8910A7F8), the label LabSourceSelect_DrawRow prints
@@ -426,8 +426,8 @@ typedef struct LabPCListScreen {
     /* 0x9EB8 */ u8 bagItems[0x14][2]; // (id, quantity) rows of itemDecks[0]
     /* 0x9EE0 */ u8 pcItems[0x32][2];
     /* 0x9F44 */ u8 cartItems[0x64][2];
-    /* 0xA00C */ TmEntry8910A21C usableItems[0xAA]; // LabPCList_BuildUsableItemList
-    /* 0xAD54 */ TmEntry8910A21C* usableItemPtrs[0xAA];
+    /* 0xA00C */ LabUsableItem usableItems[0xAA]; // LabPCList_BuildUsableItemList
+    /* 0xAD54 */ LabUsableItem* usableItemPtrs[0xAA];
     /* 0xAFFC */ PointerList usableItemList; // over usableItemPtrs
     /* 0xB008 */ u16 usableItemFlags[0xAA];
     /* 0xB15C */ s32 page; // detail page 0-2 (ページおくり1/3); C-Right turned 1/3 to 2/3 and 3/3
@@ -509,7 +509,7 @@ void LabPCList_InitSourceBoxes(Entry89100140* source, LabPCEntry** slot_ptrs, La
 void LabPCList_LoadAllBoxes(ByteMatrix* sources);
 void LabPCList_FlattenEntries(PointerList* list, ByteMatrix* sources);
 void LabPCList_SaveDirtyBoxes(ByteMatrix* sources);
-void LabPCList_BuildUsableItemList(PointerList* list, TmEntry8910A21C* entries, unk_func_8830867C_02C_154* decks, s32 deck_count);
+void LabPCList_BuildUsableItemList(PointerList* list, LabUsableItem* entries, unk_func_8830867C_02C_154* decks, s32 deck_count);
 void LabPCList_UpdateItemUsability(PointerList* items, u8* mon);
 
 // pokemon_list.c

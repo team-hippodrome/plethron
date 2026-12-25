@@ -70,7 +70,6 @@ void Display_WaitForFrames(s32 arg0);
 void Display_ApplyPendingVideoMode(void);
 
 typedef struct { u8 b[5]; } Unk5Bytes;
-s32 func_8002057C(s32, s32, s32);                 /* extern */
 extern M2C_UNK D_8007B7B0;
 
 /**
@@ -103,7 +102,7 @@ void Pokemon_CreateDefault(BattleMon *mon, s32 species) {
     mon->pp[1] = 0;
     mon->pp[2] = 0;
     mon->pp[3] = 0;
-    mon->exp = func_8002057C(species, 50, species);
+    mon->exp = Pokemon_ExpForLevel(species, 50);
     Pokemon_RecalcStats(mon);
     mon->hp = mon->maxHp;
     Text_CopySpeciesName((char*) mon->nickname, species); // PORT: cast for clang -Wpointer-sign
@@ -473,7 +472,6 @@ void Save_RunGbReportErrorScreen(s32 arg0) {
 }
 
 M2C_UNK Session_InitTwoTrainers(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
-M2C_UNK func_80025B60(s32, M2C_UNK *, M2C_UNK *, M2C_UNK, uintptr_t); /* extern */ // PORT: pointer argument
 extern M2C_UNK D_0015F390;
 extern M2C_UNK D_0015F8F0;
 extern M2C_UNK D_0017ED00;
@@ -496,11 +494,11 @@ void State_Boot(void) {
         sLanguageChosen = 1;
         Port_RunLanguageSelect();
     }
-    func_80025B60(((u32) ((uintptr_t) &D_81500000 & 0x0FF00000) >> 0x14) - 0x10, &D_0015F390, &D_0015F8F0, 0, 0);
+    Fragment_LoadAndCall(((u32) ((uintptr_t) &D_81500000 & 0x0FF00000) >> 0x14) - 0x10, (u8*) &D_0015F390, (u8*) &D_0015F8F0, 0, 0);
     Session_InitTwoTrainers(5, 3, 3);
     // PORT: debug option PORT_SKIP_OPENING=1 goes straight to the title screen (while the opening battle is ported)
     if (getenv("PORT_SKIP_OPENING") == NULL)
-        func_80025B60(((u32) ((uintptr_t) &D_82100000 & 0x0FF00000) >> 0x14) - 0x10, &D_0017ED00, &D_00232510, 0, (uintptr_t) &gSessionContext);
+        Fragment_LoadAndCall(((u32) ((uintptr_t) &D_82100000 & 0x0FF00000) >> 0x14) - 0x10, (u8*) &D_0017ED00, (u8*) &D_00232510, 0, (uintptr_t) &gSessionContext);
     gNextGameState = 0x8010;
 }
 
@@ -514,12 +512,12 @@ extern s32 D_800AF988;
  * Seen in play (2026-11-14): runs while ポケモンスタジアム (Pokémon Stadium) / PUSH START is on screen, after the opening.
  */
 void State_TitleScreen(void) {
-    gNextGameState = func_80025B60(((u32) ((uintptr_t) &D_81200000 & 0x0FF00000) >> 0x14) - 0x10, &D_0015E220, &D_0015F390, 0, 0);
+    gNextGameState = Fragment_LoadAndCall(((u32) ((uintptr_t) &D_81200000 & 0x0FF00000) >> 0x14) - 0x10, (u8*) &D_0015E220, (u8*) &D_0015F390, 0, 0);
     gSessionContext.modeSelection = 0;
     gSessionContext.transitionFlags = 0;
     switch (gNextGameState) {
         case 0x8010:
-            func_80025B60(((u32) ((uintptr_t) &D_82100000 & 0x0FF00000) >> 0x14) - 0x10, &D_0017ED00, &D_00232510, 0, (uintptr_t) &gSessionContext);
+            Fragment_LoadAndCall(((u32) ((uintptr_t) &D_82100000 & 0x0FF00000) >> 0x14) - 0x10, (u8*) &D_0017ED00, (u8*) &D_00232510, 0, (uintptr_t) &gSessionContext);
             break;
         case 0x8020:
             gActiveGbPort = -1;
@@ -651,20 +649,20 @@ void State_Battle(void)
   if (gSessionContext.mode == 0)
   {
     gSessionContext.roundOrDemoId = 1;
-    func_80025B60((((u32) (((uintptr_t) (&D_82200000)) & 0x0FF00000)) >> 0x14) - 0x10, &D_00232510, &D_00235D70, 0, (uintptr_t) &gSessionContext);
-    func_80025B60((((u32) (((uintptr_t) (&D_82300000)) & 0x0FF00000)) >> 0x14) - 0x10, &D_0015FCE0, &D_00162BE0, 0, (uintptr_t) &gSessionContext);
-    func_80025B60((((u32) (((uintptr_t) (&D_82100000)) & 0x0FF00000)) >> 0x14) - 0x10, &D_0017ED00, &D_00232510_2, 0, (uintptr_t) &gSessionContext);
-    func_80025B60((((u32) (((uintptr_t) (&D_82200000)) & 0x0FF00000)) >> 0x14) - 0x10, &D_00232510, &D_00235D70, 1, (uintptr_t) &gSessionContext);
+    Fragment_LoadAndCall((((u32) (((uintptr_t) (&D_82200000)) & 0x0FF00000)) >> 0x14) - 0x10, (u8*) &D_00232510, (u8*) &D_00235D70, 0, (uintptr_t) &gSessionContext);
+    Fragment_LoadAndCall((((u32) (((uintptr_t) (&D_82300000)) & 0x0FF00000)) >> 0x14) - 0x10, (u8*) &D_0015FCE0, (u8*) &D_00162BE0, 0, (uintptr_t) &gSessionContext);
+    Fragment_LoadAndCall((((u32) (((uintptr_t) (&D_82100000)) & 0x0FF00000)) >> 0x14) - 0x10, (u8*) &D_0017ED00, (u8*) &D_00232510_2, 0, (uintptr_t) &gSessionContext);
+    Fragment_LoadAndCall((((u32) (((uintptr_t) (&D_82200000)) & 0x0FF00000)) >> 0x14) - 0x10, (u8*) &D_00232510, (u8*) &D_00235D70, 1, (uintptr_t) &gSessionContext);
   }
   else
   {
     prev = gSessionContext.mode;
-    func_80025B60((((u32) (((uintptr_t) (&D_82200000)) & 0x0FF00000)) >> 0x14) - 0x10, &D_00232510, &D_00235D70, 0, (uintptr_t) &gSessionContext);
+    Fragment_LoadAndCall((((u32) (((uintptr_t) (&D_82200000)) & 0x0FF00000)) >> 0x14) - 0x10, (u8*) &D_00232510, (u8*) &D_00235D70, 0, (uintptr_t) &gSessionContext);
     while (!(gSessionContext.transitionFlags & 1))
     {
-      func_80025B60((((u32) (((uintptr_t) (&D_82300000)) & 0x0FF00000)) >> 0x14) - 0x10, &D_0015FCE0, &D_00162BE0, 0, (uintptr_t) &gSessionContext);
-      func_80025B60((((u32) (((uintptr_t) (&D_82100000)) & 0x0FF00000)) >> 0x14) - 0x10, &D_0017ED00, &D_00232510_2, 0, (uintptr_t) &gSessionContext);
-      func_80025B60((((u32) (((uintptr_t) (&D_82200000)) & 0x0FF00000)) >> 0x14) - 0x10, &D_00232510, &D_00235D70, 2, (uintptr_t) &gSessionContext);
+      Fragment_LoadAndCall((((u32) (((uintptr_t) (&D_82300000)) & 0x0FF00000)) >> 0x14) - 0x10, (u8*) &D_0015FCE0, (u8*) &D_00162BE0, 0, (uintptr_t) &gSessionContext);
+      Fragment_LoadAndCall((((u32) (((uintptr_t) (&D_82100000)) & 0x0FF00000)) >> 0x14) - 0x10, (u8*) &D_0017ED00, (u8*) &D_00232510_2, 0, (uintptr_t) &gSessionContext);
+      Fragment_LoadAndCall((((u32) (((uintptr_t) (&D_82200000)) & 0x0FF00000)) >> 0x14) - 0x10, (u8*) &D_00232510, (u8*) &D_00235D70, 2, (uintptr_t) &gSessionContext);
     }
 
     if (gSessionContext.transitionFlags & 0x40)
@@ -681,25 +679,25 @@ void State_Battle(void)
         info = roster->rosterInfo;
         roster->numberOfPokemonBrought = info->numberOfPokemonCanBePicked;
         _bcopy(info->battleMon, roster->pokemonPicked, 0x1E0);
-        func_80025B60((((u32) (((uintptr_t) (&D_82100000)) & 0x0FF00000)) >> 0x14) - 0x10, &D_0017ED00, &D_00232510_2, 0, (uintptr_t) &gSessionContext);
+        Fragment_LoadAndCall((((u32) (((uintptr_t) (&D_82100000)) & 0x0FF00000)) >> 0x14) - 0x10, (u8*) &D_0017ED00, (u8*) &D_00232510_2, 0, (uintptr_t) &gSessionContext);
         if (prev == 1)
         {
-          func_80025B60((((u32) (((uintptr_t) (&D_81800000)) & 0x0FF00000)) >> 0x14) - 0x10, &D_0017E340, &D_0017ED00_2, 0, 4);
+          Fragment_LoadAndCall((((u32) (((uintptr_t) (&D_81800000)) & 0x0FF00000)) >> 0x14) - 0x10, (u8*) &D_0017E340, (u8*) &D_0017ED00_2, 0, 4);
         }
         else
         {
-          func_80025B60((((u32) (((uintptr_t) (&D_81800000)) & 0x0FF00000)) >> 0x14) - 0x10, &D_0017E340, &D_0017ED00_2, 0, (s32) gSessionContext.modeSelection);
+          Fragment_LoadAndCall((((u32) (((uintptr_t) (&D_81800000)) & 0x0FF00000)) >> 0x14) - 0x10, (u8*) &D_0017E340, (u8*) &D_0017ED00_2, 0, (s32) gSessionContext.modeSelection);
         }
       }
       if (gSessionContext.transitionFlags & 4)
       {
         Session_InitTwoTrainers(6, 0xA, 0xD);
         gSessionContext.roundOrDemoId = 8;
-        func_80025B60((((u32) (((uintptr_t) (&D_82100000)) & 0x0FF00000)) >> 0x14) - 0x10, &D_0017ED00, &D_00232510_2, 0, (uintptr_t) &gSessionContext);
+        Fragment_LoadAndCall((((u32) (((uintptr_t) (&D_82100000)) & 0x0FF00000)) >> 0x14) - 0x10, (u8*) &D_0017ED00, (u8*) &D_00232510_2, 0, (uintptr_t) &gSessionContext);
       }
       if (gSessionContext.transitionFlags & 0x20)
       {
-        func_80025B60((((u32) (((uintptr_t) (&D_81700000)) & 0x0FF00000)) >> 0x14) - 0x10, &D_0017BE70, &D_0017E340, 0, (uintptr_t) &gSessionContext);
+        Fragment_LoadAndCall((((u32) (((uintptr_t) (&D_81700000)) & 0x0FF00000)) >> 0x14) - 0x10, (u8*) &D_0017BE70, (u8*) &D_0017E340, 0, (uintptr_t) &gSessionContext);
       }
       }
   }
@@ -729,7 +727,7 @@ void State_GbPlayer(void) {
 
     sp24.partyIcons = MainPool_Alloc(sizeof(*sp24.partyIcons), 0);
 
-    func_80025B60(((u32) ((uintptr_t) &D_81300000 & 0x0FF00000) >> 0x14) - 0x10, &D_0015F8F0, &D_0015FCE0, gActiveGbPort, (uintptr_t) &sp24);
+    Fragment_LoadAndCall(((u32) ((uintptr_t) &D_81300000 & 0x0FF00000) >> 0x14) - 0x10, (u8*) &D_0015F8F0, (u8*) &D_0015FCE0, gActiveGbPort, (uintptr_t) &sp24);
     Port_GbPakSetRawMode(1); // PORT: the emulated game reads a Western cartridge as it is (gb_save_convert.h)
     GbPlayer_Start(&sp24);
 

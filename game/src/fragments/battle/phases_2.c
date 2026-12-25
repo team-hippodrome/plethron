@@ -9,7 +9,6 @@ M2C_UNK ActivePokemon_SetModelTransform(ActivePokemon*, M2C_UNK, M2C_UNK);
 void Battle_ClearMessageCursor(void); // PORT: signature from the definition (fragments/battle/message.c)
 M2C_UNK BattleScene_BeginCameraReturnTransition();
 void BattleAnim_QueueEffectList3(s32 move_id, ActivePokemon* user, ActivePokemon* user_fallback, s16 default_anchor, s16 alternative_anchor); // PORT: signature from the definition (fragments/battle/anim_effect_queue.c)
-extern ActivePokemon* D_82199DE0; // PORT: was M2C_UNK, holds a pointer
 extern Vec3f D_8218B630;
 s32 ModelAnim_IsAnimationDone(DisplayObject* display_object); // PORT: signature from the definition (geo_node.c)
 s32 BattleAnim_TryRegisterAssetTables(ActivePokemon* active_pokemon); // PORT: signature from the definition (fragments/battle/move_animation.c)
@@ -534,7 +533,7 @@ void BattleScene_IntroStepInitOverheadCamera(CameraNode* arg0) {
  * camera was set up, then the step moved to 2.
  */
 void BattleScene_IntroStepWaitForAssets(CameraNode* arg0) { // PORT: was s32 arg0
-    if (BattleAnim_TryRegisterAssetTables(D_82199DE0) != 0) {
+    if (BattleAnim_TryRegisterAssetTables(sActivePokemon[0]) != 0) {
         sBattleScene.scene->phaseStep = (s32) (sBattleScene.scene->phaseStep + 1);
     }
 }

@@ -119,7 +119,6 @@ s32 Battle_StageMaterialTintCallback(s32 event, DisplayObject* object) {
 }
 
 extern u8 D_8007838C[4];
-extern u8 D_82198D28[];
 
 /**
  * Stores the RGB tint applied to the battle stage.
@@ -674,7 +673,6 @@ void BattleScene_InitializeParticipantPresentation(BattleSide* side, unk_D_86002
     BattleSide_RequestModelLoad(side);
 }
 
-extern BattleSide* D_82198D14; // PORT: the session's two sides (was a 0x28-byte stand-in struct)
 extern s32 D_82198D1C;
 extern s32 sNextFaintBatch;
 extern s32 sIsPaused;
@@ -738,8 +736,8 @@ s32 BattleScene_Init(StageContext* arg0) { // PORT: was s32* // FAKE: s32 return
     } else {
         Font_Init(3, 0);
     }
-    D_82198D14[0].modelLoadContext = PokeIcon_AllocFramebuffers(3);
-    D_82198D14[1].modelLoadContext = PokeIcon_AllocFramebuffers(3);
+    sBattleSides[0].modelLoadContext = PokeIcon_AllocFramebuffers(3);
+    sBattleSides[1].modelLoadContext = PokeIcon_AllocFramebuffers(3);
     PokeIcon_OpenModelArchives();
     D_82198CFC = MainPool_Alloc(sizeof(GfxImage), 0); // PORT: was 0x10 (the N64 size)
     GfxImage_Initialize(D_82198CFC, 0, 2, 0x4C, 0x4C, (uintptr_t)arg0->renderTargets[0]->depth_p->img_p); // PORT: was ((s32**)((s32**)arg0)[6])[3][2], N64 strides
@@ -768,15 +766,15 @@ s32 BattleScene_Init(StageContext* arg0) { // PORT: was s32* // FAKE: s32 return
     }
     model = Model_LoadByArchiveIndex(0x99);
     Battle_SelectComRoster();
-    BattleScene_InitializeParticipantPresentation(&D_82198D14[0], model);
-    BattleScene_InitializeParticipantPresentation(&D_82198D14[1], model);
+    BattleScene_InitializeParticipantPresentation(&sBattleSides[0], model);
+    BattleScene_InitializeParticipantPresentation(&sBattleSides[1], model);
     Battle_ResetFaintBatches();
     GeoNode_CreateCamera(NULL, &sStageCamera, 0, 0, 0x140, 0xF0);
     GeoNode_CreateCamera(NULL, &sSide1ThumbnailCamera, 0x1E, 0x50, 0x4C, 0x4C);
     GeoNode_CreateCamera(NULL, &sSide2ThumbnailCamera, 0xE2, 0x50, 0x4C, 0x4C);
     GeoCamera_SetPerspective(&sStageCamera, 30.0f, 192.0f, 24576.0f);
     ModelRenderer_InitDisplayRoots();
-    BattleScene_DispatchLifecycle(0, D_82198D14);
+    BattleScene_DispatchLifecycle(0, sBattleSides);
     BattleThumbnail_DispatchOwnerCameraLifecycle(0, &sSide1ThumbnailCamera, &sSide2ThumbnailCamera);
     BattleScene_Dispatch(0, &sStageCamera);
     BattleAnim_DispatchPresentation(0, &sStageCamera);
@@ -798,7 +796,7 @@ s32 BattleScene_Init(StageContext* arg0) { // PORT: was s32* // FAKE: s32 return
     sSide1ThumbnailRoot = GeoLayout_Process(block, D_821890D0);
     sSide2ThumbnailRoot = GeoLayout_Process(block, D_82189120);
     MainPool_FinalizeAllocation(block);
-    BattleScene_DispatchLifecycle(3, D_82198D14);
+    BattleScene_DispatchLifecycle(3, sBattleSides);
     BattleThumbnail_DispatchOwnerCameraLifecycle(3, &sSide1ThumbnailCamera, &sSide2ThumbnailCamera);
     BattleScene_Dispatch(3, &sStageCamera);
     BattleAnim_DispatchPresentation(3, &sStageCamera);

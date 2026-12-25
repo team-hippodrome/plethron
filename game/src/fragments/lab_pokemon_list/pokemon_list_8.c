@@ -37,7 +37,6 @@ extern struct Controller* gPlayer1Controller; // PORT: gPlayer1Controller, a poi
 void func_8000B2F4(Controller* arg0); // PORT: matches Input_SetRepeatController
 void Window_SetRect(s8 *, s32, s32, s32, s32);
 void func_80027804(PointerList* arg0, void** arg1, s32 arg2, s32 arg3); // PORT: matches PointerList_Initialize
-void func_80027D68(LabMonEntryList* arg0, s32 (*arg1)(s32, s32)); // PORT: matches PointerList_Sort
 void ScrollList_Init(s8*, s8*, s8*, s32, void*, s32, s32);
 void LabPCList_DrawMonRow(s32 x, s32 y, Entry891012A8 *entry, s32 row, s32 flags, LabPCListScreen *ctx); // PORT: matches the definition
 extern s32 (*D_8910D990[])(s32, s32); // PORT: the sort comparators (was s32)
@@ -75,7 +74,6 @@ void Gfx_DrawTextureRgba16(s32, s32, s32, s32, u8*, s32, s32);
 extern s32 (*D_8910D990[])(s32, s32); // PORT: the sort comparators (was s32)
 void ScrollList_SetItems(s32*, void*, void*);
 void func_80027D94(LabMonEntryList* arg0, LabMonEntryList* arg1, s32 (*arg2)(LabMonEntry*, s32*), s32* arg3); // PORT: matches PointerList_Filter
-void func_80027D68(LabMonEntryList* arg0, s32 (*arg1)(s32, s32)); // PORT: matches PointerList_Sort
 int LabPCList_FilterByLevelRange();
 s32 LabPCList_FilterByAnyType();
 s32 LabPCList_FilterByAnyMove();
@@ -107,7 +105,6 @@ s32 LabPCList_UpdateHeaderCursor(void*);
 M2C_UNK LabPCList_ApplyFiltersAndSort(LabPCListScreen* screen); // PORT: matches the definition
 extern s32 D_8910E37C;
 s32 LabPCList_UpdatePopupMenu(LabPopupMenu*);
-void func_80027D68(LabMonEntryList* arg0, s32 (*arg1)(s32, s32)); // PORT: matches PointerList_Sort
 M2C_UNK LabPCList_ApplyFiltersAndSort(LabPCListScreen* screen); // PORT: matches the definition
 extern s32 (*D_8910D9D0)(s32, s32); // PORT: a sort comparator (was s32)
 extern s32 (*D_8910D9D4)(s32, s32); // PORT: a sort comparator (was s32)
@@ -298,8 +295,8 @@ extern char D_8910DE28[];
 extern char D_8910DE34[];
 u32 func_80020234(s32 stat_id, s32 species_id, u16 stat_modifier, u16 level, u16 dv_bits); // PORT: matches Pokemon_CalcStat
 u32 func_8002057C(s32 arg0, u16 arg1); // PORT: matches Pokemon_ExpForLevel
-void func_800203FC(BattleMon* arg0); // PORT: matches Pokemon_RecalcStats
-void LabPCList_ConsumeUsedItem(TmEntry8910A21C* item); // PORT: matches the definition
+void Pokemon_RecalcStats(BattleMon* arg0); // PORT: matches the definition
+void LabPCList_ConsumeUsedItem(LabUsableItem* item); // PORT: matches the definition
 /**
  * Uses a vitamin (HP Up, Protein, Iron, Carbos, Calcium; 35-39) or a Rare Candy (40) on the
  * Pokemon and fills in the old and new values for the result message.
@@ -307,13 +304,13 @@ void LabPCList_ConsumeUsedItem(TmEntry8910A21C* item); // PORT: matches the defi
  * ふしぎなアメ showed レベル 5 -> 6 with the stats recomputed. After レポートしてやめる the Game Boy save
  * had HP stat exp +2560, max HP 20 and one HP Up fewer.
  */
-void LabPCList_ApplyVitaminItem(LabPCEntry* entry, TmEntry8910A21C* item, LabItemResult* msg) { // PORT: typed (were N64 views)
+void LabPCList_ApplyVitaminItem(LabPCEntry* entry, LabUsableItem* item, LabItemResult* msg) { // PORT: typed (were N64 views)
     BattleMon* mon;
     u16 old_max_hp;
 
     msg->kind = 0;
     mon = &entry->mon;
-    switch (item->unk_00[0]) {
+    switch (item->item[0]) {
         case 35:
             msg->title = D_8910DDFC;
             msg->left = (char*)(intptr_t)mon->maxHp; // PORT: a number when kind is 0
@@ -369,7 +366,7 @@ void LabPCList_ApplyVitaminItem(LabPCEntry* entry, TmEntry8910A21C* item, LabIte
             msg->left = (char*)(intptr_t)mon->level; // PORT: a number when kind is 0
             old_max_hp = mon->maxHp;
             mon->exp = func_8002057C(mon->species.id, mon->level + 1);
-            func_800203FC(mon);
+            Pokemon_RecalcStats(mon);
             mon->hp += mon->maxHp - old_max_hp;
             msg->right = (char*)(intptr_t)mon->level;
             break;
@@ -393,7 +390,7 @@ extern s8 D_8910E3B8[];
  * Uses a PP Up on move slot `slot` of the Pokemon and writes the result message.
  * Seen in play (2026-11-12) in いちらん: ポイントアップ on フシギダネ, move slot 0, showed 「たいあたりのPP」 35 -> 42.
  */
-void LabPCList_ApplyPpUpItem(LabPCEntry* entry, TmEntry8910A21C* item, s32 slot, LabItemResult* msg) { // PORT: typed (were N64 views)
+void LabPCList_ApplyPpUpItem(LabPCEntry* entry, LabUsableItem* item, s32 slot, LabItemResult* msg) { // PORT: typed (were N64 views)
     u8* ptr;
     s32 base_pp;
     s32 step;
@@ -427,21 +424,21 @@ u8 Move_GetIdFromTableIndex(s32 arg0);
  * Seen in play (2026-11-12) in いちらん: わざマシン06 on フシギダネ ran this with slot 2, and どくどく (Toxic) then
  * appeared as わざ3.
  */
-void LabPCList_TeachTmHmMove(LabPCEntry* entry, TmEntry8910A21C* item, s32 slot) { // PORT: typed (were N64 views)
+void LabPCList_TeachTmHmMove(LabPCEntry* entry, LabUsableItem* item, s32 slot) { // PORT: typed (were N64 views)
     u8* ptr;
     s32 var_a0;
 
-    if (item->unk_00[0] >= 201) {
-        var_a0 = item->unk_00[0] - 201;
+    if (item->item[0] >= 201) {
+        var_a0 = item->item[0] - 201;
     } else {
-        var_a0 = item->unk_00[0] - 146;
+        var_a0 = item->item[0] - 146;
     }
 
     ptr = (u8*)&entry->mon + slot; // PORT: was entry + slot + 8; ptr[9] is mon.moves[slot], ptr[0x20] is mon.pp[slot]
     ptr[9] = Move_GetIdFromTableIndex(var_a0);
     ptr[0x20] = gMoveData[ptr[9] - 1].pp;
 
-    if (item->unk_00[0] >= 201) {
+    if (item->item[0] >= 201) {
         LabPCList_ConsumeUsedItem(item);
     }
     entry->box->changed = 1;
@@ -586,7 +583,7 @@ s32 LabPCList_UpdateScreen(LabPCList* lab) {
                 // stops IDO reusing lab + 0x8000; the pointers below were s32
 
                 if (r > 0) {
-                    TmEntry8910A21C* a1 = ((TmEntry8910A21C**)lab->itemWindow.list.items->rows)[lab->itemWindow.list.cursor];
+                    LabUsableItem* a1 = ((LabUsableItem**)lab->itemWindow.list.items->rows)[lab->itemWindow.list.cursor];
                     LabPCEntry* a0 = ((LabPCEntry**)lab->listScreen.list.items->rows)[lab->listScreen.list.cursor];
 
                     switch (r) {

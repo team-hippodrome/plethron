@@ -10,7 +10,6 @@ s32 ModelAnim_SetAnimation(DisplayObject* display_object, s32 id); // PORT: sign
 void Battle_ClearMessageCursor(void); // PORT: signature from the definition (fragments/battle/message.c)
 M2C_UNK BattleScene_BeginCameraReturnTransition();
 extern f32 D_FLT_82189354[][4];
-extern u8* D_82189180[];
 s32 BattleScene_GetParticipantSideIndex(ActivePokemon* active_pokemon); // PORT: signature from the definition (fragments/battle/participants.c)
 u16 Battle_GetActiveMonHp(ActivePokemon* active_pokemon); // PORT: signature from the definition (fragments/battle/participants.c)
 u16 BattleAnim_RandomRange(s32 range); // PORT: signature from the definition (fragments/battle/anim_math.c)
@@ -30,7 +29,6 @@ extern s32 D_8219A560;
 extern s32 D_8219A564;
 extern s32 D_8219A570;
 extern s32 D_8219A578;
-extern u8* D_82189180[];
 extern u8* D_8218B2F4[6]; // PORT: six pointers (was open)
 extern u8 D_8219A4F4;
 extern u8 D_80073D84[];
@@ -65,7 +63,7 @@ void BattleAnim_RenderNop2(void) {
  */
 void BattleScene_ReactionMultiHitEnd(CameraNode* arg0, void* arg1) {
     BattleMonRuntime* sp24 = &(sActingPokemon)->state.runtime;
-    MovePresentationCue* temp_v1 = (sp24->usedMove - 1) + (MovePresentationCue*)D_82189180[BattleScene_GetParticipantSideIndex(sOtherPokemon)];
+    MovePresentationCue* temp_v1 = (sp24->usedMove - 1) + (MovePresentationCue*)sSideBattleCues[BattleScene_GetParticipantSideIndex(sOtherPokemon)];
     volatile s32 sp1C;
 
     if (sOtherPokemon->displayObject.objectType == 0x98) {
@@ -1685,7 +1683,7 @@ void BattleScene_PhaseEndTurn(s32 arg0) {
 void BattleScene_PhaseCrashDamage(CameraNode* arg0) {
     UNUSED s32 pad; // FAKE: stack padding
     s32 side = sBattleScene.scene->actingSide;
-    u8* sp1C = D_82189180[side] + 0x738;
+    u8* sp1C = (u8*)sSideBattleCues[side] + 0x738;
 
     BattleScene_ResetCameraFovTo30(arg0);
     switch (sBattleScene.scene->phaseStep) {

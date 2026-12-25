@@ -25,7 +25,6 @@ void BattleScene_ResetCameraSubstepCounter(void); // PORT: signature from the de
 void BattleScene_ClearCameraOffsetVectors(void); // PORT: signature from the definition (fragments/battle/scene_camera.c)
 void BattleScene_StepOrbitFraming(CameraNode* camera, ActivePokemon* active_pokemon, s16 rotation_x); // PORT: signature from the definition (fragments/battle/scene_camera_2.c)
 void BattleScene_ResetAnimationStep(void); // PORT: signature from the definition (fragments/battle/owner_animation.c)
-extern ActivePokemon* D_82199DE0; // PORT: was s32, holds a pointer
 void BattleScene_EnterStateRow(ActivePokemon* active_pokemon, s32 row_index); // PORT: signature from the definition (fragments/battle/move_animation.c)
 void BattleAnim_ApproachF(f32* dest, f32 value, f32 speed); // PORT: signature from the definition (fragments/battle/anim_math.c)
 void Battle_ClearMessageCursor(void); // PORT: signature from the definition (fragments/battle/message.c)
@@ -34,7 +33,6 @@ void BattleScene_ResetCameraFrameCounter(void); // PORT: signature from the defi
 extern s32 D_8219A570;
 extern s32 D_8219A574;
 void BattleAi_RecordUsedMove(s32, s32, s32);
-extern ActivePokemon* D_82199DE0; // PORT: was s32, holds a pointer
 M2C_UNK Announcer_SetActive();
 void BattleScene_SetCameraSubstate(s32 arg0, u16 arg1); // PORT: signature from the definition (fragments/battle/scene_camera.c)
 f32 Math_StepToF(f32, f32, f32, f32);
@@ -447,7 +445,7 @@ void BattleScene_UseMoveStepMultiHit(CameraNode* arg0) {
                         sBattleScene.scene->phaseSubstep++;
                     } while (0); // FAKE
                 } else {
-                    BattleScene_EnterStateRow(((ActivePokemon**)&D_82199DE0)[sBattleScene.scene->actingSide], 0x13);
+                    BattleScene_EnterStateRow(sActivePokemon[sBattleScene.scene->actingSide], 0x13);
                     Audio_FadeAndClearStoredSounds();
                     BattleAnim_CleanupEffects(1);
                     sBattleScene.scene->phaseSubstep = 1;

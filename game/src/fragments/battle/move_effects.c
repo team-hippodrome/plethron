@@ -197,8 +197,6 @@ void Battle_Effect_Charge(void) {
     }
 }
 
-extern u8* D_8219A3C0;
-extern u8* D_8219A3C4;
 u8 Battle_Random(void);
 /**
  * Move effect 0x2A (Gen 1 TrappingEffect): Wrap, Bind, Fire Spin and Clamp hold the target for
@@ -209,14 +207,14 @@ u8 Battle_Random(void);
 void Battle_Effect_Trapping(void) {
     s32 v;
 
-    if (!(D_8219A3C0[0x4C] & 0x20)) {
-        D_8219A3C4[0x4D] &= ~0x20;
-        D_8219A3C0[0x4C] |= 0x20;
+    if (!(((u8*)sBattleUser)[0x4C] & 0x20)) {
+        ((u8*)sBattleTarget)[0x4D] &= ~0x20;
+        ((u8*)sBattleUser)[0x4C] |= 0x20;
         v = Battle_Random() & 3;
         if (v >= 2) {
             v = Battle_Random() & 3;
         }
-        D_8219A3C0[0x4F] = v + 1;
+        ((u8*)sBattleUser)[0x4F] = v + 1;
     }
 }
 

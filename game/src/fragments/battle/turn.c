@@ -90,13 +90,13 @@ s32 Battle_TryLoadFollowupMoveFromTarget(void) {
  */
 void Battle_CheckBoomVsSubstitute(void)
 {
-  if (((*((u8 *) (((s8 *) D_8219A3C0) + 0x44))) == 0x78) || ((*((u8 *) (((s8 *) D_8219A3C0) + 0x44))) == 0x99)) // FAKE: decomp slop, raw pointer casts stand in for struct fields
+  if (((*((u8 *) (((s8 *) sBattleUser) + 0x44))) == 0x78) || ((*((u8 *) (((s8 *) sBattleUser) + 0x44))) == 0x99)) // FAKE: decomp slop, raw pointer casts stand in for struct fields
   {
-    if ((*((u8 *) (((s8 *) D_8219A3C4) + 0x4C))) & 0x40) // FAKE
+    if ((*((u8 *) (((s8 *) sBattleTarget) + 0x4C))) & 0x40) // FAKE
     {
       return;
     }
-    if (*((u8 *) (((s8 *) D_8219A3C4) + 0x1C)) == 8) // FAKE
+    if (*((u8 *) (((s8 *) sBattleTarget) + 0x1C)) == 8) // FAKE
     {
       return;
     }

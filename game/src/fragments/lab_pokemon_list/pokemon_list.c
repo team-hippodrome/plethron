@@ -117,7 +117,6 @@ void LabPCList_ResetFilterState(LabPCListScreen* state) {
 
 void Window_SetRect(s8 *, s32, s32, s32, s32);
 void func_80027804(PointerList* arg0, void** arg1, s32 arg2, s32 arg3); // PORT: matches PointerList_Initialize
-void func_80027D68(LabMonEntryList* arg0, s32 (*arg1)(s32, s32)); // PORT: matches PointerList_Sort
 void ScrollList_Init(s8*, s8*, s8*, s32, void*, s32, s32);
 void LabPCList_DrawMonRow(s32 x, s32 y, Entry891012A8 *entry, s32 row, s32 flags, LabPCListScreen *ctx); // PORT: matches the definition
 extern s32 (*D_8910D990[])(s32, s32); // PORT: the sort comparators (was s32)
@@ -154,7 +153,7 @@ void LabPCList_InitListWindow(LabPCListScreen* screen, s32 x, s32 y, LabItemResu
     screen->columnWidths = D_8910A804;
     LabPCList_FlattenEntries(&screen->rows, &screen->sourceMatrix);
     screen->sortKey = 0;
-    func_80027D68((LabMonEntryList*)&screen->rows, D_8910D990[0]); // PORT: was an s32 address
+    PointerList_Sort((LabMonEntryList*)&screen->rows, (unk_D_8831A1F8)D_8910D990[0]); // PORT: was an s32 address
     screen->focus = 0;
     LabPCList_LoadItemDecks(screen);
     screen->unk_0080 = 0;

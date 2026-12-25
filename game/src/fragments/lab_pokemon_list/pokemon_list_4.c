@@ -18,7 +18,6 @@ void func_8000B2F4(Controller* arg0); // PORT: matches Input_SetRepeatController
 
 void Window_SetRect(s8 *, s32, s32, s32, s32);
 void func_80027804(PointerList* arg0, void** arg1, s32 arg2, s32 arg3); // PORT: matches PointerList_Initialize
-void func_80027D68(LabMonEntryList* arg0, s32 (*arg1)(s32, s32)); // PORT: matches PointerList_Sort
 void ScrollList_Init(s8*, s8*, s8*, s32, void*, s32, s32);
 void LabPCList_DrawMonRow(s32 x, s32 y, Entry891012A8 *entry, s32 row, s32 flags, LabPCListScreen *ctx); // PORT: matches the definition
 extern s32 (*D_8910D990[])(s32, s32); // PORT: the sort comparators (was s32)
@@ -206,7 +205,6 @@ s32 LabPCList_ToggleFilterFlag(unk_func_89101D80* arg0, s32 flag) {
 extern s32 (*D_8910D990[])(s32, s32); // PORT: the sort comparators (was s32)
 void ScrollList_SetItems(ScrollList*, PointerList*, u16*);
 void func_80027D94(LabMonEntryList* arg0, LabMonEntryList* arg1, s32 (*arg2)(LabMonEntry*, s32*), s32* arg3); // PORT: matches PointerList_Filter
-void func_80027D68(LabMonEntryList* arg0, s32 (*arg1)(s32, s32)); // PORT: matches PointerList_Sort
 int LabPCList_FilterByLevelRange();
 s32 LabPCList_FilterByAnyType();
 s32 LabPCList_FilterByAnyMove();
@@ -246,7 +244,7 @@ M2C_UNK LabPCList_ApplyFiltersAndSort(LabPCListScreen* screen) {
             ScrollList_SetItems(&screen->list, &screen->filteredRows, screen->rowFlags);
         }
     }
-    func_80027D68(screen->list.items, D_8910D990[screen->sortKey]);
+    PointerList_Sort(screen->list.items, (unk_D_8831A1F8)D_8910D990[screen->sortKey]);
 }
 
 typedef struct Pair8910D910 { char** a; s32 b; } Pair8910D910;

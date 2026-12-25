@@ -191,7 +191,7 @@ typedef struct FreeBattleEntryScreen {
     /* 0x428 */ FreeBattleLevelSumWarning levelSumWarning;
     /* 0x4DC */ FreeBattleRentalConfirm entryConfirm;
     /* 0x5CC */ FreeBattleMonStatusWindow statusWindow;
-    /* 0x684 */ ByteMatrix rentalItems; // D_8200ACFC (L50-55) or D_8200AD00 (L1-30)
+    /* 0x684 */ ByteMatrix rentalItems; // sLv50To55Rentals (L50-55) or sLv1To30Rentals (L1-30)
     /* 0x694 */ u16 rentalItemFlags[40];
     /* 0x6E4 */ ScrollGrid rentalGrid;
     /* 0x734 */ s32 teamChanged; // a rental was put into the team
@@ -224,8 +224,8 @@ typedef struct FreeBattleScreen {
     /* 0x4360 */ s32 side1Players[2];
     /* 0x4368 */ s32 rentalsAllowed; // L50-55 or L1-30: the entry list ends with the レンタルポケモン row
     /* 0x436C */ s32 presetsAllowed; // Free Battle: the preset trainers' teams are listed
-    /* 0x4370 */ s32 unk_4370; // 0 Free Battle, 1/2 tournament (gSessionContext.mode)
-    /* 0x4374 */ s32 unk_4374; // rule category: 0 Free Battle, 1 L50-55, 2 L1-30
+    /* 0x4370 */ s32 mode; // 0 Free Battle, 1 L50-55 tournament, 2 L1-30 tournament; FreeBattle_BuildBattleRosters copies it to gSessionContext.mode
+    /* 0x4374 */ s32 ruleCategory; // 0 Free Battle rules, 1 L50-55, 2 L1-30; FreeBattle_BuildBattleRosters copies it to gSessionContext.ruleCategory
     /* 0x4378 */ FreeBattleModeWindow modeWindow; // @unverified: state 1, FreeBattle_InitBattleModeWindow
     /* 0x43E4 */ MenuWindow menuWindow; // @unverified: states 2 and 3, FreeBattle_InitMenuWindow
     /* 0x4468 */ MenuWindow ruleMenuWindow; // @unverified: states 4, 7 and 8, FreeBattle_InitMenuWindow
@@ -242,7 +242,7 @@ typedef struct FreeBattleScreen {
     /* 0x5010 */ s32 connectedControllerMask; // @unverified: Cont_GetConnectedMask (the controller-present mask controller.c builds gControllers from)
     /* 0x5014 */ s32 connectedControllerCount; // @unverified: bits set in connectedControllerMask
     /* 0x5018 */ s32 gbSaveReadyMask; // @unverified: bit i set when GbSave_GetSaveState(i) is 0
-    /* 0x501C */ s32 unk_501C;
+    /* 0x501C */ s32 modeSelection; // FreeBattle_BuildBattleRosters copies it to gSessionContext.modeSelection in mode 2
 } FreeBattleScreen; // size = 0x5020
 
 /* The exit code and the names of a new rental team (D_82008F84). */
@@ -283,17 +283,17 @@ extern FreeBattleCupEntry D_820091C4[4];
 extern FreeBattleMonGridConfig D_820091EC[2];
 extern FreeBattlePopupItems D_82009278[3]; // the rules list of each mode; the record and row tables after it are reached through D_820093E0 and the lifter lifts them on their own
 extern FreeBattlePopupItems* D_820093E0[3];
-extern void* D_8200AC40; // the archive of FreeBattle_LoadArchiveFiles
-extern ModelLoadContext* D_8200AC44;
-extern PokeModelPreview* D_8200AC48;
-extern s32 D_8200AC4C;
-extern PokeIconRenderer* D_8200AC50;
-extern s32 D_8200AC58[40];
-extern SessionContext* D_8200ACF8;
-extern BattleMon* D_8200ACFC; // the 40 Free Battle / L50-55 rentals (segment 0x0A)
-extern BattleMon* D_8200AD00; // the 33 L1-30 rentals
-extern u8* D_8200AD04; // the preset trainers' teams (segment 0x0A)
-extern u8* D_8200AD08[8]; // pictures of the preset trainers
-extern FreeBattleScreen* D_8200AD28;
+extern void* sSetupArchive; // the archive of FreeBattle_LoadArchiveFiles
+extern ModelLoadContext* sSetupModelLoadContext;
+extern PokeModelPreview* sStatusModelPreview;
+extern s32 sStatusModelRequested;
+extern PokeIconRenderer* sMonIconRenderer;
+extern s32 sMonIconCellKeys[40];
+extern SessionContext* sSetupSession;
+extern BattleMon* sLv50To55Rentals; // the 40 Free Battle / L50-55 rentals (segment 0x0A)
+extern BattleMon* sLv1To30Rentals; // the 33 L1-30 rentals
+extern u8* sPresetTeams; // the preset trainers' teams (segment 0x0A)
+extern u8* sPresetTrainerImages[8]; // pictures of the preset trainers
+extern FreeBattleScreen* sFreeBattleScreen;
 
 #endif // FRAGMENT_FREE_BATTLE_SETUP_H

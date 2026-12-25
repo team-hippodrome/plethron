@@ -7,7 +7,7 @@
 #include "save_data.h"
 
 // Declared here instead of in a header: the callers of these disagree on their types.
-void LabPCList_ConsumeUsedItem(TmEntry8910A21C*);
+void LabPCList_ConsumeUsedItem(LabUsableItem*);
 extern Gfx D_8910D028[];
 
 #include "m2c_macros.h"
@@ -30,9 +30,9 @@ void LabPCList_WriteDeckCategory(unk_func_8830867C_02C_154* deck);
 s32 LabPCList_IsTmHmItemId(s32* itemId);
 s32 LabPCList_IsVitaminItemId(s32* itemId);
 s32 LabPCList_IsPpUpItemId(s32* itemId);
-s32 LabPCList_CompareUsableItems(TmEntry8910A21C* a, TmEntry8910A21C* b);
+s32 LabPCList_CompareUsableItems(LabUsableItem* a, LabUsableItem* b);
 s32 LabPCList_CanLearnMoveByLevelUp(s32 species, s32 tmIndex);
-void LabPCList_ConsumeUsedItem(TmEntry8910A21C* item);
+void LabPCList_ConsumeUsedItem(LabUsableItem* item);
 
 void func_80027804(PointerList* arg0, void** arg1, s32 arg2, s32 arg3); // PORT: matches PointerList_Initialize
 /**
@@ -306,19 +306,19 @@ s32 LabPCList_IsPpUpItemId(s32* item_id) {
  * Usable-item list comparison: by usable-item code, then by bag position.
  * Seen in play (2026-11-14) in いちらん: the list came out vitamins, ふしぎなアメ, ポイントアップ, わざマシン06.
  */
-s32 LabPCList_CompareUsableItems(TmEntry8910A21C* a, TmEntry8910A21C* b) { // PORT: typed (read the fields at 8 and 0xC as PointerLists)
-    return (a->unk_08 - b->unk_08 != 0) ? a->unk_08 - b->unk_08 : a->unk_0C - b->unk_0C;
+s32 LabPCList_CompareUsableItems(LabUsableItem* a, LabUsableItem* b) { // PORT: typed (read the fields at 8 and 0xC as PointerLists)
+    return (a->code - b->code != 0) ? a->code - b->code : a->source - b->source;
 }
 
 /**
  * Collects the usable items (vitamins, PP Up, TMs, HMs) of every item deck into one sorted list.
  * Seen in play (2026-11-14) in いちらん: built the list of 「フシギダネがつかえるどうぐ」.
  */
-void LabPCList_BuildUsableItemList(PointerList* list, TmEntry8910A21C* entries, unk_func_8830867C_02C_154* decks, s32 deck_count) {
+void LabPCList_BuildUsableItemList(PointerList* list, LabUsableItem* entries, unk_func_8830867C_02C_154* decks, s32 deck_count) {
     void** var_s6;
     unk_func_8830867C_02C_154* var_s4;
     s32 i;
-    TmEntry8910A21C* var_s1;
+    LabUsableItem* var_s1;
     s32 j;
     s32 sp50;
     s32 var_s0;
@@ -345,19 +345,19 @@ void LabPCList_BuildUsableItemList(PointerList* list, TmEntry8910A21C* entries, 
                 }
 
                 if (var_s0 != 0) {
-                    var_s1->unk_00 = var_s2;
-                    var_s1->unk_04 = var_s4;
-                    var_s1->unk_08 = sp50;
+                    var_s1->item = var_s2;
+                    var_s1->deck = var_s4;
+                    var_s1->code = sp50;
 
                     if (var_s4->unk_00 == 0x23) {
-                        var_s1->unk_0C = 0;
+                        var_s1->source = 0;
                     } else {
                         if (var_s4->unk_00 == 0x22) {
                             var_v0 = 1;
                         } else {
                             var_v0 = 2;
                         }
-                        var_s1->unk_0C = var_v0;
+                        var_s1->source = var_v0;
                     }
                     *var_s6 = var_s1;
 
@@ -416,19 +416,19 @@ void LabPCList_UpdateItemUsability(PointerList* items, u8* mon) { // PORT: items
     s32 n2;
     s32 k;
     s32 move;
-    TmEntry8910A21C** base;
-    TmEntry8910A21C* e;
+    LabUsableItem** base;
+    LabUsableItem* e;
     u8* p;
 
-    base = (TmEntry8910A21C**)items->items;
+    base = (LabUsableItem**)items->items;
     for (i = 0; i < items->count; i++) {
-        base[i]->unk_10 = 0;
+        base[i]->unusableFlags = 0;
         e = base[i];
-        if (e->unk_08 >= 100) {
-            if (*e->unk_00 >= 201) {
-                move = *e->unk_00 - 201;
+        if (e->code >= 100) {
+            if (*e->item >= 201) {
+                move = *e->item - 201;
             } else {
-                move = *e->unk_00 - 146;
+                move = *e->item - 146;
             }
             n = BattleMon_CountMoves(mon);
             for (j = 0; j < n; j++) {
@@ -437,12 +437,12 @@ void LabPCList_UpdateItemUsability(PointerList* items, u8* mon) { // PORT: items
                 }
             }
             if (j < n) {
-                base[i]->unk_10 |= 8;
+                base[i]->unusableFlags |= 8;
             }
             if (LabPCList_CanLearnMoveByLevelUp(mon[0], move) == 0) {
-                base[i]->unk_10 |= 0x10;
+                base[i]->unusableFlags |= 0x10;
             }
-        } else if (e->unk_08 >= 50) {
+        } else if (e->code >= 50) {
             n2 = BattleMon_CountMoves(mon);
             for (j = 0; j < n2; j++) {
                 if ((BattleMon_GetMoveIndex(mon, j) != -2) && ((mon + j)[0x20] < 0xC0)) {
@@ -450,38 +450,38 @@ void LabPCList_UpdateItemUsability(PointerList* items, u8* mon) { // PORT: items
                 }
             }
             if (j >= n2) {
-                base[i]->unk_10 |= 4;
+                base[i]->unusableFlags |= 4;
             }
         } else {
-            switch (*e->unk_00) {
+            switch (*e->item) {
                 case 35:
                     if (M2C_FIELD(mon, u16*, 0x14) >= 25600) {
-                        e->unk_10 |= 1;
+                        e->unusableFlags |= 1;
                     }
                     break;
                 case 36:
                     if (M2C_FIELD(mon, u16*, 0x16) >= 25600) {
-                        e->unk_10 |= 1;
+                        e->unusableFlags |= 1;
                     }
                     break;
                 case 37:
                     if (M2C_FIELD(mon, u16*, 0x18) >= 25600) {
-                        e->unk_10 |= 1;
+                        e->unusableFlags |= 1;
                     }
                     break;
                 case 38:
                     if (M2C_FIELD(mon, u16*, 0x1A) >= 25600) {
-                        e->unk_10 |= 1;
+                        e->unusableFlags |= 1;
                     }
                     break;
                 case 39:
                     if (M2C_FIELD(mon, u16*, 0x1C) >= 25600) {
-                        e->unk_10 |= 1;
+                        e->unusableFlags |= 1;
                     }
                     break;
                 case 40:
                     if (mon[0x24] >= 100) {
-                        e->unk_10 |= 2;
+                        e->unusableFlags |= 2;
                     }
                     break;
             }
@@ -497,14 +497,14 @@ _Static_assert(__builtin_offsetof(unk_func_8830867C_02C_154, unk_14) - __builtin
                    __builtin_offsetof(unk_func_8830867C_04C_030_02C_000_000_00C, count),
                "PORT: the deck's word list must match WordList"); // PORT
 
-void LabPCList_ConsumeUsedItem(TmEntry8910A21C* item) { // PORT: typed (was an N64 view of the deck)
-    unk_func_8830867C_02C_154* deck = item->unk_04;
+void LabPCList_ConsumeUsedItem(LabUsableItem* item) { // PORT: typed (was an N64 view of the deck)
+    unk_func_8830867C_02C_154* deck = item->deck;
 
-    if ((LabItem_IsQuantitylessItemForOperation(item->unk_00[0]) != 0) || (item->unk_00[1] < 2)) {
+    if ((LabItem_IsQuantitylessItemForOperation(item->item[0]) != 0) || (item->item[1] < 2)) {
         // PORT: the deck's unk_0C/unk_10/unk_14 are the word list (rows, capacity, count)
-        WordList_Remove((unk_func_8830867C_04C_030_02C_000_000_00C*)&deck->unk_0C, (item->unk_00 - deck->unk_0C) >> 1);
+        WordList_Remove((unk_func_8830867C_04C_030_02C_000_000_00C*)&deck->unk_0C, (item->item - deck->unk_0C) >> 1);
     } else {
-        item->unk_00[1]--;
+        item->item[1]--;
     }
     deck->unk_08 = 1;
 }

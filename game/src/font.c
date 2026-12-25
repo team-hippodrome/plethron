@@ -58,7 +58,6 @@ typedef struct FontEntry8001A118 {
     /* 0x2 */ s8 size_c;
     /* 0x4 */ void* file;
 } FontEntry8001A118; // size = 0x8
-s32 func_8001A0A4(void);
 void Font_RegisterSet(s32 mask, s32 arg1, s32 arg2, s32 arg3, void* file);
 /**
  * Registers one font set in the next free slot of the font context: glyph advance, height and width,
