@@ -321,7 +321,7 @@ void Pokedex_DrawActionMenu(PokedexMenuWindow* menu_window, s32 flags) {
     }
 }
 
-s32 func_8002BC14(Controller* arg0); // PORT: matches Ui_GetSelectionDirection
+s32 Ui_GetSelectionDirection(Controller* arg0); // PORT: matches Ui_GetSelectionDirection
 s32 Menu_UpdateCursor(Menu* arg0); // PORT: matches the definition
 
 /**
@@ -335,7 +335,7 @@ s32 Pokedex_UpdateActionMenuCursor(PokedexMenuWindow* menu_window) {
     temp_v0 = Menu_UpdateCursor(&menu_window->menu);
     var_v1 = temp_v0;
     if (temp_v0 == 0) {
-        var_v1 = func_8002BC14(gPlayer1Controller);
+        var_v1 = Ui_GetSelectionDirection(gPlayer1Controller);
     }
     return var_v1;
 }

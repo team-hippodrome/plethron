@@ -11,7 +11,7 @@ s32 Ui_HandleHorizontalSelectionInput(UiSelection* arg0);
 extern u32 D_8007360C[];
 extern u8 pad_D_80075944[];
 
-extern ParticleDescriptor gDefaultParticleDescriptor;
+extern ParticleDescriptor gDefaultParticleDescriptor[];
 
 #include "m2c_macros.h"
 #include "StadionPort.h" // PORT: Port_MustDrawThisFrame

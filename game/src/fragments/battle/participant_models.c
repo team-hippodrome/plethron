@@ -9,7 +9,6 @@
 extern s8 D_FLT_8219A5B0;
 // FAKE: sBattleScene.scene under a second symbol at the same address, so IDO does not
 // treat its loads and stores as aliasing sBattleScene; needed to match these functions.
-extern BattleScene* D_8219A5A0;
 void Battle_ComputeSplineWeightsVariantC(f32* arg0, f32 arg1);
 extern u8* sBattleAnimAssetPointers[256];
 extern s16 sBattleAnimResourceList[0x10];
@@ -481,10 +480,10 @@ void BattleCamera_StartSpeciesPath(CameraNode* camera, ActivePokemon* active_pok
     s16 sp3E;
     s16 sp3C;
 
-    D_8219A5A0->splineSegmentFrames = 25;
-    D_8219A5A0->splineSegment = 1;
-    D_8219A5A0->splineT = 0.0f;
-    D_8219A5A0->splineKeyframeCount = 0;
+    sBattleScene.scene->splineSegmentFrames = 25;
+    sBattleScene.scene->splineSegment = 1;
+    sBattleScene.scene->splineT = 0.0f;
+    sBattleScene.scene->splineKeyframeCount = 0;
     count = 0;
     BattleCamera_LoadSpeciesPathPoints(active_pokemon);
     p = (Vec3f*)&D_FLT_8219A5B0;
@@ -495,7 +494,7 @@ loop:
         p[-1].y = active_pokemon->displayObject.position.y + p[-1].y;
         goto loop; // FAKE
     }
-    D_8219A5A0->splineKeyframeCount = count;
+    sBattleScene.scene->splineKeyframeCount = count;
     BattleScene_GetParticipantAimPoint(active_pokemon, &D_FLT_8219A718);
     BattleScene_SetCameraAtFromAnchor((uintptr_t)active_pokemon, (uintptr_t)camera, *(Vec3f*)&D_FLT_8219A718, 0, 0, 0.0f, (f32)0.0);
     D_FLT_8219A718 *= active_pokemon->facingDirection;
@@ -611,28 +610,28 @@ s32 BattleCamera_StepPath(CameraNode* camera, ActivePokemon* active_pokemon) {
     if ((temp_v0 != 0x5F) && (temp_v0 != 0x52)) {
         BattleCamera_EaseTargetFromSavedEye(active_pokemon, camera);
     }
-    var_v1 = D_8219A5A0->splineSegment;
-    if (D_8219A5A0->splineKeyframeCount < (var_v1 + 3)) {
+    var_v1 = sBattleScene.scene->splineSegment;
+    if (sBattleScene.scene->splineKeyframeCount < (var_v1 + 3)) {
         return 1;
     }
     if (var_v1 == 1) {
-        Battle_ComputeSplineWeightsVariantB(sp28, D_8219A5A0->splineT);
-        var_v1 = D_8219A5A0->splineSegment;
+        Battle_ComputeSplineWeightsVariantB(sp28, sBattleScene.scene->splineT);
+        var_v1 = sBattleScene.scene->splineSegment;
     }
     if (var_v1 == 2) {
-        Battle_ComputeSplineWeightsVariantC(sp28, D_8219A5A0->splineT);
-        var_v1 = D_8219A5A0->splineSegment;
+        Battle_ComputeSplineWeightsVariantC(sp28, sBattleScene.scene->splineT);
+        var_v1 = sBattleScene.scene->splineSegment;
     }
     if (var_v1 >= 3) {
-        Battle_ComputeSplineWeightsVariantA(sp28, D_8219A5A0->splineT);
-        var_v1 = D_8219A5A0->splineSegment;
+        Battle_ComputeSplineWeightsVariantA(sp28, sBattleScene.scene->splineT);
+        var_v1 = sBattleScene.scene->splineSegment;
     }
     BattleCamera_BlendPathPoints(active_pokemon, camera, &camera->view.eyePosition, sp28, (Vec3f*)&D_FLT_8219A5B0, var_v1 - 1);
     if (camera->view.eyePosition.y < 15.0f) {
         camera->view.eyePosition.y = 15.0f;
     }
-    if ((f64)D_8219A5A0->splineT >= 1.0) {
-        D_8219A5A0->splineSegment = (s8)(D_8219A5A0->splineSegment + 1);
+    if ((f64)sBattleScene.scene->splineT >= 1.0) {
+        sBattleScene.scene->splineSegment = (s8)(sBattleScene.scene->splineSegment + 1);
         sBattleScene.scene->splineT = 0.0f;
     }
     return 0;
@@ -658,33 +657,33 @@ s32 BattleCamera_StepPathLateEase(CameraNode* camera, ActivePokemon* active_poke
     s16 temp_a0;
     s8 var_v1;
 
-    var_v1 = D_8219A5A0->splineSegment;
-    if ((var_v1 + 3) >= D_8219A5A0->splineKeyframeCount) {
+    var_v1 = sBattleScene.scene->splineSegment;
+    if ((var_v1 + 3) >= sBattleScene.scene->splineKeyframeCount) {
         return 1;
     }
     temp_a0 = active_pokemon->displayObject.objectType;
     if ((temp_a0 != 0x5F) && (temp_a0 != 0x52)) {
         BattleCamera_EaseTargetFromSavedEye(active_pokemon, camera);
-        var_v1 = D_8219A5A0->splineSegment;
+        var_v1 = sBattleScene.scene->splineSegment;
     }
     if (var_v1 == 1) {
-        Battle_ComputeSplineWeightsVariantB(sp30, D_8219A5A0->splineT);
-        var_v1 = D_8219A5A0->splineSegment;
+        Battle_ComputeSplineWeightsVariantB(sp30, sBattleScene.scene->splineT);
+        var_v1 = sBattleScene.scene->splineSegment;
     }
     if (var_v1 == 2) {
-        Battle_ComputeSplineWeightsVariantC(sp30, D_8219A5A0->splineT);
-        var_v1 = D_8219A5A0->splineSegment;
+        Battle_ComputeSplineWeightsVariantC(sp30, sBattleScene.scene->splineT);
+        var_v1 = sBattleScene.scene->splineSegment;
     }
     if (var_v1 >= 3) {
-        Battle_ComputeSplineWeightsVariantA(sp30, D_8219A5A0->splineT);
-        var_v1 = D_8219A5A0->splineSegment;
+        Battle_ComputeSplineWeightsVariantA(sp30, sBattleScene.scene->splineT);
+        var_v1 = sBattleScene.scene->splineSegment;
     }
     BattleCamera_BlendPathPoints(active_pokemon, camera, &camera->view.eyePosition, sp30, (Vec3f*)&D_FLT_8219A5B0, var_v1 - 1);
     if (camera->view.eyePosition.y < 15.0f) {
         camera->view.eyePosition.y = 15.0f;
     }
-    if ((f64)D_8219A5A0->splineT >= 1.0) {
-        D_8219A5A0->splineSegment = (s8)(D_8219A5A0->splineSegment + 1);
+    if ((f64)sBattleScene.scene->splineT >= 1.0) {
+        sBattleScene.scene->splineSegment = (s8)(sBattleScene.scene->splineSegment + 1);
         sBattleScene.scene->splineT = 0.0f;
     }
     return 0;
@@ -726,10 +725,10 @@ void BattleCamera_StartDemoPath(CameraNode* camera, ActivePokemon* active_pokemo
     s16 sp3E;
     s16 sp3C;
 
-    D_8219A5A0->splineSegmentFrames = D_8219A4F4;
-    D_8219A5A0->splineSegment = 1;
-    D_8219A5A0->splineT = 0.0f;
-    D_8219A5A0->splineKeyframeCount = 0;
+    sBattleScene.scene->splineSegmentFrames = D_8219A4F4;
+    sBattleScene.scene->splineSegment = 1;
+    sBattleScene.scene->splineT = 0.0f;
+    sBattleScene.scene->splineKeyframeCount = 0;
     count = 0;
     BattleCamera_LoadDemoPathPoints((uintptr_t)active_pokemon);
     p = (Vec3f*)&D_FLT_8219A5B0;
@@ -740,7 +739,7 @@ loop:
         p[-1].y = active_pokemon->displayObject.position.y + p[-1].y;
         goto loop; // FAKE
     }
-    D_8219A5A0->splineKeyframeCount = count;
+    sBattleScene.scene->splineKeyframeCount = count;
     BattleScene_GetParticipantAimPoint(active_pokemon, &D_FLT_8219A718);
     BattleScene_SetCameraAtFromAnchor((uintptr_t)active_pokemon, (uintptr_t)camera, *(Vec3f*)&D_FLT_8219A718, 0, 0, 0.0f, (f32)0.0);
     D_FLT_8219A718 *= active_pokemon->facingDirection;
@@ -821,28 +820,28 @@ s32 BattleCamera_StepDemoPath(CameraNode* camera, ActivePokemon* active_pokemon)
     s8 var_v1;
 
     BattleCamera_EaseTargetToOrbitIfFar(active_pokemon, camera);
-    var_v1 = D_8219A5A0->splineSegment;
-    if (D_8219A5A0->splineKeyframeCount < (var_v1 + 3)) {
+    var_v1 = sBattleScene.scene->splineSegment;
+    if (sBattleScene.scene->splineKeyframeCount < (var_v1 + 3)) {
         return 1;
     }
     if (var_v1 == 1) {
-        Battle_ComputeSplineWeightsVariantB(sp30, D_8219A5A0->splineT);
-        var_v1 = D_8219A5A0->splineSegment;
+        Battle_ComputeSplineWeightsVariantB(sp30, sBattleScene.scene->splineT);
+        var_v1 = sBattleScene.scene->splineSegment;
     }
     if (var_v1 == 2) {
-        Battle_ComputeSplineWeightsVariantC(sp30, D_8219A5A0->splineT);
-        var_v1 = D_8219A5A0->splineSegment;
+        Battle_ComputeSplineWeightsVariantC(sp30, sBattleScene.scene->splineT);
+        var_v1 = sBattleScene.scene->splineSegment;
     }
     if (var_v1 >= 3) {
-        Battle_ComputeSplineWeightsVariantA(sp30, D_8219A5A0->splineT);
-        var_v1 = D_8219A5A0->splineSegment;
+        Battle_ComputeSplineWeightsVariantA(sp30, sBattleScene.scene->splineT);
+        var_v1 = sBattleScene.scene->splineSegment;
     }
     BattleCamera_BlendDemoPathPoints(active_pokemon, camera, &camera->view.eyePosition, sp30, (Vec3f*)&D_FLT_8219A5B0, var_v1 - 1);
     if (camera->view.eyePosition.y < 15.0f) {
         camera->view.eyePosition.y = 15.0f;
     }
-    if ((f64)D_8219A5A0->splineT >= 1.0) {
-        D_8219A5A0->splineSegment = (s8)(D_8219A5A0->splineSegment + 1);
+    if ((f64)sBattleScene.scene->splineT >= 1.0) {
+        sBattleScene.scene->splineSegment = (s8)(sBattleScene.scene->splineSegment + 1);
         sBattleScene.scene->splineT = 0.0f;
     }
     return 0;

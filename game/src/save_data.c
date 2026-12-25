@@ -162,7 +162,6 @@ void Save_ClearRecord(s16* arg0, s32 arg1) // PORT: prototyped; arg1 (the size) 
   }
 }
 
-s32 func_800237AC(intptr_t, s32);
 /**
  * Validates both copies of save record (arg0 kind, arg1 slot) after the SRAM read. Both bad: the record is reset
  * and committed. Only one good: it is copied over the bad one and written back. Both good: nothing is done.
@@ -207,8 +206,8 @@ void Save_LoadTypedRecordWithRepair(s32 arg0, s32 arg1) {
             size = 0x288;
             break;
     }
-    status = func_800237AC(primary, size);
-    status = (func_800237AC(backup, size) << 1) | status;
+    status = Save_RecordIsValid((u8*)primary, size);
+    status = (Save_RecordIsValid((u8*)backup, size) << 1) | status;
     switch (status) {
         case 0:
             Save_ResetAndCommitTypedRecord(arg0, arg1);
@@ -283,8 +282,6 @@ intptr_t Save_GetBuffer(void) {
     return gSaveBuffer;
 }
 
-M2C_UNK func_8001FB10(intptr_t, intptr_t);                    /* extern */
-M2C_UNK func_800203FC(intptr_t);                         /* extern */
 
 /**
  * Unpacks a 0x2D-byte Game Boy save record (box struct, nickname at +0x21, OT name at +0x27) into the BattleMon at arg0.
@@ -295,13 +292,13 @@ void BattleMon_FromGbSaveRecord(intptr_t arg0, intptr_t arg1) {
     intptr_t temp_a0;
 
     Pokemon_FromGbRecord((BattleMon*)arg0, (GbPokemonRecord*)arg1);
-    func_800203FC(arg0);
+    Pokemon_RecalcStats((BattleMon*)arg0);
     temp_a0 = (intptr_t)((SaveMonRecord*)arg1)->otName;
     sp24 = temp_a0;
     bcopy(temp_a0, (intptr_t)((BattleMon*)arg0)->gbOtNameHead, 3);
     bcopy((intptr_t)&((SaveMonRecord*)arg1)->otName[3], (intptr_t)((BattleMon*)arg0)->gbOtNameTail, 3);
-    func_8001FB10((intptr_t)((BattleMon*)arg0)->nickname, (intptr_t)((SaveMonRecord*)arg1)->nickname);
-    func_8001FB10((intptr_t)((BattleMon*)arg0)->otName, sp24);
+    Text_UntranscodeName((char*)((BattleMon*)arg0)->nickname, (char*)((SaveMonRecord*)arg1)->nickname);
+    Text_UntranscodeName((char*)((BattleMon*)arg0)->otName, (char*)sp24);
 }
 
 /**
@@ -652,7 +649,7 @@ s32 Deck_GetSaveEntryName(s32 arg0, s32 arg1, u8* arg2) {
                 break;
         }
         if (src != 0) {
-            ret = func_8001FB10((intptr_t)arg2, src);
+            ret = (intptr_t)Text_UntranscodeName((char*)arg2, (char*)src);
         }
     }
     return ret;
@@ -678,7 +675,7 @@ s32 Deck_GetSaveEntrySecondName(s32 arg0, s32 arg1, u8* arg2) {
                 break;
         }
         if (src != 0) {
-            ret = func_8001FB10((intptr_t)arg2, src);
+            ret = (intptr_t)Text_UntranscodeName((char*)arg2, (char*)src);
         }
     }
     return ret;

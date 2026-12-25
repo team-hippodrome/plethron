@@ -74,7 +74,6 @@ void BattleScene_SelectActiveController(ActivePokemon* arg0) {
 s32 BattleScene_GetParticipantSideIndex(ActivePokemon* active_pokemon); // PORT: signature from the definition (fragments/battle/participants.c)
 void BattleScene_SelectActiveController(ActivePokemon* arg0); // PORT: signature from the definition (fragments/battle/command_menu.c)
 void BattleAnim_PlaySoundEffect3(void); // PORT: signature from the definition (fragments/battle/anim_sound.c)
-extern ActivePokemon* D_82199DE0; // PORT: was s8, holds a pointer
 
 /**
  * While the command menu option is 3, waits for L on the Pokemon's controller (unless the
@@ -84,7 +83,7 @@ extern ActivePokemon* D_82199DE0; // PORT: was s8, holds a pointer
  */
 s32 BattleMenu_WaitForLAfterCommit(ActivePokemon* active_pokemon) {
     ActivePokemonState* state = &active_pokemon->state;
-    ActivePokemonState* other = &((ActivePokemon**)&D_82199DE0)[BattleScene_GetParticipantSideIndex(active_pokemon) == 0]->state; // PORT: the argument was passed through a0
+    ActivePokemonState* other = &sActivePokemon[BattleScene_GetParticipantSideIndex(active_pokemon) == 0]->state; // PORT: the argument was passed through a0
     Controller* controller = state->controller;
     s32 pad; // FAKE: stack padding
 
@@ -1309,8 +1308,8 @@ void Battle_InitParticipantRuntime(ActivePokemon* arg0, s32 arg1, s32 arg2) {
  * Battle_InitBothParticipants
  *
  * Resets the battle-scene state for both sides:
- *   - runs Battle_InitParticipantRuntime on the active-Pokemon pointers stored at D_82199DE0
- *     and D_82199DE4, passing (0, 1) for the first and (1, 0) for the second
+ *   - runs Battle_InitParticipantRuntime on the active-Pokemon pointers sActivePokemon[0]
+ *     and D_82199DE4 (sActivePokemon[1]), passing (0, 1) for the first and (1, 0) for the second
  *     (Battle_InitParticipantRuntime ignores those two arguments);
  *   - calls Battle_ResetTransientRuntimeState(0, 1) and Battle_ResetTransientRuntimeState(1, 0);
  *   - clears the first two words of D_82199F10 and of D_82199F18;
@@ -1318,9 +1317,6 @@ void Battle_InitParticipantRuntime(ActivePokemon* arg0, s32 arg1, s32 arg2) {
  *     the halfwords at +0x1A, +0x1C, +0x1E and +0x20.
  * The meaning of Battle_ResetTransientRuntimeState's arguments and of the cleared fields is not
  * established from this function alone.
- *
- * D_82199DE0 is declared as s8 elsewhere in this file, so the pointer it holds
- * is read through a cast.
  */
 extern ActivePokemon* D_82199DE4;
 extern s32 D_82199F10[];
@@ -1335,7 +1331,7 @@ void Battle_ResetTransientRuntimeState(s32 arg0, s32 arg1);
  * @unverified Name and comment guessed from the code.
  */
 void Battle_InitBothParticipants(void) {
-    Battle_InitParticipantRuntime(*(ActivePokemon**)&D_82199DE0, 0, 1);
+    Battle_InitParticipantRuntime(sActivePokemon[0], 0, 1);
     Battle_InitParticipantRuntime(D_82199DE4, 1, 0);
     Battle_ResetTransientRuntimeState(0, 1);
     Battle_ResetTransientRuntimeState(1, 0);

@@ -26,7 +26,6 @@ extern OSMesgQueue D_81156458;
 s32 GbPak_WriteBackDirtySramBlock(s32 arg0);
 extern u8* D_81156550; // PORT: GbEmuState.mem, a pointer
 extern u8 D_8111E308;
-void func_81103C40(uintptr_t, const void*, s32, s32, s32); // PORT: GbEmu_BlitWithPixelOp (u16* dst, u16* src); callers pass dst as a buffer address
 extern u8 D_811565A2;
 extern GbEmuState D_81156540;
 extern u8 D_811565A0;
@@ -637,16 +636,16 @@ void GbEmu_DrawTransferAnimation(uintptr_t addr, s32 frame) { // PORT: addr is a
     s32 i;
 
     for (i = 0; i < 6; i++) {
-        func_81103C40(addr, (u8*)&D_81129AB8[frame * 0x28], 0, 8, 5);
+        GbEmu_BlitWithPixelOp((u16*)addr, (u16*)&D_81129AB8[frame * 0x28], 0, 8, 5);
         addr += 0x10;
     }
-    func_81103C40(addr, (u8*)&D_8112A138[frame * 0x40], 0, 8, 8);
+    GbEmu_BlitWithPixelOp((u16*)addr, (u16*)&D_8112A138[frame * 0x40], 0, 8, 8);
     addr += 0x1406;
     for (i = 0; i < 5; i++) {
-        func_81103C40(addr, (u8*)&D_81129238[frame * 0x40], 0, 8, 8);
+        GbEmu_BlitWithPixelOp((u16*)addr, (u16*)&D_81129238[frame * 0x40], 0, 8, 8);
         addr += 0x1400;
     }
-    func_81103C40(addr, (u8*)&D_811296B8[frame * 0x40], 0, 8, 8);
+    GbEmu_BlitWithPixelOp((u16*)addr, (u16*)&D_811296B8[frame * 0x40], 0, 8, 8);
     addr += 0x10;
     switch (D_811565E1) {
         case 1:
@@ -663,16 +662,16 @@ void GbEmu_DrawTransferAnimation(uintptr_t addr, s32 frame) { // PORT: addr is a
             break;
     }
     for (; i > 0; i--) {
-        func_81103C40(addr + 0x780, (u8*)&D_81129AB8[frame * 0x28], 0, 8, 5);
+        GbEmu_BlitWithPixelOp((u16*)(addr + 0x780), (u16*)&D_81129AB8[frame * 0x28], 0, 8, 5);
         addr += 0x10;
     }
-    func_81103C40(addr, (u8*)&D_81129D38[frame * 0x40], 0, 8, 8);
+    GbEmu_BlitWithPixelOp((u16*)addr, (u16*)&D_81129D38[frame * 0x40], 0, 8, 8);
     addr -= 0x13FA;
-    func_81103C40(addr, (u8*)&D_8112A538[frame * 0x40], 0, 8, 8);
+    GbEmu_BlitWithPixelOp((u16*)addr, (u16*)&D_8112A538[frame * 0x40], 0, 8, 8);
     addr -= 0x1400;
-    func_81103C40(addr, (u8*)&D_8112A538[frame * 0x40], 0, 8, 8);
+    GbEmu_BlitWithPixelOp((u16*)addr, (u16*)&D_8112A538[frame * 0x40], 0, 8, 8);
     addr -= 0x1400;
-    func_81103C40(addr, (u8*)D_81129638, 0, 8, 8);
+    GbEmu_BlitWithPixelOp((u16*)addr, (u16*)D_81129638, 0, 8, 8);
 }
 
 extern u8* D_811565C0; // PORT: buffer addresses (were s32)

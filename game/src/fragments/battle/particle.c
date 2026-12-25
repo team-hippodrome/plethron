@@ -2,7 +2,7 @@
 /* C ported from the Stadium 1 decomp: src/fragments/particle_math/particle_math_269820.c. */
 
 #include "battle.h"
-extern ParticleDescriptor gDefaultParticleDescriptor;
+extern ParticleDescriptor gDefaultParticleDescriptor[];
 
 #include "m2c_macros.h"
 

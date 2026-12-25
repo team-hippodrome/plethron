@@ -36,7 +36,6 @@ void StageContext_SetClearColor(u16 color); // PORT: signature from the definiti
 void BattleScene_ResetCameraFrameCounter(void); // PORT: signature from the definition (fragments/battle/scene_camera.c)
 void BattleScene_SetCameraClipPlanes(CameraNode* camera_node, f32 near_plane, f32 far_plane); // PORT: signature from the definition (fragments/battle/scene_camera.c)
 void BattleAnim_LoadModeResourceList(BattleSide* battle_session_teams, s16 mode); // PORT: signature from the definition (fragments/battle/anim_effect_queue.c)
-extern s8 *D_82199DE0;
 extern s8 *D_8219A580;
 
 /**
@@ -47,12 +46,12 @@ extern s8 *D_8219A580;
 void SceneMode7_StepInit(CameraNode* camera) { // PORT: camera was s32
     s8 *sp1C;
 
-    sp1C = (s8*)&((ActivePokemon*)D_82199DE0)->state; // PORT: was the N64 offset 0x78C
+    sp1C = (s8*)&(sActivePokemon[0])->state; // PORT: was the N64 offset 0x78C
     sBattleScene.scene->cameraPresetId = 0;
     BattleScene_SetCameraClipPlanes(camera, 20.0f /* PORT: was 0x41A00000 */, 4000.0f /* PORT: was 0x457A0000 */);
     BattleScene_ResetCameraFrameCounter();
     sBattleScene.scene->actingSide = 0U;
-    D_8219A580 = (&D_82199DE0)[sBattleScene.scene->actingSide];
+    D_8219A580 = ((s8**)sActivePokemon)[sBattleScene.scene->actingSide];
     M2C_FIELD(sp1C, s32 *, 8) = 0;
     BattleCamera_PlayShot(D_8219A580, camera, 3);
     BattleAnim_LoadModeResourceList((uintptr_t)((ActivePokemon*)D_8219A580)->side, 9);

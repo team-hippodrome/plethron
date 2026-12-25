@@ -424,8 +424,6 @@ u8* func_80036F30(channel_t* arg0, u8* arg1) {
 }
 
 M2C_UNK func_80037828(s32, s32, s32, s32, s32);
-extern s32 D_800B3638;
-extern channel_t* D_800B3640;
 u8* func_80036F40(channel_t* cp, u8* ptr) {
     s32 id = *ptr++;
     s32 ret;
@@ -440,8 +438,8 @@ u8* func_80036F40(channel_t* cp, u8* ptr) {
     if (ret == 0) {
         return ptr;
     }
-    p = D_800B3640;
-    for (i = 0; i < D_800B3638; i++, p++) {
+    p = mus_channels;
+    for (i = 0; i < (s32)max_channels; i++, p++) {
         if (ret == p->handle) {
             p->handle = cp->handle;
             p->sample_bank = cp->sample_bank;
@@ -493,8 +491,8 @@ u8* func_800370AC(channel_t* cp, u8* ptr) {
     if (ret == 0) {
         return ptr;
     }
-    p = D_800B3640;
-    for (i = 0; i < D_800B3638; i++, p++) {
+    p = mus_channels;
+    for (i = 0; i < (s32)max_channels; i++, p++) {
         if (ret == p->handle) {
             p->handle = cp->handle;
             p->sample_bank = cp->sample_bank;
@@ -532,13 +530,13 @@ s32 func_800388BC(void*);
 /**
  * Sound-player initialisation (the Stadium Zero counterpart of the retail libmus
  * initialiser). `arg0` is the caller's configuration block:
- *   0x00 channel count (D_800B3638)        0x04 ALHeap* used for all allocation
+ *   0x00 channel count (max_channels)        0x04 ALHeap* used for all allocation
  *   0x08 pointer stored in D_800B3664 and D_800B3668
  *   0x0C -> D_800B3644, 0x10 -> D_800B3648 (the song table that func_80037828 indexes)
  *   0x14, 0x18, 0x1C, 0x20, 0x24, 0x28: values forwarded to amCreateAudioMgr.
  * Steps: set D_800B364C to 50 if the word at 0x80000300 is 0 (osTvType == PAL), else 60,
  * and D_800B3650 to 1000000 / D_800B364C; allocate and zero the 0x1C-byte-per-channel
- * table D_800B363C and the 0x148-byte-per-channel array D_800B3640; build the two
+ * table D_800B363C and the 0x148-byte-per-channel array mus_channels; build the two
  * parameter blocks and call amCreateAudioMgr; call func_800374E0(7, 0x7FFF); reset the
  * handle counter D_800B365C to 1 and mus_random_seed to 0x12345678, and clear D_800B3CC4,
  * D_800B3CC8, D_800B3CCC, D_80075C34 and D_800B3CD0;
@@ -555,7 +553,7 @@ s32 func_800371A4(AudioInitConfig* arg0) {
     ALSynConfig cfg; // PORT: was a 0x20-byte block of s32s; amCreateAudioMgr stores host pointers into it
     amConfig rate;
 
-    D_800B3638 = arg0->channels;
+    max_channels = arg0->channels;
     D_800B3644 = arg0->unk_0C;
     sPortFxBlock = arg0->portFxBlock; // PORT
     D_800B3648 = arg0->unk_10;
@@ -565,14 +563,14 @@ s32 func_800371A4(AudioInitConfig* arg0) {
         D_800B364C = 0x3C;
     }
     D_800B3650 = 0xF4240 / (s32)D_800B364C;
-    D_800B363C = alHeapDBAlloc(0, 0, arg0->heap, 1, D_800B3638 * 0x1C);
+    D_800B363C = alHeapDBAlloc(0, 0, arg0->heap, 1, max_channels * 0x1C);
     // PORT: sizeof(channel_t) instead of 0x148 (the host struct holds 64-bit pointers)
-    D_800B3640 = alHeapDBAlloc(0, 0, arg0->heap, 1, D_800B3638 * sizeof(channel_t));
-    Audio_FillBytes(D_800B363C, 0, D_800B3638 * 0x1C);
-    Audio_FillBytes(D_800B3640, 0, D_800B3638 * sizeof(channel_t));
+    mus_channels = alHeapDBAlloc(0, 0, arg0->heap, 1, max_channels * sizeof(channel_t));
+    Audio_FillBytes(D_800B363C, 0, max_channels * 0x1C);
+    Audio_FillBytes(mus_channels, 0, max_channels * sizeof(channel_t));
     D_800B3668 = D_800B3664 = arg0->bank;
     cfg.maxVVoices = 0x2D;
-    cfg.maxPVoices = D_800B3638;
+    cfg.maxPVoices = max_channels;
     cfg.maxUpdates = arg0->synUpdates;
     cfg.dmaproc = NULL;
     cfg.fxType = 2;
@@ -594,10 +592,10 @@ s32 func_800371A4(AudioInitConfig* arg0) {
     D_800B3610.handler = func_800388BC;
     D_800B3610.clientData = &D_800B3610;
     n_alSynAddPlayer(&D_800B3610);
-    for (i = 0; i < D_800B3638; i++) {
-        D_800B3640[i].playing = 0;
-        D_800B3640[i].pdata = NULL;
-        func_8003A2B8(&D_800B3640[i]);
+    for (i = 0; i < (s32)max_channels; i++) {
+        mus_channels[i].playing = 0;
+        mus_channels[i].pdata = NULL;
+        func_8003A2B8(&mus_channels[i]);
     }
     for (i = 0; i < 45; i++) {
         D_800B3670[i].env_phase = 5;
@@ -606,14 +604,12 @@ s32 func_800371A4(AudioInitConfig* arg0) {
     return (s32)(D_800B3628.cur - D_800B3628.base);
 }
 
-extern s16 D_800B3654;
-extern s16 D_800B3656;
 void func_800374E0(s32 arg0, s32 arg1) {
     if (arg0 & 1) {
-        D_800B3654 = arg1;
+        mus_master_volume_effects = arg1;
     }
     if (arg0 & 2) {
-        D_800B3656 = arg1;
+        mus_master_volume_songs = arg1;
     }
 }
 
@@ -670,7 +666,7 @@ s32 func_80037508(song_t* song) {
         if (index == -1) {
             continue;
         }
-        cp = &D_800B3640[index];
+        cp = &mus_channels[index];
         func_8003A2B8(cp);
         mask = osSetIntMask(1);
         cp->sample_bank = D_800B366C;
@@ -1109,8 +1105,6 @@ void func_80038014(SoundBank* arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 
     D_800B3664 = D_800B3668;
 }
 
-extern s32 D_800B3638;
-extern channel_t* D_800B3640;
 s32 Team_IsOpponentIndexUsed(s32 arg0) {
     s32 i;
     channel_t* p;
@@ -1118,8 +1112,8 @@ s32 Team_IsOpponentIndexUsed(s32 arg0) {
     if (arg0 == 0) {
         return 0;
     }
-    p = D_800B3640;
-    for (i = 0; i < D_800B3638; i++, p++) {
+    p = mus_channels;
+    for (i = 0; i < (s32)max_channels; i++, p++) {
         if (arg0 == p->handle) {
             // PORT: returned the bank pointer as an s32 (no callers; battle.h declares it s32)
             return p->sample_bank != NULL;
@@ -1193,7 +1187,7 @@ s32 func_8003821C(SoundBank* arg0, AudioFxBlock* arg1, s32 arg2, s32 arg3, s32 a
     if ((u32)arg6 == 0xFFFFFFFFU) {
         arg6 = AUDIO_FX_UNK08_AT(arg1, arg2);
     }
-    for (i = 0, p = D_800B3640; i < (u32)D_800B3638; i++, p++) {
+    for (i = 0, p = mus_channels; i < max_channels; i++, p++) {
         mask = osSetIntMask(1);
         if (p->pdata == NULL) {
             p->pdata = (u8*)-1;
@@ -1243,8 +1237,8 @@ s32 func_8003834C(SoundBank* arg0, AudioFxBlock* arg1, s32 arg2, s32 arg3, s32 a
  * func_8003821C, which does the same with osSetIntMask(1) around each claim). Returns -1
  * at once if D_800B3CCC or D_800B3CC8 is non-zero. Otherwise, if bit 0 of the word at
  * arg1+4 is clear it calls Block_RelocateSelf(arg1); if arg6 is -1 it is replaced by
- * ((s32*)arg1[+8])[arg2]. It then scans the D_800B3640 channel array (0x148 bytes each,
- * D_800B3638 entries) for one whose word at offset 0x30 is 0, marks it in use by storing
+ * ((s32*)arg1[+8])[arg2]. It then scans the mus_channels channel array (0x148 bytes each,
+ * max_channels entries) for one whose word at offset 0x30 is 0, marks it in use by storing
  * -1 there, and returns func_8003815C(arg0, arg1, channel, arg2, arg3, arg4, arg6). If
  * no channel is free it returns 0. arg5 is not used. What arg0 and arg1 point to is not
  * established (func_8003815C stores them at channel offsets 0x88/0x140 and 0x13C).
@@ -1267,7 +1261,7 @@ s32 func_800383DC(SoundBank* arg0, AudioFxBlock* arg1, s32 arg2, s32 arg3, s32 a
     if ((u32)arg6 == 0xFFFFFFFFU) {
         arg6 = AUDIO_FX_UNK08_AT(arg1, arg2);
     }
-    for (i = 0, p = D_800B3640; i < (u32)D_800B3638; i++, p++) {
+    for (i = 0, p = mus_channels; i < max_channels; i++, p++) {
         if (p->pdata == NULL) {
             p->pdata = (u8*)-1;
             ret = func_8003815C(arg0, arg1, p, arg2, arg3, arg4, arg6);
@@ -1333,8 +1327,8 @@ void Audio_StopAllSoundEffects(void) {
     osSetIntMask(mask);
 
     mask = osSetIntMask(1);
-    p = D_800B3640;
-    for (i = 0; i < D_800B3638; i++, p++) {
+    p = mus_channels;
+    for (i = 0; i < (s32)max_channels; i++, p++) {
         if ((p->IsFX != 0) || (p->pdata == NULL)) {
             continue;
         }
@@ -1363,8 +1357,6 @@ void Audio_StopAllSoundEffects(void) {
     osSetIntMask(mask);
 }
 
-extern s32 D_800B3638;
-extern channel_t* D_800B3640;
 
 s32 func_800386E4(s32 arg0, s32 arg1) {
     s32 temp_a0;
@@ -1381,10 +1373,10 @@ s32 func_800386E4(s32 arg0, s32 arg1) {
     } else {
         var_s3 = 1;
     }
-    var_s0 = D_800B3640;
+    var_s0 = mus_channels;
     var_s1 = 0;
     var_s2 = 0;
-    if (D_800B3638 > 0) {
+    if ((s32)max_channels > 0) {
         do {
             temp_a0 = osSetIntMask(1);
             if (arg0 == var_s0->handle) {
@@ -1395,7 +1387,7 @@ s32 func_800386E4(s32 arg0, s32 arg1) {
             osSetIntMask(temp_a0);
             var_s1 += 1;
             var_s0++;
-        } while (var_s1 < D_800B3638);
+        } while (var_s1 < (s32)max_channels);
     }
     return var_s2;
 }
@@ -1407,7 +1399,7 @@ extern s8 D_8007754C;
  * Sets a new value for every channel and for D_80075C34. A zero `arg0` is replaced by 1.
  * Each part runs with interrupts masked via osSetIntMask(1) (osSetIntMask) and the
  * previous mask restored afterwards: first the byte D_8007754C is cleared; then every
- * entry of the D_800B3640 channel array (D_800B3638 entries of 0x148 bytes) gets the value
+ * entry of the mus_channels channel array (max_channels entries of 0x148 bytes) gets the value
  * in offsets 0x38 and 0x3C (the compiled code derives the second copy through a
  * redundant `arg0 != 0 ? arg0 : 1`, kept here so the code matches); finally D_80075C34
  * is set to the value. Compare func_800386E4, which writes the same two fields only on
@@ -1436,7 +1428,7 @@ void Audio_FadeCategoriesAndStreams(s32 arg0) {
     D_8007754C = 0;
     osSetIntMask(mask);
     mask = osSetIntMask(1);
-    for (i = 0, p = D_800B3640; i < D_800B3638; i++, p++) {
+    for (i = 0, p = mus_channels; i < (s32)max_channels; i++, p++) {
         p->duration = arg0;
         p->duration_scale = hi;
     }
@@ -1499,7 +1491,7 @@ s32 func_800388BC(void* node) {
     ALVoiceConfig config;
     u8* pdata; // PORT: was u32
 
-    for (i = 0, ch = D_800B3640; i < D_800B3638; i++, ch++) {
+    for (i = 0, ch = mus_channels; i < (s32)max_channels; i++, ch++) {
         pdata = ch->pdata;
         if ((pdata == NULL) || (pdata == (u8*)-1)) {
             continue;
@@ -1646,7 +1638,7 @@ s32 func_800388BC(void* node) {
             n_alSynFreeVoice(&D_800B3670[i].voice);
             D_800B3670[i].env_phase = 5;
         }
-        for (i = 0, ch = D_800B3640; i < D_800B3638; i++, ch++) {
+        for (i = 0, ch = mus_channels; i < (s32)max_channels; i++, ch++) {
             ch->playing = 0;
             ch->pdata = 0;
             func_8003A2B8(ch);
@@ -2196,7 +2188,6 @@ void func_8003A2B8(channel_t* cp) {
     cp->playing = 0;
 }
 
-extern channel_t* D_800B3640;
 
 u32 func_8003A4A8(UNUSED song_t* arg0, UNUSED s32 arg1) { // PORT: arg0 was s32
     s32 temp_a0;
@@ -2205,9 +2196,9 @@ u32 func_8003A4A8(UNUSED song_t* arg0, UNUSED s32 arg1) { // PORT: arg0 was s32
     channel_t* var_s0;
 
     var_s2 = 0;
-    var_s0 = D_800B3640;
+    var_s0 = mus_channels;
     var_s1 = 0;
-    if (D_800B3638 != 0) {
+    if (max_channels != 0) {
 loop_2:
         temp_a0 = osSetIntMask(1);
         if (var_s0->pdata == NULL) {
@@ -2220,7 +2211,7 @@ loop_2:
         }
         var_s1 += 1;
         var_s0++;
-        if (var_s1 >= (u32) D_800B3638) {
+        if (var_s1 >= max_channels) {
             goto block_7;
         }
         goto loop_2;

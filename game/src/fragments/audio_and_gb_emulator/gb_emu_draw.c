@@ -912,7 +912,6 @@ extern u8 D_811220D0[];
 extern u8 D_81122010[];
 extern u8 D_81122070[];
 extern u8 D_81121DA0[];
-void func_81103C40(uintptr_t, const void*, s32, s32, s32); // PORT: GbEmu_BlitWithPixelOp (u16* dst, u16* src); callers pass dst as a buffer address
 
 /**
  * Draws the speed-up indicator in the status bar: the speed lamps 1, 2 (and 3 when two levels are
@@ -929,17 +928,17 @@ void GbEmu_DrawSpeedIndicator(uintptr_t fb) { // PORT: fb is a buffer address
 
     if (mode == 1) {
         fb += 0xA8;
-        func_81103C40(fb + 0x16BE, D_811221C0, 0, 0x10, 5);
-        func_81103C40(fb + 0x506, D_81121B30, 0, 0x18, 0xD);
+        GbEmu_BlitWithPixelOp((u16*)(fb + 0x16BE), (u16*)D_811221C0, 0, 0x10, 5);
+        GbEmu_BlitWithPixelOp((u16*)(fb + 0x506), (u16*)D_81121B30, 0, 0x18, 0xD);
     } else if (mode == 2) {
         fb += 0x94;
-        func_81103C40(fb + 0x16BE, D_811220D0, 0, 0x18, 5);
-        func_81103C40(fb + 0x55A, (sp2C >= 3) ? D_81122010 : D_81122070, 0, 8, 6);
-        func_81103C40(fb + 0x506, D_81121DA0, 0, 0x18, 0xD);
+        GbEmu_BlitWithPixelOp((u16*)(fb + 0x16BE), (u16*)D_811220D0, 0, 0x18, 5);
+        GbEmu_BlitWithPixelOp((u16*)(fb + 0x55A), (u16*)((sp2C >= 3) ? D_81122010 : D_81122070), 0, 8, 6);
+        GbEmu_BlitWithPixelOp((u16*)(fb + 0x506), (u16*)D_81121DA0, 0, 0x18, 0xD);
     }
     if (D_8111E308 != 0) {
-        func_81103C40(fb + 0x53A, D_81122010, 0, 8, 6);
-        func_81103C40(fb + 0x54A, (sp2C >= 2) ? D_81122010 : D_81122070, 0, 8, 6);
+        GbEmu_BlitWithPixelOp((u16*)(fb + 0x53A), (u16*)D_81122010, 0, 8, 6);
+        GbEmu_BlitWithPixelOp((u16*)(fb + 0x54A), (u16*)((sp2C >= 2) ? D_81122010 : D_81122070), 0, 8, 6);
     }
 }
 
@@ -983,8 +982,8 @@ void GbEmu_DrawAccessOverlay(s32 direction) {
         p++;
     } while (i != 0x6C);
     }
-    func_81103C40(pos + 0x7FE, D_81120A18, 0, 0x10, 0xA);
-    func_81103C40(pos + 0x5C2, (u8*)&D_81120B58[D_81156594 * 12 * 12], 0, 0xC, 0xC);
+    GbEmu_BlitWithPixelOp((u16*)(pos + 0x7FE), (u16*)D_81120A18, 0, 0x10, 0xA);
+    GbEmu_BlitWithPixelOp((u16*)(pos + 0x5C2), (u16*)&D_81120B58[D_81156594 * 12 * 12], 0, 0xC, 0xC);
     GbEmu_DrawAccessIcon((u16*)pos, direction, 0);
     D_811565A2 = 0;
     D_81154C00 = D_81156590;
@@ -1034,7 +1033,7 @@ void GbEmu_DrawStatusBar(void) {
             pos += 0x288;
             break;
     }
-    func_81103C40(pos + 0x280, D_811208F8, 0, 0xC, 0xC);
+    GbEmu_BlitWithPixelOp((u16*)(pos + 0x280), (u16*)D_811208F8, 0, 0xC, 0xC);
     dst = pos + 0x29C;
     /* The comma expression is what gives the ROM's register allocation. */
     // PORT: でメニュー translated (gb_player_text.c), in the five glyphs' 60 pixels
