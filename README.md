@@ -1,5 +1,9 @@
 # Plethron
-> plethron (plural plethra) - (historical units of measure) A former Greek unit of length equal to 100 Greek feet (podes) or 1/6 of a [stadion](https://github.com/team-hippodrome/stadion).
+<a href="https://quiverlauncher.com/apps/pocket-monsters-stadium-plethron">
+  <img src="https://quiverlauncher.com/badges/available-on-quiver.png" alt="Available on Quiver Launcher" height="56" />
+</a>
+
+> plethron (πλέθρον, plural plethra) - (historical units of measure) A former Greek unit of length equal to 100 Greek feet (podes) or 1/6 of a [stadion](https://github.com/team-hippodrome/stadion).
 
 Plethron is a PC port of the Japan-only [**ポケモンスタジアム**](https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Stadium_(Japanese)) (Also known as Pokemon Stadium Zero or Pocket Monsters Stadium) using a fork of [libultraship](https://github.com/team-hippodrome/libultraship) and our decomp [pokestadium0](https://github.com/team-hippodrome/pokestadium0). The game is now available to be played in:
 - English
@@ -34,11 +38,11 @@ This repo is not intended for excessive modification like our ports of Stadium 1
 - Optional enhancements from [hippodrome-utils](https://github.com/team-hippodrome/hippodrome-utils), all off by default (launcher > Graphics > Enhancements):
   - Summary bars: both parties beside the game's picture during battles (HP, status, the moves seen, the opponent's estimated Speed). They need room beside the picture: a 4:3 picture in a wide window, or 16:9 on an ultrawide screen.
   - Trainer memory: the tournament trainers' teams, moves and Speed you have seen, on a C button at the cup select.
-  - Hue choice: pick the colour of each Pokémon on the entry screen (エントリーポケモンのせんたく), on the party and rental select: L/R step the hue by 15° on a Pokémon's card, D-pad left/right by exactly 1°, and the stick turns it smoothly (D-pad up/down go through the party on a party row's card) (Z opens one on a party row or a rental; with Rental navigation on, A opens a rental's), Z goes back to the nickname colour. Saved next to the save file as `.hue`. Off / Restricted / Unrestricted: Restricted keeps to the hues the game itself can give the species (its nickname hue range from the species table), Unrestricted goes all round the colour wheel.
+  - Hue choice: pick the colour of each Pokémon on the entry screen (エントリーポケモンのせんたく), on the party and rental select.
   - Move descriptions: in the fight menu, hold a D-pad direction to see the type, power, accuracy and description of the move on the C button of that direction (the C buttons still pick the move).
   - Order queueing: press Z while a turn plays out to choose your next move or switch ahead of time; it is entered for you when the command menu comes back.
   - Rental navigation: on the rental grid, B takes the highlighted party Pokémon out (the rest move left), Z / LZ move along the party, Start enters once you have at least three, C-Up / C-Down move a page, C-Right sorts the rentals A-Z in your language (and back), C-Left opens the trainer memory (tournaments).
-  - Stat Exp difficulty (tournaments only; Free Battle keeps the game's own values): a Min and a Max Stat Exp for your rental Pokémon and for the opponents, each Vanilla (the default: the game's own), Casual, Easy, Medium, Hard, Kaizo (0, 4096, 16384, 36863, 65535 for opponents; the other way round for rentals) or Custom (a slider). Each value is raised to Min and lowered to Max, then the stats are worked out again; DVs are not changed. A Min raised above the Max bumps the Max up (and the other way round). The Speed estimate's trainer memory keeps the setting each estimate was learned under and works it out again with the stat formula when you change it. Launcher > Graphics > Enhancements > Stat Exp.
+  - Stat Exp difficulty (tournaments only; Free Battle keeps the game's own values): a Min and a Max Stat Exp for your rental Pokémon and for the opponents,
 - Cheats, all off by default (launcher: tick Debug, then Cheats under Save editor):
   - Stadium battles, ticked per player (1P-4P): Infinite HP, Infinite PP, Status always good, Your moves never miss, Opponent never hits, Always your turn first, Perfect stats, Opponent minimum stats. They change the running battle only, never the N64 save.
   - Game Boy: GameShark codes (`01VVLLHH`) for the cartridge in each Transfer Pak, written to the Game Boy's work RAM while the GB Player runs it. What they change is kept in the cartridge save if you save in the Game Boy game.
