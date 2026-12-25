@@ -1,8 +1,4 @@
 # Plethron
-<a href="https://quiverlauncher.com/apps/pocket-monsters-stadium-plethron">
-  <img src="https://quiverlauncher.com/badges/available-on-quiver.png" alt="Available on Quiver Launcher" height="56" />
-</a>
-
 > plethron (πλέθρον, plural plethra) - (historical units of measure) A former Greek unit of length equal to 100 Greek feet (podes) or 1/6 of a [stadion](https://github.com/team-hippodrome/stadion).
 
 Plethron is a PC port of the Japan-only [**ポケモンスタジアム**](https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Stadium_(Japanese)) (Also known as Pokemon Stadium Zero or Pocket Monsters Stadium) using a fork of [libultraship](https://github.com/team-hippodrome/libultraship) and our decomp [pokestadium0](https://github.com/team-hippodrome/pokestadium0). The game is now available to be played in:
@@ -18,6 +14,10 @@ Plethron is a PC port of the Japan-only [**ポケモンスタジアム**](https:
 To fix or add a translation, please see the [translation](https://github.com/team-hippodrome/plethron/tree/main/translations) folder.
 
 > **Note:** You must supply your own rom with SHA256 `ed9f7cd7da795467c1e2b08ed1f878ff5aed906eae9ffe252074aef7a6703d8b` to use this port.
+
+<a href="https://quiverlauncher.com/apps/pocket-monsters-stadium-plethron">
+  <img src="https://cdn.quiverlauncher.com/v1/badges/pocket-monsters-stadium-plethron/installs.svg" alt="Quiver Launcher installs" height="26" />
+</a>
 
 - [**Join our Discord server**](https://discord.gg/tCpZzcFwv8)
 - [**Report an issue**](https://github.com/team-hippodrome/plethron/issues/new/choose)
