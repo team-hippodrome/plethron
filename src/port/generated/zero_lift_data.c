@@ -833,20 +833,20 @@ ZLIFT_STORAGE(D_820093E0, 24);
 ZLIFT_STORAGE(D_820093EC, 2612);
 ZLIFT_STORAGE(D_82009F70, 696);
 ZLIFT_STORAGE(D_8200AC30, 16);
-ZLIFT_STORAGE(D_8200AC40, 8);
-ZLIFT_STORAGE(D_8200AC44, 8);
-ZLIFT_STORAGE(D_8200AC48, 8);
-ZLIFT_STORAGE(D_8200AC4C, 4);
-ZLIFT_STORAGE(D_8200AC50, 16);
-ZLIFT_STORAGE(D_8200AC58, 160);
-ZLIFT_STORAGE(D_8200ACF8, 8);
-ZLIFT_STORAGE(D_8200ACFC, 8);
-ZLIFT_STORAGE(D_8200AD00, 8);
-ZLIFT_STORAGE(D_8200AD04, 8);
-ZLIFT_STORAGE(D_8200AD08, 64);
-ZLIFT_STORAGE(D_8200AD28, 8);
-ZLIFT_STORAGE(D_8200AD2C, 4);
-ZLIFT_STORAGE(D_8200AD30, 3648);
+ZLIFT_STORAGE(sSetupArchive, 8);
+ZLIFT_STORAGE(sSetupModelLoadContext, 8);
+ZLIFT_STORAGE(sStatusModelPreview, 8);
+ZLIFT_STORAGE(sStatusModelRequested, 4);
+ZLIFT_STORAGE(sMonIconRenderer, 16);
+ZLIFT_STORAGE(sMonIconCellKeys, 160);
+ZLIFT_STORAGE(sSetupSession, 8);
+ZLIFT_STORAGE(sLv50To55Rentals, 8);
+ZLIFT_STORAGE(sLv1To30Rentals, 8);
+ZLIFT_STORAGE(sPresetTeams, 8);
+ZLIFT_STORAGE(sPresetTrainerImages, 64);
+ZLIFT_STORAGE(sFreeBattleScreen, 8);
+ZLIFT_STORAGE(sSummaryGbPort, 4);
+ZLIFT_STORAGE(sSummaryGbPortData, 3648);
 ZLIFT_STORAGE(D_82100000, 32);
 ZLIFT_STORAGE(D_82188DD0, 944);
 ZLIFT_STORAGE(D_82189180, 16);
@@ -6470,20 +6470,20 @@ const ZLiftSym gZLiftSyms[] = {
     { 0x820093EC, 0xA34, 2612, 6, 8, 0, 0x93EC, D_820093EC }, // D_820093EC
     { 0x82009F70, 0x2B8, 696, 6, 8, 0, 0x9F70, D_82009F70 }, // D_82009F70
     { 0x8200AC30, 0x10, 16, 6, 8, 0, 0xAC30, D_8200AC30 }, // D_8200AC30
-    { 0x8200AC40, 0x4, 1, 120, 8, 0, 0xAC40, D_8200AC40 }, // D_8200AC40
-    { 0x8200AC44, 0x4, 1, 280, 8, 0, 0xAC44, D_8200AC44 }, // D_8200AC44
-    { 0x8200AC48, 0x4, 1, 311, 8, 0, 0xAC48, D_8200AC48 }, // D_8200AC48
-    { 0x8200AC4C, 0x4, 1, 0, 8, 0, 0xAC4C, D_8200AC4C }, // D_8200AC4C
-    { 0x8200AC50, 0x8, 2, 281, 8, 0, 0xAC50, D_8200AC50 }, // D_8200AC50
-    { 0x8200AC58, 0xA0, 40, 0, 8, 0, 0xAC58, D_8200AC58 }, // D_8200AC58
-    { 0x8200ACF8, 0x4, 1, 292, 8, 0, 0xACF8, D_8200ACF8 }, // D_8200ACF8
-    { 0x8200ACFC, 0x4, 1, 313, 8, 0, 0xACFC, D_8200ACFC }, // D_8200ACFC
-    { 0x8200AD00, 0x4, 1, 313, 8, 0, 0xAD00, D_8200AD00 }, // D_8200AD00
-    { 0x8200AD04, 0x4, 1, 13, 8, 0, 0xAD04, D_8200AD04 }, // D_8200AD04
-    { 0x8200AD08, 0x20, 8, 13, 8, 0, 0xAD08, D_8200AD08 }, // D_8200AD08
-    { 0x8200AD28, 0x4, 1, 314, 8, 0, 0xAD28, D_8200AD28 }, // D_8200AD28
-    { 0x8200AD2C, 0x4, 1, 0, 8, 0, 0xAD2C, D_8200AD2C }, // D_8200AD2C
-    { 0x8200AD30, 0xE40, 912, 0, 8, 0, 0xAD30, D_8200AD30 }, // D_8200AD30
+    { 0x8200AC40, 0x4, 1, 120, 8, 0, 0xAC40, sSetupArchive }, // sSetupArchive
+    { 0x8200AC44, 0x4, 1, 280, 8, 0, 0xAC44, sSetupModelLoadContext }, // sSetupModelLoadContext
+    { 0x8200AC48, 0x4, 1, 311, 8, 0, 0xAC48, sStatusModelPreview }, // sStatusModelPreview
+    { 0x8200AC4C, 0x4, 1, 0, 8, 0, 0xAC4C, sStatusModelRequested }, // sStatusModelRequested
+    { 0x8200AC50, 0x8, 2, 281, 8, 0, 0xAC50, sMonIconRenderer }, // sMonIconRenderer
+    { 0x8200AC58, 0xA0, 40, 0, 8, 0, 0xAC58, sMonIconCellKeys }, // sMonIconCellKeys
+    { 0x8200ACF8, 0x4, 1, 292, 8, 0, 0xACF8, sSetupSession }, // sSetupSession
+    { 0x8200ACFC, 0x4, 1, 313, 8, 0, 0xACFC, sLv50To55Rentals }, // sLv50To55Rentals
+    { 0x8200AD00, 0x4, 1, 313, 8, 0, 0xAD00, sLv1To30Rentals }, // sLv1To30Rentals
+    { 0x8200AD04, 0x4, 1, 13, 8, 0, 0xAD04, sPresetTeams }, // sPresetTeams
+    { 0x8200AD08, 0x20, 8, 13, 8, 0, 0xAD08, sPresetTrainerImages }, // sPresetTrainerImages
+    { 0x8200AD28, 0x4, 1, 314, 8, 0, 0xAD28, sFreeBattleScreen }, // sFreeBattleScreen
+    { 0x8200AD2C, 0x4, 1, 0, 8, 0, 0xAD2C, sSummaryGbPort }, // sSummaryGbPort
+    { 0x8200AD30, 0xE40, 912, 0, 8, 0, 0xAD30, sSummaryGbPortData }, // sSummaryGbPortData
     { 0x82100000, 0x20, 8, 0, 13, 0, 0x0, D_82100000 }, // D_82100000
     { 0x82188DD0, 0x3B0, 944, 6, 13, 0, 0x88DD0, D_82188DD0 }, // D_82188DD0
     { 0x82189180, 0x8, 2, 332, 13, 0, 0x89180, D_82189180 }, // D_82189180
