@@ -437,7 +437,7 @@ void PcBox_DrawMonStatusWindow(PcBoxConfirmWindow* win) {
 }
 
 s32 Ui_HandleHorizontalSelectionInput(void* arg0);
-s32 Ui_GetSelectionDirection(void* arg0);
+s32 Ui_GetSelectionDirection(Controller* arg0);
 
 /**
  * Moves the Yes/No cursor. Returns -1 on cancel or No, 1 on Yes.
@@ -573,7 +573,7 @@ void PcBox_DrawList(PcBoxListWindow* win, s32 flags) {
 }
 
 s32 GridMenu_UpdateCursor(void*);
-s32 func_8002BC14(Controller* arg0); // PORT: matches Ui_GetSelectionDirection
+s32 Ui_GetSelectionDirection(Controller* arg0); // PORT: matches Ui_GetSelectionDirection
 M2C_UNK Audio_PlaySystemSound(M2C_UNK);
 extern struct Controller* gPlayer1Controller; // PORT: gPlayer1Controller, a pointer
 /**

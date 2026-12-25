@@ -161,7 +161,6 @@ s32 Pokemon_GetTypeIndex(u8*, s32);
 void Font_SetActive(s32 mask, s32 arg1); // PORT: matches Font_SetActive
 void Font_Printf(s32 x, s32 y, const char* fmt, ...);
 void Gfx_SetEnvColor(s32 r, s32 g, s32 b, s32 a); // PORT: matches Gfx_SetEnvColor
-void func_8001AB6C(void); // PORT: matches Font_BeginTranslucentTextRendering
 void Font_EndTexturedTextRendering(void); // PORT: matches Font_EndTexturedTextRendering
 
 /**
@@ -174,7 +173,7 @@ void LabPCList_DrawTypeIcon(s32 x, s32 y, u8* mon, s32 type_slot) {
 
     if ((*mon > 0) && (*mon < 152) && ((idx = Pokemon_GetTypeIndex(mon, type_slot)) != -1)) {
         c = D_80066AD8[idx].color;
-        func_8001AB6C();
+        Font_BeginTranslucentTextRendering();
         Font_SetActive(4, 0);
         Gfx_SetEnvColor(c.r, c.g, c.b, c.a);
         Font_Printf(x, y, (M2C_UNK*)D_80066AD8[idx].str);
@@ -208,7 +207,7 @@ void LabPCList_DrawMoveName(s32 x, s32 y, u8* mon, s32 slot) { // PORT: mon type
             color = D_80066AD8[D_8006A9D4[idx].type].color;
             str = D_8006A9D4[idx].name;
         }
-        func_8001AB6C();
+        Font_BeginTranslucentTextRendering();
         Font_SetActive(4, -1);
         Gfx_SetEnvColor(color.r, color.g, color.b, color.a);
         Font_Printf(x, y, (M2C_UNK*)str);
@@ -220,7 +219,6 @@ void Font_SetActive(s32 mask, s32 arg1); // PORT: matches Font_SetActive
 void Font_Printf(s32 x, s32 y, const char* fmt, ...);
 void Font_DrawCharAt(s32 x, s32 y, s32 chr);
 void Gfx_SetEnvColor(s32 r, s32 g, s32 b, s32 a); // PORT: matches Gfx_SetEnvColor
-void func_8001AB6C(void); // PORT: matches Font_BeginTranslucentTextRendering
 void Font_EndTexturedTextRendering(void); // PORT: matches Font_EndTexturedTextRendering
 extern u8 D_800734A8[];
 extern M2C_UNK D_8910DBB4;
@@ -236,7 +234,7 @@ extern M2C_UNK D_8910DBC4;
 void LabPCList_DrawLocation(s32 x, s32 y, LabPCEntry* entry) { // PORT: typed (was s8*** and N64 offsets)
     s32 temp_v0;
 
-    func_8001AB6C();
+    Font_BeginTranslucentTextRendering();
     Gfx_SetEnvColor(D_800734A8[0], D_800734A8[1], D_800734A8[2], D_800734A8[3]);
     temp_v0 = entry->box->source->unk_04;
     switch (temp_v0) {                              /* irregular */
