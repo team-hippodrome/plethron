@@ -1,4 +1,4 @@
-// Two enhancements on the battle's command menus (hippodrome-utils docs/specs), both off by default. Compiled with the
+// Three enhancements on the battle's command menus (hippodrome-utils docs/specs), all off by default. Compiled with the
 // game code (they read the battle structs and draw with the battle HUD's own panels).
 //
 // Mid-battle move description (MIDBATTLE_MOVE_DESCRIPTION): in the fight menu, holding a D-pad direction shows the
@@ -23,6 +23,14 @@
 // command menu in (so Z can still take an order back then). The window sits where the side's command menu comes up and
 // is gone the moment that menu appears. With no PP left the C buttons queue Struggle, as A on the game's "no moves"
 // caption picks it.
+//
+// Combo button (COMBO_BUTTON): the input side is os_devices.cpp (FilterPads, hu_combo_update); here the menus say where
+// each controller is (Port_Input_ComboContext, every frame) and draw the glyphs. The move menu and a switch menu for
+// three are HU_COMBO_CTX_PICK, a switch menu for six HU_COMBO_CTX_PICK_WIDE (A and B pick party members: B on L, A on
+// R; Start is L and Z is R in both), the order queue's copies of them HU_COMBO_CTX_QUEUE_PICK(_WIDE) (Z keeps
+// cancelling the order there); anywhere else in a battle HUD frame is HU_COMBO_CTX_BATTLE (Guard
+// keeps the C buttons for LZ there). While Map's combo is on, the move panel's C icons and the switch panel's button
+// icons show the buttons that press them now (PortEnh_ComboIcon, from menu_panels.c).
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -41,6 +49,7 @@
 #include "battle_enhancements.h"
 #include "enh_draw.h"
 
+#include <hippodrome/combo_button.h>
 #include <hippodrome/move_description.h>
 #include <hippodrome/order_queue.h>
 #include <hippodrome/window_anim.h>
@@ -85,6 +94,7 @@ static const u16 kSwitch3[3] = { BM_BTN_CUP, BM_BTN_CRIGHT, BM_BTN_CDOWN };     
 static const u16 kSwitch6[6] = { BM_BTN_CUP, BM_BTN_CLEFT, BM_BTN_B, BM_BTN_CRIGHT, BM_BTN_CDOWN, BM_BTN_A };
 
 static u32 sFrame; // counts the battle's HUD frames
+static void ComboContextForSide(struct ActivePokemon* a, s32 context); // (combo button, below)
 
 // A port string: its translation, else (in the original language) its kana from translations/port_kana.csv, else English.
 static const char* Str(const char* id, const char* en) {
@@ -501,6 +511,7 @@ static void QueueInput(ActivePokemon* a, ActivePokemon* foe, s32 s) {
     } else if (q->state == HU_OQ_SWITCH_SELECT) {
         // the switch menu's own buttons: with six brought B and A pick party members too
         s32 brought = a->side->teamMember[0]->numberOfPokemonBrought;
+        ComboContextForSide(a, brought > 3 ? HU_COMBO_CTX_QUEUE_PICK_WIDE : HU_COMBO_CTX_QUEUE_PICK); // (next reads)
         for (i = 0; i < ((brought == 3) ? 3 : 6); i++) {
             u16 b = (brought == 3) ? kSwitch3[i] : kSwitch6[i];
             if ((p & b) && SwitchLegal(a, i)) {
@@ -512,6 +523,7 @@ static void QueueInput(ActivePokemon* a, ActivePokemon* foe, s32 s) {
             back = changed = hu_oq_l(q);
         }
     } else if (q->state == HU_OQ_MOVE_SELECT) {
+        ComboContextForSide(a, HU_COMBO_CTX_QUEUE_PICK);
         for (i = 0; i < 4; i++) {
             if ((p & kMoveButton[i]) && MoveLegal(a, STRUGGLE_SLOT)) {
                 changed = hu_oq_pick(q, STRUGGLE_SLOT); // no PP left anywhere: any C button queues Struggle
@@ -736,9 +748,83 @@ static void OrderQueueFrame(void) {
 }
 
 // =============================================================================================================
+// Combo button
+// =============================================================================================================
+
+extern Gfx D_80060308[7]; // the battle menus' button icon render state (menu_panels.c draws its icons in it)
+
+// The controller ports that pick for `a` (both trainers of a tag team).
+static void ComboContextForSide(ActivePokemon* a, s32 context) {
+    u32 i;
+    if (Port_Enh_ComboMode() == HU_COMBO_OFF || !IsHumanSide(a)) {
+        return;
+    }
+    for (i = 0; i < a->side->tagTeamSize && i < 2; i++) {
+        Port_Input_ComboContext(a->side->teamMember[i]->controllerPort, context);
+    }
+}
+
+void PortEnh_ComboPickMenu(ActivePokemon* a, s32 switching) {
+    s32 wide = switching && a->side->teamMember[a->state.menuTeamMemberIndex]->numberOfPokemonBrought > 3;
+    ComboContextForSide(a, wide ? HU_COMBO_CTX_PICK_WIDE : HU_COMBO_CTX_PICK);
+}
+
+static void ComboBattleFrame(void) {
+    s32 p;
+    if (BattleIsDemo()) {
+        return;
+    }
+    for (p = 0; p < 4; p++) {
+        Port_Input_ComboContext(p, HU_COMBO_CTX_BATTLE); // (a pick menu's context set this frame wins)
+    }
+}
+
+#define COMBO_TEX_W 32 // the glyphs' textures: twice the icons' 16 x 14, drawn scaled down (RGBA32 fits TMEM)
+#define COMBO_TEX_H 28
+static u8 sComboTex[HU_GLYPH_COUNT][COMBO_TEX_W * COMBO_TEX_H * 4];
+static u8 sComboTexReady[HU_GLYPH_COUNT];
+
+s32 PortEnh_ComboIcon(s32 port, u16 button, s32 wide, s32 x, s32 y, s32 w, s32 h) {
+    hu_glyph g;
+    u8* tex;
+    f32 gx = (f32)x, gy = (f32)y, gw = (f32)w, gh = (f32)h;
+    if (port < 0 || port > 3 || !Port_Input_ComboActive(port)) {
+        return 0;
+    }
+    g = hu_combo_glyph_for((hu_glyph_style)Port_Enh_ComboGlyphs(), button, wide != 0);
+    if (g == HU_GLYPH_NONE) {
+        return 0;
+    }
+    tex = sComboTex[g];
+    if (!sComboTexReady[g]) {
+        hu_combo_glyph_render(g, COMBO_TEX_W, COMBO_TEX_H, tex);
+        sComboTexReady[g] = 1;
+    }
+    if (h < 14) { // the A / B icons are 16 x 12: keep the glyph's shape, centred on theirs
+        gy -= (14 - h) * 0.5f;
+        gh = 14.0f;
+    }
+    Enh_Begin();
+    gDPPipeSync(gDisplayListHead++);
+    gDPSetCombineMode(gDisplayListHead++, G_CC_DECALRGBA, G_CC_DECALRGBA);
+    gDPLoadTextureBlock(gDisplayListHead++, tex, G_IM_FMT_RGBA, G_IM_SIZ_32b, COMBO_TEX_W, COMBO_TEX_H, 0,
+                        G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD,
+                        G_TX_NOLOD);
+    gSPTextureRectangle(gDisplayListHead++, (s32)(gx * 4.0f), (s32)(gy * 4.0f), (s32)((gx + gw) * 4.0f),
+                        (s32)((gy + gh) * 4.0f), G_TX_RENDERTILE, 0, 0, (s32)(COMBO_TEX_W / gw * 1024.0f),
+                        (s32)(COMBO_TEX_H / gh * 1024.0f));
+    Enh_End();
+    gSPDisplayList(gDisplayListHead++, D_80060308); // back to the game's icon state for the icons after this one
+    return 1;
+}
+
+// =============================================================================================================
 
 void PortEnh_BattleMenusFrame(void) {
     sFrame++;
+    if (Port_Enh_ComboMode() != HU_COMBO_OFF) {
+        ComboBattleFrame();
+    }
     if (Port_Enh_MoveDescriptionsEnabled()) {
         MoveDescriptionFrame();
     }

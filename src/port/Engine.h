@@ -93,4 +93,7 @@ int64_t NextPumpDueNs();
 void StopDevices();
 // Called with the latest pad state read on the window thread; game threads see it via osContGetReadData.
 void PublishPads(const void* pads);
+// the face buttons each player holds, by position (hippodrome-utils HU_FACE_*; MAXCONTROLLERS entries), for the
+// combo button: published with the pads, on the window thread
+void PublishFaceButtons(const uint8_t* face);
 } // namespace Port

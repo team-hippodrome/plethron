@@ -6,6 +6,9 @@ Usage: tools/screen_diff/run.py <route file> <out dir> [--port-only | --ares-onl
 The route (tools/screen_diff/routes/*.route) is a list of tokens, counted in VI frames from power-on, as tools/tour.py:
   A B Z START L R UP DOWN LEFT RIGHT CU CD CL CR, A+B ...   tap (held 6 frames, then 1 idle)
   LZ                                                       the port's LZ button (the left trigger; ares runs get none)
+  FN FE FS FW                                              a face button by position, north / east / south / west, for
+                                                           the combo button (ares runs get none; FS and FE are not A
+                                                           and B: add those for the N64 button they are bound to)
   hold:A:30                                                hold 30 frames (then 1 idle)
   press:UP:60                                              hold 60 frames from here without moving on: the next
                                                            tokens (taps, waits, shots) happen while it is held
@@ -56,7 +59,9 @@ import os, shutil, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 BUTTONS = {"A": 0x8000, "B": 0x4000, "Z": 0x2000, "START": 0x1000, "UP": 0x0800, "DOWN": 0x0400, "LEFT": 0x0200,
-           "RIGHT": 0x0100, "L": 0x0020, "LZ": 0x0040, "R": 0x0010, "CU": 0x0008, "CD": 0x0004, "CL": 0x0002, "CR": 0x0001}
+           "RIGHT": 0x0100, "L": 0x0020, "LZ": 0x0040, "R": 0x0010, "CU": 0x0008, "CD": 0x0004, "CL": 0x0002, "CR": 0x0001,
+           # the face buttons by position (port only: the recording's face column, hippodrome-utils HU_FACE_*)
+           "FN": 1 << 16, "FE": 2 << 16, "FS": 4 << 16, "FW": 8 << 16}
 
 
 def parse_route(path):
@@ -159,7 +164,8 @@ def run_port(r, out, extra_env):
         for f, x, y, n in r["sticks"]:
             if f <= e < f + n:
                 sx, sy = x, y
-        lines.append("%d %d %d %d 0 0 0 0 0 0 0 0 0\n" % (e, m, sx, sy))
+        face = m >> 16
+        lines.append("%d %d %d %d 0 0 0 0 0 0 0 0 0%s\n" % (e, m & 0xFFFF, sx, sy, " %d 0 0 0" % face if face else ""))
     lines.append("# end %d\n" % r["end"])
     open(rec, "w").writelines(lines)
     shots = os.path.join(out, "port_raw")

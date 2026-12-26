@@ -111,6 +111,45 @@ extern "C" void Port_Enh_SetAnalogToDigitalEnabled(int on) {
     SetSetting("gEnhancements.AnalogToDigital", on);
 }
 
+extern "C" int Port_Enh_ComboMode(void) {
+    const char* v = getenv("PORT_COMBO_MODE");
+    int mode;
+    if (v != nullptr && *v != '\0') {
+        if (strcmp(v, "off") == 0) return 0;
+        if (strcmp(v, "map") == 0) return 1;
+        if (strcmp(v, "guard") == 0) return 2;
+        mode = atoi(v);
+    } else {
+        mode = CVarGetInteger("gEnhancements.ComboMode", 0);
+    }
+    return (mode == 1 || mode == 2) ? mode : 0;
+}
+
+extern "C" void Port_Enh_SetComboMode(int mode) {
+    CVarSetInteger("gEnhancements.ComboMode", mode);
+    CVarSave();
+}
+
+extern "C" int Port_Enh_ComboGlyphs(void) {
+    const char* v = getenv("PORT_COMBO_GLYPHS");
+    int style;
+    if (v != nullptr && *v != '\0') {
+        if (strcmp(v, "c") == 0) return 0;
+        if (strcmp(v, "nintendo") == 0) return 1;
+        if (strcmp(v, "xbox") == 0) return 2;
+        if (strcmp(v, "playstation") == 0) return 3;
+        style = atoi(v);
+    } else {
+        style = CVarGetInteger("gEnhancements.ComboGlyphs", 2);
+    }
+    return (style >= 0 && style <= 3) ? style : 2;
+}
+
+extern "C" void Port_Enh_SetComboGlyphs(int style) {
+    CVarSetInteger("gEnhancements.ComboGlyphs", style);
+    CVarSave();
+}
+
 extern "C" int Port_Enh_MoveDescriptionsEnabled(void) {
     return Setting("PORT_MOVE_DESCRIPTIONS", "gEnhancements.MoveDescriptions");
 }

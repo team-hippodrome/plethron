@@ -168,6 +168,15 @@ void SetPadPort(int32_t id, int port) {
     UpdatePadAssignment();
 }
 
+uint8_t PadFaceButtons(int port) {
+    SDL_Gamepad* g = PadOnPort(port);
+    if (g == nullptr) return 0;
+    return (SDL_GetGamepadButton(g, SDL_GAMEPAD_BUTTON_NORTH) ? 1 : 0) |
+           (SDL_GetGamepadButton(g, SDL_GAMEPAD_BUTTON_EAST) ? 2 : 0) |
+           (SDL_GetGamepadButton(g, SDL_GAMEPAD_BUTTON_SOUTH) ? 4 : 0) |
+           (SDL_GetGamepadButton(g, SDL_GAMEPAD_BUTTON_WEST) ? 8 : 0);
+}
+
 bool PadActive(int port) {
     SDL_Gamepad* g = PadOnPort(port);
     if (g == nullptr) return false;

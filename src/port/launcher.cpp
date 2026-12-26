@@ -27,6 +27,7 @@
 #include "pad_assign.h"
 
 #include <chrono>
+#include <map>
 #include <libultraship/libultraship.h>
 #include <SDL3/SDL.h>
 #include <imgui.h>
@@ -1065,10 +1066,11 @@ class LauncherWindow : public Ship::GuiWindow {
             mGraphicsTestOpened = mGraphics = true;
         }
         if (getenv("PORT_LAUNCHER_OPEN_ENHANCEMENTS") != nullptr && !mGraphicsTestOpened) { // test hook (as OPEN_TOOLS)
-            mGraphicsTestOpened = mGraphics = mEnhancements = true;
+            mGraphicsTestOpened = mEnhancements = true;
         }
         if (getenv("PORT_LAUNCHER_OPEN_STATEXP") != nullptr && !mGraphicsTestOpened) { // test hook (as OPEN_TOOLS)
-            mGraphicsTestOpened = mGraphics = mEnhancements = mStatDifficulty = true;
+            mGraphicsTestOpened = mEnhancements = true;
+            mEnhancementsPage = kStatExpPage;
         }
         if (getenv("PORT_LAUNCHER_OPEN_CONTROLS") != nullptr && !mControlsTestOpened) { // test hook (as OPEN_TOOLS)
             mControlsTestOpened = mControls = true;
@@ -1091,9 +1093,7 @@ class LauncherWindow : public Ship::GuiWindow {
             ToolsPanel(16, 58, kW - 32, 366);
         } else if (mControls) {
             ControlsPanel(16, 58, kW - 32, 366);
-        } else if (mGraphics && mEnhancements && mStatDifficulty) {
-            StatDifficultyPanel(16, 58, kW - 32, 366);
-        } else if (mGraphics && mEnhancements) {
+        } else if (mEnhancements) {
             EnhancementsPanel(16, 58, kW - 32, 366);
         } else if (mGraphics) {
             GraphicsPanel(16, 58, kW - 32, 366);
@@ -1257,14 +1257,86 @@ class LauncherWindow : public Ship::GuiWindow {
     // design coordinates -> screen
     ImVec2 P(float x, float y) const {
         return ImVec2(std::round((mOrigin.x + x * mScale) * mPixelDensity) / mPixelDensity,
-                      std::round((mOrigin.y + y * mScale) * mPixelDensity) / mPixelDensity);
+                      std::round((mOrigin.y + (y - mScrollOffset) * mScale) * mPixelDensity) / mPixelDensity);
+    }
+
+    // ---- scrolling: a panel's rows that outgrow it (as stadion's and Diaulos' launchers) ----
+    // BeginScroll(id, x, y, w, h) ... EndScroll(bottom) draws what lies between them moved up by the area's offset and
+    // clipped to the area, in the same design coordinates as anywhere else. EndScroll takes the design y where the
+    // content ends (unscrolled); when it reaches past the area, a scroll bar shows at its right edge (drag it, click its
+    // track, or turn the mouse wheel over the area).
+    struct ScrollArea {
+        float offset = 0;  // design px scrolled
+        float content = 0; // the content's height, last frame
+        bool dragging = false;
+        float grab = 0; // where the thumb was taken, from its top (design px)
+        bool testScrolled = false;
+    };
+    static constexpr float kScrollBarW = 6, kScrollWheelStep = 48;
+    std::map<std::string, ScrollArea> mScrollAreas;
+    ScrollArea* mScroll = nullptr; // the area being drawn
+    float mScrollX = 0, mScrollY = 0, mScrollW = 0, mScrollH = 0;
+    float mScrollOffset = 0; // design px P() moves everything up by (the area's offset while it is drawn)
+
+    void BeginScroll(const std::string& id, float x, float y, float w, float h) {
+        ScrollArea& a = mScrollAreas[id];
+        mScroll = &a;
+        mScrollX = x, mScrollY = y, mScrollW = w, mScrollH = h;
+        const float max = std::max(0.0f, a.content - h);
+        if (getenv("PORT_LAUNCHER_SCROLL") != nullptr && !a.testScrolled) { // test hook: scrolled to the end
+            a.testScrolled = a.content > 0;
+            a.offset = max;
+        }
+        if (ImGui::IsMouseHoveringRect(P(x, y), P(x + w, y + h)) && ImGui::IsWindowHovered() && !ImGui::IsAnyItemActive()) {
+            a.offset -= ImGui::GetIO().MouseWheel * kScrollWheelStep;
+        }
+        a.offset = std::clamp(a.offset, 0.0f, max);
+        ImGui::PushClipRect(P(x, y), P(x + w, y + h), true);
+        mScrollOffset = a.offset;
+    }
+
+    void EndScroll(float bottom) {
+        ScrollArea& a = *mScroll;
+        mScrollOffset = 0;
+        ImGui::PopClipRect();
+        mScroll = nullptr;
+        a.content = bottom - mScrollY;
+        const float x = mScrollX + mScrollW - kScrollBarW - 4, y = mScrollY, h = mScrollH;
+        if (a.content <= h + 0.5f) {
+            a.offset = 0;
+            return;
+        }
+        const float max = a.content - h;
+        a.offset = std::min(a.offset, max);
+        const float thumbH = std::max(24.0f, h * h / a.content);
+        const float thumbY = y + (h - thumbH) * (a.offset / max);
+        // the track takes the mouse: drag the thumb, or click the track to jump there
+        ImGui::SetCursorScreenPos(P(x - 2, y));
+        ImGui::PushID(&a);
+        ImGui::InvisibleButton("##scroll", ImVec2((kScrollBarW + 4) * mScale, h * mScale));
+        ImGui::PopID();
+        const float mouseY = (ImGui::GetIO().MousePos.y - mOrigin.y) / mScale; // design y
+        if (ImGui::IsItemActivated()) {
+            a.dragging = true;
+            a.grab = (mouseY >= thumbY && mouseY <= thumbY + thumbH) ? mouseY - thumbY : thumbH / 2;
+        }
+        if (!ImGui::IsItemActive()) a.dragging = false;
+        if (a.dragging) {
+            a.offset = std::clamp((mouseY - a.grab - y) / (h - thumbH) * max, 0.0f, max);
+        }
+        const bool lit = a.dragging || ImGui::IsItemHovered();
+        ImDrawList* dl = ImGui::GetWindowDrawList();
+        dl->AddRectFilled(P(x, y), P(x + kScrollBarW, y + h), Hex(Theme::window), kScrollBarW / 2 * mScale);
+        const float ty = y + (h - thumbH) * (a.offset / max);
+        dl->AddRectFilled(P(x, ty), P(x + kScrollBarW, ty + thumbH), Hex(lit ? Theme::dim : Theme::buttonHover),
+                          kScrollBarW / 2 * mScale);
     }
 
     // `maxW` (design units, 0: none): a text wider than that (a long translation) is drawn up to a fifth smaller, and
     // wrapped at that width if it still does not fit. A text of several lines (English's line breaks) is then reflowed
     // as one paragraph, at the largest of those sizes that keeps its number of lines.
-    void Text(float x, float y, const std::string& t, ImFont* font = nullptr, uint32_t color = Theme::text,
-              float maxW = 0) {
+    float Text(float x, float y, const std::string& t, ImFont* font = nullptr, uint32_t color = Theme::text,
+               float maxW = 0) {
         ImFont* f = font != nullptr ? font : ImGui::GetFont();
         const float full = (font != nullptr ? font->FontSize * font->Scale : ImGui::GetFontSize()) * mScale;
         float size = full;
@@ -1289,6 +1361,7 @@ class LauncherWindow : public Ship::GuiWindow {
             }
         }
         ImGui::GetWindowDrawList()->AddText(f, size, P(x, y), Hex(color), text.c_str(), nullptr, wrap);
+        return f->CalcTextSizeA(size, FLT_MAX, wrap, text.c_str()).y / mScale; // (design units)
     }
 
     // a text's line breaks as spaces (none between two non-Latin characters: Japanese has no spaces)
@@ -2022,15 +2095,9 @@ class LauncherWindow : public Ship::GuiWindow {
         ImDrawList* dl = ImGui::GetWindowDrawList();
         dl->AddRectFilled(P(x, y), P(x + w, y + h), Hex(Theme::card), 8 * mScale);
         dl->AddRect(P(x, y), P(x + w, y + h), Hex(Theme::cardBorder), 8 * mScale);
-        Heading(x, y, LT("GRAPHICS"), Theme::text, 110, LT("Changes apply at once and are kept for the next start."), w - 260);
+        Heading(x, y, LT("GRAPHICS"), Theme::text, 110, LT("Changes apply at once and are kept for the next start."), w - 122);
         if (Button(LT("Done"), x + w - 108, y + 9, 94, 26)) {
             mGraphics = false;
-        }
-        if (Button(LT("Enhancements"), x + w - 248, y + 9, 130, 26)) {
-            mEnhancements = true;
-        }
-        if (ImGui::IsItemHovered()) {
-            ImGui::SetTooltip("%s", LT("Optional additions to the game: summary bars, trainer memory (all off by default)"));
         }
         dl->AddRectFilled(P(x, y + 44), P(x + w, y + 45), Hex(Theme::cardBorder));
 
@@ -2181,101 +2248,134 @@ class LauncherWindow : public Ship::GuiWindow {
     }
 
     // launcher > Graphics > Enhancements: the hippodrome-utils options (enhancements.h), all off by default so the game
-    // plays and looks as on the N64
+    // plays and looks as on the N64. On pages, as stadion's and Diaulos' panels: Quality of Life, Gameplay, Stat Exp and
+    // Aesthetics. A page's rows scroll under the page tabs once they outgrow it.
+    static constexpr int kEnhancementPages = 4;
+    static constexpr int kStatExpPage = 2;
     void EnhancementsPanel(float x, float y, float w, float h) {
         ImDrawList* dl = ImGui::GetWindowDrawList();
         dl->AddRectFilled(P(x, y), P(x + w, y + h), Hex(Theme::card), 8 * mScale);
         dl->AddRect(P(x, y), P(x + w, y + h), Hex(Theme::cardBorder), 8 * mScale);
-        Heading(x, y, LT("ENHANCEMENTS"), Theme::text, 140, LT("Additions to the original game. All are off by default."), w - 460);
-        if (Button(LT("Back"), x + w - 108, y + 9, 94, 26)) {
-            mEnhancements = mStatDifficulty = false;
+        Heading(x, y, LT("ENHANCEMENTS"), Theme::text, 140,
+                mEnhancementsPage == kStatExpPage ? LT("Tournaments only. Harder: more Stat Exp for opponents, less for rentals.")
+                                                  : LT("Additions to the original game. All are off by default."),
+                w - 122);
+        if (Button(LT("Done"), x + w - 108, y + 9, 94, 26)) {
+            mEnhancements = false;
+        }
+        dl->AddRectFilled(P(x, y + 44), P(x + w, y + 45), Hex(Theme::cardBorder));
+        if (getenv("PORT_LAUNCHER_ENHANCEMENTS_PAGE") != nullptr && !mEnhancementsPageTestSet) { // test hook
+            mEnhancementsPageTestSet = true;
+            mEnhancementsPage = std::clamp(atoi(getenv("PORT_LAUNCHER_ENHANCEMENTS_PAGE")), 0, kEnhancementPages - 1);
         }
         {
-            hu_se_bounds r[2];
-            Port_Enh_StatExpDifficulty(PORT_SE_RENTAL, &r[0]);
-            Port_Enh_StatExpDifficulty(PORT_SE_OPPONENT, &r[1]);
-            const bool vanilla = !hu_se_bounds_active(&r[0]) && !hu_se_bounds_active(&r[1]);
-            if (ColorButton(vanilla ? LT("Stat Exp: Vanilla") : LT("Stat Exp: Changed"), x + w - 288, y + 9, 172, 26,
-                            vanilla ? Theme::button : 0x23406B, vanilla ? Theme::buttonHover : 0x23406B)) {
-                mStatDifficulty = true;
-            }
-            if (ImGui::IsItemHovered()) {
-                ImGui::SetTooltip("%s", LT("Stat Exp difficulty: the lowest and highest Stat Exp of your rentals and of the\n"
-                                        "opponents in tournaments, each a preset (Casual to Kaizo) or your own value.\n"
-                                        "Vanilla by default."));
-            }
+            const int p = Choice("enh-page", { N_("Quality of Life"), N_("Gameplay"), N_("Stat Exp"), N_("Aesthetics") },
+                                 mEnhancementsPage, x + 14, y + 56, 130);
+            if (p >= 0) mEnhancementsPage = p;
         }
-        {
-            // the seeded Lv. 50 tournament: an on / off button in the header (the rows below fill the panel)
-            const bool on = Port_Enh_SeededLv50Enabled() != 0;
-            if (ColorButton(on ? LT("Seeded Lv. 50: On") : LT("Seeded Lv. 50: Off"), x + w - 448, y + 9, 152, 26,
-                            on ? 0x23406B : Theme::button, on ? 0x23406B : Theme::buttonHover)) {
-                Port_Enh_SetSeededLv50Enabled(on ? 0 : 1);
-            }
-            if (ImGui::IsItemHovered()) {
-                ImGui::SetTooltip("%s", LT("Seeded Lv. 50 tournament: press Z on the Lv. 50-55 Tournament menu (before you pick\n"
+        const float top = y + 98; // the page's first row
+        BeginScroll("enhancements-" + std::to_string(mEnhancementsPage), x, y + 88, w, h - 92);
+        float bottom = top;
+        switch (mEnhancementsPage) {
+            case 0: bottom = QualityOfLifeRows(x, top, w); break;
+            case 1: bottom = GameplayRows(x, top, w); break;
+            case kStatExpPage: bottom = StatExpRows(x, top, w); break;
+            default: bottom = AestheticsRows(x, top, w); break;
+        }
+        EndScroll(bottom + 4);
+    }
+
+    // an enhancement's row: its name, its choice at cx and its hint, beside the choice (two buttons) or under it (more);
+    // returns the choice clicked (-1: none), `ry` moved past the row
+    int EnhancementRow(float x, float w, float& ry, const char* name, const char* id, const std::vector<std::string>& labels,
+                       int chosen, const std::string& hint, float bw = 64) {
+        const float lx = x + 14, cx = x + 190, tx = x + 340, right = x + w - 24;
+        Text(lx, ry + 5, LT(name), gFonts.body, Theme::text, cx - lx - 6);
+        const int c = Choice(id, labels, chosen, cx, ry, bw);
+        if (labels.size() <= 2) {
+            ry += std::max(52.0f, Text(tx, ry + 1, hint, gFonts.small, Theme::dim, right - tx) + 14);
+        } else {
+            ry += 33 + Text(lx, ry + 33, hint, gFonts.small, Theme::dim, right - lx) + 16;
+        }
+        return c;
+    }
+
+    // Enhancements > Quality of Life: what the battles and menus show and how they are driven
+    float QualityOfLifeRows(float x, float y, float w) {
+        float ry = y;
+        int c = EnhancementRow(x, w, ry, N_("Summary bars"), "bars", { N_("On"), N_("Off") }, Port_Enh_SummaryBarsEnabled() != 0 ? 0 : 1,
+                               LT("Both parties beside the game's picture during battles: HP, status, the moves seen\n"
+                                  "and the opponent's estimated Speed. Shown only when the window is wider than the\n"
+                                  "picture (4:3 in a wide window, or 16:9 on an ultrawide screen)."));
+        if (c >= 0) Port_Enh_SetSummaryBarsEnabled(c == 0);
+        c = EnhancementRow(x, w, ry, N_("Trainer memory"), "memory", { N_("On"), N_("Off") }, Port_Enh_TrainerMemoryEnabled() != 0 ? 0 : 1,
+                           LT("Remembers the tournament trainers' teams, moves and Speed (a file beside the save).\n"
+                              "Press a C button on the cup select (Lv. 50: the tournament menu) to see it.\n"
+                              "It also shows what you learned about the opponent on the summary bars."));
+        if (c >= 0) Port_Enh_SetTrainerMemoryEnabled(c == 0);
+        c = EnhancementRow(x, w, ry, N_("Move descriptions"), "movedesc", { N_("On"), N_("Off") }, Port_Enh_MoveDescriptionsEnabled() != 0 ? 0 : 1,
+                           LT("In battle, hold a Control Pad direction in the move menu to read the move on the\n"
+                              "C button of that direction: type, power, accuracy and what it does."));
+        if (c >= 0) Port_Enh_SetMoveDescriptionsEnabled(c == 0);
+        c = EnhancementRow(x, w, ry, N_("Order queueing"), "queue", { N_("On"), N_("Off") }, Port_Enh_OrderQueueEnabled() != 0 ? 0 : 1,
+                           LT("While the turn plays out, press Z to pick your next move or Pokémon (A / B, then\n"
+                              "its button). It is entered when your menu comes up, as fast as mashing the\n"
+                              "buttons; Z takes it back, L goes back a step."));
+        if (c >= 0) Port_Enh_SetOrderQueueEnabled(c == 0);
+        c = EnhancementRow(x, w, ry, N_("Rental navigation"), "rentalnav", { N_("On"), N_("Off") }, Port_Enh_RentalNavigationEnabled() != 0 ? 0 : 1,
+                           LT("On the rental grid: B takes the highlighted party Pokémon out, Z / LZ move along the\n"
+                              "party, Start enters with 3 or more, C-Up / C-Down a page, C-Right A-Z order and\n"
+                              "C-Left the trainer memory (tournaments)."));
+        if (c >= 0) Port_Enh_SetRentalNavigationEnabled(c == 0);
+        // the combo button (hippodrome-utils COMBO_BUTTON), for every player; its glyphs are on the Aesthetics page
+        c = EnhancementRow(x, w, ry, N_("Combo button"), "combo", { N_("Off"), N_("Map"), N_("Guard") }, Port_Enh_ComboMode(),
+                           LT("Map: in battle, hold LZ in the move or Pokémon menu and the face buttons pick as the C buttons\n"
+                              "(Y/Triangle C-Up, B/Circle C-Right, A/Cross C-Down, X/Square C-Left), Start is L and Z is R\n"
+                              "(Z still cancels a queued order); with six Pokémon L is B and R is A.\n"
+                              "Guard: in battle the C buttons work only while LZ is held. Off by default."),
+                           96);
+        if (c >= 0) Port_Enh_SetComboMode(c);
+        return ry;
+    }
+
+    // Enhancements > Gameplay: changes to the game's own tournaments
+    float GameplayRows(float x, float y, float w) {
+        float ry = y;
+        const int c = EnhancementRow(x, w, ry, N_("Seeded Lv. 50"), "seeded", { N_("On"), N_("Off") }, Port_Enh_SeededLv50Enabled() != 0 ? 0 : 1,
+                                     LT("Seeded Lv. 50 tournament: press Z on the Lv. 50-55 Tournament menu (before you pick\n"
                                         "your Pokémon) to enter a seed, 0 to 3FFFFFFF. The same seed always gives the same\n"
                                         "order of the eight opponents; Z in the seed window goes back to the random order.\n"
                                         "Off by default."));
-            }
+        if (c >= 0) Port_Enh_SetSeededLv50Enabled(c == 0 ? 1 : 0);
+        return ry;
+    }
+
+    // Enhancements > Aesthetics: how the Pokémon and the menus look
+    float AestheticsRows(float x, float y, float w) {
+        float ry = y;
+        // three choices, wider buttons: the hint moves under them
+        static const int kModes[3] = { PORT_HUE_RESTRICTED, PORT_HUE_UNRESTRICTED, PORT_HUE_OFF };
+        const int mode = Port_Enh_HueChoiceMode();
+        int chosen = 2;
+        for (int i = 0; i < 3; i++) {
+            if (kModes[i] == mode) chosen = i;
         }
-        dl->AddRectFilled(P(x, y + 44), P(x + w, y + 45), Hex(Theme::cardBorder));
-        const float lx = x + 14, cx = x + 190, tx = x + 340;
-        float ry = y + 60;
-        auto row = [&](const char* name, const char* id, const char* hint, bool on) {
-            Text(lx, ry + 5, LT(name), gFonts.body, Theme::text, cx - lx - 6);
-            Text(tx, ry + 1, LT(hint), gFonts.small, Theme::dim, x + w - 10 - tx);
-            int c = Choice(id, { N_("On"), N_("Off") }, on ? 0 : 1, cx, ry);
-            ry += 60;
-            return c;
-        };
-        int c = row(N_("Summary bars"), "bars",
-                    N_("Both parties beside the game's picture during battles: HP, status, the moves seen\n"
-                       "and the opponent's estimated Speed. Shown only when the window is wider than the\n"
-                       "picture (4:3 in a wide window, or 16:9 on an ultrawide screen)."),
-                    Port_Enh_SummaryBarsEnabled() != 0);
-        if (c >= 0) Port_Enh_SetSummaryBarsEnabled(c == 0);
-        c = row(N_("Trainer memory"), "memory",
-                N_("Remembers the tournament trainers' teams, moves and Speed (a file beside the save).\n"
-                   "Press a C button on the cup select (Lv. 50: the tournament menu) to see it.\n"
-                   "It also shows what you learned about the opponent on the summary bars."),
-                Port_Enh_TrainerMemoryEnabled() != 0);
-        if (c >= 0) Port_Enh_SetTrainerMemoryEnabled(c == 0);
-        {
-            // three choices, wider buttons: the hint moves down a line
-            static const int kModes[3] = { PORT_HUE_RESTRICTED, PORT_HUE_UNRESTRICTED, PORT_HUE_OFF };
-            const int mode = Port_Enh_HueChoiceMode();
-            int chosen = 2;
-            for (int i = 0; i < 3; i++) {
-                if (kModes[i] == mode) chosen = i;
-            }
-            Text(lx, ry + 5, LT("Hue choice"), gFonts.body, Theme::text, cx - lx - 6);
-            c = Choice("hue", { N_("Restricted"), N_("Unrestricted"), N_("Off") }, chosen, cx, ry, 96);
-            Text(lx, ry + 33,
-                 LT("Pick each Pokémon's colours on the entry screen (party and rental select): L / R (15° steps), D-Pad left / right (1°) or\n"
-                    "the stick (smooth) on a Pokémon's card (Z opens one on a party row or a rental, A with Rental navigation), Z for the game's own. Restricted: only the hues the game\n"
-                    "can give that species (its nickname range). Kept in a file beside the save."),
-                 gFonts.small, Theme::dim, w - 28);
-            ry += 84;
-            if (c >= 0) Port_Enh_SetHueChoiceMode(kModes[c]);
-        }
-        c = row(N_("Move descriptions"), "movedesc",
-                N_("In battle, hold a Control Pad direction in the move menu to read the move on the\n"
-                   "C button of that direction: type, power, accuracy and what it does."),
-                Port_Enh_MoveDescriptionsEnabled() != 0);
-        if (c >= 0) Port_Enh_SetMoveDescriptionsEnabled(c == 0);
-        c = row(N_("Order queueing"), "queue",
-                N_("While the turn plays out, press Z to pick your next move or Pokémon (A / B, then\n"
-                   "its button). It is entered when your menu comes up, as fast as mashing the\n"
-                   "buttons; Z takes it back, L goes back a step."),
-                Port_Enh_OrderQueueEnabled() != 0);
-        if (c >= 0) Port_Enh_SetOrderQueueEnabled(c == 0);
-        c = row(N_("Rental navigation"), "rentalnav",
-                N_("On the rental grid: B takes the highlighted party Pokémon out, Z / LZ move along the\n"
-                   "party, Start enters with 3 or more, C-Up / C-Down a page, C-Right A-Z order and\n"
-                   "C-Left the trainer memory (tournaments)."),
-                Port_Enh_RentalNavigationEnabled() != 0);
-        if (c >= 0) Port_Enh_SetRentalNavigationEnabled(c == 0);
+        int c = EnhancementRow(x, w, ry, N_("Hue choice"), "hue", { N_("Restricted"), N_("Unrestricted"), N_("Off") }, chosen,
+                               LT("Pick each Pokémon's colours on the entry screen (party and rental select): L / R (15° steps), D-Pad left / right (1°) or\n"
+                                  "the stick (smooth) on a Pokémon's card (Z opens one on a party row or a rental, A with Rental navigation), Z for the game's own. Restricted: only the hues the game\n"
+                                  "can give that species (its nickname range). Kept in a file beside the save."),
+                               96);
+        if (c >= 0) Port_Enh_SetHueChoiceMode(kModes[c]);
+        // the glyphs the battle menus show while the combo button's Map is held (Quality of Life > Combo button)
+        ImGui::BeginDisabled(Port_Enh_ComboMode() != 1);
+        c = EnhancementRow(x, w, ry, N_("Button glyphs"), "glyphs", { N_("C-button"), "Nintendo", "Xbox", "PlayStation" },
+                           Port_Enh_ComboGlyphs(),
+                           LT("The buttons the battle menus show while LZ is held with the combo button's Map\n"
+                              "(Quality of Life). Used only with Map."),
+                           96);
+        if (c >= 0) Port_Enh_SetComboGlyphs(c);
+        ImGui::EndDisabled();
+        return ry;
     }
 
     // A dropdown in the launcher's style (as ResolutionCombo): `labels[cur]` shown, the picked index returned (-1
@@ -2332,29 +2432,21 @@ class LauncherWindow : public Ship::GuiWindow {
         return pick;
     }
 
-    // launcher > Graphics > Enhancements > Stat Exp (STATEXP_DIFFICULTY, enhancements.h): a column per group (rental,
-    // opponent) with a Min and a Max dropdown, each Vanilla, the five presets or Custom (which brings up a slider). A
-    // Min raised above the Max bumps the Max up, a Max lowered below the Min pulls the Min down (hu_se_bounds_fix).
-    void StatDifficultyPanel(float x, float y, float w, float h) {
-        ImDrawList* dl = ImGui::GetWindowDrawList();
-        dl->AddRectFilled(P(x, y), P(x + w, y + h), Hex(Theme::card), 8 * mScale);
-        dl->AddRect(P(x, y), P(x + w, y + h), Hex(Theme::cardBorder), 8 * mScale);
-        Heading(x, y, LT("STAT EXP DIFFICULTY"), Theme::text, 190,
-                LT("Tournaments only. Harder: more Stat Exp for opponents, less for rentals."), w - 122);
-        if (Button(LT("Back"), x + w - 108, y + 9, 94, 26)) {
-            mStatDifficulty = false;
-        }
-        dl->AddRectFilled(P(x, y + 44), P(x + w, y + 45), Hex(Theme::cardBorder));
+    // Enhancements > Stat Exp (STATEXP_DIFFICULTY, enhancements.h): a column per group (rental, opponent) with a Min and
+    // a Max dropdown, each Vanilla, the five presets or Custom (which brings up a slider). A Min raised above the Max bumps
+    // the Max up, a Max lowered below the Min pulls the Min down (hu_se_bounds_fix).
+    float StatExpRows(float x, float y, float w) {
         static const char* const kNames[2] = { N_("Rental Pokémon"), N_("Opponent Pokémon") };
         static const char* const kHints[2] = { N_("Your rentals in tournaments (Free Battle keeps\nthe game's own). The entry screen's cards\nshow the game's own stats."),
                                                N_("The tournament trainers' teams (Free Battle\nkeeps the game's own).") };
         static int sOpenForTest = getenv("PORT_LAUNCHER_OPEN_STATEXP_LIST") != nullptr ? 3 : 0; // test hook
         const bool openTest = sOpenForTest > 0 && --sOpenForTest == 0;
-        const float colW = (w - 42) / 2;
+        const float colW = (w - 56) / 2;
+        float bottom = y;
         for (int g = 0; g < 2; g++) {
             const hu_se_side side = g == PORT_SE_RENTAL ? HU_SE_RENTAL : HU_SE_OPPONENT;
             const float cx = x + 14 + g * (colW + 14);
-            float ry = y + 58;
+            float ry = y;
             hu_se_bounds r;
             Port_Enh_StatExpDifficulty(g, &r);
             Text(cx, ry + 5, LT(kNames[g]), gFonts.body, Theme::text, colW);
@@ -2405,11 +2497,13 @@ class LauncherWindow : public Ship::GuiWindow {
             } else {
                 Text(cx, ry, LT("The game's own Stat Exp."), gFonts.small, Theme::dim, colW);
             }
+            bottom = std::max(bottom, ry + 40);
             ImGui::PopID();
             if (changed) {
                 Port_Enh_SetStatExpDifficulty(g, &r);
             }
         }
+        return bottom;
     }
 
     // launcher > Sound: CVars gSound.*, handed to the audio paths at once (Port::ApplySoundSettings, sound_settings.h)
@@ -2631,7 +2725,9 @@ class LauncherWindow : public Ship::GuiWindow {
         }
         std::string saveName = FileName(s.save);
         if (saveName.size() > 24) saveName = saveName.substr(0, 21) + "...";
-        Text(x + 250, y + 61, LTF("Save: {1}", saveName), gFonts.small, Theme::dim, 194);
+        // (with Debug: the save editor's note, when it could not open, in the save's place)
+        Text(x + 250, y + 61, s.debug && !gEditorStatus.empty() ? gEditorStatus : LTF("Save: {1}", saveName), gFonts.small,
+             Theme::dim, 194);
         if (Button(LT("Import save"), x + 450, y + 56, 100, 26)) {
             Pick(&s.save, false, kSaveFilter(), 2, s.save, true);
         }
@@ -2645,38 +2741,42 @@ class LauncherWindow : public Ship::GuiWindow {
                     fprintf(stderr, "[launcher] save editor: %s\n", gSaveEditor.IsOpen() ? "open" : gEditorStatus.c_str());
                 }
             }
-            if (!gEditorStatus.empty()) {
-                Text(x + 658, y + 61, gEditorStatus, gFonts.small, Theme::dim, 90);
-            }
         }
         Check(LT("Debug"), &s.debug, x + 164, y + 88, 66);
-        if (Button(mSound ? LT("Players") : LT("Sound"), x + 234, y + 86, 96, 26)) {
+        if (Button(mSound ? LT("Players") : LT("Sound"), x + 234, y + 86, 86, 26)) {
             mSound = !mSound;
-            mGraphics = mControls = mTools = mCheats = false;
+            mGraphics = mEnhancements = mControls = mTools = mCheats = false;
         }
         if (ImGui::IsItemHovered()) {
             ImGui::SetTooltip("%s", LT("Volume of music, sound effects, voices and the Game Boy; mute in the background"));
         }
-        if (Button(mGraphics ? LT("Players") : LT("Graphics"), x + 340, y + 86, 100, 26)) {
+        if (Button(mGraphics ? LT("Players") : LT("Graphics"), x + 326, y + 86, 90, 26)) {
             mGraphics = !mGraphics;
-            mEnhancements = mStatDifficulty = false;
+            mEnhancements = false;
             mControls = mTools = mSound = mCheats = false;
         }
         if (ImGui::IsItemHovered()) {
             ImGui::SetTooltip("%s", LT("Resolution, anti-aliasing, VSync, Smooth motion; a preset for slow graphics chips"));
         }
-        if (Button(mControls ? LT("Players") : LT("Controls"), x + 450, y + 86, 100, 26)) {
+        if (Button(mControls ? LT("Players") : LT("Controls"), x + 422, y + 86, 90, 26)) {
             mControls = !mControls;
-            mGraphics = mTools = mSound = mCheats = false;
+            mGraphics = mEnhancements = mTools = mSound = mCheats = false;
         }
-        // cheats (Debug, under Save editor; also whenever one is set, so a cheat is never on unseen): the cheats panel
+        if (Button(mEnhancements ? LT("Players") : LT("Enhancements"), x + 518, y + 86, 100, 26)) {
+            mEnhancements = !mEnhancements;
+            mGraphics = mControls = mTools = mSound = mCheats = false;
+        }
+        if (ImGui::IsItemHovered()) {
+            ImGui::SetTooltip("%s", LT("Optional additions to the game: summary bars, trainer memory (all off by default)"));
+        }
+        // cheats (Debug, beside Save editor; also whenever one is set, so a cheat is never on unseen): the cheats panel
         const bool cheatsSet = Port::AnyCheatSet();
         if (s.debug || cheatsSet) {
             const uint32_t on = cheatsSet ? 0x8A5A12 : Theme::button; // amber while a cheat is set
-            if (ColorButton(mCheats ? LT("Players") : LT("Cheats"), x + 556, y + 86, 62, 26, mCheats ? Theme::button : on,
+            if (ColorButton(mCheats ? LT("Players") : LT("Cheats"), x + 658, y + 56, 62, 26, mCheats ? Theme::button : on,
                             mCheats || !cheatsSet ? Theme::buttonHover : 0xA06A1A)) {
                 mCheats = !mCheats;
-                mGraphics = mControls = mTools = mSound = false;
+                mGraphics = mEnhancements = mControls = mTools = mSound = false;
             }
             if (ImGui::IsItemHovered()) {
                 ImGui::SetTooltip("%s", cheatsSet ? LT("Cheats are on (they are kept for the next start). Click to see or turn them off.")
@@ -3033,7 +3133,8 @@ class LauncherWindow : public Ship::GuiWindow {
     bool mGraphics = false; // the graphics panel instead of the player cards
     bool mSound = false;    // the sound panel instead of the player cards
     bool mEnhancements = false; // in the graphics panel: the enhancements page
-    bool mStatDifficulty = false; // in the enhancements page: the Stat Exp difficulty page
+    int mEnhancementsPage = 0; // in the enhancements panel: its page (EnhancementsPanel's tabs)
+    bool mEnhancementsPageTestSet = false;
     bool mSoundTestOpened = false;
     bool mCheats = false;   // the cheats panel instead of the player cards
     bool mCheatsTestOpened = false;

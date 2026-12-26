@@ -948,6 +948,11 @@ bool PumpFrame() {
             last = pads[0].button;
         }
         Port_TouchControlsApply(&pads[0], sWindow->GetGui().get()); // the on-screen controller (touch_controls.cpp)
+        {
+            uint8_t face[MAXCONTROLLERS];
+            for (int i = 0; i < MAXCONTROLLERS; i++) face[i] = Port::PadFaceButtons(i);
+            PublishFaceButtons(face);
+        }
         PublishPads(pads);
     }
     return true;

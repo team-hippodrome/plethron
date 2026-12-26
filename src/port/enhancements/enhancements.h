@@ -38,6 +38,14 @@ int Port_Enh_HueChoiceEnabled(void); // mode != PORT_HUE_OFF
 // Port_Input_StickIsAnalog (controller.h) each frame.
 int Port_Enh_AnalogToDigitalEnabled(void);
 void Port_Enh_SetAnalogToDigitalEnabled(int on);
+// Combo button (COMBO_BUTTON): gEnhancements.ComboMode (hu_combo_mode: 0 off, 1 Map, 2 Guard; PORT_COMBO_MODE=0/1/2
+// or off/map/guard) and the glyphs the menus show while Map's combo is on, gEnhancements.ComboGlyphs (hu_glyph_style:
+// 0 C-button, 1 Nintendo, 2 Xbox, 3 PlayStation; PORT_COMBO_GLYPHS). The input side is in os_devices.cpp (FilterPads),
+// the menus' side in battle_menus.c.
+int Port_Enh_ComboMode(void);
+void Port_Enh_SetComboMode(int mode);
+int Port_Enh_ComboGlyphs(void);
+void Port_Enh_SetComboGlyphs(int style);
 int Port_Enh_MoveDescriptionsEnabled(void);
 void Port_Enh_SetMoveDescriptionsEnabled(int on);
 int Port_Enh_OrderQueueEnabled(void);

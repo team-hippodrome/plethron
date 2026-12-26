@@ -3,6 +3,7 @@
 #include "unicode_font.h"
 #include "type_symbols.h" // PORT: move type symbols
 #include "battle.h"
+#include "battle_enhancements.h" // PORT: combo button glyphs (enhancement)
 #include "port_endian.h" // PORT: Port_ReadBE32
 // PORT: D_300B870 (segment 3) is a ROM table of big-endian 32-bit segment addresses, one per digit glyph; reading
 // it as u8** took two entries as one host pointer.
@@ -227,10 +228,18 @@ void BattleMenu_DrawMovePanel(ActivePokemon* arg0, s16 arg1, s16 arg2, s32 arg3)
 
     gSPDisplayList(gDisplayListHead++, D_80060308);
 
-    Gfx_DrawTextureRgba16Ia8(arg1 + 93, arg2 + 6, 16, 14, D_030078C0, D_03007A80, 16, 0x100000);
-    Gfx_DrawTextureRgba16Ia8(arg1 + 108, arg2 + 22, 16, 14, D_030070E0, D_030072A0, 16, 0x100000);
-    Gfx_DrawTextureRgba16Ia8(arg1 + 93, arg2 + 38, 16, 14, D_03007380, D_03007540, 16, 0x100000);
-    Gfx_DrawTextureRgba16Ia8(arg1 + 78, arg2 + 22, 16, 14, D_3007620, D_030077E0, 16, 0x100000);
+    // PORT: combo button (enhancement): while it is on, the C icons show the face buttons that press them
+    {
+        s32 port = arg0->side->teamMember[arg0->thumbnail.shownTeamMemberIndex]->controllerPort;
+        if (!PortEnh_ComboIcon(port, 0x0008, 0, arg1 + 93, arg2 + 6, 16, 14))
+            Gfx_DrawTextureRgba16Ia8(arg1 + 93, arg2 + 6, 16, 14, D_030078C0, D_03007A80, 16, 0x100000);
+        if (!PortEnh_ComboIcon(port, 0x0001, 0, arg1 + 108, arg2 + 22, 16, 14))
+            Gfx_DrawTextureRgba16Ia8(arg1 + 108, arg2 + 22, 16, 14, D_030070E0, D_030072A0, 16, 0x100000);
+        if (!PortEnh_ComboIcon(port, 0x0004, 0, arg1 + 93, arg2 + 38, 16, 14))
+            Gfx_DrawTextureRgba16Ia8(arg1 + 93, arg2 + 38, 16, 14, D_03007380, D_03007540, 16, 0x100000);
+        if (!PortEnh_ComboIcon(port, 0x0002, 0, arg1 + 78, arg2 + 22, 16, 14))
+            Gfx_DrawTextureRgba16Ia8(arg1 + 78, arg2 + 22, 16, 14, D_3007620, D_030077E0, 16, 0x100000);
+    }
 
     gSPDisplayList(gDisplayListHead++, gUiRestoreTextureDL);
     gSPDisplayList(gDisplayListHead++, gUiEnvTintTextureDL);
@@ -382,6 +391,7 @@ void BattleHud_DrawPlainText(s16 arg0, s16 arg1, char* arg2) {
  */
 void BattleMenu_DrawSwitchPanelEntry(TeamRoster* arg0, BattleMon* arg1, s32 arg2, s32 arg3, s32 arg4) {
     s32 var_t0;
+    s32 icon_slot; // PORT: combo button: the game's icon to draw (-1: the combo's glyph was drawn)
 
     BattleHud_DrawLevelNumber(arg2 + 3, arg3 + 4, arg1->level);
     Widget_DrawMeterBar(arg2 + 30, arg3 + 14, arg1->hp, arg1->maxHp);
@@ -389,22 +399,29 @@ void BattleMenu_DrawSwitchPanelEntry(TeamRoster* arg0, BattleMon* arg1, s32 arg2
 
     gSPDisplayList(gDisplayListHead++, D_80060308);
 
-    if (arg4 == 0) {
+    // PORT: combo button (enhancement): while it is on, the slot's icon shows the button that presses it
+    icon_slot = arg4;
+    if (PortEnh_ComboIcon(arg0->controllerPort, (arg4 == 0) ? 0x0008 : (arg4 == 1) ? 0x0002 : (arg4 == 2) ? 0x4000
+                          : (arg4 == 3) ? 0x0001 : (arg4 == 4) ? 0x0004 : 0x8000,
+                          arg0->numberOfPokemonBrought > 3, arg2 + 8, arg3 + 13, 16, (arg4 == 2 || arg4 == 5) ? 12 : 14)) {
+        icon_slot = -1; // (none of the game's icons below)
+    }
+    if (icon_slot == 0) {
         Gfx_DrawTextureRgba16Ia8(arg2 + 8, arg3 + 13, 16, 14, D_030078C0, D_03007A80, 16, 0x100000);
     }
-    if (arg4 == 1) {
+    if (icon_slot == 1) {
         Gfx_DrawTextureRgba16Ia8(arg2 + 8, arg3 + 13, 16, 14, D_3007620, D_030077E0, 16, 0x100000);
     }
-    if (arg4 == 2) {
+    if (icon_slot == 2) {
         Gfx_DrawTextureRgba16Ia8(arg2 + 8, arg3 + 13, 16, 12, D_0300A080, D_0300A200, 16, 0x100000);
     }
-    if (arg4 == 3) {
+    if (icon_slot == 3) {
         Gfx_DrawTextureRgba16Ia8(arg2 + 8, arg3 + 13, 16, 14, D_030070E0, D_030072A0, 16, 0x100000);
     }
-    if (arg4 == 4) {
+    if (icon_slot == 4) {
         Gfx_DrawTextureRgba16Ia8(arg2 + 8, arg3 + 13, 16, 14, D_03007380, D_03007540, 16, 0x100000);
     }
-    if (arg4 == 5) {
+    if (icon_slot == 5) {
         Gfx_DrawTextureRgba16Ia8(arg2 + 8, arg3 + 13, 16, 12, D_03009E40, D_03009FC0, 16, 0x100000);
     }
 
@@ -442,13 +459,14 @@ void BattleMenu_DrawRosterMemberDetails(TeamRoster* roster, BattleMon* mon, s32 
 
     gSPDisplayList(gDisplayListHead++, D_80060308);
 
-    if (member_index == 0) {
+    // PORT: combo button (enhancement): while it is on, the slot's C icon shows the face button that presses it
+    if (PortEnh_ComboIcon(roster->controllerPort, (member_index == 0) ? 0x0008 : (member_index == 1) ? 0x0001 : 0x0004,
+                          0, x + 8, y + 13, 16, 14)) {
+    } else if (member_index == 0) {
         Gfx_DrawTextureRgba16Ia8(x + 8, y + 13, 16, 14, D_030078C0, D_03007A80, 16, 0x100000);
-    }
-    if (member_index == 1) {
+    } else if (member_index == 1) {
         Gfx_DrawTextureRgba16Ia8(x + 8, y + 13, 16, 14, D_030070E0, D_030072A0, 16, 0x100000);
-    }
-    if (member_index == 2) {
+    } else if (member_index == 2) {
         Gfx_DrawTextureRgba16Ia8(x + 8, y + 13, 16, 14, D_03007380, D_03007540, 16, 0x100000);
     }
 

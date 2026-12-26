@@ -69,6 +69,11 @@ void PortEnh_BattleMenusFrame(void);                                 // from Por
 void PortEnh_MoveMenuInput(struct ActivePokemon* a);                        // BattleMenu_UpdateMoveMenu, before its C buttons
 void PortEnh_PlayerCommandBegin(struct ActivePokemon* a, struct ActivePokemon* foe); // BattleScene_CollectPlayerAction, first
 void PortEnh_PlayerCommandEnd(struct ActivePokemon* a);                     // and last
+// Combo button: BattleMenu_UpdateMoveMenu (`switching` 0) and BattleMenu_UpdateSwitchMenu (1) every frame they run;
+// PortEnh_ComboIcon draws the glyph for N64 button `button` on controller `port`'s menu (`wide`: a switch menu for more
+// than three) at the game's icon (x, y, w, h) and returns 1, or returns 0: draw the game's own icon.
+void PortEnh_ComboPickMenu(struct ActivePokemon* a, s32 switching);
+s32 PortEnh_ComboIcon(s32 port, u16 button, s32 wide, s32 x, s32 y, s32 w, s32 h);
 
 // Stat Exp difficulty (statexp_difficulty.c): applies the rental (PORT_SE_RENTAL) or opponent (PORT_SE_OPPONENT)
 // setting to `count` Pokémon's stat exp and works out their stats again; nothing while that setting is Vanilla.

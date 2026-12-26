@@ -95,6 +95,11 @@ int Port_Input_AnalogToDigital(void);
 int Port_Input_LzDown(int pad);
 void Port_Input_ClaimLz(void);
 #define PORT_BTN_LZ 0x0040 // (the bit libultraship reports it in; unused by the N64's pads)
+// The combo button (hippodrome-utils COMBO_BUTTON, gEnhancements.ComboMode): the battle menus say where controller
+// `pad` (0-3) is, every frame (`context` = hu_combo_context: 1 in a battle, 2 a pick menu, 3 a switch menu for more
+// than three Pokémon), and draw the combo's glyphs while Port_Input_ComboActive(pad) is 1 (Map, a pick menu, LZ held).
+void Port_Input_ComboContext(int pad, int context);
+int Port_Input_ComboActive(int pad);
 // Bracket a multi-page flash write (save_data.c): the save file is written once, at the end, if anything changed.
 void Port_BeginFlashBankWrite(void);
 void Port_EndFlashBankWrite(void);
