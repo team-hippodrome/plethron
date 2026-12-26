@@ -289,6 +289,9 @@ void BattleMenu_UpdateMoveMenu(ActivePokemon* arg0) {
     UNUSED s32 pad; // FAKE: stack padding
 
     temp_v1 = arg0->state.controller;
+    if (arg0->state.selectedCommand == 1) {
+        PortEnh_ComboPickMenu(arg0, 0); // PORT: combo button (enhancement): the move menu is up
+    }
     if ((arg0->state.selectedCommand == 1) && (BattleMenu_HandleNoUsableMoves(arg0) == 0 /* PORT: was implicit a0 */)) {
         temp_v0 = &arg0->state;
         if (arg0->captionState.active != 0) {
@@ -559,6 +562,7 @@ void BattleMenu_UpdateSwitchMenu(ActivePokemon* arg0) {
         c2 = &gControllers[arg0->side->teamMember[idx]->controllerPort];
     }
 
+    PortEnh_ComboPickMenu(arg0, 1); // PORT: combo button (enhancement): the switch menu is up
     if (arg0->captionState.active != 0) {
         if (sp18->controller->buttonPressed & 0xE03F) {
             ActivePokemon_ClearCaption(arg0);

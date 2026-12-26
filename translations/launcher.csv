@@ -637,3 +637,34 @@ LAUNCHER_WORD_SWAPPED_PROJECT64_BYTE_ORDER,word-swapped (Project64) byte order,�
 LAUNCHER_HALFWORD_SWAPPED_BYTE_ORDER,halfword-swapped byte order,ハーフワードスワップのバイト順,orden de bytes intercambiado por medias palabras,halbwortvertauschter Bytereihenfolge,ordem de bytes trocada por meias palavras,하프워드 교환 바이트 순서,ordre d'octets inversé par demi-mots,ordine dei byte scambiato per mezze parole,
 LAUNCHER_THE_BYTE_ORDER_OF_EARLIER_PORT_BUILDS,the byte order of earlier port builds,以前のポート版のバイト順,el orden de bytes de versiones anteriores del port,der Bytereihenfolge früherer Port-Versionen,ordem de bytes de versões anteriores do port,이전 포트 버전의 바이트 순서,ordre d'octets des anciennes versions du port,ordine dei byte delle versioni precedenti del port,
 LAUNCHER_A_BLANK_SAVE,a blank save,空のセーブ,una partida vacía,einem leeren Spielstand,um save vazio,빈 세이브,sauvegarde vide,salvataggio vuoto,
+LAUNCHER_COMBO_BUTTON,Combo button,コンボボタン,Botón combo,Kombitaste,Botão combo,콤보 버튼,Bouton combo,Pulsante combo,
+LAUNCHER_MAP,Map,マップ,Asignar,Zuordnen,Mapear,매핑,Associer,Mappa,
+LAUNCHER_GUARD,Guard,ガード,Proteger,Schutz,Proteger,가드,Protéger,Protezione,
+LAUNCHER_MAP_IN_BATTLE_HOLD_LZ_IN_THE_MOVE_OR_POK,"Map: in battle, hold LZ in the move or Pokémon menu and the face buttons pick as the C buttons
+(Y/Triangle C-Up, B/Circle C-Right, A/Cross C-Down, X/Square C-Left), Start is L and Z is R
+(Z still cancels a queued order); with six Pokémon L is B and R is A.
+Guard: in battle the C buttons work only while LZ is held. Off by default.","マップ：バトルで技やポケモンのメニューでLZを押している間、ボタンがCボタンの代わりになります
+（Y/△がC上、B/○がC右、A/×がC下、X/□がC左）。スタートがL、ZがRになります
+（予約した命令はZで取り消せます）。ポケモンが6匹のときはLがB、RがA。
+ガード：バトルではLZを押している間だけCボタンが使えます。初期設定はオフ。","Asignar: en combate, mantén LZ en el menú de movimientos o de Pokémon y los botones frontales eligen como los botones C
+(Y/Triángulo C arriba, B/Círculo C derecha, A/Cruz C abajo, X/Cuadrado C izquierda), Start es L y Z es R
+(Z sigue cancelando una orden en cola); con seis Pokémon L es B y R es A.
+Proteger: en combate, los botones C solo funcionan mientras se mantiene LZ. Desactivado por defecto.","Zuordnen: Halte im Kampf im Attacken- oder Pokémon-Menü LZ, dann wählen die Haupttasten wie die C-Tasten
+(Y/Dreieck C-oben, B/Kreis C-rechts, A/Kreuz C-unten, X/Quadrat C-links), Start ist L und Z ist R
+(Z bricht einen vorgemerkten Befehl weiter ab); mit sechs Pokémon ist L B und R A.
+Schutz: Im Kampf wirken die C-Tasten nur, solange LZ gehalten wird. Standardmäßig aus.","Mapear: em batalha, segure LZ no menu de golpes ou de Pokémon e os botões frontais escolhem como os botões C
+(Y/Triângulo C-cima, B/Círculo C-direita, A/X C-baixo, X/Quadrado C-esquerda), Start é L e Z é R
+(Z ainda cancela uma ordem na fila); com seis Pokémon L é B e R é A.
+Proteger: em batalha, os botões C só funcionam enquanto LZ é segurado. Desligado por padrão.","매핑: 배틀의 기술이나 포켓몬 메뉴에서 LZ를 누르고 있으면 페이스 버튼이 C 버튼처럼 선택합니다
+(Y/△ C 위, B/○ C 오른쪽, A/× C 아래, X/□ C 왼쪽), 스타트는 L, Z는 R이 됩니다
+(예약한 명령은 Z로 계속 취소할 수 있습니다). 포켓몬이 여섯 마리일 때는 L이 B, R이 A.
+가드: 배틀에서는 LZ를 누르고 있는 동안에만 C 버튼이 작동합니다. 기본값은 끄기.","Associer : en combat, maintenez LZ dans le menu des capacités ou des Pokémon et les boutons de façade choisissent comme les boutons C
+(Y/Triangle C haut, B/Rond C droite, A/Croix C bas, X/Carré C gauche), Start fait L et Z fait R
+(Z annule toujours un ordre en attente) ; avec six Pokémon L fait B et R fait A.
+Protéger : en combat, les boutons C ne marchent que tant que LZ est maintenu. Désactivé par défaut.","Mappa: in lotta, tieni premuto LZ nel menu delle mosse o dei Pokémon e i pulsanti frontali scelgono come i pulsanti C
+(Y/Triangolo C su, B/Cerchio C destra, A/Croce C giù, X/Quadrato C sinistra), Start fa da L e Z da R
+(Z annulla ancora un ordine in coda); con sei Pokémon L fa da B e R da A.
+Protezione: in lotta i pulsanti C funzionano solo tenendo premuto LZ. Disattivato di base.",
+LAUNCHER_C_BUTTON,C-button,Cボタン,Botones C,C-Tasten,Botões C,C 버튼,Boutons C,Pulsanti C,
+LAUNCHER_GLYPHS_1,Glyphs: {1},ボタン表示：{1},Iconos: {1},Symbole: {1},Ícones: {1},버튼 표시: {1},Icônes : {1},Icone: {1},
+LAUNCHER_THE_BUTTONS_THE_BATTLE_MENUS_SHOW_WHILE_2,The buttons the battle menus show while LZ is held with Map (click for the next style).,マップでLZを押している間、バトルメニューに表示するボタン（クリックで次の表示）。,Los botones que muestran los menús de combate mientras se mantiene LZ con Asignar (haz clic para el siguiente estilo).,"Die Tasten, die die Kampfmenüs zeigen, solange LZ mit Zuordnen gehalten wird (Klick für den nächsten Stil).",Os botões que os menus de batalha mostram enquanto LZ é segurado com Mapear (clique para o próximo estilo).,매핑에서 LZ를 누르고 있는 동안 배틀 메뉴에 표시할 버튼 (클릭하면 다음 스타일).,Les boutons affichés par les menus de combat tant que LZ est maintenu avec Associer (cliquez pour le style suivant).,I pulsanti mostrati dai menu di lotta mentre LZ è premuto con Mappa (clic per lo stile successivo).,

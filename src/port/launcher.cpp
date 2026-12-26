@@ -1682,6 +1682,32 @@ class LauncherWindow : public Ship::GuiWindow {
                  gFonts.small, Theme::dim, w - 180);
         }
         {
+            // the combo button (hippodrome-utils COMBO_BUTTON; off by default) and its glyphs, for every player: in the
+            // second column's free last row (kInputCount = 19)
+            const float cx = x + 14 + 466, cy = y + 56 + (kRows - 1) * 29;
+            Text(cx, cy + 5, LT("Combo button"), gFonts.body, Theme::dim, 92);
+            const float bx = cx + 96;
+            int c = Choice("combo", { N_("Off"), N_("Map"), N_("Guard") }, Port_Enh_ComboMode(), bx, cy, 54);
+            if (c >= 0) Port_Enh_SetComboMode(c);
+            if (ImGui::IsMouseHoveringRect(P(bx, cy), P(bx + 3 * 58, cy + 26))) {
+                ImGui::SetTooltip("%s", LT("Map: in battle, hold LZ in the move or Pokémon menu and the face buttons pick as the C buttons\n"
+                                        "(Y/Triangle C-Up, B/Circle C-Right, A/Cross C-Down, X/Square C-Left), Start is L and Z is R\n"
+                                        "(Z still cancels a queued order); with six Pokémon L is B and R is A.\n"
+                                        "Guard: in battle the C buttons work only while LZ is held. Off by default."));
+            }
+            // the glyphs the menus show while Map's combo is on: one button that steps through the styles
+            static const char* const kGlyphs[4] = { N_("C-button"), "Nintendo", "Xbox", "PlayStation" };
+            const int style = Port_Enh_ComboGlyphs();
+            ImGui::BeginDisabled(Port_Enh_ComboMode() != 1);
+            if (Button(LTF("Glyphs: {1}", LT(kGlyphs[style])).c_str(), bx + 3 * 58 + 6, cy, 150, 26, gFonts.small)) {
+                Port_Enh_SetComboGlyphs((style + 1) % 4);
+            }
+            if (ImGui::IsItemHovered()) {
+                ImGui::SetTooltip("%s", LT("The buttons the battle menus show while LZ is held with Map (click for the next style)."));
+            }
+            ImGui::EndDisabled();
+        }
+        {
             // the analog stick as D-pad (hippodrome-utils ANALOG_TO_DIGITAL; on by default), for every player
             bool stickDpad = Port_Enh_AnalogToDigitalEnabled() != 0;
             if (Check(LT("Stick as D-Pad"), &stickDpad, x + w - 150, y + h - 27, 144)) {
