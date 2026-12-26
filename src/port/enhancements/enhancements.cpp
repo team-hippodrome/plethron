@@ -139,7 +139,12 @@ extern "C" int Port_Enh_SeededLv50Enabled(void) {
     return Setting("PORT_SEEDED_LV50", "gEnhancements.SeededLv50");
 }
 
+namespace {
+void MigrateLv50SeedCvar();
+}
+
 extern "C" void Port_Enh_SetSeededLv50Enabled(int on) {
+    MigrateLv50SeedCvar();
     SetSetting("gEnhancements.SeededLv50", on);
 }
 
@@ -166,6 +171,28 @@ int64_t Lv50EnvSeed() {
     return gLv50EnvSeed;
 }
 
+// The seed's setting. It must not sit under gEnhancements.SeededLv50: that key is the on/off integer, and libultraship
+// saves its config by unflattening "/CVars/gEnhancements/SeededLv50" = 1 next to ".../SeededLv50/Seed", which
+// nlohmann::json refuses with a type_error. The exception went up through CVarSave into the game thread and crashed the
+// port the first time A or Z was pressed in the seed window (PORT_LV50_SEED test runs never save, so they missed it).
+constexpr const char* kLv50SeedCvar = "gEnhancements.SeededLv50Seed";
+constexpr const char* kLv50SeedOldCvar = "gEnhancements.SeededLv50.Seed";
+
+// A config that has the old key (seed saved while the on/off setting had never been set, e.g. PORT_SEEDED_LV50=1)
+// would crash the next save once the toggle is used: move its value to the new key.
+void MigrateLv50SeedCvar() {
+    static bool done = false;
+    if (done) return;
+    done = true;
+    if (CVarGet(kLv50SeedOldCvar) == nullptr) return;
+    const int32_t old = CVarGetInteger(kLv50SeedOldCvar, -1);
+    CVarClear(kLv50SeedOldCvar);
+    if (CVarGet(kLv50SeedCvar) == nullptr) {
+        CVarSetInteger(kLv50SeedCvar, old);
+    }
+    CVarSave();
+}
+
 std::filesystem::path Lv50SeedFile() {
     return std::filesystem::u8path(std::string(Port_SramFilePath()) + ".lv50seed");
 }
@@ -174,7 +201,8 @@ std::filesystem::path Lv50SeedFile() {
 extern "C" int Port_Enh_Lv50Seed(uint32_t* seed) {
     int64_t v = Lv50EnvSeed();
     if (v == -2) {
-        v = CVarGetInteger("gEnhancements.SeededLv50.Seed", -1);
+        MigrateLv50SeedCvar();
+        v = CVarGetInteger(kLv50SeedCvar, -1);
     }
     if (v < 0 || v > (int64_t)PORT_LV50_SEED_MAX) {
         return 0;
@@ -191,7 +219,8 @@ extern "C" void Port_Enh_SetLv50Seed(int set, uint32_t seed) {
         gLv50EnvSeed = set ? (int64_t)seed : -1; // a test run: the env's value is replaced, the setting left alone
         return;
     }
-    CVarSetInteger("gEnhancements.SeededLv50.Seed", set ? (int32_t)seed : -1);
+    MigrateLv50SeedCvar();
+    CVarSetInteger(kLv50SeedCvar, set ? (int32_t)seed : -1);
     CVarSave();
 }
 

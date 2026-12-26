@@ -49,7 +49,7 @@ int Port_Enh_RentalNavigationEnabled(void);
 void Port_Enh_SetRentalNavigationEnabled(int on);
 
 // Seeded Lv. 50 tournament (game_specific/0/SEEDED_LV_50_TOURNAMENT; the game side is lv50_seed.c): gEnhancements.SeededLv50
-// (PORT_SEEDED_LV50=0/1) and the seed, gEnhancements.SeededLv50.Seed (-1 = none, kept between runs). A seed is a state
+// (PORT_SEEDED_LV50=0/1) and the seed, gEnhancements.SeededLv50Seed (-1 = none, kept between runs). A seed is a state
 // of the game's guRandom, 0 to PORT_LV50_SEED_MAX. PORT_LV50_SEED=<hex> sets the seed for a run, PORT_LV50_SEED=none
 // clears it (test aids; not saved).
 #define PORT_LV50_SEED_MAX 0x3FFFFFFFu
