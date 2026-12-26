@@ -846,6 +846,29 @@ bool AnalogToDigital() {
 }
 } // namespace
 
+// The combo button (FilterPads, below): the setting (hu_combo_mode), or a replayed recording's "# combo mode <n>" line
+// (off without one); PORT_COMBO_MODE decides explicitly.
+extern "C" int Port_Enh_ComboMode(void); // enhancements.cpp
+namespace {
+int ComboMode() {
+    if (getenv("PORT_COMBO_MODE") == nullptr && getenv("PORT_REPLAY") != nullptr) {
+        static const int replayed = [] {
+            int mode = 0;
+            if (FILE* f = fopen(getenv("PORT_REPLAY"), "r")) {
+                char line[256];
+                while (fgets(line, sizeof line, f)) {
+                    sscanf(line, "# combo mode %d", &mode);
+                }
+                fclose(f);
+            }
+            return mode;
+        }();
+        return replayed;
+    }
+    return Port_Enh_ComboMode();
+}
+} // namespace
+
 // The controllers plugged into the N64, as the game's controller bits (bit 0 = controller 1). libultraship's
 // ControlDeck::Init reports only controller 1, which greys out every multiplayer choice (Free Battle with 2-4
 // players, team battles, minigames for several players). Controller 1 is always plugged in; controllers 2-4 when a
@@ -905,18 +928,25 @@ namespace {
 std::mutex gPadLock;
 OSContPad gPadSnapshot[MAXCONTROLLERS];
 OSContPad gPadLatched[MAXCONTROLLERS];
+// The face buttons by position (hippodrome-utils HU_FACE_*), for the combo button: the N64's pads have no bits for
+// North and West, so they travel beside the pads (recorded as four more numbers on a line, when any is held).
+uint8_t gFaceSnapshot[MAXCONTROLLERS];
+uint8_t gFaceLatched[MAXCONTROLLERS];
 
 struct PadFrame {
     uint64_t tick;
     OSContPad pads[MAXCONTROLLERS];
+    uint8_t face[MAXCONTROLLERS]; // (0 on lines without them: recordings made before the combo button)
 };
 std::vector<PadFrame> gReplay;
 std::mutex gReplayLock; // (the battle planner adds presses from the game thread)
 size_t gReplayIdx = 0;
 uint64_t gReplayEnd = 0;
 OSContPad gReplayCur[MAXCONTROLLERS];
+uint8_t gReplayFaceCur[MAXCONTROLLERS];
 FILE* gRecord = nullptr;
 OSContPad gRecordLast[MAXCONTROLLERS];
+uint8_t gRecordFaceLast[MAXCONTROLLERS];
 bool gRecordAny = false;
 
 void InputInit() {
@@ -932,9 +962,11 @@ void InputInit() {
                 }
                 PadFrame pf = {};
                 unsigned long long t;
-                int b[4], x[4], y[4];
-                if (sscanf(line, "%llu %d %d %d %d %d %d %d %d %d %d %d %d", &t, &b[0], &x[0], &y[0], &b[1], &x[1],
-                           &y[1], &b[2], &x[2], &y[2], &b[3], &x[3], &y[3]) != 13) {
+                int b[4], x[4], y[4], f[4] = { 0, 0, 0, 0 };
+                const int n = sscanf(line, "%llu %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d", &t, &b[0], &x[0],
+                                     &y[0], &b[1], &x[1], &y[1], &b[2], &x[2], &y[2], &b[3], &x[3], &y[3], &f[0],
+                                     &f[1], &f[2], &f[3]);
+                if (n != 13 && n != 17) {
                     continue;
                 }
                 pf.tick = t;
@@ -942,6 +974,7 @@ void InputInit() {
                     pf.pads[i].button = (u16)b[i];
                     pf.pads[i].stick_x = (s8)x[i];
                     pf.pads[i].stick_y = (s8)y[i];
+                    pf.face[i] = (uint8_t)f[i];
                 }
                 gReplay.push_back(pf);
             }
@@ -980,6 +1013,9 @@ void InputInit() {
         }
         if (AnalogToDigital()) {
             fprintf(gRecord, "# analog to digital\n"); // the stick as D-pad (see FilterPads)
+        }
+        if (int combo = ComboMode()) {
+            fprintf(gRecord, "# combo mode %d\n", combo); // the combo button (see FilterPads)
         }
         fflush(gRecord);
         RecordControllerBits(); // (when the game has already asked for them)
@@ -1048,9 +1084,11 @@ extern "C" void Port_InputFinish() {
 namespace {
 void LatchPads(uint64_t tick) {
     OSContPad p[MAXCONTROLLERS];
+    uint8_t face[MAXCONTROLLERS];
     {
         std::lock_guard<std::mutex> g(gPadLock);
         memcpy(p, gPadSnapshot, sizeof p);
+        memcpy(face, gFaceSnapshot, sizeof face);
     }
     // Debug aid: PORT_AUTOSTART=<period in ms> taps Start (A as well with PORT_AUTOA) every period after 8 s.
     static const char* autoStart = getenv("PORT_AUTOSTART");
@@ -1064,35 +1102,49 @@ void LatchPads(uint64_t tick) {
         std::lock_guard<std::mutex> rg(gReplayLock);
         while (gReplayIdx < gReplay.size() && gReplay[gReplayIdx].tick <= tick) {
             memcpy(gReplayCur, gReplay[gReplayIdx].pads, sizeof gReplayCur);
+            memcpy(gReplayFaceCur, gReplay[gReplayIdx].face, sizeof gReplayFaceCur);
             gReplayIdx++;
         }
         memcpy(p, gReplayCur, sizeof p);
+        memcpy(face, gReplayFaceCur, sizeof face);
         if (tick == gReplayEnd) fprintf(stderr, "[input] replay finished at frame %llu, live input from here\n", (unsigned long long)tick);
     }
     if (gRecord != nullptr) {
         bool changed = !gRecordAny;
+        bool anyFace = false;
         for (int i = 0; i < MAXCONTROLLERS; i++) {
             changed |= p[i].button != gRecordLast[i].button || p[i].stick_x != gRecordLast[i].stick_x ||
-                       p[i].stick_y != gRecordLast[i].stick_y;
+                       p[i].stick_y != gRecordLast[i].stick_y || face[i] != gRecordFaceLast[i];
+            anyFace |= face[i] != 0;
         }
         if (changed) {
             fprintf(gRecord, "%llu", (unsigned long long)tick);
             for (int i = 0; i < 4; i++) fprintf(gRecord, " %d %d %d", p[i].button, p[i].stick_x, p[i].stick_y);
+            if (anyFace) { // (only then: the lines stay as they were for everything else)
+                for (int i = 0; i < 4; i++) fprintf(gRecord, " %d", face[i]);
+            }
             fputc('\n', gRecord);
             fflush(gRecord);
             memcpy(gRecordLast, p, sizeof p);
+            memcpy(gRecordFaceLast, face, sizeof face);
             gRecordAny = true;
         }
         if (tick % 600 == 0) Port_InputFinish();
     }
     std::lock_guard<std::mutex> g(gPadLock);
     memcpy(gPadLatched, p, sizeof p);
+    memcpy(gFaceLatched, face, sizeof face);
 }
 } // namespace
 
 void Port::PublishPads(const void* pads) {
     std::lock_guard<std::mutex> g(gPadLock);
     memcpy(gPadSnapshot, pads, sizeof(gPadSnapshot));
+}
+
+void Port::PublishFaceButtons(const uint8_t* face) {
+    std::lock_guard<std::mutex> g(gPadLock);
+    memcpy(gFaceSnapshot, face, sizeof(gFaceSnapshot));
 }
 
 // ---- Controller input enhancements: the analog stick as D-pad, LZ ------------------------------------
@@ -1103,7 +1155,11 @@ void Port::PublishPads(const void* pads) {
 // entry screen's hue card, where the stick turns the hue). On or off: AnalogToDigital, above.
 // LZ (LZ_BUTTON): libultraship reports it in bit 0x0040, which the N64's pads never set; it is taken out of the game's
 // button bits and kept for Port_Input_LzDown. Where no enhancement claims it (Port_Input_ClaimLz) it is a second Z.
+// The combo button (COMBO_BUTTON): hu_combo_update turns the pads' buttons and the face buttons (gFaceLatched) into
+// what the game reads, in the context the battle menus set (Port_Input_ComboContext); LZ is the combo's, not a second
+// Z, where hu_combo_claims_lz says so.
 #include <hippodrome/analog_dpad.h>
+#include <hippodrome/combo_button.h>
 
 namespace {
 uint64_t gPadReads = 0;            // game thread: port_osContGetReadData calls
@@ -1111,17 +1167,30 @@ uint64_t gStickAnalogAt = 0;       // the read count when a screen last said it 
 hu_analog_dpad gStickDpad[MAXCONTROLLERS];
 bool gLzDown[MAXCONTROLLERS];
 hu_input_claims gLzClaims; // only the LZ part is used here (the stick's exception is gStickAnalogAt)
+hu_combo gCombo[MAXCONTROLLERS];
 
-void FilterPads(OSContPad* pads) {
+void FilterPads(OSContPad* pads, const uint8_t* face) {
     const bool on = AnalogToDigital();
     const bool analogScreen = gStickAnalogAt != 0 && gPadReads - gStickAnalogAt <= 2;
     const bool lzClaimed = hu_input_claims_read(&gLzClaims).lz_claimed;
+    const hu_combo_mode combo = (hu_combo_mode)ComboMode();
     gPadReads++;
     for (int i = 0; i < MAXCONTROLLERS; i++) {
         gLzDown[i] = (pads[i].button & PORT_BTN_LZ) != 0;
         pads[i].button &= (u16)~PORT_BTN_LZ;
-        if (gLzDown[i] && !lzClaimed) {
+        const bool comboLz = hu_combo_lz_claimed(&gCombo[i], combo, gLzDown[i]);
+        if (gLzDown[i] && !lzClaimed && !comboLz) {
             pads[i].button |= Z_TRIG; // LZ is a second Z wherever no enhancement uses it
+        }
+        {
+            const u16 before = pads[i].button;
+            const int ctx = (int)hu_combo_context_now(&gCombo[i]);
+            pads[i].button = hu_combo_update(&gCombo[i], combo, pads[i].button, face[i], gLzDown[i]);
+            static const bool log = getenv("PORT_COMBO_LOG") != nullptr; // test aid: what the combo changed, per read
+            if (log && combo != HU_COMBO_OFF && (before != pads[i].button || face[i] != 0 || gLzDown[i])) {
+                fprintf(stderr, "[combo] read %llu pad %d context %d lz %d face %x: 0x%04x -> 0x%04x\n",
+                        (unsigned long long)gPadReads, i + 1, ctx, gLzDown[i] ? 1 : 0, face[i], before, pads[i].button);
+            }
         }
         if (!on || analogScreen) {
             hu_analog_dpad_reset(&gStickDpad[i]);
@@ -1153,12 +1222,22 @@ extern "C" int Port_Input_LzDown(int pad) {
     return pad >= 0 && pad < MAXCONTROLLERS && gLzDown[pad];
 }
 
+extern "C" void Port_Input_ComboContext(int pad, int context) {
+    if (pad >= 0 && pad < MAXCONTROLLERS) hu_combo_set_context(&gCombo[pad], (hu_combo_context)context);
+}
+
+extern "C" int Port_Input_ComboActive(int pad) {
+    return pad >= 0 && pad < MAXCONTROLLERS && hu_combo_active(&gCombo[pad]);
+}
+
 extern "C" void port_osContGetReadData(OSContPad* pad) {
+    uint8_t face[MAXCONTROLLERS];
     {
         std::lock_guard<std::mutex> g(gPadLock);
         memcpy(pad, Port_Lockstep() ? gPadLatched : gPadSnapshot, sizeof(gPadSnapshot));
+        memcpy(face, Port_Lockstep() ? gFaceLatched : gFaceSnapshot, sizeof face);
     }
-    FilterPads(pad);
+    FilterPads(pad, face);
 }
 
 // ---- VI retrace -----------------------------------------------------------------------------------

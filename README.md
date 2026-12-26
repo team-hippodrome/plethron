@@ -35,6 +35,7 @@ This repo is not intended for excessive modification like our ports of Stadium 1
 - Anti-aliasing.
 - Frame interpolation to 60 FPS.
 - The analog stick works as the D-pad in every menu (on by default; launcher > Controls > Stick as D-Pad). On a Pokémon's color card (Hue choice, below) it turns the colour instead.
+- Combo button for 4-button controllers (off by default; launcher > Controls > Combo button). Map: in battle, hold LZ (left trigger) in the move or Pokémon menu and the face buttons pick as the C buttons (north C-Up, east C-Right, south C-Down, west C-Left), Start is L and Z is R (Z still cancels a queued order); with six Pokémon L is B and R is A. The menus then show the buttons in the Glyphs style you pick (C-button, Nintendo, Xbox, PlayStation). Guard: in battle the C buttons work only while LZ is held.
 - Optional enhancements from [hippodrome-utils](https://github.com/team-hippodrome/hippodrome-utils), all off by default (launcher > Graphics > Enhancements):
   - Summary bars: both parties beside the game's picture during battles (HP, status, the moves seen, the opponent's estimated Speed). They need room beside the picture: a 4:3 picture in a wide window, or 16:9 on an ultrawide screen.
   - Trainer memory: the tournament trainers' teams, moves and Speed you have seen, on a C button at the cup select.
