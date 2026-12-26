@@ -43,16 +43,21 @@ struct Context {
     // original Western names of the Pokémon in the copy, by the record's identity and its Japanese names
     std::multimap<std::string, std::pair<std::vector<uint8_t>, std::vector<uint8_t>>> names; // -> (nickname, OT)
     std::vector<uint8_t> base; // the Japanese copy as last made or synced, to see what Zero changed
+    // whether the Western save's main data checksum is valid. A blank or broken save is shown to Zero as broken
+    // (as a Japanese cartridge's would be), never converted: its bytes would become a party of garbage Pokémon.
+    bool valid = false;
 };
 
 // Reads the species name table from the cartridge ROM (searched for by its first entry).
 void Init(Context& ctx, const std::vector<uint8_t>& rom);
 
-// Makes the Japanese copy `jp` (same size as `west`) from the Western battery RAM.
+// Makes the Japanese copy `jp` (same size as `west`) from the Western battery RAM. If the Western main data
+// checksum is wrong (no save yet: all 0xFF), `jp` is the battery RAM as it is, with a Japanese checksum that is
+// wrong too, so Zero sees no save, as with a blank Japanese cartridge.
 void WestToJp(Context& ctx, const std::vector<uint8_t>& west, std::vector<uint8_t>& jp);
 
 // Carries what Zero changed in `jp` (compared with ctx.base) into `west`, then ctx.base = jp. Returns whether
-// `west` changed.
+// `west` changed. Never changes a save WestToJp found broken.
 bool JpToWest(Context& ctx, const std::vector<uint8_t>& jp, std::vector<uint8_t>& west);
 
 // What Zero reads of a Japanese cartridge: its battery RAM as it is (and Zero's character table extended, so that a

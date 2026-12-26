@@ -714,6 +714,21 @@ void Init(Context& ctx, const std::vector<uint8_t>& rom) {
 void WestToJp(Context& ctx, const std::vector<uint8_t>& w, std::vector<uint8_t>& j) {
     Port_GbCharsetExtend(D_80076FD4_jp);
     ctx.names.clear();
+    ctx.valid = w[W_CHECKSUM] == Checksum(&w[W_NAME], W_CHECKSUM - W_NAME);
+    if (!ctx.valid) {
+        // Converting would recompute the checksums over whatever is there and hand Zero a valid save made of 0xFF
+        // bytes (six Lv. 100 Pokémon of species 0xFF named 9999999999). Zero checks the Japanese main data checksum
+        // and the player name's terminator (GbSave_ReadMainData), so the raw bytes with a wrong checksum read as
+        // "no save", as on a blank Japanese cartridge.
+        j = w;
+        uint8_t sum = Checksum(&j[J_NAME], J_CHECKSUM - J_NAME);
+        if (j[J_CHECKSUM] == sum) {
+            j[J_CHECKSUM] = sum ^ 0xFF;
+        }
+        ctx.base = j;
+        fprintf(stderr, "[gbpak] Western save has no valid main data (blank or broken): shown to Zero as no save\n");
+        return;
+    }
     j.assign(w.size(), 0xFF);
     {
         std::lock_guard<std::mutex> g(gStoreLock);
@@ -770,7 +785,7 @@ void WestToJp(Context& ctx, const std::vector<uint8_t>& w, std::vector<uint8_t>&
 }
 
 bool JpToWest(Context& ctx, const std::vector<uint8_t>& j, std::vector<uint8_t>& w) {
-    if (ctx.base.size() != j.size()) {
+    if (ctx.base.size() != j.size() || !ctx.valid) {
         ctx.base = j;
         return false;
     }
