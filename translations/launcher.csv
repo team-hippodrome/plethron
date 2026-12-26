@@ -304,27 +304,6 @@ antialiasing e Movimento fluido disattivati, VSync e Piena velocità attivi.",
 LAUNCHER_CURRENT_1,Current: {1},現在：{1},Actual: {1},Aktuell: {1},Atual: {1},현재: {1},Actuel : {1},Attuale: {1},
 LAUNCHER_ENHANCEMENTS_2,ENHANCEMENTS,拡張機能,MEJORAS,ERWEITERUNGEN,MELHORIAS,확장 기능,AMÉLIORATIONS,MIGLIORIE,
 LAUNCHER_ADDITIONS_TO_THE_ORIGINAL_GAME_ALL_ARE_O,Additions to the original game. All are off by default.,オリジナルのゲームへの追加機能。初期設定はすべてオフです。,Añadidos al juego original. Todos están desactivados por defecto.,Zusätze zum Originalspiel. Alle sind standardmäßig aus.,Adições ao jogo original. Todas desligadas por padrão.,원작 게임에 더하는 기능. 모두 기본값 꺼짐입니다.,Ajouts au jeu d'origine. Tous sont désactivés par défaut.,Aggiunte al gioco originale. Sono tutte disattivate di default.,
-LAUNCHER_STAT_EXP_VANILLA,Stat Exp: Vanilla,基礎ポイント：オリジナル,Exp. de características: original,Statuswert-EP: Original,Exp. de atributos: original,기초 포인트: 원작,Exp. de stats : d'origine,Esp. statistiche: originale,
-LAUNCHER_STAT_EXP_CHANGED,Stat Exp: Changed,基礎ポイント：変更あり,Exp. de características: cambiada,Statuswert-EP: Geändert,Exp. de atributos: alterada,기초 포인트: 변경됨,Exp. de stats : modifiée,Esp. statistiche: modificata,
-LAUNCHER_STAT_EXP_DIFFICULTY_THE_LOWEST_AND_HIGHE,"Stat Exp difficulty: the lowest and highest Stat Exp of your rentals and of the
-opponents in tournaments, each a preset (Casual to Kaizo) or your own value.
-Vanilla by default.","基礎ポイントの難易度：大会でのレンタルポケモンと相手の基礎ポイントの
-最低値と最高値。それぞれプリセット（カジュアル〜Kaizo）か自分で決めた値。
-初期設定はオリジナル。","Dificultad de la experiencia de características: la mínima y la máxima de tus Pokémon de Alquiler
-y de los rivales en los torneos, cada una un ajuste (de Casual a Kaizo) o tu propio valor.
-Original por defecto.","Statuswert-EP-Schwierigkeit: die niedrigste und höchste Statuswert-Erfahrung deiner Leih-Pokémon und
-der Gegner in Turnieren, jeweils ein Profil (Locker bis Kaizo) oder ein eigener Wert.
-Standardmäßig Original.","Dificuldade da experiência de atributos: a menor e a maior experiência de atributos dos seus Pokémon de Aluguel e dos
-oponentes nos torneios, cada uma uma predefinição (de Casual a Kaizo) ou um valor seu.
-Original por padrão.","기초 포인트 난이도: 대회에서 내 렌탈 포켓몬과 상대의 기초 포인트
-최저값과 최고값. 각각 프리셋(캐주얼~Kaizo) 또는 직접 정한 값.
-기본값은 원작.","Difficulté de l'expérience de stats : la plus basse et la plus haute expérience de stats de vos Pokémon de location et des
-adversaires en tournoi, chacune un préréglage (de Détente à Kaizo) ou votre propre valeur.
-D'origine par défaut.","Difficoltà dell'esperienza statistiche: la più bassa e la più alta esperienza statistiche dei tuoi Pokémon a noleggio e
-degli avversari nei tornei, ciascuna una preimpostazione (da Rilassato a Kaizo) o un tuo valore.
-Originale di default.",
-LAUNCHER_SEEDED_LV_50_ON,Seeded Lv. 50: On,シード付きL50：オン,Nv. 50 con semilla: Sí,Lv. 50 mit Seed: An,Nv. 50 com semente: Lig.,시드 Lv.50: 켜짐,Niv. 50 à graine : Oui,Liv. 50 con seme: Sì,
-LAUNCHER_SEEDED_LV_50_OFF,Seeded Lv. 50: Off,シード付きL50：オフ,Nv. 50 con semilla: No,Lv. 50 mit Seed: Aus,Nv. 50 com semente: Desl.,시드 Lv.50: 꺼짐,Niv. 50 à graine : Non,Liv. 50 con seme: No,
 LAUNCHER_SEEDED_LV_50_TOURNAMENT_PRESS_Z_ON_THE_L,"Seeded Lv. 50 tournament: press Z on the Lv. 50-55 Tournament menu (before you pick
 your Pokémon) to enter a seed, 0 to 3FFFFFFF. The same seed always gives the same
 order of the eight opponents; Z in the seed window goes back to the random order.
@@ -452,7 +431,6 @@ l'équipe, Start valide à partir de 3, C haut / C bas changent de page, C droit
 C gauche ouvre la mémoire des Dresseurs (tournois).","Nella griglia del noleggio: B toglie il Pokémon della squadra evidenziato, Z / LZ scorrono la
 squadra, Start conferma con 3 o più, C su / C giù cambiano pagina, C destra ordina dalla A alla Z e
 C sinistra apre la memoria degli Allenatori (tornei).",
-LAUNCHER_STAT_EXP_DIFFICULTY,STAT EXP DIFFICULTY,基礎ポイントの難易度,DIFICULTAD DE EXP. DE CARACTERÍSTICAS,STATUSWERT-EP-SCHWIERIGKEIT,DIFICULDADE DA EXP. DE ATRIBUTOS,기초 포인트 난이도,DIFFICULTÉ DE L'EXP. DE STATS,DIFFICOLTÀ ESP. STATISTICHE,
 LAUNCHER_TOURNAMENTS_ONLY_HARDER_MORE_STAT_EXP_FO,"Tournaments only. Harder: more Stat Exp for opponents, less for rentals.",大会のみ。難しくするには相手の基礎ポイントを上げ、レンタルの基礎ポイントを下げます。,"Solo torneos. Más difícil: más experiencia para los rivales, menos para tus Pokémon de Alquiler.","Nur Turniere. Schwerer: mehr Statuswert-EP für Gegner, weniger für Leih-Pokémon.","Só torneios. Mais difícil: mais experiência para os oponentes, menos para os Pokémon de Aluguel.","대회 전용. 어렵게: 상대 기초 포인트는 많이, 렌탈은 적게.","Tournois seulement. Plus dur : plus d'expérience pour les adversaires, moins pour vos Pokémon de location.","Solo tornei. Più difficile: più esperienza agli avversari, meno ai Pokémon a noleggio.",
 LAUNCHER_RENTAL_POK_MON,Rental Pokémon,レンタルポケモン,Pokémon de Alquiler,Leih-Pokémon,Pokémon de Aluguel,렌탈 포켓몬,Pokémon de location,Pokémon a noleggio,
 LAUNCHER_OPPONENT_POK_MON,Opponent Pokémon,相手のポケモン,Pokémon rivales,Gegnerische Pokémon,Pokémon do oponente,상대 포켓몬,Pokémon adverses,Pokémon avversari,
@@ -666,5 +644,18 @@ Protéger : en combat, les boutons C ne marchent que tant que LZ est maintenu. D
 (Z annulla ancora un ordine in coda); con sei Pokémon L fa da B e R da A.
 Protezione: in lotta i pulsanti C funzionano solo tenendo premuto LZ. Disattivato di base.",
 LAUNCHER_C_BUTTON,C-button,Cボタン,Botones C,C-Tasten,Botões C,C 버튼,Boutons C,Pulsanti C,
-LAUNCHER_GLYPHS_1,Glyphs: {1},ボタン表示：{1},Iconos: {1},Symbole: {1},Ícones: {1},버튼 표시: {1},Icônes : {1},Icone: {1},
-LAUNCHER_THE_BUTTONS_THE_BATTLE_MENUS_SHOW_WHILE_2,The buttons the battle menus show while LZ is held with Map (click for the next style).,マップでLZを押している間、バトルメニューに表示するボタン（クリックで次の表示）。,Los botones que muestran los menús de combate mientras se mantiene LZ con Asignar (haz clic para el siguiente estilo).,"Die Tasten, die die Kampfmenüs zeigen, solange LZ mit Zuordnen gehalten wird (Klick für den nächsten Stil).",Os botões que os menus de batalha mostram enquanto LZ é segurado com Mapear (clique para o próximo estilo).,매핑에서 LZ를 누르고 있는 동안 배틀 메뉴에 표시할 버튼 (클릭하면 다음 스타일).,Les boutons affichés par les menus de combat tant que LZ est maintenu avec Associer (cliquez pour le style suivant).,I pulsanti mostrati dai menu di lotta mentre LZ è premuto con Mappa (clic per lo stile successivo).,
+LAUNCHER_ENH_PAGE_QOL,Quality of Life,便利機能,Comodidad,Komfort,Comodidade,편의 기능,Confort,Comodità,
+LAUNCHER_ENH_PAGE_GAMEPLAY,Gameplay,ゲームプレイ,Juego,Spielweise,Jogabilidade,게임플레이,Jeu,Gioco,
+LAUNCHER_ENH_PAGE_STATEXP,Stat Exp,基礎ポイント,Exp. de caract.,Statuswert-EP,Exp. de atrib.,기초 포인트,Exp. de stats,Esp. statistiche,
+LAUNCHER_ENH_PAGE_LOOKS,Aesthetics,見た目,Estética,Aussehen,Estética,외형,Esthétique,Estetica,
+LAUNCHER_SEEDED_LV_50,Seeded Lv. 50,シード付きL50,Nv. 50 con semilla,Lv. 50 mit Seed,Nv. 50 com semente,시드 Lv.50,Niv. 50 à graine,Liv. 50 con seme,
+LAUNCHER_BUTTON_GLYPHS,Button glyphs,ボタン表示,Iconos de botones,Tastensymbole,Ícones dos botões,버튼 표시,Icônes des boutons,Icone dei pulsanti,
+LAUNCHER_BUTTON_GLYPHS_HINT,"The buttons the battle menus show while LZ is held with the combo button's Map
+(Quality of Life). Used only with Map.","コンボボタンのマップでLZを押している間、バトルメニューに表示するボタン
+（便利機能）。マップのときだけ使います。","Los botones que muestran los menús de combate mientras se mantiene LZ con Asignar
+del botón combo (Comodidad). Solo se usa con Asignar.","Die Tasten, die die Kampfmenüs zeigen, solange LZ mit Zuordnen der Kombitaste
+gehalten wird (Komfort). Nur mit Zuordnen.","Os botões que os menus de batalha mostram enquanto LZ é segurado com Mapear
+do botão combo (Comodidade). Usado só com Mapear.","콤보 버튼의 매핑에서 LZ를 누르고 있는 동안 배틀 메뉴에 표시할 버튼
+(편의 기능). 매핑에서만 사용합니다.","Les boutons affichés par les menus de combat tant que LZ est maintenu avec Associer
+du bouton combo (Confort). Utilisé seulement avec Associer.","I pulsanti mostrati dai menu di lotta mentre LZ è premuto con Mappa del pulsante
+combo (Comodità). Usato solo con Mappa.",
