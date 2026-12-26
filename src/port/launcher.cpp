@@ -1066,10 +1066,10 @@ class LauncherWindow : public Ship::GuiWindow {
             mGraphicsTestOpened = mGraphics = true;
         }
         if (getenv("PORT_LAUNCHER_OPEN_ENHANCEMENTS") != nullptr && !mGraphicsTestOpened) { // test hook (as OPEN_TOOLS)
-            mGraphicsTestOpened = mGraphics = mEnhancements = true;
+            mGraphicsTestOpened = mEnhancements = true;
         }
         if (getenv("PORT_LAUNCHER_OPEN_STATEXP") != nullptr && !mGraphicsTestOpened) { // test hook (as OPEN_TOOLS)
-            mGraphicsTestOpened = mGraphics = mEnhancements = true;
+            mGraphicsTestOpened = mEnhancements = true;
             mEnhancementsPage = kStatExpPage;
         }
         if (getenv("PORT_LAUNCHER_OPEN_CONTROLS") != nullptr && !mControlsTestOpened) { // test hook (as OPEN_TOOLS)
@@ -1093,7 +1093,7 @@ class LauncherWindow : public Ship::GuiWindow {
             ToolsPanel(16, 58, kW - 32, 366);
         } else if (mControls) {
             ControlsPanel(16, 58, kW - 32, 366);
-        } else if (mGraphics && mEnhancements) {
+        } else if (mEnhancements) {
             EnhancementsPanel(16, 58, kW - 32, 366);
         } else if (mGraphics) {
             GraphicsPanel(16, 58, kW - 32, 366);
@@ -2095,15 +2095,9 @@ class LauncherWindow : public Ship::GuiWindow {
         ImDrawList* dl = ImGui::GetWindowDrawList();
         dl->AddRectFilled(P(x, y), P(x + w, y + h), Hex(Theme::card), 8 * mScale);
         dl->AddRect(P(x, y), P(x + w, y + h), Hex(Theme::cardBorder), 8 * mScale);
-        Heading(x, y, LT("GRAPHICS"), Theme::text, 110, LT("Changes apply at once and are kept for the next start."), w - 260);
+        Heading(x, y, LT("GRAPHICS"), Theme::text, 110, LT("Changes apply at once and are kept for the next start."), w - 122);
         if (Button(LT("Done"), x + w - 108, y + 9, 94, 26)) {
             mGraphics = false;
-        }
-        if (Button(LT("Enhancements"), x + w - 248, y + 9, 130, 26)) {
-            mEnhancements = true;
-        }
-        if (ImGui::IsItemHovered()) {
-            ImGui::SetTooltip("%s", LT("Optional additions to the game: summary bars, trainer memory (all off by default)"));
         }
         dl->AddRectFilled(P(x, y + 44), P(x + w, y + 45), Hex(Theme::cardBorder));
 
@@ -2266,7 +2260,7 @@ class LauncherWindow : public Ship::GuiWindow {
                 mEnhancementsPage == kStatExpPage ? LT("Tournaments only. Harder: more Stat Exp for opponents, less for rentals.")
                                                   : LT("Additions to the original game. All are off by default."),
                 w - 122);
-        if (Button(LT("Back"), x + w - 108, y + 9, 94, 26)) {
+        if (Button(LT("Done"), x + w - 108, y + 9, 94, 26)) {
             mEnhancements = false;
         }
         dl->AddRectFilled(P(x, y + 44), P(x + w, y + 45), Hex(Theme::cardBorder));
@@ -2731,7 +2725,9 @@ class LauncherWindow : public Ship::GuiWindow {
         }
         std::string saveName = FileName(s.save);
         if (saveName.size() > 24) saveName = saveName.substr(0, 21) + "...";
-        Text(x + 250, y + 61, LTF("Save: {1}", saveName), gFonts.small, Theme::dim, 194);
+        // (with Debug: the save editor's note, when it could not open, in the save's place)
+        Text(x + 250, y + 61, s.debug && !gEditorStatus.empty() ? gEditorStatus : LTF("Save: {1}", saveName), gFonts.small,
+             Theme::dim, 194);
         if (Button(LT("Import save"), x + 450, y + 56, 100, 26)) {
             Pick(&s.save, false, kSaveFilter(), 2, s.save, true);
         }
@@ -2745,19 +2741,16 @@ class LauncherWindow : public Ship::GuiWindow {
                     fprintf(stderr, "[launcher] save editor: %s\n", gSaveEditor.IsOpen() ? "open" : gEditorStatus.c_str());
                 }
             }
-            if (!gEditorStatus.empty()) {
-                Text(x + 658, y + 61, gEditorStatus, gFonts.small, Theme::dim, 90);
-            }
         }
         Check(LT("Debug"), &s.debug, x + 164, y + 88, 66);
-        if (Button(mSound ? LT("Players") : LT("Sound"), x + 234, y + 86, 96, 26)) {
+        if (Button(mSound ? LT("Players") : LT("Sound"), x + 234, y + 86, 86, 26)) {
             mSound = !mSound;
-            mGraphics = mControls = mTools = mCheats = false;
+            mGraphics = mEnhancements = mControls = mTools = mCheats = false;
         }
         if (ImGui::IsItemHovered()) {
             ImGui::SetTooltip("%s", LT("Volume of music, sound effects, voices and the Game Boy; mute in the background"));
         }
-        if (Button(mGraphics ? LT("Players") : LT("Graphics"), x + 340, y + 86, 100, 26)) {
+        if (Button(mGraphics ? LT("Players") : LT("Graphics"), x + 326, y + 86, 90, 26)) {
             mGraphics = !mGraphics;
             mEnhancements = false;
             mControls = mTools = mSound = mCheats = false;
@@ -2765,18 +2758,25 @@ class LauncherWindow : public Ship::GuiWindow {
         if (ImGui::IsItemHovered()) {
             ImGui::SetTooltip("%s", LT("Resolution, anti-aliasing, VSync, Smooth motion; a preset for slow graphics chips"));
         }
-        if (Button(mControls ? LT("Players") : LT("Controls"), x + 450, y + 86, 100, 26)) {
+        if (Button(mControls ? LT("Players") : LT("Controls"), x + 422, y + 86, 90, 26)) {
             mControls = !mControls;
-            mGraphics = mTools = mSound = mCheats = false;
+            mGraphics = mEnhancements = mTools = mSound = mCheats = false;
         }
-        // cheats (Debug, under Save editor; also whenever one is set, so a cheat is never on unseen): the cheats panel
+        if (Button(mEnhancements ? LT("Players") : LT("Enhancements"), x + 518, y + 86, 100, 26)) {
+            mEnhancements = !mEnhancements;
+            mGraphics = mControls = mTools = mSound = mCheats = false;
+        }
+        if (ImGui::IsItemHovered()) {
+            ImGui::SetTooltip("%s", LT("Optional additions to the game: summary bars, trainer memory (all off by default)"));
+        }
+        // cheats (Debug, beside Save editor; also whenever one is set, so a cheat is never on unseen): the cheats panel
         const bool cheatsSet = Port::AnyCheatSet();
         if (s.debug || cheatsSet) {
             const uint32_t on = cheatsSet ? 0x8A5A12 : Theme::button; // amber while a cheat is set
-            if (ColorButton(mCheats ? LT("Players") : LT("Cheats"), x + 556, y + 86, 62, 26, mCheats ? Theme::button : on,
+            if (ColorButton(mCheats ? LT("Players") : LT("Cheats"), x + 658, y + 56, 62, 26, mCheats ? Theme::button : on,
                             mCheats || !cheatsSet ? Theme::buttonHover : 0xA06A1A)) {
                 mCheats = !mCheats;
-                mGraphics = mControls = mTools = mSound = false;
+                mGraphics = mEnhancements = mControls = mTools = mSound = false;
             }
             if (ImGui::IsItemHovered()) {
                 ImGui::SetTooltip("%s", cheatsSet ? LT("Cheats are on (they are kept for the next start). Click to see or turn them off.")
