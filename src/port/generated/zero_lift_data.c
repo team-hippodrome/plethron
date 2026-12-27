@@ -159,7 +159,7 @@ ZLIFT_STORAGE(curAcmdList, 4);
 ZLIFT_STORAGE(lastInfo, 8);
 ZLIFT_STORAGE(min_only_one, 12);
 ZLIFT_STORAGE(n_alGlobals, 8);
-ZLIFT_STORAGE(n_syn, 712);
+ZLIFT_STORAGE(n_syn, 8);
 ZLIFT_STORAGE(D_80075FA8, 44);
 ZLIFT_STORAGE(D_80077062, 2);
 ZLIFT_STORAGE(D_80077064, 2416);
@@ -5796,7 +5796,7 @@ const ZLiftSym gZLiftSyms[] = {
     { 0x80075E30, 0x4, 1, 83, 0, 0, 0x76A30, lastInfo }, // lastInfo
     { 0x80075E34, 0xC, 3, 0, 0, 0, 0x76A34, min_only_one }, // min_only_one
     { 0x80075E40, 0x4, 1, 85, 0, 0, 0x76A40, n_alGlobals }, // n_alGlobals
-    { 0x80075E44, 0x164, 89, 108, 0, 0, 0x76A44, n_syn }, // n_syn
+    { 0x80075E44, 0x4, 1, 108, 0, 0, 0x76A44, n_syn }, // n_syn
     { 0x80075FA8, 0x2C, 44, 6, 0, 0, 0x76BA8, D_80075FA8 }, // D_80075FA8
     { 0x80077062, 0x2, 2, 6, 0, 0, 0x77C62, D_80077062 }, // D_80077062
     { 0x80077064, 0x4B8, 151, 110, 0, 0, 0x77C64, D_80077064 }, // D_80077064
