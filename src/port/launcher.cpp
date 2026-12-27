@@ -2330,9 +2330,9 @@ class LauncherWindow : public Ship::GuiWindow {
         // the combo button (hippodrome-utils COMBO_BUTTON), for every player; its glyphs are on the Aesthetics page
         c = EnhancementRow(x, w, ry, N_("Combo button"), "combo", { N_("Off"), N_("Map"), N_("Guard") }, Port_Enh_ComboMode(),
                            LT("Map: in battle, hold LZ in the move or Pokémon menu and the face buttons pick as the C buttons\n"
-                              "(Y/Triangle C-Up, B/Circle C-Right, A/Cross C-Down, X/Square C-Left), Start is L and Z is R\n"
-                              "(Z still cancels a queued order); with six Pokémon L is B and R is A.\n"
-                              "Guard: in battle the C buttons work only while LZ is held. Off by default."),
+                              "(Y/Triangle C-Up, B/Circle C-Right, A/Cross C-Down, X/Square C-Left) and Z is R\n"
+                              "(Z still cancels a queued order); with six Pokémon L is B, R is A and Start is L.\n"
+                              "In a battle LZ is never Z. Guard: in battle the C buttons work only while LZ is held. Off by default."),
                            96);
         if (c >= 0) Port_Enh_SetComboMode(c);
         return ry;

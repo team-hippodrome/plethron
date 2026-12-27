@@ -1178,6 +1178,14 @@ void FilterPads(OSContPad* pads, const uint8_t* face) {
     for (int i = 0; i < MAXCONTROLLERS; i++) {
         gLzDown[i] = (pads[i].button & PORT_BTN_LZ) != 0;
         pads[i].button &= (u16)~PORT_BTN_LZ;
+        // test aid: PORT_TEST_DROPOUTS=1 drops held R, Z and LZ at every other read, as some controllers report them
+        static const bool dropouts = getenv("PORT_TEST_DROPOUTS") != nullptr;
+        if (dropouts && (gPadReads & 1)) {
+            pads[i].button &= (u16)~(R_TRIG | Z_TRIG);
+            gLzDown[i] = false;
+        }
+        // a held LZ, R or Z that a controller reports up for a read or three stays held in a battle (combo_button.h)
+        pads[i].button = hu_combo_steady(&gCombo[i], combo, pads[i].button, &gLzDown[i]);
         const bool comboLz = hu_combo_lz_claimed(&gCombo[i], combo, gLzDown[i]);
         if (gLzDown[i] && !lzClaimed && !comboLz) {
             pads[i].button |= Z_TRIG; // LZ is a second Z wherever no enhancement uses it
