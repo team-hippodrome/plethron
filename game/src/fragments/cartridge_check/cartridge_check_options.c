@@ -348,7 +348,7 @@ extern u8 D_8F4B2EB0[];
 
 // PORT: after Commentary come the port's localization rows. Language (every language, the original kana too) picks
 // the text's language, port setting gPort.Language: the one the first launch's language select saved. A mostly-AI
-// translation shows an asterisk and "Mostly AI" under the window, as on that screen.
+// translation shows an asterisk and "Mostly AI" at the bottom of the window, as on that screen.
 // In the translated languages a Subtitles row follows (the announcer's subtitles, game/src/subtitles.c; port
 // setting gPort.Subtitles), and in those that romanize names (all but Japanese with kanji, which keeps the kana
 // names) a Names row: COM nicknames and the finalists' names localized or transliterated (gPort.NameStyle). The
@@ -372,6 +372,8 @@ static const char sOptionsLanguageMostlyAi[] = "Mostly AI"; // (as on the langua
 static char sOptionsLanguageName[48];
 #define OPTIONS_KANA_VALUE_X 112 // where the ROM rows' values start in the original kana, from the label's x
 #define OPTIONS_PROMPT_HEIGHT 12
+#define OPTIONS_NOTE_ROOM 12     // the window's extra height for the "Mostly AI" note (OPTIONS_PROMPT_HEIGHT)
+#define OPTIONS_PANEL_BOTTOM 230 // the lowest the window may end (with all three port rows it starts higher)
 
 /**
  * Draws the options: ステレオ/モノラル (Stereo/Mono), あり/なし (On/Off), バックアップ (Backup), おわり (End).
@@ -385,11 +387,12 @@ void Options_DrawMenu(s32 sel_row, u8 flags) {
     s32 row;
 
     row = sel_row;
-    // PORT: with all three port rows the menu would end below the screen: it starts 20 px higher
-    s32 sy = (OPTIONS_PORT_ROWS() >= 3) ? -20 : 0;
-    // PORT: taller for the port's rows (Language, Subtitles, Names), and 20 px wider on each side for their values
-    // (language names, Localized / Romanized), which are longer than the others'
-    Ui_DrawGradientPanel(30, 60 + sy, 260, 125 + (20 * OPTIONS_PORT_ROWS()), &sp44, &sp40);
+    // PORT: taller for the port's rows (Language, Subtitles, Names) and for the "Mostly AI" note under おわり (Exit),
+    // and 20 px wider on each side for their values (language names, Localized / Romanized), which are longer than
+    // the others'. When it would end too low (below OPTIONS_PANEL_BOTTOM) the menu starts higher.
+    s32 panel_height = 125 + (20 * OPTIONS_PORT_ROWS()) + OPTIONS_NOTE_ROOM;
+    s32 sy = (60 + panel_height > OPTIONS_PANEL_BOTTOM) ? OPTIONS_PANEL_BOTTOM - (60 + panel_height) : 0;
+    Ui_DrawGradientPanel(30, 60 + sy, 260, panel_height, &sp44, &sp40);
     gSPDisplayList(gDisplayListHead++, D_80060290);
     Gfx_DrawTextureRgba16(58, (row * 20) + 99 + sy, 24, 14, (u8 *) Util_ConvertAddrToVirtAddr((uintptr_t) D_8F4B2EB0), 24, 0x200000);
     gSPDisplayList(gDisplayListHead++, gUiRestoreTextureDL);
@@ -431,11 +434,12 @@ void Options_DrawMenu(s32 sel_row, u8 flags) {
             Port_Font_PrintUtf8(82, 98 + sy + (20 * next), line);
         }
         if ((row == next) && Port_Text_MostlyAi(sOptionsLanguage)) {
-            // under the window, as on the language select screen
+            // inside the window, a row below おわり (Exit), as under the list on the language select screen (below the
+            // window it was light blue on the pale floor: unreadable)
             Port_Font_SetHeight(OPTIONS_PROMPT_HEIGHT);
             Gfx_SetEnvColor(0xB0, 0xC8, 0xFF, 255);
             Port_Font_PrintUtf8(160 - Port_Font_MeasureUtf8(sOptionsLanguageMostlyAi) / 2,
-                                60 + sy + 125 + (20 * OPTIONS_PORT_ROWS()) + 4, sOptionsLanguageMostlyAi);
+                                98 + sy + (20 * (OPTIONS_ROW_COUNT() - 1)) + 20, sOptionsLanguageMostlyAi);
             Port_Font_SetHeight(0);
         }
         next++;
