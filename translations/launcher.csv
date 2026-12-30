@@ -659,3 +659,37 @@ do botão combo (Comodidade). Usado só com Mapear.","콤보 버튼의 매핑에
 (편의 기능). 매핑에서만 사용합니다.","Les boutons affichés par les menus de combat tant que LZ est maintenu avec Associer
 du bouton combo (Confort). Utilisé seulement avec Associer.","I pulsanti mostrati dai menu di lotta mentre LZ è premuto con Mappa del pulsante
 combo (Comodità). Usato solo con Mappa.",
+LAUNCHER_LEVEL_ADJUSTMENT,Level adjustment,レベル調整,Ajuste de nivel,Level-Anpassung,Ajuste de nível,레벨 조정,Ajustement du niveau,Adattamento livello,
+LAUNCHER_LEVEL_ADJUSTMENT_HINT,"Game Boy Pokémon whose level is outside the Lv. 50-55 or L1-30 rules are levelled to
+fit when you pick them: up to 50, or down to 30 (L1-30) or 51 (Lv. 50-55, three add up
+to 155). Never below the lowest level the Pokémon can be obtained at, nor while it knows
+a move it only learns by level-up above the new level. Your save is never changed.
+Off by default.","L50〜55やL1〜30のルールに合わないレベルのゲームボーイのポケモンを、選んだときに
+レベルを合わせます：50まで上げるか、30（L1〜30）または51（L50〜55、3匹の合計155）まで
+下げます。そのポケモンを手に入れられる最低レベルより下には下げず、新しいレベルより上で
+レベルアップでしか覚えない技を覚えているときも下げません。セーブデータは変わりません。
+初期設定はオフ。","Los Pokémon de Game Boy cuyo nivel no cumple las reglas Nv. 50-55 o L1-30 se ajustan
+al elegirlos: suben a 50, o bajan a 30 (L1-30) o 51 (Nv. 50-55, tres suman 155). Nunca
+por debajo del nivel más bajo al que se puede obtener el Pokémon, ni si conoce un
+movimiento que solo aprende subiendo de nivel por encima del nuevo. Tu partida no cambia.
+Desactivado por defecto.","Game-Boy-Pokémon, deren Level nicht zu den Regeln Lv. 50-55 oder L1-30 passt, werden
+beim Auswählen angepasst: auf 50 hoch, oder auf 30 (L1-30) bzw. 51 (Lv. 50-55, drei
+ergeben 155) herunter. Nie unter das niedrigste Level, auf dem man das Pokémon bekommen
+kann, und nicht, solange es eine Attacke kennt, die es nur per Levelaufstieg über dem
+neuen Level lernt. Dein Spielstand wird nie geändert. Standardmäßig aus.","Pokémon do Game Boy cujo nível não cumpre as regras Nv. 50-55 ou L1-30 são ajustados
+ao escolhê-los: sobem para 50, ou descem para 30 (L1-30) ou 51 (Nv. 50-55, três somam
+155). Nunca abaixo do menor nível em que o Pokémon pode ser obtido, nem se ele conhece
+um golpe que só aprende por nível acima do novo. Seu save nunca é alterado.
+Desligado por padrão.","레벨이 Lv.50-55 또는 L1-30 규칙에 맞지 않는 게임보이 포켓몬을 고를 때 레벨을 맞춥니다:
+50으로 올리거나, 30(L1-30) 또는 51(Lv.50-55, 세 마리 합계 155)로 내립니다. 그 포켓몬을
+얻을 수 있는 가장 낮은 레벨 아래로는 내리지 않고, 새 레벨보다 높은 레벨에서 레벨업으로만
+배우는 기술을 알고 있을 때도 내리지 않습니다. 세이브 데이터는 바뀌지 않습니다.
+기본값은 끔.","Les Pokémon Game Boy dont le niveau ne respecte pas les règles Niv. 50-55 ou L1-30 sont
+ajustés quand vous les choisissez : montés à 50, ou descendus à 30 (L1-30) ou 51
+(Niv. 50-55, trois totalisent 155). Jamais sous le niveau le plus bas où le Pokémon peut
+être obtenu, ni s'il connaît une capacité qu'il n'apprend par niveau qu'au-dessus du
+nouveau. Votre sauvegarde n'est jamais modifiée. Désactivé par défaut.","I Pokémon del Game Boy il cui livello non rispetta le regole Liv. 50-55 o L1-30 vengono
+adattati quando li scegli: portati a 50, o abbassati a 30 (L1-30) o 51 (Liv. 50-55, tre
+sommano 155). Mai sotto il livello più basso a cui si può ottenere il Pokémon, né se
+conosce una mossa che impara solo salendo di livello oltre il nuovo. Il salvataggio
+non viene mai modificato. Disattivato di default.",Enhancements > Gameplay: level adjustment (LEVEL_ADJUSTMENT)

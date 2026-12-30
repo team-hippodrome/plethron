@@ -81,6 +81,13 @@ s32 PortEnh_ComboIcon(s32 port, u16 button, s32 wide, s32 x, s32 y, s32 w, s32 h
 #define PORT_SE_RENTAL 0 // (as in enhancements.h)
 #define PORT_SE_OPPONENT 1
 void PortEnh_StatExpDifficultyTeam(BattleMon* mons, s32 count, s32 group, const char* what);
+// Level adjustment (level_adjustment.c): FreeBattle_MarkIneligibleMons resets the notes, then asks for each Game Boy
+// Pokémon the rule's levels refuse; 1 when it was levelled to fit (keep it), 0 when it stays refused. The entry screen
+// draws the notes for the highlighted team.
+void PortEnh_LevelAdjustReset(void);
+s32 PortEnh_LevelAdjustMon(BattleMon* mon, s32 rule_category);
+struct FreeBattleEntryScreen;
+void PortEnh_LevelAdjustDraw(struct FreeBattleEntryScreen* entry);
 // Tournaments: the COM team just loaded (opponent setting) and 1P's rentals (rental setting, from Zero's own stat exp).
 struct TeamRoster;
 struct ExtendedRosterInfo;
