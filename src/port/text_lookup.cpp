@@ -133,7 +133,8 @@ struct CopyNote {
 struct Tables {
     // id -> row, per file. human.csv wins over ai.csv for a non-empty cell. localized.csv holds the localized form
     // of the name rows (COM nicknames, Nintendo Cup '97 finalists) and wins over both while names are localized.
-    std::unordered_map<std::string, Row> human, ai, localized;
+    // pt_moves.csv holds Portuguese with the moves' Portuguese names and wins over both while those are chosen.
+    std::unordered_map<std::string, Row> human, ai, localized, ptMoves;
     // port_kana.csv: id -> the kana the port's own strings show in the original language (the ROM's font)
     std::unordered_map<std::string, std::string> kana;
     // md5 of the original bytes -> ids with those bytes, in file order (ai.csv first). The first is the fallback.
@@ -285,10 +286,14 @@ void LoadTable(const char* name, std::unordered_map<std::string, Row>& into,
 }
 
 // The row's text in the current language: localized.csv first while names are localized (a name row's localized
-// form), then human.csv, then ai.csv. NULL when every cell is empty.
+// form), then in Portuguese pt_moves.csv while the moves have their Portuguese names, then human.csv, then ai.csv.
+// NULL when every cell is empty.
 const char* TextOf(Tables& t, const std::string& id) {
-    for (auto* table : { &t.localized, &t.human, &t.ai }) {
+    for (auto* table : { &t.localized, &t.ptMoves, &t.human, &t.ai }) {
         if (table == &t.localized && Port_Names_GetStyle() != PORT_NAMES_LOCALIZED) {
+            continue;
+        }
+        if (table == &t.ptMoves && (sLanguage != PORT_LANG_PT || Port_MoveNames_English())) {
             continue;
         }
         auto it = table->find(id);
@@ -647,6 +652,7 @@ void Port_Text_Init(void) {
     // Its ids are ai.csv's (tools/text/check_tables.py), so the md5 index above already has them.
     std::unordered_map<std::string, std::vector<std::string>> unused;
     LoadTable("localized.csv", t.localized, unused);
+    LoadTable("pt_moves.csv", t.ptMoves, unused); // its ids are ai.csv's too (tools/text/check_tables.py)
     LoadKana(t.kana);
 }
 
@@ -762,6 +768,36 @@ int Port_Names_GetStyle(void) {
 void Port_Names_SetStyle(int style) {
     CVarSetInteger("gPort.NameStyle", style == PORT_NAMES_TRANSLITERATED ? PORT_NAMES_TRANSLITERATED
                                                                          : PORT_NAMES_LOCALIZED);
+    CVarSave();
+}
+
+// Whether Portuguese keeps the moves' English names (Options > Move names): port setting gPort.EnglishMoveNames, off
+// by default, or the debug override PORT_MOVE_NAMES=en|pt.
+static int sMoveNamesTest = -1; // Port_Text_SelfTest only
+
+int Port_MoveNames_English(void) {
+    static int sForced = -2;
+    if (sMoveNamesTest >= 0) {
+        return sMoveNamesTest;
+    }
+    if (sForced == -2) {
+        const char* env = getenv("PORT_MOVE_NAMES");
+        sForced = (env == nullptr) ? -1 : (strcmp(env, "en") == 0) ? 1 : (strcmp(env, "pt") == 0) ? 0 : -1;
+    }
+    if (sForced >= 0) {
+        return sForced;
+    }
+    return CVarGetInteger("gPort.EnglishMoveNames", 0) != 0;
+}
+
+void Port_MoveNames_SetEnglish(int english) {
+    if ((english != 0) != (Port_MoveNames_English() != 0)) {
+        // as for a new language: the game's own buffers hold text with the old names
+        Tables& t = T();
+        std::lock_guard<std::mutex> lock(t.mutex);
+        t.formatted.clear();
+    }
+    CVarSetInteger("gPort.EnglishMoveNames", english ? 1 : 0);
     CVarSave();
 }
 
@@ -954,6 +990,18 @@ int Port_Text_SelfTest(void) {
     check("names transliterated BURGLAR_NIDOKING", Port_Text_LookupId("BURGLAR_NIDOKING"), "Dorokingu");
     check("names transliterated MIKA_DUGTRIO", Port_Text_LookupId("MIKA_DUGTRIO"), "Tagutorio");
     sNameStyleTest = -1;
+    // Options > Move names (Portuguese only): pt_moves.csv's Portuguese names, or ai.csv's English ones. Thunder is
+    // bound by its address: its bytes are also Zapdos' category, which keeps the English word.
+    Port_Text_SetLanguage(PORT_LANG_PT);
+    sMoveNamesTest = 0;
+    check("pt move names TACKLE_MOVE_NAME", Port_Text_LookupId("TACKLE_MOVE_NAME"), "Investida");
+    check("pt move names addr 8007ACEC", Port_Text_Lookup((const char*)ZLift_Resolve(0x8007ACEC)), "Trovão");
+    check("pt move names THUNDER_CATEGORY", Port_Text_LookupId("THUNDER_CATEGORY"), "Thunder");
+    sMoveNamesTest = 1;
+    check("en move names TACKLE_MOVE_NAME", Port_Text_LookupId("TACKLE_MOVE_NAME"), "Tackle");
+    check("en move names addr 8007ACEC", Port_Text_Lookup((const char*)ZLift_Resolve(0x8007ACEC)), "Thunder");
+    sMoveNamesTest = -1;
+    Port_Text_SetLanguage(PORT_LANG_EN);
     // a unique string by md5
     const char* bulbasaurEntry = (const char*)ZLift_Resolve(0x80060A30);
     const char* got = Port_Text_Lookup(bulbasaurEntry);

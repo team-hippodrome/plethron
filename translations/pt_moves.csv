@@ -1,0 +1,308 @@
+id,md5,addr,ja,en,es,de,pt,ko,fr,it,note
+POISON_STING_MOVE_NAME,ff41602f16393b9ff989839e04f284e7,8007AA64,,,,,Ferrão Venenoso,,,,Move name (stadion translation/en.csv T25 pt)
+CONFUSION_MOVE_NAME,c56a6573e822d6850fa51c3e1ed25c6b,8007AD2C,,,,,Confusão,,,,Move name (stadion translation/en.csv T25 pt)
+STRENGTH_MOVE_NAME,e75301e93598bc8bd6b72b22a18092b7,8007ABFC,,,,,Força,,,,Move name (stadion translation/en.csv T25 pt)
+POISON_GAS_MOVE_NAME,5d93063eaafbdddadcc599b359d488ba,8007AFA8,,,,,Gás Venenoso,,,,Move name (stadion translation/en.csv T25 pt)
+BARRIER_MOVE_NAME,62f41dfd491687c95a416c1f74b37df0,8007AE38,,,,,Barreira,,,,Move name (stadion translation/en.csv T25 pt)
+TRANSFORM_MOVE_NAME,ca80485f7115d4260dc1a67e57cef311,8007AFEC,,,,,Transformar,,,,Move name (stadion translation/en.csv T25 pt)
+THUNDER_MOVE_NAME,256dd5b8a08ca53aeb61dc3e59e13bf4,8007ACEC,,,,,Trovão,,,,Move name (stadion translation/en.csv T25 pt)
+SUBSTITUTE_MOVE_NAME,28f692e100f59c5f28b0c65bdde7de9c,8007A76C 8007A778 8007B0F8,,,,,Substituto,,,,Move name (stadion translation/en.csv T25 pt)
+POUND_MOVE_NAME,43a70eab84559f69c6e6bb056facdaad,8007A860,,,,,Pancada,,,,Move name (stadion translation/en.csv T25 pt)
+KARATE_CHOP_MOVE_NAME,54fb24ce56b0ed6e474ebb0f9c0e643a,8007A868,,,,,Golpe de Caratê,,,,Move name (stadion translation/en.csv T25 pt)
+DOUBLE_SLAP_MOVE_NAME,92d58e2a338663eb9366bd6d0cc62d1e,8007A878,,,,,Tapa Duplo,,,,Move name (stadion translation/en.csv T25 pt)
+COMET_PUNCH_MOVE_NAME,bc01e72d6f68ca33f8ae76e601391a50,8007A888,,,,,Soco Cometa,,,,Move name (stadion translation/en.csv T25 pt)
+MEGA_PUNCH_MOVE_NAME,71506e7e823dd0a4fc5d06caad4ccf53,8007A898,,,,,Megassoco,,,,Move name (stadion translation/en.csv T25 pt)
+PAY_DAY_MOVE_NAME,21f789b8e652b40fd2a24c9e6e0d8762,8007A8A8,,,,,Dia de Pagamento,,,,Move name (stadion translation/en.csv T25 pt)
+FIRE_PUNCH_MOVE_NAME,b3a48708c4d6139098f4d2b76e62875b,8007A8B8,,,,,Soco de Fogo,,,,Move name (stadion translation/en.csv T25 pt)
+ICE_PUNCH_MOVE_NAME,7cef748de228cc14167bac276bdd8bdc,8007A8C8,,,,,Soco de Gelo,,,,Move name (stadion translation/en.csv T25 pt)
+THUNDER_PUNCH_MOVE_NAME,485fa4b9581f607f0f6ba084ce0c6b35,8007A8D8,,,,,Soco Trovão,,,,Move name (stadion translation/en.csv T25 pt)
+SCRATCH_MOVE_NAME,42bae7620fb32e8cf18bd403d002f089,8007A8E8,,,,,Arranhão,,,,Move name (stadion translation/en.csv T25 pt)
+VISE_GRIP_MOVE_NAME,844098383eeb92f9001093a2150dfe86,8007A8F4,,,,,Torniquete,,,,Move name (stadion translation/en.csv T25 pt)
+GUILLOTINE_MOVE_NAME,0890995f667f0b85fd70187d83b38fcb,8007A8FC,,,,,Guilhotina,,,,Move name (stadion translation/en.csv T25 pt)
+RAZOR_WIND_MOVE_NAME,56d554f17ba213e7b6ff3b8388a579f0,8007A90C,,,,,Vento Cortante,,,,Move name (stadion translation/en.csv T25 pt)
+SWORDS_DANCE_MOVE_NAME,cde3775fc1e4739bc6e640e91bf2a3fb,8007A918,,,,,Dança das Espadas,,,,Move name (stadion translation/en.csv T25 pt)
+CUT_MOVE_NAME,1db9d99b83d14e9b6768b71e9edd3b8a,8007A928,,,,,Corte,,,,Move name (stadion translation/en.csv T25 pt)
+GUST_MOVE_NAME,be1625f89a4348d5cfbdf654663e849d,8007A934,,,,,Rajada,,,,Move name (stadion translation/en.csv T25 pt)
+WING_ATTACK_MOVE_NAME,c16255dacb68cfbe3978355e74bb1b7d,8007A940,,,,,Ataque de Asa,,,,Move name (stadion translation/en.csv T25 pt)
+WHIRLWIND_MOVE_NAME,78001ed0caaab1f83c6b0494b7cc386d,8007A950,,,,,Redemoinho,,,,Move name (stadion translation/en.csv T25 pt)
+FLY_MOVE_NAME,f14f017c83a359270b7180451e158af2,8007A95C,,,,,Voar,,,,Move name (stadion translation/en.csv T25 pt)
+BIND_MOVE_NAME,993b4d85bd480862b5a0af139b5669a2,8007A968,,,,,Amarrar,,,,Move name (stadion translation/en.csv T25 pt)
+SLAM_MOVE_NAME,7c83cdbc0689b5918e555a4d4e1a401a,8007A974,,,,,Pancadão,,,,Move name (stadion translation/en.csv T25 pt)
+VINE_WHIP_MOVE_NAME,d784bea12411b1fdb7b1837709c0fe7a,8007A984,,,,,Chicote de Cipó,,,,Move name (stadion translation/en.csv T25 pt)
+STOMP_MOVE_NAME,827052ee3cce184402fa6d55603d37a6,8007A990,,,,,Pisoteio,,,,Move name (stadion translation/en.csv T25 pt)
+DOUBLE_KICK_MOVE_NAME,07a84af26bb6472b0409cad4e456ac22,8007A99C,,,,,Chute Duplo,,,,Move name (stadion translation/en.csv T25 pt)
+MEGA_KICK_MOVE_NAME,4312268ff6fe196968e6a13fdfdd211f,8007A9A8,,,,,Megachute,,,,Move name (stadion translation/en.csv T25 pt)
+JUMP_KICK_MOVE_NAME,925f6ea2ab3b1a2682d10615e5290f24,8007A9B8,,,,,Chute Saltado,,,,Move name (stadion translation/en.csv T25 pt)
+ROLLING_KICK_MOVE_NAME,e8c3d6ee347e260a9c0d96d11b3a2a43,8007A9C4,,,,,Chute Giratório,,,,Move name (stadion translation/en.csv T25 pt)
+SAND_ATTACK_MOVE_NAME,27ffaae6295f8db38805059b0460b4e2,8007A9D0,,,,,Jato de Areia,,,,Move name (stadion translation/en.csv T25 pt)
+HEADBUTT_MOVE_NAME,8eac0f73a35df9a6e38cb524aca5dbb8,8007A9DC,,,,,Cabeçada,,,,Move name (stadion translation/en.csv T25 pt)
+HORN_ATTACK_MOVE_NAME,831bdb20598a9662acb15166a3880f75,8007A9E4,,,,,Chifrada,,,,Move name (stadion translation/en.csv T25 pt)
+FURY_ATTACK_MOVE_NAME,3cfd7fe763f0b8c8945f5e9c7d632a26,8007A9F0,,,,,Ataque Fúria,,,,Move name (stadion translation/en.csv T25 pt)
+HORN_DRILL_MOVE_NAME,8791955fbd3f46e2071b51afe6fe023c,8007A9FC,,,,,Broca de Chifre,,,,Move name (stadion translation/en.csv T25 pt)
+TACKLE_MOVE_NAME,4171c2a03c377f5760e42a1744749246,8007AA08,,,,,Investida,,,,Move name (stadion translation/en.csv T25 pt)
+BODY_SLAM_MOVE_NAME,e4b4cb3e9682f223257b7d56c1ec1689,8007AA14,,,,,Esmagamento,,,,Move name (stadion translation/en.csv T25 pt)
+WRAP_MOVE_NAME,75389971f6e13bbdd4c374d8524e2ddb,8007AA20,,,,,Enrolar,,,,Move name (stadion translation/en.csv T25 pt)
+TAKE_DOWN_MOVE_NAME,be40c9573eba51cf97241df980604b4f,8007AA2C,,,,,Derrubar,,,,Move name (stadion translation/en.csv T25 pt)
+THRASH_MOVE_NAME,eb76e10554584116a45b76ada5fd1f0a,8007AA38,,,,,Debater,,,,Move name (stadion translation/en.csv T25 pt)
+DOUBLE_EDGE_MOVE_NAME,44618243819e65730466099dd7e9e2e5,8007AA44,,,,,Dois Gumes,,,,Move name (stadion translation/en.csv T25 pt)
+TAIL_WHIP_MOVE_NAME,7667376fe43ab1b272bb4cc03bc26008,8007AA54,,,,,Chicote de Cauda,,,,Move name (stadion translation/en.csv T25 pt)
+TWINEEDLE_MOVE_NAME,ee421edc4b7201cbe6b592cc90e60d45,8007AA70,,,,,Agulha Dupla,,,,Move name (stadion translation/en.csv T25 pt)
+PIN_MISSILE_MOVE_NAME,64a7ce5f064b08de6587dde946b8de5f,8007AA80,,,,,Míssil Agulha,,,,Move name (stadion translation/en.csv T25 pt)
+LEER_MOVE_NAME,7b1ab2bb058296b09ee60796197296b6,8007AA90,,,,,Olhar Malicioso,,,,Move name (stadion translation/en.csv T25 pt)
+BITE_MOVE_NAME,e973be3af33f5a5bab0629de9192100b,8007AAA0,,,,,Mordida,,,,Move name (stadion translation/en.csv T25 pt)
+GROWL_MOVE_NAME,8435686ac71aeaf0820cde105fc81c0c,8007AAAC,,,,,Rosnado,,,,Move name (stadion translation/en.csv T25 pt)
+ROAR_MOVE_NAME,237a76b4c14915beea3f4540bbdabdbc,8007AAB8,,,,,Rugido,,,,Move name (stadion translation/en.csv T25 pt)
+SING_MOVE_NAME,9d95e9ec256a084ee1ecc7a1f38f69f6,8007AAC0,,,,,Cantar,,,,Move name (stadion translation/en.csv T25 pt)
+SUPERSONIC_MOVE_NAME,8dec14bfae7d43965f07d0d8968a85c3,8007AAC8,,,,,Supersônico,,,,Move name (stadion translation/en.csv T25 pt)
+SONIC_BOOM_MOVE_NAME,c69d20ec22e6a3840093f005ed2de9bd,8007AAD8,,,,,Estrondo Sônico,,,,Move name (stadion translation/en.csv T25 pt)
+DISABLE_MOVE_NAME,750de949e5fd284b0d2d3c44f9fb9d96,8007AAE8,,,,,Desativar,,,,Move name (stadion translation/en.csv T25 pt)
+ACID_MOVE_NAME,b97e962c21e8956934654227e3b05ed4,8007AAF4,,,,,Ácido,,,,Move name (stadion translation/en.csv T25 pt)
+EMBER_MOVE_NAME,02d46bf2faa53bb9a735163c83f50ae0,8007AB04,,,,,Brasa,,,,Move name (stadion translation/en.csv T25 pt)
+FLAMETHROWER_MOVE_NAME,5bf9be541b41b9cb52697ceda11f377a,8007AB0C,,,,,Lança-Chamas,,,,Move name (stadion translation/en.csv T25 pt)
+MIST_MOVE_NAME,2f8c5b4ecc188d029ecbd23e1bb05a0c,8007AB1C,,,,,Névoa,,,,Move name (stadion translation/en.csv T25 pt)
+WATER_GUN_MOVE_NAME,b406d1d32dd9a2f88ab7f65521ab2f75,8007AB28,,,,,Pistola d'Água,,,,Move name (stadion translation/en.csv T25 pt)
+HYDRO_PUMP_MOVE_NAME,e7978fd720d7412d73317f25893e432e,8007AB38,,,,,Hidrobomba,,,,Move name (stadion translation/en.csv T25 pt)
+SURF_MOVE_NAME,4a4a60dc8c4b86325e2d7563cfa3f066,8007AB48,,,,,Surfe,,,,Move name (stadion translation/en.csv T25 pt)
+ICE_BEAM_MOVE_NAME,b4e7f96b19d402c46f77bb654ec2fd84,8007AB54,,,,,Raio de Gelo,,,,Move name (stadion translation/en.csv T25 pt)
+BLIZZARD_MOVE_NAME,a82c8bc260728888758b42c2bc4a489d,8007AB64,,,,,Nevasca,,,,Move name (stadion translation/en.csv T25 pt)
+PSYBEAM_MOVE_NAME,8e44aa742cccb906b0d7d1d4600197e7,8007AB6C,,,,,Psicorraio,,,,Move name (stadion translation/en.csv T25 pt)
+BUBBLE_BEAM_MOVE_NAME,b6cdead1ff4e760dbd84ab3e9a94d6b1,8007AB7C,,,,,Raio de Bolhas,,,,Move name (stadion translation/en.csv T25 pt)
+AURORA_BEAM_MOVE_NAME,b72a99691a0c1de13cc738a01e079598,8007AB8C,,,,,Raio Aurora,,,,Move name (stadion translation/en.csv T25 pt)
+HYPER_BEAM_MOVE_NAME,c875532da28143ad1235ad218d8f1592,8007AB9C,,,,,Hiperraio,,,,Move name (stadion translation/en.csv T25 pt)
+PECK_MOVE_NAME,27df74d68a660cd43c5221207b106bc9,8007ABAC,,,,,Bicada,,,,Move name (stadion translation/en.csv T25 pt)
+DRILL_PECK_MOVE_NAME,b2205be22b302a99b0ae737c1ddeac52,8007ABB4,,,,,Bicada Broca,,,,Move name (stadion translation/en.csv T25 pt)
+SUBMISSION_MOVE_NAME,55af360f5c65a5c01db13aa72055e15e,8007ABC4,,,,,Submissão,,,,Move name (stadion translation/en.csv T25 pt)
+LOW_KICK_MOVE_NAME,ea14e069a717aa6458dc279b45849393,8007ABD4,,,,,Chute Baixo,,,,Move name (stadion translation/en.csv T25 pt)
+COUNTER_MOVE_NAME,817bc5cc8e4340e3eb3b08c882bf3bdb,8007ABE0,,,,,Contra-Ataque,,,,Move name (stadion translation/en.csv T25 pt)
+SEISMIC_TOSS_MOVE_NAME,4c4b7291927ff8bf643ea4dec2f8b1ef,8007ABEC,,,,,Arremesso Sísmico,,,,Move name (stadion translation/en.csv T25 pt)
+ABSORB_MOVE_NAME,abab1378caf5ce0547f105441e45d904,8007AC08,,,,,Absorver,,,,Move name (stadion translation/en.csv T25 pt)
+MEGA_DRAIN_MOVE_NAME,f4969000b3073a7c4fcfdaf5531e1c8a,8007AC14,,,,,Megadreno,,,,Move name (stadion translation/en.csv T25 pt)
+LEECH_SEED_MOVE_NAME,1460e587e14b78df29b605a482fa3986,8007AC24,,,,,Semente Sanguessuga,,,,Move name (stadion translation/en.csv T25 pt)
+GROWTH_MOVE_NAME,27c7075e4703938ac3f8a73b859091a0,8007AC34,,,,,Crescer,,,,Move name (stadion translation/en.csv T25 pt)
+RAZOR_LEAF_MOVE_NAME,ca3416013e97226b45b8f740debdfc64,8007AC40,,,,,Folha Navalha,,,,Move name (stadion translation/en.csv T25 pt)
+SOLAR_BEAM_MOVE_NAME,8e0d2f5bfe0f8ae445c09f5a79eb0fdd,8007AC50,,,,,Raio Solar,,,,Move name (stadion translation/en.csv T25 pt)
+POISON_POWDER_MOVE_NAME,ae7c6ab7c15a2b3c5b85d38b205a8398,8007AC60,,,,,Pó Venenoso,,,,Move name (stadion translation/en.csv T25 pt)
+STUN_SPORE_MOVE_NAME,64b5c5fbcb8470511e8395412baaff2f,8007AC6C,,,,,Esporo Atordoante,,,,Move name (stadion translation/en.csv T25 pt)
+SLEEP_POWDER_MOVE_NAME,4a34bd71f41df14439a51560e1689211,8007AC78,,,,,Pó do Sono,,,,Move name (stadion translation/en.csv T25 pt)
+PETAL_DANCE_MOVE_NAME,f247365ddbf2aa2e60cded2f2636640d,8007AC84,,,,,Dança das Pétalas,,,,Move name (stadion translation/en.csv T25 pt)
+STRING_SHOT_MOVE_NAME,096825bb3ed26c296bde2cb918a985b8,8007AC94,,,,,Disparo de Fio,,,,Move name (stadion translation/en.csv T25 pt)
+DRAGON_RAGE_MOVE_NAME,68bcc66f2b7ffacc94134ba7edf6d438,8007ACA0,,,,,Fúria do Dragão,,,,Move name (stadion translation/en.csv T25 pt)
+FIRE_SPIN_MOVE_NAME,cf1436c5113451e66a66d0b5aa06c162,8007ACB0,,,,,Giro de Fogo,,,,Move name (stadion translation/en.csv T25 pt)
+THUNDER_SHOCK_MOVE_NAME,69a16fb84ddff273ded635ff4029a69e,8007ACC0,,,,,Choque do Trovão,,,,Move name (stadion translation/en.csv T25 pt)
+THUNDERBOLT_MOVE_NAME,77cf0e37f601ddf46798a7798962c732,8007ACD0,,,,,Relâmpago,,,,Move name (stadion translation/en.csv T25 pt)
+THUNDER_WAVE_MOVE_NAME,ecf57b69b81f501d4f9c9f80b34227f7,8007ACE0,,,,,Onda de Trovão,,,,Move name (stadion translation/en.csv T25 pt)
+ROCK_THROW_MOVE_NAME,82716ebc75148b9eb39012a9f652e9c3,8007ACF8,,,,,Arremesso de Rocha,,,,Move name (stadion translation/en.csv T25 pt)
+EARTHQUAKE_MOVE_NAME,ab9461c4f0b822b413fdf5dba5cdc8d5,8007AD04,,,,,Terremoto,,,,Move name (stadion translation/en.csv T25 pt)
+FISSURE_MOVE_NAME,dd3d6c7d4b0c64c13079dac2a061267e,8007AD0C,,,,,Fenda,,,,Move name (stadion translation/en.csv T25 pt)
+DIG_MOVE_NAME,90b0386b01028a0a3821f7cbf54e77b4,8007AD14,,,,,Cavar,,,,Move name (stadion translation/en.csv T25 pt)
+TOXIC_MOVE_NAME,a6289e486d6ac0549ecd5175f0aed41c,8007AD20,,,,,Tóxico,,,,Move name (stadion translation/en.csv T25 pt)
+PSYCHIC_MOVE_NAME,899f5a897b3ced4eb4d7a8aa0dcb2116,8007AD38,,,,,Psíquico,,,,Move name (stadion translation/en.csv T25 pt)
+HYPNOSIS_MOVE_NAME,de539f05a2ffd5f7f42ae3e82657506c,8007AD48,,,,,Hipnose,,,,Move name (stadion translation/en.csv T25 pt)
+MEDITATE_MOVE_NAME,981c1b9f73571407d0b2ce9fd6d9e898,8007AD58,,,,,Meditar,,,,Move name (stadion translation/en.csv T25 pt)
+AGILITY_MOVE_NAME,6ab45b4c1e83b55b36718ca68bf1d5c5,8007AD68,,,,,Agilidade,,,,Move name (stadion translation/en.csv T25 pt)
+QUICK_ATTACK_MOVE_NAME,042bacc44b53c8e5770f4ec82ef2ca1e,8007AD78,,,,,Ataque Rápido,,,,Move name (stadion translation/en.csv T25 pt)
+RAGE_MOVE_NAME,e16a1e2aa3c491b441077c994d98182d,8007AD88,,,,,Fúria,,,,Move name (stadion translation/en.csv T25 pt)
+TELEPORT_MOVE_NAME,3854e55b017ce90373232df1204d64ed,8007AD90,,,,,Teletransporte,,,,Move name (stadion translation/en.csv T25 pt)
+NIGHT_SHADE_MOVE_NAME,b3d61837477a7ee84911439a5bb33681,8007AD9C,,,,,Sombra Noturna,,,,Move name (stadion translation/en.csv T25 pt)
+MIMIC_MOVE_NAME,ac2da8a4fb616d06553e4c9ce9a13133,8007ADAC,,,,,Imitar,,,,Move name (stadion translation/en.csv T25 pt)
+SCREECH_MOVE_NAME,6e932dc97c4790a0dd3649b94b19e7a5,8007ADB8,,,,,Guincho,,,,Move name (stadion translation/en.csv T25 pt)
+DOUBLE_TEAM_MOVE_NAME,2c2498e2970e95c702f989b9201ca565,8007ADC4,,,,,Equipe Dupla,,,,Move name (stadion translation/en.csv T25 pt)
+RECOVER_MOVE_NAME,0b803263c67c519f19c38b75bf53203d,8007ADD4,,,,,Recuperar,,,,Move name (stadion translation/en.csv T25 pt)
+HARDEN_MOVE_NAME,5b2f92955c7495f9d97b3ca3606f4e11,8007ADE4,,,,,Endurecer,,,,Move name (stadion translation/en.csv T25 pt)
+MINIMIZE_MOVE_NAME,83f245c21d8db8ebf9fdd6ee73c10527,8007ADF0,,,,,Minimizar,,,,Move name (stadion translation/en.csv T25 pt)
+SMOKESCREEN_MOVE_NAME,9d5951aa617a9134003c846829c950ba,8007AE00,,,,,Cortina de Fumaça,,,,Move name (stadion translation/en.csv T25 pt)
+CONFUSE_RAY_MOVE_NAME,822b10b7e847990fac9d6b4f7497971e,8007AE0C,,,,,Raio Confuso,,,,Move name (stadion translation/en.csv T25 pt)
+WITHDRAW_MOVE_NAME,b298816b3662bb5f9ab96fb967b6b983,8007AE1C,,,,,Recolher,,,,Move name (stadion translation/en.csv T25 pt)
+DEFENSE_CURL_MOVE_NAME,4d2f395a23643c584b47ceef903af7e0,8007AE2C,,,,,Defesa Enrolada,,,,Move name (stadion translation/en.csv T25 pt)
+LIGHT_SCREEN_MOVE_NAME,fc95d94047eef24ec676dd2dcb0daec9,8007AE44,,,,,Tela de Luz,,,,Move name (stadion translation/en.csv T25 pt)
+HAZE_MOVE_NAME,5b31d35cf5a0931afce58c8baf6e4338,8007AE54,,,,,Neblina,,,,Move name (stadion translation/en.csv T25 pt)
+REFLECT_MOVE_NAME,da9818e84c48ce4fed3dbffe22ba7b5d,8007AE60,,,,,Refletir,,,,Move name (stadion translation/en.csv T25 pt)
+FOCUS_ENERGY_MOVE_NAME,cc47e3deffb4982232d7fd302dd2c9b8,8007AE70,,,,,Focar Energia,,,,Move name (stadion translation/en.csv T25 pt)
+BIDE_MOVE_NAME,99f038a98148ca2183cdae3abdfe191f,8007AE7C,,,,,Aguardar,,,,Move name (stadion translation/en.csv T25 pt)
+METRONOME_MOVE_NAME,8353e8bd7e4f65b0b3a8a8f36ff493a7,8007AE84,,,,,Metrônomo,,,,Move name (stadion translation/en.csv T25 pt)
+MIRROR_MOVE_MOVE_NAME,dabdc75c3c424546c3103952f502761a,8007AE90,,,,,Golpe Espelho,,,,Move name (stadion translation/en.csv T25 pt)
+SELF_DESTRUCT_MOVE_NAME,f651acb297e8cb3284965011a73ebf1a,8007AEA0,,,,,Autodestruição,,,,Move name (stadion translation/en.csv T25 pt)
+EGG_BOMB_MOVE_NAME,3cedec32c3535d1d112c9c39019c2337,8007AEA8,,,,,Bomba de Ovo,,,,Move name (stadion translation/en.csv T25 pt)
+LICK_MOVE_NAME,35dc618c0bd2c57618d8e63186f5298e,8007AEB8,,,,,Lambida,,,,Move name (stadion translation/en.csv T25 pt)
+SMOG_MOVE_NAME,c83810a75be18952d28d2e66688cb876,8007AEC8,,,,,Fumaça Tóxica,,,,Move name (stadion translation/en.csv T25 pt)
+SLUDGE_MOVE_NAME,7962038b6cf0d59a271aeb414749be8c,8007AED4,,,,,Lodo,,,,Move name (stadion translation/en.csv T25 pt)
+BONE_CLUB_MOVE_NAME,78e7ca4a8bcede757fbf6f2690986880,8007AEE4,,,,,Clava de Osso,,,,Move name (stadion translation/en.csv T25 pt)
+FIRE_BLAST_MOVE_NAME,3190a9847d4bd93f754d4dfa40277657,8007AEF4,,,,,Explosão de Fogo,,,,Move name (stadion translation/en.csv T25 pt)
+WATERFALL_MOVE_NAME,3321acd76fc3b7a0fa49dbe72f526ab8,8007AF00,,,,,Cachoeira,,,,Move name (stadion translation/en.csv T25 pt)
+CLAMP_MOVE_NAME,0a505b6108ee62369541955d79dbfb43,8007AF0C,,,,,Prender,,,,Move name (stadion translation/en.csv T25 pt)
+SWIFT_MOVE_NAME,b6aea4e22bb0e993430568bb382e14fc,8007AF1C,,,,,Veloz,,,,Move name (stadion translation/en.csv T25 pt)
+SKULL_BASH_MOVE_NAME,fda81908001680fe21b8b67458cf587c,8007AF2C,,,,,Pancada de Crânio,,,,Move name (stadion translation/en.csv T25 pt)
+SPIKE_CANNON_MOVE_NAME,dc2198309e59ad3a084cc2685a366b26,8007AF3C,,,,,Canhão de Espinhos,,,,Move name (stadion translation/en.csv T25 pt)
+CONSTRICT_MOVE_NAME,88385d301cb23d03f509d01aa2210424,8007AF4C,,,,,Constringir,,,,Move name (stadion translation/en.csv T25 pt)
+AMNESIA_MOVE_NAME,63879639bb976ff034b884b456a8d531,8007AF58,,,,,Amnésia,,,,Move name (stadion translation/en.csv T25 pt)
+KINESIS_MOVE_NAME,83bee291a8eb6935aa592cb6f7f59456,8007AF64,,,,,Cinese,,,,Move name (stadion translation/en.csv T25 pt)
+SOFT_BOILED_MOVE_NAME,56899b203c0470bace6991105c9c7b54,8007AF74,,,,,Ovo Mole,,,,Move name (stadion translation/en.csv T25 pt)
+HIGH_JUMP_KICK_MOVE_NAME,5604f557b244b2072bacf76b5b039f6c,8007AF80,,,,,Chute de Salto Alto,,,,Move name (stadion translation/en.csv T25 pt)
+GLARE_MOVE_NAME,d2694aa8f14616dc248711e3a66fcd69,8007AF90,,,,,Olhar Fulminante,,,,Move name (stadion translation/en.csv T25 pt)
+DREAM_EATER_MOVE_NAME,bd8f983a8ff4fb6087349bbec9b59d05,8007AF9C,,,,,Comedor de Sonhos,,,,Move name (stadion translation/en.csv T25 pt)
+BARRAGE_MOVE_NAME,afd1aa79ef5c3e88510026f0012869af,8007AFB4,,,,,Bombardeio,,,,Move name (stadion translation/en.csv T25 pt)
+LEECH_LIFE_MOVE_NAME,ec5867167f3c8ed0b7d91066ab3a821f,8007AFC0,,,,,Sanguessuga,,,,Move name (stadion translation/en.csv T25 pt)
+LOVELY_KISS_MOVE_NAME,8ee80b466447db7566532cde95417b4e,8007AFCC,,,,,Beijo Adorável,,,,Move name (stadion translation/en.csv T25 pt)
+SKY_ATTACK_MOVE_NAME,da4623b6a6d14dda8d8046aa8effe0e1,8007AFDC,,,,,Ataque Celeste,,,,Move name (stadion translation/en.csv T25 pt)
+BUBBLE_MOVE_NAME,61287581921a013a60b3fa112b38c1f0,8007AFF8,,,,,Bolha,,,,Move name (stadion translation/en.csv T25 pt)
+DIZZY_PUNCH_MOVE_NAME,14cc8087625fd5ee8335eaefa395deaa,8007B000,,,,,Soco Tonteante,,,,Move name (stadion translation/en.csv T25 pt)
+SPORE_MOVE_NAME,17d0c0ee36b34d3be22f7d19d2e32fe8,8007B010,,,,,Esporo,,,,Move name (stadion translation/en.csv T25 pt)
+FLASH_MOVE_NAME,a12ec3528c53f746d1cb77ac114d4fff,8007B020,,,,,Clarão,,,,Move name (stadion translation/en.csv T25 pt)
+PSYWAVE_MOVE_NAME,ec2368c787290a0852aafdc5e6754ccd,8007B02C,,,,,Onda Psíquica,,,,Move name (stadion translation/en.csv T25 pt)
+SPLASH_MOVE_NAME,d3806828969cb711a0cc46c068569335,8007B03C,,,,,Salpico,,,,Move name (stadion translation/en.csv T25 pt)
+ACID_ARMOR_MOVE_NAME,4cb9695fb86af7ceeb68c373d197c7f4,8007B044,,,,,Armadura Ácida,,,,Move name (stadion translation/en.csv T25 pt)
+CRABHAMMER_MOVE_NAME,ad3a66d78afa337ca860e8b31cd919d1,8007B04C,,,,,Martelo-Caranguejo,,,,Move name (stadion translation/en.csv T25 pt)
+EXPLOSION_MOVE_NAME,2147f38cd398eb4244f80de17b526b97,8007B05C,,,,,Explosão,,,,Move name (stadion translation/en.csv T25 pt)
+FURY_SWIPES_MOVE_NAME,f39d996c84d4445d7b23d42e31a0d093,8007B06C,,,,,Garras Fúria,,,,Move name (stadion translation/en.csv T25 pt)
+BONEMERANG_MOVE_NAME,b0aa95252d852599213d1d44ec5dcf9d,8007B07C,,,,,Ossomerangue,,,,Move name (stadion translation/en.csv T25 pt)
+REST_MOVE_NAME,0a57310211f4aa5b9c7932829c37b0ed,8007B08C,,,,,Descansar,,,,Move name (stadion translation/en.csv T25 pt)
+ROCK_SLIDE_MOVE_NAME,eb81f50603dbc28d1cdaccaa65fea091,8007B094,,,,,Deslize de Rochas,,,,Move name (stadion translation/en.csv T25 pt)
+HYPER_FANG_MOVE_NAME,ef03853c564a71a4cf7cee00f3679eb5,8007B0A0,,,,,Hiperpresa,,,,Move name (stadion translation/en.csv T25 pt)
+SHARPEN_MOVE_NAME,ccf5d562386a3df99177917fc0db7cb2,8007B0B0,,,,,Afiar,,,,Move name (stadion translation/en.csv T25 pt)
+CONVERSION_MOVE_NAME,7a9430191cf3581e4c368596a4cf3829,8007B0BC,,,,,Conversão,,,,Move name (stadion translation/en.csv T25 pt)
+TRI_ATTACK_MOVE_NAME,3ff5bb11d548012fb6324592fb3e6d9d,8007B0CC,,,,,Triataque,,,,Move name (stadion translation/en.csv T25 pt)
+SUPER_FANG_MOVE_NAME,fa1ae95798b292b6b097cd5fe9fc974a,8007B0DC,,,,,Superpresa,,,,Move name (stadion translation/en.csv T25 pt)
+SLASH_MOVE_NAME,35bec71b2faee4bd52c4c195f8b94931,8007B0EC,,,,,Talho,,,,Move name (stadion translation/en.csv T25 pt)
+STRUGGLE_MOVE_NAME,de4f1f5d8a2997e35dded47a5c849ed9,8007B104,,,,,Esforço,,,,Move name (stadion translation/en.csv T25 pt)
+POUND_MOVE_DESC,a25eac85b5eee9dde9cf24dc892619ed,80066B60,,,,,"Ataque do tipo Normal. Um pouco
+mais forte que Investida. Muitos
+Pokémon o conhecem.",,,,By hand: refilled by tools/reflow_move_desc.py
+WATER_GUN_MOVE_DESC,f6bb16f7897bd4ac3c5a479554571b05,80067F78,,,,,"Golpe de Água mais forte que Bolha.
+Muitos Pokémon de Água o aprendem.",,,,Derived by tools/text/pt_moves.py from the pt cell
+QUICK_ATTACK_MOVE_DESC,a6420825d2a2e0d68628b77c524eece7,80068FFC,,,,,"Golpe que sempre ataca primeiro. Se
+ambos usam Ataque Rápido, o mais
+rápido vai primeiro.",,,,Derived by tools/text/pt_moves.py from the pt cell
+HIGH_JUMP_KICK_MOVE_DESC,2512e421a5b25de5cc93b324579863d6,80069EAC,,,,,"Mais forte que Chute Saltado. Se
+errar, o usuário sofre 1/8 do dano
+que causaria.",,,,By hand: refilled by tools/reflow_move_desc.py
+CUT_TM_CARD,6daffd4521a44a154a3bd3b7fa2765d2,8007CB30,,,,,"Corte          Normal   PP 30
+Poder 50    Precisão 95",,,,Derived by tools/text/pt_moves.py from the pt cell
+FLY_TM_CARD,78e75b114c02c9f1efbcbf74d3929217,8007CB78,,,,,"Voar           Voador   PP 15
+Poder 70    Precisão 95",,,,Derived by tools/text/pt_moves.py from the pt cell
+SURF_TM_CARD,4320732a52911af547b572544dcfb867,8007CBC0,,,,,"Surfe          Água     PP 15
+Poder 95    Precisão 100",,,,Derived by tools/text/pt_moves.py from the pt cell
+STRENGTH_TM_CARD,528da2a38d44910d40114b1d176883c8,8007CC0C,,,,,"Força          Normal   PP 15
+Poder 80    Precisão 100",,,,Derived by tools/text/pt_moves.py from the pt cell
+FLASH_TM_CARD,e5df28db7e8d87be061e115964bf5915,8007CC58,,,,,"Clarão         Normal   PP 20
+Poder --    Precisão 70",,,,Derived by tools/text/pt_moves.py from the pt cell
+MEGA_PUNCH_TM_CARD,b5601c77ccec443e0d0ec5cd7b5727e7,8007CCA0,,,,,"Megassoco      Normal   PP 20
+Poder 80    Precisão 85",,,,Derived by tools/text/pt_moves.py from the pt cell
+RAZOR_WIND_TM_CARD,a569970eed3c756180d96b7ce6c1ff27,8007CCE8,,,,,"Vento Cortante Normal   PP 10
+Poder 80    Precisão 75",,,,Derived by tools/text/pt_moves.py from the pt cell
+SWORDS_DANCE_TM_CARD,0a277523282253b5a01ccc0138cf79d1,8007CD30,,,,,"Dança das Espadas Normal PP 30
+Poder --    Precisão 100",,,,Derived by tools/text/pt_moves.py from the pt cell
+WHIRLWIND_TM_CARD,2929641e85f766c56a48e8e68b3087ce,8007CD7C,,,,,"Redemoinho     Normal   PP 20
+Poder --    Precisão 85",,,,Derived by tools/text/pt_moves.py from the pt cell
+MEGA_KICK_TM_CARD,61e357b258a87dd8c21489183de64803,8007CDC4,,,,,"Megachute      Normal   PP 5
+Poder 120   Precisão 75",,,,Derived by tools/text/pt_moves.py from the pt cell
+TOXIC_TM_CARD,206d1ca473729d031cb68a1207e3c28b,8007CE0C,,,,,"Tóxico         Venenoso PP 10
+Poder --    Precisão 85",,,,Derived by tools/text/pt_moves.py from the pt cell
+HORN_DRILL_TM_CARD,37ce62fb8790f6f006a51edf53d403ed,8007CE54,,,,,"Broca de Chifre Normal  PP 5
+Poder --    Precisão 30",,,,Derived by tools/text/pt_moves.py from the pt cell
+BODY_SLAM_TM_CARD,9c3176125fee65c1def8b127eb193300,8007CE9C,,,,,"Esmagamento    Normal   PP 15
+Poder 85    Precisão 100",,,,Derived by tools/text/pt_moves.py from the pt cell
+TAKE_DOWN_TM_CARD,fe04f952e847c0c529df186826acea05,8007CEE8,,,,,"Derrubar       Normal   PP 20
+Poder 90    Precisão 85",,,,Derived by tools/text/pt_moves.py from the pt cell
+DOUBLE_EDGE_TM_CARD,f7bd0e890e4221c50cc0ed91af18492a,8007CF30,,,,,"Dois Gumes     Normal   PP 15
+Poder 100   Precisão 100",,,,Derived by tools/text/pt_moves.py from the pt cell
+BUBBLE_BEAM_TM_CARD,7d5d9a61b156370fa578fab578b3146a,8007CF7C,,,,,"Raio de Bolhas Água     PP 20
+Poder 65    Precisão 100",,,,Derived by tools/text/pt_moves.py from the pt cell
+WATER_GUN_TM_CARD,01e1140fb61971b6f1ed83ebb7c7c0d0,8007CFC8,,,,,"Pistola d'Água Água     PP 25
+Poder 40    Precisão 100",,,,Derived by tools/text/pt_moves.py from the pt cell
+ICE_BEAM_TM_CARD,88ef1ca9a6ff2d882e82d14ca7fcbe86,8007D014,,,,,"Raio de Gelo   Gelo     PP 10
+Poder 95    Precisão 100",,,,Derived by tools/text/pt_moves.py from the pt cell
+BLIZZARD_TM_CARD,2dfcbbb4d1eb847870a49b5c59e75055,8007D060,,,,,"Nevasca        Gelo     PP 5
+Poder 120   Precisão 90",,,,Derived by tools/text/pt_moves.py from the pt cell
+HYPER_BEAM_TM_CARD,f7ff72b956dd9dda0948d1f913fe45d1,8007D0A8,,,,,"Hiperraio      Normal   PP 5
+Poder 150   Precisão 90",,,,Derived by tools/text/pt_moves.py from the pt cell
+PAY_DAY_TM_CARD,732a866b011e35d333d17b79ea51698c,8007D0F0,,,,,"Dia de Pagamento Normal PP 20
+Poder 40    Precisão 100",,,,Derived by tools/text/pt_moves.py from the pt cell
+SUBMISSION_TM_CARD,1c8ebdcd438c517dc8b1b84a63987a66,8007D13C,,,,,"Submissão      Lutador  PP 25
+Poder 80    Precisão 80",,,,Derived by tools/text/pt_moves.py from the pt cell
+COUNTER_TM_CARD,79507a9482776a7fe924a47f21742eba,8007D184,,,,,"Contra-Ataque  Lutador  PP 20
+Poder --    Precisão 100",,,,Derived by tools/text/pt_moves.py from the pt cell
+SEISMIC_TOSS_TM_CARD,13b93383a15adbd769e9dec634d2ddf6,8007D1D0,,,,,"Arremesso Sísmico Lutador PP 20
+Poder --    Precisão 100",,,,Derived by tools/text/pt_moves.py from the pt cell
+RAGE_TM_CARD,a32d397cc1184f48483dc10befb5e5a9,8007D21C,,,,,"Fúria          Normal   PP 20
+Poder 20    Precisão 100",,,,Derived by tools/text/pt_moves.py from the pt cell
+MEGA_DRAIN_TM_CARD,de2ab23a7aa9b99a9f366c22f69c35cf,8007D268,,,,,"Megadreno      Planta   PP 10
+Poder 40    Precisão 100",,,,Derived by tools/text/pt_moves.py from the pt cell
+SOLAR_BEAM_TM_CARD,c5e6de7d746924294bdecb2b0c58ed25,8007D2B4,,,,,"Raio Solar     Planta   PP 10
+Poder 120   Precisão 100",,,,Derived by tools/text/pt_moves.py from the pt cell
+DRAGON_RAGE_TM_CARD,dd023b8cbfd9d02ae98976779a285835,8007D300,,,,,"Fúria do Dragão Dragão  PP 10
+Poder --    Precisão 100",,,,Derived by tools/text/pt_moves.py from the pt cell
+THUNDERBOLT_TM_CARD,49103c9c839155c68a0e687a85495070,8007D34C,,,,,"Relâmpago      Elétrico PP 15
+Poder 95    Precisão 100",,,,Derived by tools/text/pt_moves.py from the pt cell
+THUNDER_TM_CARD,2e3043f60f86256442bbde2e8c3e07fd,8007D398,,,,,"Trovão         Elétrico PP 10
+Poder 120   Precisão 70",,,,Derived by tools/text/pt_moves.py from the pt cell
+EARTHQUAKE_TM_CARD,1414539dd86a1b6505798420f2668f00,8007D3E0,,,,,"Terremoto      Terrestre PP 10
+Poder 100   Precisão 100",,,,Derived by tools/text/pt_moves.py from the pt cell
+FISSURE_TM_CARD,773239e1c9f8356cf452845b73d32805,8007D42C,,,,,"Fenda          Terrestre PP 5
+Poder --    Precisão 30",,,,Derived by tools/text/pt_moves.py from the pt cell
+DIG_TM_CARD,d052a02560eb9756f07782191ceb239b,8007D474,,,,,"Cavar          Terrestre PP 10
+Poder 100   Precisão 100",,,,Derived by tools/text/pt_moves.py from the pt cell
+PSYCHIC_TM_CARD,4dd4162d193fd178f7a28f2bfbf2e4b5,8007D4C0,,,,,"Psíquico       Psíquico PP 10
+Poder 90    Precisão 100",,,,Derived by tools/text/pt_moves.py from the pt cell
+TELEPORT_TM_CARD,56759752f8564dd5f43e7eba967ce414,8007D50C,,,,,"Teletransporte Psíquico PP 20
+Poder --    Precisão 100",,,,Derived by tools/text/pt_moves.py from the pt cell
+MIMIC_TM_CARD,698f7595316ed62cd58376eae5cf28a7,8007D558,,,,,"Imitar         Normal   PP 10
+Poder --    Precisão 100",,,,Derived by tools/text/pt_moves.py from the pt cell
+DOUBLE_TEAM_TM_CARD,9922d6f3617002c9c9480c92c8f5ce2b,8007D5A4,,,,,"Equipe Dupla   Normal   PP 15
+Poder --    Precisão 100",,,,Derived by tools/text/pt_moves.py from the pt cell
+REFLECT_TM_CARD,4a5f5de28b01911c04e42d7d08b6f224,8007D5F0,,,,,"Refletir       Psíquico PP 20
+Poder --    Precisão 100",,,,Derived by tools/text/pt_moves.py from the pt cell
+BIDE_TM_CARD,3efb9e9e0bd2f7622dda714164e8cc1c,8007D63C,,,,,"Aguardar       Normal   PP 10
+Poder --    Precisão 100",,,,Derived by tools/text/pt_moves.py from the pt cell
+METRONOME_TM_CARD,b83163dd6efca3cf78acfca4c7935c38,8007D688,,,,,"Metrônomo      Normal   PP 10
+Poder --    Precisão 100",,,,Derived by tools/text/pt_moves.py from the pt cell
+SELF_DESTRUCT_TM_CARD,60afa5b1ed3b27dd6f3692ff694e9709,8007D6D4,,,,,"Autodestruição Normal   PP 5
+Poder 130   Precisão 100",,,,Derived by tools/text/pt_moves.py from the pt cell
+EGG_BOMB_TM_CARD,1e56903ff46d3be0ea5df8ccd4099eee,8007D71C,,,,,"Bomba de Ovo   Normal   PP 10
+Poder 100   Precisão 75",,,,Derived by tools/text/pt_moves.py from the pt cell
+FIRE_BLAST_TM_CARD,ed7822e05f9dca0dcbb716a83d73e70a,8007D764,,,,,"Explosão de Fogo Fogo   PP 5
+Poder 120   Precisão 85",,,,Derived by tools/text/pt_moves.py from the pt cell
+SWIFT_TM_CARD,2d45a5484f9c96c8bf6a5c433db6fb05,8007D7AC,,,,,"Veloz          Normal   PP 20
+Poder 60    Precisão 100",,,,Derived by tools/text/pt_moves.py from the pt cell
+SKULL_BASH_TM_CARD,e29739ff40241ab44a52a0656de352fe,8007D7F8,,,,,"Pancada de Crânio Normal PP 15
+Poder 100   Precisão 100",,,,Derived by tools/text/pt_moves.py from the pt cell
+SOFT_BOILED_TM_CARD,421c51a1411c04d56a39ec124f034f7b,8007D844,,,,,"Ovo Mole       Normal   PP 10
+Poder --    Precisão 100",,,,Derived by tools/text/pt_moves.py from the pt cell
+DREAM_EATER_TM_CARD,67ea19d9e9c3223fe6a740331cc9c887,8007D890,,,,,"Comedor de Sonhos Psíquico PP 15
+Poder 100   Precisão 100",,,,Derived by tools/text/pt_moves.py from the pt cell
+SKY_ATTACK_TM_CARD,94422a2b7e9c915db1a7d462ec410b05,8007D8DC,,,,,"Ataque Celeste Voador   PP 5
+Poder 140   Precisão 90",,,,Derived by tools/text/pt_moves.py from the pt cell
+REST_TM_CARD,eba9db5e2ecadcd98dacee579f57ceeb,8007D924,,,,,"Descansar      Psíquico PP 10
+Poder --    Precisão 100",,,,Derived by tools/text/pt_moves.py from the pt cell
+THUNDER_WAVE_TM_CARD,d274a2ab302a38f103c08056129a790d,8007D970,,,,,"Onda de Trovão Elétrico PP 20
+Poder --    Precisão 100",,,,Derived by tools/text/pt_moves.py from the pt cell
+PSYWAVE_TM_CARD,149d5d3984b58f53dcfa95e9b87f8dd7,8007D9BC,,,,,"Onda Psíquica  Psíquico PP 15
+Poder --    Precisão 80",,,,Derived by tools/text/pt_moves.py from the pt cell
+EXPLOSION_TM_CARD,9b1f777224623d4cd2ad594d6520d107,8007DA04,,,,,"Explosão       Normal   PP 5
+Poder 170   Precisão 100",,,,Derived by tools/text/pt_moves.py from the pt cell
+ROCK_SLIDE_TM_CARD,1f7d29be89a160fa4e0fd824f41464b4,8007DA4C,,,,,"Deslize de Rochas Pedra PP 10
+Poder 75    Precisão 90",,,,Derived by tools/text/pt_moves.py from the pt cell
+TRI_ATTACK_TM_CARD,5b603df488b31184f9302e5bb96eef8d,8007DA94,,,,,"Triataque      Normal   PP 10
+Poder 80    Precisão 100",,,,Derived by tools/text/pt_moves.py from the pt cell
+SUBSTITUTE_TM_CARD,fbb0885f39feae1b092031405280591b,8007DAE0,,,,,"Substituto     Normal   PP 10
+Poder --    Precisão 100",,,,Derived by tools/text/pt_moves.py from the pt cell
+PIKACHU_SURF_AS_A_REWARD_ILL_MAKE,e98b17588acec5855e03754165830bd9,81701C3C,,,,,"Como prêmio, Pikachu poderá
+aprender Surfe.",,,,Derived by tools/text/pt_moves.py from the pt cell
+PIKACHU_SURF_TEACH_PIKACHU_SURF,3132b8de1ce48a7d37455c34aebb568e,81701C84,,,,,"Ensinar Surfe
+a Pikachu?",,,,Derived by tools/text/pt_moves.py from the pt cell
+PIKACHU_SURF_THEN_STOP_LEARNING_SURF,aeea272a7c56d88b9e439d7d4494ae37,81701CB0,,,,,"Então... desistir de
+aprender Surfe?",,,,Derived by tools/text/pt_moves.py from the pt cell
+PIKACHU_SURF_PIKACHU_DID_NOT_LEARN_SURF,80bef6771105ee45225c982d2b185a28,81701CE8,,,,,"Pikachu não
+aprendeu Surfe.",,,,Derived by tools/text/pt_moves.py from the pt cell
+PIKACHU_SURF_PIKACHU_WANTS_TO_LEARN_SURF,fd339513203ff59621aca310d2f6f024,81701D1C,,,,,"Pikachu quer aprender
+Surfe...!",,,,Derived by tools/text/pt_moves.py from the pt cell
+PIKACHU_SURF_FORGET_ANOTHER_MOVE_INSTEAD_TO,1a8637946e0c2580b1a4672c6edc88e5,81701D94,,,,,"Esquecer outro golpe
+para aprender Surfe?",,,,Derived by tools/text/pt_moves.py from the pt cell
+PIKACHU_SURF_THEN_GIVE_UP_ON_LEARNING,5592bc43ca778ae14da8a82e3b802a44,81701DCC,,,,,"Então... desistir de
+aprender Surfe?",,,,Derived by tools/text/pt_moves.py from the pt cell
+PIKACHU_SURF_PIKACHU_LEARNED_SURF,e1898b0917491a45fa5e5b41438ab440,81701EA4,,,,,"Pikachu aprendeu
+Surfe!",,,,Derived by tools/text/pt_moves.py from the pt cell
+BATTLE_MSG_LEECH_SEED_SAPS_S_HP,94d3a8dd5658533283fb64799708d7b0,8218B738,,,,,"Semente Sanguessuga
+drena os PS de %s!",,,,By hand: the move name fills the first line
+BATTLE_MSG_BUT_MIRROR_MOVE_FAILED,db1a8458aefa267e6013138b263799b4,8218BA7C,,,,,"Mas Golpe Espelho
+falhou!",,,,Derived by tools/text/pt_moves.py from the pt cell
+SUBTITLE_ANNOUNCER_68,56555cca251ab9ebb0aa4ac4e43ed5ac,,,,,,Opa! O Desativar está fazendo efeito!,,,,Derived by tools/text/pt_moves.py from the pt cell
