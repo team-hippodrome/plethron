@@ -4,6 +4,7 @@
 #include "m2c_macros.h"
 #include "free_battle_setup.h"
 #include "unicode_font.h" // PORT: Port_Font_FitNext
+#include "battle_enhancements.h" // PORT: level adjustment enhancement (PortEnh_LevelAdjustMon)
 
 /* Unprototyped on purpose: different callers in this file pass one or two arguments. */
 s32 Menu_UpdateCursor(Menu* arg0); // PORT: matches the definition
@@ -728,6 +729,7 @@ void FreeBattle_MarkIneligibleMons(TeamList8200140C *list, s32 rule_category) {
     Team8200140C* team = list->teams;
     Mon8200140C* mon;
 
+    PortEnh_LevelAdjustReset(); // PORT: level adjustment enhancement
     for (i = 0; i < list->count; i++, team++) {
         for (mon = team->mons, j = 0; j < 6; j++, mon++) {
             if (mon->flags & 1) {
@@ -736,11 +738,15 @@ void FreeBattle_MarkIneligibleMons(TeamList8200140C *list, s32 rule_category) {
             if ((mon->species <= 0) || (mon->species >= 152)) {
                 mon->flags |= 0x20;
             } else if (rule_category == 1) {
-                if (!(D_80064C5C[mon->species - 1].cupEligibilityFlags & 1) || (mon->level < 50) || (mon->level >= 56)) {
+                if (!(D_80064C5C[mon->species - 1].cupEligibilityFlags & 1) ||
+                    (((mon->level < 50) || (mon->level >= 56)) &&
+                     !PortEnh_LevelAdjustMon((BattleMon*)&mon->species, rule_category))) { // PORT: level adjustment
                     mon->flags |= 2;
                 }
             } else if (rule_category == 2) {
-                if (!(D_80064C5C[mon->species - 1].cupEligibilityFlags & 2) || (mon->level <= 0) || (mon->level >= 31)) {
+                if (!(D_80064C5C[mon->species - 1].cupEligibilityFlags & 2) ||
+                    (((mon->level <= 0) || (mon->level >= 31)) &&
+                     !PortEnh_LevelAdjustMon((BattleMon*)&mon->species, rule_category))) { // PORT: level adjustment
                     mon->flags |= 4;
                 }
             } else if (!(D_80064C5C[mon->species - 1].cupEligibilityFlags & 1)) {

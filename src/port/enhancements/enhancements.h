@@ -55,6 +55,14 @@ void Port_Enh_SetOrderQueueEnabled(int on);
 // memory). gEnhancements.RentalNavigation, PORT_RENTAL_NAVIGATION=0/1. The game side is in free_battle_setup_4.c.
 int Port_Enh_RentalNavigationEnabled(void);
 void Port_Enh_SetRentalNavigationEnabled(int on);
+// Level adjustment (LEVEL_ADJUSTMENT): Game Boy Pokémon outside the L50-55 / L1-30 rules' levels are levelled to fit
+// on the entry screen. gEnhancements.LevelAdjustment, PORT_LEVEL_ADJUSTMENT=0/1. The game side is level_adjustment.c.
+int Port_Enh_LevelAdjustmentEnabled(void);
+void Port_Enh_SetLevelAdjustmentEnabled(int on);
+// Trade-back moves legal (TRADEBACK_MOVES_LEGAL): Zero's moveset check also accepts moves from Gold/Silver/Crystal via
+// the Time Capsule. gEnhancements.TradebackMovesLegal, PORT_TRADEBACK_MOVES_LEGAL=0/1. Game side: tradeback_legality.c.
+int Port_Enh_TradebackMovesLegalEnabled(void);
+void Port_Enh_SetTradebackMovesLegalEnabled(int on);
 
 // Seeded Lv. 50 tournament (game_specific/0/SEEDED_LV_50_TOURNAMENT; the game side is lv50_seed.c): gEnhancements.SeededLv50
 // (PORT_SEEDED_LV50=0/1) and the seed, gEnhancements.SeededLv50Seed (-1 = none, kept between runs). A seed is a state

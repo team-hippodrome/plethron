@@ -26,3 +26,6 @@ PORT_HUE_CARD,L・R・スティック・じゅうじキー：いろ　B：もど
 SUMMARY_TYPE,タイプ／,move description header
 SUMMARY_POWER,いりょく／,move description header
 SUMMARY_ACCURACY,めいちゅう／,move description header
+PORT_LEVEL_ADJUST_CHANGED,%s：レベル %d → %d,
+PORT_LEVEL_ADJUST_MIN,%sは レベル %dより さげられません（てにはいる いちばん ひくい レベル）,
+PORT_LEVEL_ADJUST_MOVES,%sは レベル %dまで さげられません：%s,

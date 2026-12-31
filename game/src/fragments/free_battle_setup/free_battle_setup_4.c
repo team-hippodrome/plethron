@@ -404,6 +404,7 @@ void FreeBattle_DrawRentalScreen(FreeBattleEntryScreen* entry) {
             func_800189C0(sMonIconRenderer, 0);
             BgStage_DrawFrame();
             ScrollList_DrawItems(&entry->teamList, entry->window.frame.x + 6, entry->window.frame.y + 22, 0xFFF, (intptr_t)entry->playerTeams);
+            PortEnh_LevelAdjustDraw(entry); // PORT: level adjustment enhancement (why a Pokémon was levelled or refused)
             PortEnh_EntryHueDraw(entry, 1); // PORT: hue choice enhancement (the colour card Z opens)
             break;
         case 2:
@@ -435,6 +436,7 @@ void FreeBattle_DrawRentalScreen(FreeBattleEntryScreen* entry) {
             FreeBattle_DrawRentalListWindow(entry, 0);
             FreeBattle_DrawTeamWindowPanels(entry);
             FreeBattle_DrawShortageWarning(&entry->shortageWarning);
+            PortEnh_LevelAdjustDraw(entry); // PORT: level adjustment enhancement
             break;
         case 5:
             func_800189C0(sMonIconRenderer, 0);

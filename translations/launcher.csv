@@ -659,3 +659,55 @@ do botão combo (Comodidade). Usado só com Mapear.","콤보 버튼의 매핑에
 (편의 기능). 매핑에서만 사용합니다.","Les boutons affichés par les menus de combat tant que LZ est maintenu avec Associer
 du bouton combo (Confort). Utilisé seulement avec Associer.","I pulsanti mostrati dai menu di lotta mentre LZ è premuto con Mappa del pulsante
 combo (Comodità). Usato solo con Mappa.",
+LAUNCHER_LEVEL_ADJUSTMENT,Level adjustment,レベル調整,Ajuste de nivel,Level-Anpassung,Ajuste de nível,레벨 조정,Ajustement du niveau,Adattamento livello,
+LAUNCHER_LEVEL_ADJUSTMENT_HINT,"Game Boy Pokémon whose level is outside the Lv. 50-55 or L1-30 rules are levelled to
+fit when you pick them: up to 50, or down to 30 (L1-30) or 51 (Lv. 50-55, three add up
+to 155). Never below the lowest level the Pokémon can be obtained at, nor if its moves
+would be illegal at the new level (Gold/Silver/Crystal trade-backs count). Your save is never changed.
+Off by default.","L50〜55やL1〜30のルールに合わないレベルのゲームボーイのポケモンを、選んだときに
+レベルを合わせます：50まで上げるか、30（L1〜30）または51（L50〜55、3匹の合計155）まで
+下げます。そのポケモンを手に入れられる最低レベルより下には下げず、新しいレベルで技が
+不正になるときも下げません（金・銀・クリスタルからの技も正規として数えます）。
+セーブデータは変わりません。初期設定はオフ。","Los Pokémon de Game Boy cuyo nivel no cumple las reglas Nv. 50-55 o L1-30 se ajustan
+al elegirlos: suben a 50, o bajan a 30 (L1-30) o 51 (Nv. 50-55, tres suman 155). Nunca
+por debajo del nivel más bajo al que se puede obtener el Pokémon, ni si sus movimientos
+serían ilegales en el nuevo nivel (cuentan los de Oro/Plata/Cristal). Tu partida no cambia.
+Desactivado por defecto.","Game-Boy-Pokémon, deren Level nicht zu den Regeln Lv. 50-55 oder L1-30 passt, werden
+beim Auswählen angepasst: auf 50 hoch, oder auf 30 (L1-30) bzw. 51 (Lv. 50-55, drei
+ergeben 155) herunter. Nie unter das niedrigste Level, auf dem man das Pokémon bekommen
+kann, und nicht, wenn seine Attacken auf dem neuen Level unzulässig wären (Attacken aus
+Gold/Silber/Kristall zählen). Dein Spielstand wird nie geändert. Standardmäßig aus.","Pokémon do Game Boy cujo nível não cumpre as regras Nv. 50-55 ou L1-30 são ajustados
+ao escolhê-los: sobem para 50, ou descem para 30 (L1-30) ou 51 (Nv. 50-55, três somam
+155). Nunca abaixo do menor nível em que o Pokémon pode ser obtido, nem se seus golpes
+ficariam ilegais no novo nível (os de Gold/Silver/Crystal contam). Seu save nunca muda.
+Desligado por padrão.","레벨이 Lv.50-55 또는 L1-30 규칙에 맞지 않는 게임보이 포켓몬을 고를 때 레벨을 맞춥니다:
+50으로 올리거나, 30(L1-30) 또는 51(Lv.50-55, 세 마리 합계 155)로 내립니다. 그 포켓몬을
+얻을 수 있는 가장 낮은 레벨 아래로는 내리지 않고, 새 레벨에서 기술이 부정이 될 때도
+내리지 않습니다(금·은·크리스탈에서 온 기술도 인정). 세이브 데이터는 바뀌지 않습니다.
+기본값은 끔.","Les Pokémon Game Boy dont le niveau ne respecte pas les règles Niv. 50-55 ou L1-30 sont
+ajustés quand vous les choisissez : montés à 50, ou descendus à 30 (L1-30) ou 51
+(Niv. 50-55, trois totalisent 155). Jamais sous le niveau le plus bas où le Pokémon peut
+être obtenu, ni si ses capacités deviennent illégales au nouveau niveau (celles d'Or/Argent/
+Cristal comptent). Votre sauvegarde n'est jamais modifiée. Désactivé par défaut.","I Pokémon del Game Boy il cui livello non rispetta le regole Liv. 50-55 o L1-30 vengono
+adattati quando li scegli: portati a 50, o abbassati a 30 (L1-30) o 51 (Liv. 50-55, tre
+sommano 155). Mai sotto il livello più basso a cui si può ottenere il Pokémon, né se le
+sue mosse diventerebbero illegali al nuovo livello (contano quelle di Oro/Argento/Cristallo).
+Il salvataggio non viene mai modificato. Disattivato di default.",Enhancements > Gameplay: level adjustment (LEVEL_ADJUSTMENT)
+LAUNCHER_TRADE_BACK_MOVES_LEGAL,Trade-back moves legal,通信交換の技を正規に,Movimientos retro legales,Rücktausch-Attacken erlaubt,Golpes retro legais,역교환 기술 인정,Capacités rétro légales,Mosse retro legali,
+LAUNCHER_TRADE_BACK_MOVES_LEGAL_HINT,"The game's moveset check also accepts moves your Pokémon got through the Time Capsule
+from Gold, Silver or Crystal (a lower level-up level, a TM, a move tutor, an egg move or
+a move bred from both parents), so its trainer's name isn't tinted in battle. Off by default.","ゲームの技チェックが、タイムカプセルで金・銀・クリスタルから覚えた技（低いレベルでの
+レベルアップ、わざマシン、技教え、タマゴ技、両親から遺伝した技）も正規として認めるので、
+バトルでトレーナー名の色が変わりません。初期設定はオフ。","La comprobación de movimientos del juego acepta también los obtenidos con la Cápsula del
+Tiempo desde Oro, Plata o Cristal (nivel menor, MT, tutor, movimiento huevo o heredado de
+ambos padres), así que el nombre del entrenador no cambia de color. Desactivado por defecto.","Die Attacken-Prüfung des Spiels akzeptiert auch Attacken, die dein Pokémon per Zeitkapsel
+aus Gold, Silber oder Kristall hat (niedrigeres Level, TM, Attacken-Lehrer, Ei-Attacke oder
+von beiden Eltern vererbt), daher wird der Trainername im Kampf nicht eingefärbt. Standardmäßig aus.","A verificação de golpes do jogo também aceita golpes obtidos pela Cápsula do Tempo de
+Gold, Silver ou Crystal (nível menor, TM, tutor, golpe de ovo ou herdado dos dois pais),
+então o nome do treinador não muda de cor na batalha. Desligado por padrão.","게임의 기술 검사가 타임캡슐로 금·은·크리스탈에서 얻은 기술(더 낮은 레벨업, 기술머신,
+기술 가르침, 알 기술, 양 부모에게서 유전된 기술)도 인정하므로 배틀에서 트레이너 이름의
+색이 바뀌지 않습니다. 기본값은 끔.","La vérification des capacités du jeu accepte aussi celles obtenues par la Capsule Temporelle
+depuis Or, Argent ou Cristal (niveau plus bas, CT, Donneur de capacités, capacité Œuf ou
+héritée des deux parents) : le nom du Dresseur n'est plus teinté en combat. Désactivé par défaut.","Il controllo delle mosse del gioco accetta anche quelle ottenute con la Capsula del Tempo da
+Oro, Argento o Cristallo (livello più basso, MT, Insegnamosse, mossa uovo o ereditata da
+entrambi i genitori), quindi il nome dell'allenatore non si colora in lotta. Disattivato di default.",Enhancements > Gameplay: trade-back moves legal (TRADEBACK_MOVES_LEGAL)

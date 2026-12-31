@@ -2341,12 +2341,24 @@ class LauncherWindow : public Ship::GuiWindow {
     // Enhancements > Gameplay: changes to the game's own tournaments
     float GameplayRows(float x, float y, float w) {
         float ry = y;
-        const int c = EnhancementRow(x, w, ry, N_("Seeded Lv. 50"), "seeded", { N_("On"), N_("Off") }, Port_Enh_SeededLv50Enabled() != 0 ? 0 : 1,
+        int c = EnhancementRow(x, w, ry, N_("Seeded Lv. 50"), "seeded", { N_("On"), N_("Off") }, Port_Enh_SeededLv50Enabled() != 0 ? 0 : 1,
                                      LT("Seeded Lv. 50 tournament: press Z on the Lv. 50-55 Tournament menu (before you pick\n"
                                         "your Pokémon) to enter a seed, 0 to 3FFFFFFF. The same seed always gives the same\n"
                                         "order of the eight opponents; Z in the seed window goes back to the random order.\n"
                                         "Off by default."));
         if (c >= 0) Port_Enh_SetSeededLv50Enabled(c == 0 ? 1 : 0);
+        c = EnhancementRow(x, w, ry, N_("Level adjustment"), "leveladjust", { N_("On"), N_("Off") }, Port_Enh_LevelAdjustmentEnabled() != 0 ? 0 : 1,
+                           LT("Game Boy Pokémon whose level is outside the Lv. 50-55 or L1-30 rules are levelled to\n"
+                              "fit when you pick them: up to 50, or down to 30 (L1-30) or 51 (Lv. 50-55, three add up\n"
+                              "to 155). Never below the lowest level the Pokémon can be obtained at, nor if its moves\n"
+                              "would be illegal at the new level (Gold/Silver/Crystal trade-backs count). Your save is never changed.\n"
+                              "Off by default."));
+        if (c >= 0) Port_Enh_SetLevelAdjustmentEnabled(c == 0);
+        c = EnhancementRow(x, w, ry, N_("Trade-back moves legal"), "tradeback", { N_("On"), N_("Off") }, Port_Enh_TradebackMovesLegalEnabled() != 0 ? 0 : 1,
+                           LT("The game's moveset check also accepts moves your Pokémon got through the Time Capsule\n"
+                              "from Gold, Silver or Crystal (a lower level-up level, a TM, a move tutor, an egg move or\n"
+                              "a move bred from both parents), so its trainer's name isn't tinted in battle. Off by default."));
+        if (c >= 0) Port_Enh_SetTradebackMovesLegalEnabled(c == 0);
         return ry;
     }
 

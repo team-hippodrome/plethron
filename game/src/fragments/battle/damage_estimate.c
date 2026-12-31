@@ -62,6 +62,7 @@ extern char** sBattleControllerDisconnectedMessage;
 
 #include "m2c_macros.h"
 #include "StadionPort.h" // PORT: Port_Xcheck*
+#include "battle_enhancements.h" // PORT: trade-back moves legal enhancement
 
 u16 BattleAi_ApplyMoveEffectDamageOverride(BattleMonRuntime* arg0, BattleMonRuntime* arg1); // PORT: signature from the definition (fragments/battle/damage_estimate.c)
 void BattleAi_ClampDamageRatio(void);
@@ -414,6 +415,7 @@ void Battle_CheckMovesetLegality(ActivePokemon* arg0) {
     if (D_8218C930[state->species - 1][1] != 0) {
         Battle_MarkLegalMovesForSpecies(arg0, D_8218C930[state->species - 1][1] - 1);
     }
+    PortEnh_TradebackLegality(arg0); // PORT: trade-back moves legal enhancement
 }
 
 /**

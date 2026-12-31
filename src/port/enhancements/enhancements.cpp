@@ -174,6 +174,22 @@ extern "C" void Port_Enh_SetRentalNavigationEnabled(int on) {
     SetSetting("gEnhancements.RentalNavigation", on);
 }
 
+extern "C" int Port_Enh_LevelAdjustmentEnabled(void) {
+    return Setting("PORT_LEVEL_ADJUSTMENT", "gEnhancements.LevelAdjustment");
+}
+
+extern "C" void Port_Enh_SetLevelAdjustmentEnabled(int on) {
+    SetSetting("gEnhancements.LevelAdjustment", on);
+}
+
+extern "C" int Port_Enh_TradebackMovesLegalEnabled(void) {
+    return Setting("PORT_TRADEBACK_MOVES_LEGAL", "gEnhancements.TradebackMovesLegal");
+}
+
+extern "C" void Port_Enh_SetTradebackMovesLegalEnabled(int on) {
+    SetSetting("gEnhancements.TradebackMovesLegal", on);
+}
+
 extern "C" int Port_Enh_SeededLv50Enabled(void) {
     return Setting("PORT_SEEDED_LV50", "gEnhancements.SeededLv50");
 }
