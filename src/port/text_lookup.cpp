@@ -771,7 +771,7 @@ void Port_Names_SetStyle(int style) {
     CVarSave();
 }
 
-// Whether Portuguese keeps the moves' English names (Options > Move names): port setting gPort.EnglishMoveNames, off
+// Whether Portuguese keeps the moves' English names (Options > Move names): port setting gPort.EnglishMoveNames, on
 // by default, or the debug override PORT_MOVE_NAMES=en|pt.
 static int sMoveNamesTest = -1; // Port_Text_SelfTest only
 
@@ -787,7 +787,7 @@ int Port_MoveNames_English(void) {
     if (sForced >= 0) {
         return sForced;
     }
-    return CVarGetInteger("gPort.EnglishMoveNames", 0) != 0;
+    return CVarGetInteger("gPort.EnglishMoveNames", 1) != 0;
 }
 
 void Port_MoveNames_SetEnglish(int english) {

@@ -45,7 +45,7 @@ int Port_PokedexNameOrder_Enabled(void);
 enum PortNameStyle { PORT_NAMES_LOCALIZED = 0, PORT_NAMES_TRANSLITERATED = 1 };
 int Port_Names_GetStyle(void);
 void Port_Names_SetStyle(int style);
-// Whether Portuguese keeps the moves' English names (port setting gPort.EnglishMoveNames, off by default; Options >
+// Whether Portuguese keeps the moves' English names (port setting gPort.EnglishMoveNames, on by default; Options >
 // Move names, shown in Portuguese only) instead of the Portuguese ones in translations/pt_moves.csv, and saving a new
 // choice. Portuguese has no official translation, and some players prefer the names they know.
 int Port_MoveNames_English(void);

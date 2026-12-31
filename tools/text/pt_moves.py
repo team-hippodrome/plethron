@@ -6,7 +6,7 @@
 
 Portuguese has no official translation of the moves' names, and the `pt` cells of ai.csv and human.csv keep the
 English ones. pt_moves.csv holds the same strings with the Portuguese names, used while Options > Move names is
-Portuguese (port setting gPort.EnglishMoveNames = 0, the default); with English the port reads the tables as before.
+Portuguese (port setting gPort.EnglishMoveNames = 0); with English, the default, the port reads the tables as before.
 
 The file has two kinds of rows:
 - `*_MOVE_NAME`: the Portuguese name of each move, kept by hand (from stadion's T25 `pt` column, Title Case).
