@@ -80,7 +80,8 @@ set(PORT_ENH_GAME_SOURCES
   ${CMAKE_CURRENT_SOURCE_DIR}/src/port/enhancements/cheats_battle.c
   ${CMAKE_CURRENT_SOURCE_DIR}/src/port/enhancements/statexp_difficulty.c
   ${CMAKE_CURRENT_SOURCE_DIR}/src/port/enhancements/lv50_seed.c
-  ${CMAKE_CURRENT_SOURCE_DIR}/src/port/enhancements/level_adjustment.c)
+  ${CMAKE_CURRENT_SOURCE_DIR}/src/port/enhancements/level_adjustment.c
+  ${CMAKE_CURRENT_SOURCE_DIR}/src/port/enhancements/tradeback_legality.c)
 
 # llvm-mingw (libc++) cannot link C++ libraries that vcpkg built with a GCC MinGW (libstdc++). vcpkg's stock
 # *-mingw-static triplets take whichever *-w64-mingw32-gcc comes first on PATH, so catch that here instead of at the

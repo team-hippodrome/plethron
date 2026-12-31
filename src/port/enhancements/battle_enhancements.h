@@ -88,6 +88,10 @@ void PortEnh_LevelAdjustReset(void);
 s32 PortEnh_LevelAdjustMon(BattleMon* mon, s32 rule_category);
 struct FreeBattleEntryScreen;
 void PortEnh_LevelAdjustDraw(struct FreeBattleEntryScreen* entry);
+// Trade-back moves legal (tradeback_legality.c): after Battle_CheckMovesetLegality, clears the flag of each move the
+// species can know at its level through Gen II trade-backs.
+struct ActivePokemon;
+void PortEnh_TradebackLegality(struct ActivePokemon* pokemon);
 // Tournaments: the COM team just loaded (opponent setting) and 1P's rentals (rental setting, from Zero's own stat exp).
 struct TeamRoster;
 struct ExtendedRosterInfo;

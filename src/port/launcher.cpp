@@ -2350,10 +2350,15 @@ class LauncherWindow : public Ship::GuiWindow {
         c = EnhancementRow(x, w, ry, N_("Level adjustment"), "leveladjust", { N_("On"), N_("Off") }, Port_Enh_LevelAdjustmentEnabled() != 0 ? 0 : 1,
                            LT("Game Boy Pokémon whose level is outside the Lv. 50-55 or L1-30 rules are levelled to\n"
                               "fit when you pick them: up to 50, or down to 30 (L1-30) or 51 (Lv. 50-55, three add up\n"
-                              "to 155). Never below the lowest level the Pokémon can be obtained at, nor while it knows\n"
-                              "a move it only learns by level-up above the new level. Your save is never changed.\n"
+                              "to 155). Never below the lowest level the Pokémon can be obtained at, nor if its moves\n"
+                              "would be illegal at the new level (Gold/Silver/Crystal trade-backs count). Your save is never changed.\n"
                               "Off by default."));
         if (c >= 0) Port_Enh_SetLevelAdjustmentEnabled(c == 0);
+        c = EnhancementRow(x, w, ry, N_("Trade-back moves legal"), "tradeback", { N_("On"), N_("Off") }, Port_Enh_TradebackMovesLegalEnabled() != 0 ? 0 : 1,
+                           LT("The game's moveset check also accepts moves your Pokémon got through the Time Capsule\n"
+                              "from Gold, Silver or Crystal (a lower level-up level, a TM, a move tutor, an egg move or\n"
+                              "a move bred from both parents), so its trainer's name isn't tinted in battle. Off by default."));
+        if (c >= 0) Port_Enh_SetTradebackMovesLegalEnabled(c == 0);
         return ry;
     }
 
