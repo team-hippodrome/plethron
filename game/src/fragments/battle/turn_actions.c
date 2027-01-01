@@ -16,8 +16,6 @@ void BattleScene_ClearCameraOffsetVectors(void); // PORT: signature from the def
 void BattleScene_ResetAnimationStep(void); // PORT: signature from the definition (fragments/battle/owner_animation.c)
 extern Vec3f D_8218B630; // PORT: was M2C_UNK, its floats were passed as int bits
 extern f32 D_FLT_82189354[][4];
-// FAKE: sBattleScene.scene under a second symbol at the same address; BattleScene_MoveIntroCameraBelow
-// mixes it with sBattleScene, which is needed to match (IDO does not see the two alias).
 s32 Audio_StopSoundByCategory(s32, u32);
 u16 Battle_GetActiveMonHp(ActivePokemon* active_pokemon); // PORT: signature from the definition (fragments/battle/participants.c)
 void Camera_ComputeEyeFromAngles(Vec3f* from, Vec3f* to, f32 dist, s16 rotation_x, s16 rotation_y); // PORT: signature from the definition (matrix.c)
