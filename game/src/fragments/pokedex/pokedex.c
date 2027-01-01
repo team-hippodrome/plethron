@@ -28,7 +28,7 @@ void Menu_Init(Menu* arg0, ByteMatrix* arg1, u16* arg2, MenuDrawItemFunc arg3, s
 void Window_SetRect(s32* arg0, s32 x, s32 y, s32 w, s32 h);
 
 extern Gfx D_80060290[];
-extern Gfx D_80060398[4]; // PORT: sized (open, the data after its G_ENDDL was lifted as commands)
+extern Gfx gUiRestoreTextureDL[4]; // PORT: sized (open, the data after its G_ENDDL was lifted as commands)
 extern u8 D_04002BA8[];
 extern u8 D_04002ED0[];
 /**
@@ -40,7 +40,7 @@ extern u8 D_04002ED0[];
 void Pokedex_DrawOwnedIcon(s32 x, s32 y, s32 is_held) {
     gSPDisplayList(gDisplayListHead++, D_80060290);
     Gfx_DrawTextureRgba16(x, y, 20, 20, is_held ? D_04002BA8 : D_04002ED0, 0x14, 0x200000);
-    gSPDisplayList(gDisplayListHead++, D_80060398);
+    gSPDisplayList(gDisplayListHead++, gUiRestoreTextureDL);
 }
 
 s32 Species_GetKanaOrderEntry();
@@ -66,7 +66,7 @@ extern Gfx D_80060270[];
 extern Color_RGBA8 D_8A1057D4;
 extern Color_RGBA8 D_8A1057D8;
 extern char D_8A12FC30[];
-void func_80029028(s32, s32, s32, s32, Color_RGBA8);
+void Trade_DrawSolidFillRect(s32, s32, s32, s32, Color_RGBA8);
 void Ui_FillRectHighlighted(s32, s32, s32, s32, Color_RGBA8);
 void Font_SetColorForFlags(s32);
 /**
@@ -89,9 +89,9 @@ void Pokedex_DrawListRow(s32 x, s32 y, char* item, s32 row, s32 flags, s32* sort
     }
     progress = GbSave_GetSpeciesProgressLevel(sGbPort, idx + 1);
     gSPDisplayList(gDisplayListHead++, D_80060270);
-    func_80029028(x, y, 260, 1, D_8A1057D8);
-    func_80029028(x, y + 35, 260, 1, D_8A1057D8);
-    func_80029028(x, y + 1, 260, 34, D_8A1057D4);
+    Trade_DrawSolidFillRect(x, y, 260, 1, D_8A1057D8);
+    Trade_DrawSolidFillRect(x, y + 35, 260, 1, D_8A1057D8);
+    Trade_DrawSolidFillRect(x, y + 1, 260, 34, D_8A1057D4);
     if (flags & 0x10) {
         Ui_FillRectHighlighted(x + 3, y + 3, 254, 30, D_8A1057D4);
     }
@@ -112,7 +112,6 @@ void Pokedex_DrawListRow(s32 x, s32 y, char* item, s32 row, s32 flags, s32* sort
     Font_EndTexturedTextRendering();
 }
 
-void func_80027410(ByteMatrix* arg0, void* arg1, s32 arg2, s32 arg3, s32 arg4); // PORT: matches TableView_Initialize
 M2C_UNK ScrollList_Init(s8 *, s8 *, s8 *, M2C_UNK, M2C_UNK *, s32, s32); /* extern */
 extern M2C_UNK D_8A12FC38;
 
@@ -128,21 +127,20 @@ void Pokedex_InitListWindow(PokedexListWindow* list_window, s32 x, s32 y) {
     list_window->window.state = 0;
     list_window->window.frame.style = 0x801;
     list_window->window.title = (char*)&D_8A12FC38; // PORT: the lifter keeps this text as bytes (tools/zero/gen_lift.py)
-    func_80027410((s8*)&list_window->entries, D_80064C5C, sizeof(SpeciesInfo), 0x97, 0x97); // PORT: host stride
+    TableView_Initialize((s8*)&list_window->entries, D_80064C5C, sizeof(SpeciesInfo), 0x97, 0x97); // PORT: host stride
     ScrollList_Init((s8*)&list_window->list, (s8*)&list_window->entries, (s8*)list_window->itemFlags, 8, &Pokedex_DrawListRow, 260, 36);
     list_window->sortByKana = 0;
     list_window->list.options |= 0x10000;
 }
 
-s32 func_8002AE6C(Window* window); // PORT: matches Window_UpdateAndDrawFrame
 s32 Ui_DrawTexturedDivider(s32, s32, s32, void*);
-void func_80029028(s32, s32, s32, s32, Color_RGBA8);
+void Trade_DrawSolidFillRect(s32, s32, s32, s32, Color_RGBA8);
 void ScrollList_DrawInlineItems(ScrollList* menu, s32 x, s32 y, s32 mask, intptr_t arg4); // PORT: matches the definition
 extern struct FrameTextures D_8007356C; // PORT: typed so the lifter widens its texture pointers (was raw bytes)
 extern u8 D_800734A8[];
 extern Gfx D_80060270[];
 extern Gfx D_80060290[];
-extern Gfx D_80060398[4]; // PORT: sized (open, the data after its G_ENDDL was lifted as commands)
+extern Gfx gUiRestoreTextureDL[4]; // PORT: sized (open, the data after its G_ENDDL was lifted as commands)
 extern u8 D_04005890[];
 extern Color_RGBA8 D_8A1057DC;
 extern char D_8A12FC48[];
@@ -156,11 +154,11 @@ extern char D_8A12FC5C[];
 void Pokedex_DrawListWindow(PokedexListWindow* list_window, u32 flags) {
     char* str;
 
-    if (func_8002AE6C(&list_window->window) == 0) { // PORT: m2c dropped a0 (the window)
+    if (Window_UpdateAndDrawFrame(&list_window->window) == 0) { // PORT: m2c dropped a0 (the window)
         Ui_DrawTexturedDivider(list_window->window.frame.x, list_window->window.frame.y + 325, list_window->window.frame.width, &D_8007356C);
         ScrollList_DrawInlineItems(&list_window->list, list_window->window.frame.x + 6, list_window->window.frame.y + 22, flags | 0xFFED, (uintptr_t)&list_window->sortByKana);
         gSPDisplayList(gDisplayListHead++, D_80060270);
-        func_80029028(list_window->window.frame.x + 6, list_window->window.frame.y + 332, list_window->window.frame.width - 12, 28, D_8A1057DC);
+        Trade_DrawSolidFillRect(list_window->window.frame.x + 6, list_window->window.frame.y + 332, list_window->window.frame.width - 12, 28, D_8A1057DC);
         Font_BeginTranslucentTextRendering();
         Gfx_SetEnvColor(D_800734A8[0], D_800734A8[1], D_800734A8[2], D_800734A8[3]);
         Font_SetActive(8, 0);
@@ -176,11 +174,11 @@ void Pokedex_DrawListWindow(PokedexListWindow* list_window, u32 flags) {
         Font_EndTexturedTextRendering();
         gSPDisplayList(gDisplayListHead++, D_80060290);
         Gfx_DrawTextureRgba16(list_window->window.frame.x + 216, list_window->window.frame.y + 336, 20, 20, D_04005890, 0x14, 0x200000);
-        gSPDisplayList(gDisplayListHead++, D_80060398);
+        gSPDisplayList(gDisplayListHead++, gUiRestoreTextureDL);
     }
 }
 
-extern struct Controller* gPlayer1Controller; // PORT: gPlayer1Controller, a pointer
+extern struct Controller* gPlayer1Controller; // PORT: a pointer
 s32 ScrollList_UpdateCursor(unk_func_8820BE14_02C_038*);
 
 /**
@@ -234,7 +232,6 @@ void Pokedex_InitCountsWindow(Window* window, s32 x, s32 y) {
     *(Rgba8A100620*)&window->frame.color2 = D_8A1057E4;
 }
 
-s32 func_8002AE6C(Window* window); // PORT: matches Window_UpdateAndDrawFrame
 s32 GbSave_CountSeenSpecies(s32);
 s32 GbSave_CountOwnedSpecies(s32);
 s32 GbSave_CountHeldSpecies(s32);
@@ -251,7 +248,7 @@ extern char D_8A12FCA4[];
  * Seen in play (2026-11-14): 20 / 5 / 1 for a save with 20 seen, 5 caught and Bulbasaur in the party.
  */
 void Pokedex_DrawCounts(Window* window) {
-    if (func_8002AE6C(window) == 0) { // PORT: m2c dropped a0 (the window)
+    if (Window_UpdateAndDrawFrame(window) == 0) { // PORT: m2c dropped a0 (the window)
         Font_BeginTranslucentTextRendering();
         Font_SetActive(8, 0);
         Gfx_SetEnvColor(0x9C, 0xCC, 0x98, 0xFF); // #9CCC98FF
@@ -288,7 +285,6 @@ void Pokedex_DrawActionMenuRow(s32 x, s32 y, char* label, s32 row, s32 flags) {
 }
 
 extern char* D_8A1057E8[]; // PORT: the four menu strings (was M2C_UNK)
-void func_80027804(PointerList* arg0, void** arg1, s32 arg2, s32 arg3); // PORT: matches PointerList_Initialize
 /**
  * Sets up the action menu window, 180x168 at (x, y), with the 4 rows of D_8A1057E8 (データをみる "view data",
  * なきごえ "cry", ぶんぷをみる "view habitat", やめる "quit") drawn by Pokedex_DrawActionMenuRow.
@@ -303,12 +299,11 @@ void Pokedex_InitActionMenuWindow(PokedexMenuWindow* menu_window, s32 x, s32 y) 
     menu_window->window.state = 0;
     menu_window->window.frame.style = 0x1000;
     menu_window->window.frame.color = D_8A1057D4;
-    func_80027804((s8*)&menu_window->items, (void**)D_8A1057E8, 4, 4);
+    PointerList_Initialize((s8*)&menu_window->items, (void**)D_8A1057E8, 4, 4);
     Menu_Init((s8*)&menu_window->menu, (s8*)&menu_window->items, (s8*)menu_window->itemFlags, &Pokedex_DrawActionMenuRow, 168, 36);
     menu_window->menu.options |= 0x10000;
 }
 
-s32 func_8002AE6C(Window* window); // PORT: matches Window_UpdateAndDrawFrame
 void Menu_DrawItems(Menu* arg0, s32 arg1, s32 arg2, s32 arg3, intptr_t arg4); // PORT: matches the definition
 
 /**
@@ -316,12 +311,12 @@ void Menu_DrawItems(Menu* arg0, s32 arg1, s32 arg2, s32 arg3, intptr_t arg4); //
  * Seen in play (2026-11-14): データをみる / なきごえ / ぶんぷをみる / やめる beside the list.
  */
 void Pokedex_DrawActionMenu(PokedexMenuWindow* menu_window, s32 flags) {
-    if (func_8002AE6C(&menu_window->window) == 0) { // PORT: m2c dropped a0 (the window)
+    if (Window_UpdateAndDrawFrame(&menu_window->window) == 0) { // PORT: m2c dropped a0 (the window)
         Menu_DrawItems((s8*)&menu_window->menu, menu_window->window.frame.x + 6, menu_window->window.frame.y + 12, flags | 0xFFED, 0);
     }
 }
 
-s32 Ui_GetSelectionDirection(Controller* arg0); // PORT: matches Ui_GetSelectionDirection
+s32 Ui_GetSelectionDirection(Controller* arg0); // PORT: matches the definition
 s32 Menu_UpdateCursor(Menu* arg0); // PORT: matches the definition
 
 /**
@@ -413,7 +408,7 @@ void Pokedex_DrawEntryInfo(s32 x, s32 y) {
     SpeciesInfo* entry = &D_80064C5C[sSelectedDexIndex];
 
     gSPDisplayList(gDisplayListHead++, D_80060270);
-    func_80029028(x, y, 290, 210, D_8A1057D4);
+    Trade_DrawSolidFillRect(x, y, 290, 210, D_8A1057D4);
     Ui_DrawTexturedFrameDecal(x + 8, y + 8, 274, 90, &D_800735C4);
     Font_BeginTranslucentTextRendering();
     Gfx_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF); // #FFFFFFFF
@@ -574,7 +569,6 @@ void Pokedex_DrawListWindow(PokedexListWindow*, u32);
 s32 Audio_PlaySystemSound(s32);
 void Cont_StartReadInputs(void);
 void Cont_ReadInputs(void);
-void func_8000B2F4(Controller* arg0); // PORT: matches Input_SetRepeatController
 /**
  * Pokédex screen 1, the ずかんもくじ list: runs frames until A on a seen species (returns 2, the action
  * menu) or B closes the windows (returns 0, quit). A on an unseen row only plays sound 8.
@@ -585,7 +579,7 @@ s32 Pokedex_RunIndexScreen(void) {
     s32 var_s4;
 
     var_s4 = 1;
-    func_8000B2F4(gPlayer1Controller);
+    Input_SetRepeatController(gPlayer1Controller);
     do {
         Cont_StartReadInputs();
         Cont_ReadInputs();
@@ -676,7 +670,6 @@ s32 Pokedex_HandleActionMenuResult(s32 menu_result, s32 *next_screen) {
  */
 void Cont_StartReadInputs(void);
 void Cont_ReadInputs(void);
-void func_8000B2F4(Controller* arg0); // PORT: matches Input_SetRepeatController
 s32 Pokedex_HandleActionMenuResult(s32 menu_result, s32* next_screen);
 
 /**
@@ -695,7 +688,7 @@ s32 Pokedex_RunActionMenu(void) {
 
     var_s3 = 2;
     sp50 = 0;
-    func_8000B2F4(gPlayer1Controller);
+    Input_SetRepeatController(gPlayer1Controller);
     do {
         Cont_StartReadInputs();
         Cont_ReadInputs();
@@ -729,7 +722,6 @@ s32 Pokedex_RunActionMenu(void) {
 
 extern PokeModelPreview* sModelPreview; // PORT: was s32
 extern u8 sEntryWindow[];
-u8* func_800196F8(PokeModelPreview* arg0); // PORT: matches PokeIcon_RenderPreview
 s32 Window_UpdateAnimation(Window* arg0);
 void Pokedex_DrawEntryWindow(Window*, u8*, s32); // PORT: matches the definition
 
@@ -743,7 +735,7 @@ s32 Pokedex_DrawEntryScreen(s32 unused, s32 progress) {
     u8* sp1C; // PORT: was s32
 
     GeoRender_AdvanceFrameCounter();
-    sp1C = func_800196F8(sModelPreview);
+    sp1C = PokeIcon_RenderPreview(sModelPreview);
     BgStage_DrawFrame();
     if (Window_UpdateAnimation(sEntryWindow) != 0) {
         Pokedex_DrawBackground();
@@ -787,7 +779,6 @@ void Pokedex_CreateModelPreview(ModelLoadContext* framebuffers, s32 species) { /
     PokeIcon_SetPreviewSpecies(sModelPreview, species, 0x108D);
 }
 
-void func_800199E4(DisplayObject* arg0); // PORT: matches ModelRenderer_ClearDisplayObject
 extern M2C_UNK D_8A12FE30;
 
 /**
@@ -795,7 +786,7 @@ extern M2C_UNK D_8A12FE30;
  * Seen in play (2026-11-14): ran when B closed フシギダネ's page.
  */
 void Pokedex_FreeModelPreview(void) {
-    func_800199E4(&D_8A12FE30);
+    ModelRenderer_ClearDisplayObject(&D_8A12FE30);
     MainPool_PopState(0x50494354);
 }
 
@@ -927,7 +918,6 @@ extern s32 sFadingOut;
 extern s32 D_8A105800_2;
 extern char D_8A12FD3C[]; // PORT: text (was M2C_UNK, lifted as swapped words)
 M2C_UNK GbSave_DrawSummaryBar(M2C_UNK, M2C_UNK *, M2C_UNK *, s32);
-Color_RGBA8 func_8002C8D8(Color_RGBA8 arg0, f32 arg1); // PORT: matches Color_InterpolateFromGray
 /**
  * BgStage_RunUntilCondition callback that fades the Pokédex background from gray to its green tint over 8
  * frames (sFadeTimer counting up), and on the next run back to gray (counting down, sFadingOut), with the
@@ -955,7 +945,7 @@ s32 Pokedex_DrawFadeFrame(UNUSED u8 unused) {
     }
     GbSave_DrawSummaryBar(0, var_a1, D_8A12FD3C, sSummaryPort);
     n = sFadeTimer;
-    *(Color_RGBA8*)&sp2C = func_8002C8D8(*(Color_RGBA8*)&D_8A1057D0, n / (f64)8.0f); // PORT: the color is the return value (the N64 ABI passed &sp2C)
+    *(Color_RGBA8*)&sp2C = Color_InterpolateFromGray(*(Color_RGBA8*)&D_8A1057D0, n / (f64)8.0f); // PORT: the color is the return value (the N64 ABI passed &sp2C)
     Ui_DrawTintedScreenBackground(56, 480, sp2C.r, sp2C.g, sp2C.b);
     if (sFadingOut == 0) {
         n = sFadeTimer;
@@ -1043,7 +1033,6 @@ void Pokedex_InitFramebuffers(void) {
     GfxImage_AttachDepthBuffer(sAreaMapStageContext->renderTargets[1], sp28);
 }
 
-void func_80027FF8(GbSavePortSummary* arg0, s32 arg1); // PORT: matches GbSave_BuildPortSummary
 void Pokedex_InitIndexWindows(PokedexIndexScreen*);
 
 /**
@@ -1053,7 +1042,7 @@ void Pokedex_InitIndexWindows(PokedexIndexScreen*);
 void Pokedex_InitIndexScreen(void) {
     sSummaryPort = GbSave_GetActivePort();
     if (sSummaryPort != -1) {
-        func_80027FF8(&sPortSummary, sSummaryPort);
+        GbSave_BuildPortSummary(&sPortSummary, sSummaryPort);
     }
     Pokedex_InitIndexWindows(&sIndexScreen);
 }
@@ -1061,12 +1050,12 @@ void Pokedex_InitIndexScreen(void) {
 extern u32 D_86806CD0[];
 extern s32 sHighestSeenIndex;
 extern s32 sSelectedDexIndex;
-extern u8 D_81000000[];
-extern u8 D_0015B1A0[];
-extern u8 D_0015E220[];
+extern u8 fragment31_TEXT_START[];
+extern u8 fragment31_ROM_START[];
+extern u8 fragment31_relocs_ROM_END[];
 extern u8 D_01000000[];
-extern u8 D_002E0BE0[];
-extern u8 D_002E2B90[];
+extern u8 common_menu1_ui_ROM_START[];
+extern u8 common_menu1_ui_ROM_END[];
 extern u8 D_04000000[];
 extern u8 D_00400F70[];
 extern u8 D_004076E0[];
@@ -1099,8 +1088,8 @@ s32 Pokedex_Main(UNUSED s32 arg0, UNUSED s32 arg1) {
     sIconFramebuffers = PokeIcon_AllocFramebuffers(1);
     PokeIcon_OpenModelArchives();
 
-    Fragment_Load(((((uintptr_t)D_81000000) & 0x0FF00000) >> 0x14) - 0x10, D_0015B1A0, D_0015E220);
-    Asset_LoadToSegment(((uintptr_t)D_01000000 & 0x0F000000) >> 0x18, D_002E0BE0, D_002E2B90, 0);
+    Fragment_Load(((((uintptr_t)fragment31_TEXT_START) & 0x0FF00000) >> 0x14) - 0x10, fragment31_ROM_START, fragment31_relocs_ROM_END);
+    Asset_LoadToSegment(((uintptr_t)D_01000000 & 0x0F000000) >> 0x18, common_menu1_ui_ROM_START, common_menu1_ui_ROM_END, 0);
     Asset_LoadToSegment(((uintptr_t)D_04000000 & 0x0F000000) >> 0x18, D_00400F70, D_004076E0, 0);
 
     StageLoader_UpdateSegments();

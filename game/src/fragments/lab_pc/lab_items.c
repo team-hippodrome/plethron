@@ -62,7 +62,6 @@ void LabList_InsertRowAtCursor(LabMonEntryList* list, s32 (*row)(s32, s32)) {
     ByteMatrix_InsertRow(((ScrollList*)list)->items, (s8*)row, ((ScrollList*)list)->cursor);
 }
 
-s32 func_800275E4(ByteMatrix* arg0, s32 arg1); // PORT: matches ByteMatrix_RemoveRow
 void ScrollList_SetCursorKeepOffset(s32*, s32);
 
 /**
@@ -71,7 +70,7 @@ void ScrollList_SetCursorKeepOffset(s32*, s32);
  * Removes one row from the grid referenced by the cursor list and fixes up
  * the cursor.  list->items is the table and list->cursor the current index.
  *
- *   1. func_800275E4(grid, index) is called.  This is ByteMatrix_RemoveRow
+ *   1. ByteMatrix_RemoveRow(grid, index) is called.  This is ByteMatrix_RemoveRow
  *      (name from symbol_addrs.txt; its code was read and agrees): it
  *      removes row `index` from a byte matrix whose row count is the word at
  *      offset 8 and whose row size is the word at offset 0xC, decrements
@@ -93,14 +92,13 @@ void ScrollList_SetCursorKeepOffset(s32*, s32);
  * list.
  */
 void LabList_RemoveSelectedEntry(ScrollList* list) {
-    func_800275E4(list->items, list->cursor);
+    ByteMatrix_RemoveRow(list->items, list->cursor);
     if (list->cursor >= list->items->count) {
         list->cursor -= 1;
     }
     ScrollList_SetCursorKeepOffset((s32*)list, list->cursor);
 }
 
-s32 func_800275E4(ByteMatrix* arg0, s32 arg1); // PORT: matches ByteMatrix_RemoveRow
 int ByteMatrix_InsertRow();
 void ScrollList_SetCursorKeepOffset(s32*, s32);
 
@@ -129,7 +127,7 @@ void LabItem_InsertItemStacks(ScrollList* list, s32 item_id, s32 quantity) { // 
         do {
             if (item_id == var_s2[0]) {
                 quantity += var_s2[1];
-                func_800275E4(list->items, i);
+                ByteMatrix_RemoveRow(list->items, i);
                 if (i < list->cursor) {
                     list->cursor--;
                 }
@@ -296,11 +294,10 @@ void LabItem_DrawBackground(void) {
 
 void Window_SetRect(s8*, s32, s32, s32, s32);
 void Window_InitLabeled(s8*, s32, s32, s32, Color_RGBA8, char*);
-void func_8000B2F4(Controller* arg0); // PORT: matches Input_SetRepeatController
 extern Color_RGBA8 D_8900A5C0;
 extern char D_89018460[];
 extern char D_89018468[];
-extern struct Controller* gPlayer1Controller; // PORT: gPlayer1Controller, a pointer
+extern struct Controller* gPlayer1Controller; // PORT: a pointer
 /**
  * Sets up a はい/いいえ question window with a title and text; the caller sets the cursor.
  * Seen in play (2026-11-14): 「ちゅうい！ ６４カセットに あきが ありません どれかけしますか？」 when the
@@ -319,20 +316,15 @@ void LabItem_InitConfirmWindow(LabItemConfirmWindow* win, s32 x, s32 y, char *ti
     win->choice.count = 2;
     win->choice.cursor = 0;
     win->choice.controller = (Controller*)gPlayer1Controller;
-    func_8000B2F4(gPlayer1Controller);
+    Input_SetRepeatController(gPlayer1Controller);
     win->text = text;
 }
 
-s32 func_8002AE6C(Window* window); // PORT: matches Window_UpdateAndDrawFrame
-void Font_SetActive(s32 mask, s32 arg1); // PORT: matches Font_SetActive
 void Font_Printf(s32 x, s32 y, const char* fmt, ...);
-void Gfx_SetEnvColor(s32 r, s32 g, s32 b, s32 a); // PORT: matches Gfx_SetEnvColor
 void Font_SetLineHeight(s32 arg0);                     /* extern */
-void Font_BeginTranslucentTextRendering(void); // PORT: matches Font_BeginTranslucentTextRendering
-void Font_EndTexturedTextRendering(void); // PORT: matches Font_EndTexturedTextRendering
 void Ui_DrawTexturedDivider(s32, s32, s32, void*);
 void Ui_FillRectPrimEnvColor(s32, s32, s32, s32, Color_RGBA8, Color_RGBA8);
-void func_80029028(s32, s32, s32, s32, Color_RGBA8);
+void Trade_DrawSolidFillRect(s32, s32, s32, s32, Color_RGBA8);
 void Window_DrawLabeled(s8*, s32);
 extern struct FrameTextures D_8007356C; // PORT: typed so the lifter widens its texture pointers (was raw bytes)
 extern u8 D_800734A8[];
@@ -346,11 +338,11 @@ extern Color_RGBA8 D_8900A5CC;
  * Seen in play (2026-11-14): drew both ちゅうい！ questions above.
  */
 void LabItem_DrawConfirmWindow(LabItemConfirmWindow* win) {
-    if (func_8002AE6C(&win->window) == 0) { // PORT: m2c dropped a0 (the window)
+    if (Window_UpdateAndDrawFrame(&win->window) == 0) { // PORT: m2c dropped a0 (the window)
         Ui_DrawTexturedDivider(win->window.frame.x, win->window.frame.y + 97, win->window.frame.width, &D_8007356C);
         Ui_FillRectPrimEnvColor(win->window.frame.x + 6, win->window.frame.y + 6, win->window.frame.width - 12, 92, D_8900A5C4, D_8900A5C8);
         gSPDisplayList(gDisplayListHead++, D_80060270);
-        func_80029028(win->window.frame.x + 6, win->window.frame.y + 104, win->window.frame.width - 12, 36, D_8900A5CC);
+        Trade_DrawSolidFillRect(win->window.frame.x + 6, win->window.frame.y + 104, win->window.frame.width - 12, 36, D_8900A5CC);
         Font_BeginTranslucentTextRendering();
         if (!win) { // karodo
         }
@@ -364,9 +356,8 @@ void LabItem_DrawConfirmWindow(LabItemConfirmWindow* win) {
     }
 }
 
-s32 Ui_HandleHorizontalSelectionInput(UiSelection* arg0); // PORT: matches Ui_HandleHorizontalSelectionInput
-s32 Ui_GetSelectionDirection(Controller* arg0); // PORT: matches Ui_GetSelectionDirection
-extern struct Controller* gPlayer1Controller; // PORT: gPlayer1Controller, a pointer
+s32 Ui_HandleHorizontalSelectionInput(UiSelection* arg0); // PORT: matches the definition
+extern struct Controller* gPlayer1Controller; // PORT: a pointer
 
 /**
  * Moves the はい/いいえ cursor. Returns 1 on はい, -1 on いいえ or B, otherwise 0.
@@ -417,12 +408,11 @@ void LabItem_InitCountSelector(LabItemCountSelector* sel, s32 x, s32 y, s32 max,
     sel->count.min = 1;
     sel->count.max = max;
     sel->count.digit = 0;
-    func_8000B2F4(gPlayer1Controller);
+    Input_SetRepeatController(gPlayer1Controller);
     sel->limit = limit;
     sel->state = 0;
 }
 
-void Gfx_DrawTextureRgba16(s32 x1, s32 y1, s32 draw_width, s32 height, u8* texture, s32 load_width, s32 texture_spread_x_mode); // PORT: matches Gfx_DrawTextureRgba16
 void Font_DrawCharAt(s32 x, s32 y, s32 chr);
 void Font_SetColorForFlags(s32);
 void Ui_DrawRoundedFrame(s32, s32, s32, s32, Color_RGBA8);
@@ -447,7 +437,7 @@ void LabItem_DrawCountSelector(LabItemCountSelector* sel) {
     s32 v;
     u8* img; // PORT: the arrow image addresses went through the s32 v
 
-    if (func_8002AE6C(&sel->window) == 0) {
+    if (Window_UpdateAndDrawFrame(&sel->window) == 0) {
         x = sel->window.frame.x - sel->count.digit * 22 + 54;
         gSPDisplayList(gDisplayListHead++, D_80073408);
         if (((u16*)gPlayer1Controller)[3] & 0x800) {
@@ -490,12 +480,10 @@ void LabItem_DrawCountSelector(LabItemCountSelector* sel) {
     }
 }
 
-s32 func_8002B638(UiNumberInput* arg0); // PORT: matches Ui_HandleNumericSelectionInput
-s32 Ui_GetSelectionDirection(Controller* arg0); // PORT: matches Ui_GetSelectionDirection
 void TextBox_Init(TextBox* arg0, char* arg1, s32 arg2, s32 arg3, u32 arg4); // PORT: matches the definition
 s32 Ui_CheckConfirmPressed(void* arg0); // PORT: matches the definition
 M2C_UNK Audio_PlaySystemSound(M2C_UNK);                     /* extern */
-extern struct Controller* gPlayer1Controller; // PORT: gPlayer1Controller, a pointer
+extern struct Controller* gPlayer1Controller; // PORT: a pointer
 extern M2C_UNK D_89018474;
 
 /**
@@ -512,7 +500,7 @@ s32 LabItem_UpdateCountSelector(LabItemCountSelector* sel) {
     temp_v0 = sel->state;
     switch (temp_v0) {                              /* irregular */
     case 0:
-        if (func_8002B638(&sel->count) == 0) {
+        if (Ui_HandleNumericSelectionInput(&sel->count) == 0) {
             temp_v0_2 = Ui_GetSelectionDirection(gPlayer1Controller);
             if (temp_v0_2 == -1) {
                 Audio_PlaySystemSound(3);
@@ -588,7 +576,6 @@ void LabItem_DisableRow(LabItemMenuWindow* win, s32 row) {
  * color tables.)
  */
 void Ui_FillRectHighlighted(s32, s32, s32, s32, Color_RGBA8);
-void Gfx_SetEnvColor(s32 r, s32 g, s32 b, s32 a); // PORT: matches Gfx_SetEnvColor
 extern Color_RGBA8 D_8900A5D4[];
 extern u8 D_800734A8[];
 /**
@@ -620,7 +607,6 @@ void LabItem_DrawMenuRow(s32 x, s32 y, char* str, UNUSED s32 index, s32 flags) {
 
 void Window_SetRect(s8*, s32, s32, s32, s32);
 void Menu_Init(Menu* arg0, ByteMatrix* arg1, u16* arg2, MenuDrawItemFunc arg3, s32 arg4, s32 arg5); // PORT: matches the definition
-void func_80027804(PointerList* arg0, void** arg1, s32 arg2, s32 arg3); // PORT: matches PointerList_Initialize
 /**
  * Sets up a menu window whose height fits `count` rows.
  * Seen in play (2026-11-13) in せいとん > どうぐを いどうする, A opened the three-row source window (てもちの どうぐ,
@@ -635,13 +621,12 @@ void LabItem_InitMenuWindow(LabItemMenuWindow* win, s32 x, s32 y, char** names, 
     win->window.animTimer = 0;
     win->window.frame.style = 0;
     *(Color_RGBA8*)&win->window.frame.color = D_8900A5BC;
-    func_80027804(&win->items, (void**)names, count, count);
+    PointerList_Initialize(&win->items, (void**)names, count, count);
     Menu_Init(&win->menu, (ByteMatrix*)&win->items, win->itemFlags, (MenuDrawItemFunc)LabItem_DrawMenuRow, 216, 28);
     win->menu.cursor = cursor;
     win->menu.options |= 0x10000;
 }
 
-s32 func_8002AE6C(Window* window); // PORT: matches Window_UpdateAndDrawFrame
 void Menu_DrawItems(Menu* arg0, s32 arg1, s32 arg2, s32 arg3, intptr_t arg4); // PORT: matches the definition
 
 /**
@@ -650,7 +635,7 @@ void Menu_DrawItems(Menu* arg0, s32 arg1, s32 arg2, s32 arg3, intptr_t arg4); //
  * item sort screen.
  */
 void LabItem_DrawMenu(LabItemMenuWindow* win) {
-    if (func_8002AE6C(&win->window) == 0) { // PORT: m2c dropped a0 (the window)
+    if (Window_UpdateAndDrawFrame(&win->window) == 0) { // PORT: m2c dropped a0 (the window)
         Menu_DrawItems((s8*)&win->menu, win->window.frame.x + 6, win->window.frame.y + 10, 0xFFEF, 0);
     }
 }
@@ -682,9 +667,6 @@ extern Color_RGBA8 D_8900A5E0;
 extern Color_RGBA8 D_8900A5E8;
 extern Color_RGBA8 D_8900A5EC[];
 extern char D_8901848C[];
-char* func_8001FDC8(s32 arg0, char* arg1); // PORT: matches Text_GetTmHmName
-s32 func_80031C24(s32 arg0); // PORT: matches LabItem_IsQuantitylessItem
-s32 LabItem_IsQuantitylessItemForOperation(s32 arg0); // PORT: matches LabItem_IsQuantitylessItemForOperation
 void Font_SetColorForFlags(s32);
 /**
  * Draws one item row: the item name, and ×count unless the item has no quantity.
@@ -694,16 +676,16 @@ void LabItem_DrawItemCountRow(s32 x, s32 y, u8* row, s32 index, s32 flags) {
     char buf[0x30];
 
     gSPDisplayList(gDisplayListHead++, D_80060270);
-    func_80029028(x, y + 1, 236, 26, *(Color_RGBA8*)&D_8900A5E0);
-    func_80029028(x, y, 236, 1, *(Color_RGBA8*)&D_8900A5E8);
-    func_80029028(x, y + 27, 236, 1, *(Color_RGBA8*)&D_8900A5E8);
+    Trade_DrawSolidFillRect(x, y + 1, 236, 26, *(Color_RGBA8*)&D_8900A5E0);
+    Trade_DrawSolidFillRect(x, y, 236, 1, *(Color_RGBA8*)&D_8900A5E8);
+    Trade_DrawSolidFillRect(x, y + 27, 236, 1, *(Color_RGBA8*)&D_8900A5E8);
     if (flags & 0x18) {
         Ui_FillRectHighlighted(x + 3, y + 3, 230, 22, D_8900A5BC);
     }
     if (row != NULL) {
         Font_BeginTranslucentTextRendering();
         Font_SetActive(8, 0);
-        if (func_80031C24(row[0]) != 0) {
+        if (LabItem_IsQuantitylessItem(row[0]) != 0) {
             Color_RGBA8 color;
 
             color = D_8900A5EC[(flags & 2) ? 0 : 1];
@@ -711,7 +693,7 @@ void LabItem_DrawItemCountRow(s32 x, s32 y, u8* row, s32 index, s32 flags) {
         } else {
             Font_SetColorForFlags(flags);
         }
-        Font_Printf(x + 8, y + 4, func_8001FDC8(row[0], buf));
+        Font_Printf(x + 8, y + 4, Text_GetTmHmName(row[0], buf));
         if (LabItem_IsQuantitylessItemForOperation(row[0]) == 0) {
             Font_SetActive(4, 0);
             Font_Printf(x + 180, y + 8, D_8901848C, row[1]);
@@ -746,7 +728,6 @@ void LabItem_InitItemList(LabItemList* list, s32 x, s32 y, ByteMatrix* table) { 
 void ScrollList_DrawSmoothScroll(ScrollList* menu, s32 x, s32 y, s32 mask, intptr_t arg4); // PORT: matches the definition
 void ScrollList_DrawInlineItems(ScrollList* menu, s32 x, s32 y, s32 mask, intptr_t arg4); // PORT: matches the definition
 void Ui_DrawNumberZeroPadded(s32, s32, s32, s32);
-void func_8001BCB4(s32 x1, s32 y1, s32 draw_width, s32 height, u8* texture, s32 load_width, s32 texture_spread_x_mode); // PORT: matches Gfx_DrawTextureIa8
 extern Gfx D_80073450[];
 extern u8 D_04011AB8[];
 /**
@@ -763,7 +744,7 @@ void LabItem_DrawItemList(LabItemList* list, s32 flags) {
     Ui_DrawNumberZeroPadded(list->x + 206, list->y + 242, list->list.items->capacity, 3);
     gSPDisplayList(gDisplayListHead++, D_80073450);
     gDPSetCombineMode(gDisplayListHead++, G_CC_DECALRGBA, G_CC_DECALRGBA);
-    func_8001BCB4(list->x + 196, list->y + 244, 8, 10, D_04011AB8, 8, 0);
+    Gfx_DrawTextureIa8(list->x + 196, list->y + 244, 8, 10, D_04011AB8, 8, 0);
 }
 
 s32 ScrollList_UpdateCursor(void*);
@@ -796,7 +777,6 @@ s32 LabItem_UpdateItemList(void* menu, u32 flags) {
     return result;
 }
 
-void func_80027410(ByteMatrix* arg0, void* arg1, s32 arg2, s32 arg3, s32 arg4); // PORT: matches TableView_Initialize
 extern Color_RGBA8 D_8900A600;
 extern Color_RGBA8 D_8900A604;
 extern u8 D_8900A580[];
@@ -856,14 +836,14 @@ void LabItem_InitOrganizeWindow(LabItemOrganizeWindow* win, s32 x, s32 y, ByteMa
     win->operationCursor.count = 4;
     win->operationCursor.cursor = 0;
     win->operationCursor.controller = gPlayer1Controller;
-    func_8000B2F4(gPlayer1Controller);
+    Input_SetRepeatController(gPlayer1Controller);
     win->state = 1;
     win->tables = tables;
     win->dirty = dirty;
     win->gamePakSlot = game_pak_slot;
     LabItem_InitItemList(&win->leftList, win->window.frame.x + 12, win->window.frame.y + 42, &tables[win->leftBox]);
     LabItem_InitItemList(&win->rightList, win->window.frame.x + 316, win->window.frame.y + 42, &tables[win->rightBox]);
-    func_80027410((s8*)&win->reorderView, (s8*)win->tables->rows, 2, win->tables->capacity, 0);
+    TableView_Initialize((s8*)&win->reorderView, (s8*)win->tables->rows, 2, win->tables->capacity, 0);
 }
 
 
@@ -874,7 +854,6 @@ extern u8 D_89017A98[];
 extern Gfx D_80073408[];
 extern Gfx D_80073438[];
 void Font_SetColorForFlags(s32);
-s32 func_8002BC44(s32 arg0); // PORT: matches GbSave_GameToCategoryIndex
 
 /**
  * Draws the tab above an item list: the list's icon and name from `win->boxNames`
@@ -895,7 +874,7 @@ void LabItem_DrawListTab(LabItemOrganizeWindow* win, s32 x, s32 y, s32 flags, s3
         switch (icon) {
             case 0:
             case 1:
-                Gfx_DrawTextureRgba16(x + 5, y + 2, 24, 26, D_89017A80[func_8002BC44(D_89019114)], 0x18, 0x200000);
+                Gfx_DrawTextureRgba16(x + 5, y + 2, 24, 26, D_89017A80[GbSave_GameToCategoryIndex(D_89019114)], 0x18, 0x200000);
                 break;
             case 2:
                 Gfx_DrawTextureRgba16(x + 5, y + 2, 46, 26, D_89017A98, 0x30, 0x200000);
@@ -910,14 +889,7 @@ void LabItem_DrawListTab(LabItemOrganizeWindow* win, s32 x, s32 y, s32 flags, s3
     }
 }
 
-void Font_SetActive(s32 mask, s32 arg1); // PORT: matches Font_SetActive
 void Font_Printf(s32 x, s32 y, const char* fmt, ...);
-void Gfx_SetEnvColor(s32 r, s32 g, s32 b, s32 a); // PORT: matches Gfx_SetEnvColor
-void func_8001AAE4(s32 r, s32 g, s32 b, s32 a); // PORT: matches Gfx_SetPrimColor
-void Font_BeginTranslucentTextRendering(void); // PORT: matches Font_BeginTranslucentTextRendering
-void Font_EndTexturedTextRendering(void); // PORT: matches Font_EndTexturedTextRendering
-void func_8001ABE8(void); // PORT: matches Font_EnableTwoCycleTexturing
-void func_8001AC3C(void); // PORT: matches Font_DisableTwoCycleTexturing
 
 /**
  * Draws title text with the two-color (prim/env) font style from `colors`.
@@ -927,10 +899,10 @@ void LabItem_DrawTitleText(s32 x, s32 y, char* text, PrimEnvColor* colors) {
     Font_BeginTranslucentTextRendering();
     Font_SetActive(0x20, 0);
     Gfx_SetEnvColor(colors->prim.r, colors->prim.g, colors->prim.b, colors->prim.a);
-    func_8001ABE8();
-    func_8001AAE4(colors->env.r, colors->env.g, colors->env.b, colors->env.a);
+    Font_EnableTwoCycleTexturing();
+    Gfx_SetPrimColor(colors->env.r, colors->env.g, colors->env.b, colors->env.a);
     Font_Printf(((u32) (376 - ((strlen(text) >> 1) << 5)) >> 1) + x, y + 12, text);
-    func_8001AC3C();
+    Font_DisableTwoCycleTexturing();
     Font_EndTexturedTextRendering();
 }
 
@@ -949,12 +921,8 @@ void LabItem_DrawCenteredText(s32 x, s32 y, char* text) {
     Font_EndTexturedTextRendering();
 }
 
-void Font_SetActive(s32 mask, s32 arg1); // PORT: matches Font_SetActive
 void Font_Printf(s32 x, s32 y, const char* fmt, ...);
-void Gfx_SetEnvColor(s32 r, s32 g, s32 b, s32 a); // PORT: matches Gfx_SetEnvColor
 void Font_SetLineHeight(s32 arg0);                     /* extern */
-void Font_BeginTranslucentTextRendering(void); // PORT: matches Font_BeginTranslucentTextRendering
-void Font_EndTexturedTextRendering(void); // PORT: matches Font_EndTexturedTextRendering
 extern u8 D_800734A8[];
 
 /**
@@ -974,7 +942,7 @@ extern char* D_8900A650[]; // PORT: a table of string pointers (was s32)
 extern char* D_8900A660[];
 extern char* D_8900A66C[];
 extern PrimEnvColor* D_8900A678[];
-char* func_80031BC0(s32 item_id, char* dest); // PORT: matches func_8002E160_jp
+char* LabItem_GetDescription(s32 item_id, char* dest); // PORT: matches the definition
 /**
  * Draws the help line for the organize window's current state.
  * Seen in play (2026-11-12): 「どうぐをいどうする」.
@@ -1001,7 +969,7 @@ void LabItem_DrawHelpText(LabItemOrganizeWindow* win) {
             } else {
                 list = &win->leftList.list;
             }
-            LabItem_DrawSmallText(win->footerFrame.x + 88, win->footerFrame.y, func_80031BC0(list->items->rows[list->cursor * 2], sp2C));
+            LabItem_DrawSmallText(win->footerFrame.x + 88, win->footerFrame.y, LabItem_GetDescription(list->items->rows[list->cursor * 2], sp2C));
             break;
     }
 }
@@ -1018,14 +986,14 @@ void LabItem_DrawOrganizeWindow(LabItemOrganizeWindow* win) {
     s32 v;
     s32 flags;
 
-    if (func_8002AE6C(&win->window) == 0) {
+    if (Window_UpdateAndDrawFrame(&win->window) == 0) {
         Window_DrawFrame(&win->footerFrame);
         gSPDisplayList(gDisplayListHead++, D_80060270);
-        func_80029028(win->window.frame.x + 6, win->window.frame.y + 6, win->window.frame.width - 12, 6, D_8900A5BC);
-        func_80029028(win->window.frame.x + 6, win->window.frame.y + 298, win->window.frame.width - 12, 6, D_8900A5BC);
-        func_80029028(win->window.frame.x + 6, win->window.frame.y + 12, 6, 286, D_8900A5BC);
-        func_80029028(win->window.frame.x + win->window.frame.width - 12, win->window.frame.y + 12, 6, 286, D_8900A5BC);
-        func_80029028(win->window.frame.x + 248, win->window.frame.y + 12, 68, 286, D_8900A5BC);
+        Trade_DrawSolidFillRect(win->window.frame.x + 6, win->window.frame.y + 6, win->window.frame.width - 12, 6, D_8900A5BC);
+        Trade_DrawSolidFillRect(win->window.frame.x + 6, win->window.frame.y + 298, win->window.frame.width - 12, 6, D_8900A5BC);
+        Trade_DrawSolidFillRect(win->window.frame.x + 6, win->window.frame.y + 12, 6, 286, D_8900A5BC);
+        Trade_DrawSolidFillRect(win->window.frame.x + win->window.frame.width - 12, win->window.frame.y + 12, 6, 286, D_8900A5BC);
+        Trade_DrawSolidFillRect(win->window.frame.x + 248, win->window.frame.y + 12, 68, 286, D_8900A5BC);
         Ui_DrawTexturedDivider(win->window.frame.x, win->window.frame.y + 303, win->window.frame.width, &D_8007356C);
         Ui_DrawTexturedFrameDecal(win->window.frame.x + 10, win->window.frame.y + 10, 240, 290, &D_800735C4);
         Ui_DrawTexturedFrameDecal(win->window.frame.x + 314, win->window.frame.y + 10, 240, 290, &D_800735C4);
@@ -1077,8 +1045,8 @@ void LabItem_MoveSelectedItem(LabItemOrganizeWindow* win) {
     }
 }
 
-s32 func_80027654(ByteMatrix* arg0, s8* a1, s32 arg2); // PORT: matches ByteMatrix_CopyRow
-s32 func_80027700(ByteMatrix* arg0, s8* a1, s32 arg2); // PORT: matches ByteMatrix_CopyRowAt
+s32 ByteMatrix_CopyRow(ByteMatrix* arg0, s8* a1, s32 arg2); // PORT: matches the definition
+s32 ByteMatrix_CopyRowAt(ByteMatrix* arg0, s8* a1, s32 arg2); // PORT: matches the definition
 
 /**
  * Swaps the selected rows of the left and right item lists and marks both changed.
@@ -1089,16 +1057,14 @@ void LabItem_SwapBetweenLists(LabItemOrganizeWindow* win) {
     u8 row[4];
     ByteMatrix* matrix;
 
-    func_80027654(win->rightList.list.items, row, win->rightList.list.cursor);
+    ByteMatrix_CopyRow(win->rightList.list.items, row, win->rightList.list.cursor);
     matrix = win->leftList.list.items;
-    func_80027700(win->rightList.list.items, matrix->rows + matrix->rowSize * win->leftList.list.cursor, win->rightList.list.cursor);
-    func_80027700(win->leftList.list.items, row, win->leftList.list.cursor);
+    ByteMatrix_CopyRowAt(win->rightList.list.items, matrix->rows + matrix->rowSize * win->leftList.list.cursor, win->rightList.list.cursor);
+    ByteMatrix_CopyRowAt(win->leftList.list.items, row, win->leftList.list.cursor);
     win->dirty[win->rightBox] = 1;
     win->dirty[win->leftBox] = win->dirty[win->rightBox];
 }
 
-s32 func_80027654(ByteMatrix* arg0, s8* a1, s32 arg2); // PORT: matches ByteMatrix_CopyRow
-s32 func_80027700(ByteMatrix* arg0, s8* a1, s32 arg2); // PORT: matches ByteMatrix_CopyRowAt
 
 /**
  * Swaps the row picked first (swapIndex) with the selected row of the same list and marks it
@@ -1108,9 +1074,9 @@ void LabItem_SwapWithinList(LabItemOrganizeWindow* win) {
     u8 row[4];
     ByteMatrix* matrix = win->leftList.list.items;
 
-    func_80027654(matrix, row, win->leftList.list.cursor);
-    func_80027700(matrix, matrix->rows + matrix->rowSize * win->swapIndex, win->leftList.list.cursor);
-    func_80027700(matrix, row, win->swapIndex);
+    ByteMatrix_CopyRow(matrix, row, win->leftList.list.cursor);
+    ByteMatrix_CopyRowAt(matrix, matrix->rows + matrix->rowSize * win->swapIndex, win->leftList.list.cursor);
+    ByteMatrix_CopyRowAt(matrix, row, win->swapIndex);
     win->dirty[win->leftBox] = 1;
 }
 
@@ -1131,7 +1097,6 @@ void LabItem_OpenTargetList(LabItemOrganizeWindow* win) {
     win->state = 4;
 }
 
-s32 func_8002B2B0(void* arg0); // PORT: matches Ui_HandleVerticalSelectionInput (a cursor pointer)
 s32 Menu_SkipDisabledForward(Menu*);
 extern char* D_8900A688[]; // PORT: a table of string pointers (was s32)
 extern char* D_8900A694; // PORT: a string pointer (was s32)
@@ -1154,7 +1119,7 @@ s32 LabItem_UpdateOrganizeWindow(LabItemOrganizeWindow* win) {
 
     switch (win->state) {
         case 1:
-            if (func_8002B2B0(&win->operationCursor) != 0) {
+            if (Ui_HandleVerticalSelectionInput(&win->operationCursor) != 0) {
                 break;
             }
             v = Ui_GetSelectionDirection(gPlayer1Controller);
@@ -1242,7 +1207,7 @@ s32 LabItem_UpdateOrganizeWindow(LabItemOrganizeWindow* win) {
             }
             ptr = win->leftList.list.items->rows + win->leftList.list.cursor * 2;
             if (win->operationCursor.cursor == 0) {
-                if (func_80031C24(*ptr) != 0 && win->rightBox == 2) {
+                if (LabItem_IsQuantitylessItem(*ptr) != 0 && win->rightBox == 2) {
                     Audio_PlaySystemSound(8);
                     TextBox_Init(&win->textBox, D_8900A694, 1, 2, 0xC);
                     win->state = 11;
@@ -1267,7 +1232,7 @@ s32 LabItem_UpdateOrganizeWindow(LabItemOrganizeWindow* win) {
                 break;
             }
             if (win->operationCursor.cursor == 2) {
-                if (func_80031C24(*ptr) != 0 && win->rightBox == 2) {
+                if (LabItem_IsQuantitylessItem(*ptr) != 0 && win->rightBox == 2) {
                     Audio_PlaySystemSound(8);
                     TextBox_Init(&win->textBox, D_8900A694, 1, 2, 0xC);
                     win->state = 11;
@@ -1338,7 +1303,7 @@ s32 LabItem_UpdateOrganizeWindow(LabItemOrganizeWindow* win) {
                 break;
             }
             ptr2 = win->rightList.list.items->rows + win->rightList.list.cursor * 2;
-            if (func_80031C24(*ptr2) != 0 &&
+            if (LabItem_IsQuantitylessItem(*ptr2) != 0 &&
                 win->leftBox == 2) {
                 Audio_PlaySystemSound(8);
                 TextBox_Init(&win->textBox, D_8900A694, 1, 2, 0xC);
@@ -1407,9 +1372,9 @@ void Font_SetColorForFlags(s32);
  */
 void LabItem_DrawTrainerInfo(s32 x, s32 y, LabItemSaveSlot* slot, s32 index, s32 flags) {
     gSPDisplayList(gDisplayListHead++, D_80060270);
-    func_80029028(x, y + 1, 316, 60, *(Color_RGBA8*)&D_8900A5BC);
-    func_80029028(x, y, 316, 1, D_8900A698);
-    func_80029028(x, y + 61, 316, 1, D_8900A698);
+    Trade_DrawSolidFillRect(x, y + 1, 316, 60, *(Color_RGBA8*)&D_8900A5BC);
+    Trade_DrawSolidFillRect(x, y, 316, 1, D_8900A698);
+    Trade_DrawSolidFillRect(x, y + 61, 316, 1, D_8900A698);
     if (flags & 0x10) {
         Ui_FillRectHighlighted(x + 3, y + 3, 310, 56, D_8900A5BC);
     }
@@ -1429,7 +1394,6 @@ extern char D_89018678[];
 void LabItem_DrawTrainerInfo();
 void Window_SetRect(s8*, s32, s32, s32, s32);
 void Menu_Init(Menu* arg0, ByteMatrix* arg1, u16* arg2, MenuDrawItemFunc arg3, s32 arg4, s32 arg5); // PORT: matches the definition
-void func_80027410(ByteMatrix* arg0, void* arg1, s32 arg2, s32 arg3, s32 arg4); // PORT: matches TableView_Initialize
 /**
  * Sets up the データをけす window over the four 64 item saves, with
  * 「セーブは４つぶんだけです けすデータをえらんでください」.
@@ -1446,7 +1410,7 @@ void LabItem_InitDeleteDataWindow(LabItemDeleteDataWindow* win, s32 x, s32 y, La
     win->footerFrame.style = 6;
     win->footerFrame.color = D_8900A6AC;
     win->footerFrame.color2 = D_8900A6B0;
-    func_80027410((s8*)&win->slotTable, (s8*)slots, 0x14, 4, 4);
+    TableView_Initialize((s8*)&win->slotTable, (s8*)slots, 0x14, 4, 4);
     Menu_Init((s8*)&win->menu, &win->slotTable, win->itemFlags, (MenuDrawItemFunc)LabItem_DrawTrainerInfo, 316, 62);
     win->menu.options |= 0x10000;
 }
@@ -1460,7 +1424,7 @@ extern u8 D_89018688[];
  * Draws the データをけす window. Seen in play (2026-11-14).
  */
 void LabItem_DrawDeleteDataWindow(LabItemDeleteDataWindow* win, s32 flags) {
-    if (func_8002AE6C(&win->window) == 0) { // PORT: m2c dropped a0 (the window)
+    if (Window_UpdateAndDrawFrame(&win->window) == 0) { // PORT: m2c dropped a0 (the window)
         Ui_DrawTexturedDivider(win->window.frame.x, win->footerFrame.y - 7, win->window.frame.width, &D_8007356C);
         Window_DrawFrame(&win->footerFrame);
         Menu_DrawInlineItems(&win->menu, win->window.frame.x + 6, win->window.frame.y + 6, 0xFFEF, 0);
@@ -1543,7 +1507,7 @@ void LabItem_InitSaveDataWindow(LabItemSaveDataWindow* win, s32 x, s32 y, LabIte
     win->operationCursor.count = 3;
     win->operationCursor.cursor = 0;
     win->operationCursor.controller = gPlayer1Controller;
-    func_8000B2F4(gPlayer1Controller);
+    Input_SetRepeatController(gPlayer1Controller);
     LabItem_InitItemList(&win->itemList, win->window.frame.x + 136, win->window.frame.y + 54, items);
     win->slot = slot;
     win->state = 1;
@@ -1600,7 +1564,7 @@ void LabItem_DrawSaveDataHelpText(LabItemSaveDataWindow* win) {
             break;
         case 2:
             list = &win->itemList.list;
-            LabItem_DrawSmallText(win->footerFrame.x, win->footerFrame.y, func_80031BC0(list->items->rows[list->cursor * 2], sp2C));
+            LabItem_DrawSmallText(win->footerFrame.x, win->footerFrame.y, LabItem_GetDescription(list->items->rows[list->cursor * 2], sp2C));
             break;
     }
 }
@@ -1615,14 +1579,14 @@ void Window_DrawFrame(void*);
 void LabItem_DrawSaveDataWindow(LabItemSaveDataWindow* win) {
     s32 v;
 
-    if (func_8002AE6C(&win->window) == 0) {
+    if (Window_UpdateAndDrawFrame(&win->window) == 0) {
         Window_DrawFrame(&win->footerFrame);
         Ui_DrawTexturedDivider(win->window.frame.x, win->footerFrame.y - 7, win->window.frame.width, &D_8007356C);
         gSPDisplayList(gDisplayListHead++, D_80060270);
-        func_80029028(win->window.frame.x + 6, win->window.frame.y + 6, 130, 310, *(Color_RGBA8*)&D_8900A5BC);
-        func_80029028(win->window.frame.x + 136, win->window.frame.y + 6, 236, 6, *(Color_RGBA8*)&D_8900A5BC);
-        func_80029028(win->window.frame.x + 136, win->window.frame.y + 310, 236, 6, *(Color_RGBA8*)&D_8900A5BC);
-        func_80029028(win->window.frame.x + 372, win->window.frame.y + 6, 10, 310, *(Color_RGBA8*)&D_8900A5BC);
+        Trade_DrawSolidFillRect(win->window.frame.x + 6, win->window.frame.y + 6, 130, 310, *(Color_RGBA8*)&D_8900A5BC);
+        Trade_DrawSolidFillRect(win->window.frame.x + 136, win->window.frame.y + 6, 236, 6, *(Color_RGBA8*)&D_8900A5BC);
+        Trade_DrawSolidFillRect(win->window.frame.x + 136, win->window.frame.y + 310, 236, 6, *(Color_RGBA8*)&D_8900A5BC);
+        Trade_DrawSolidFillRect(win->window.frame.x + 372, win->window.frame.y + 6, 10, 310, *(Color_RGBA8*)&D_8900A5BC);
         Ui_DrawTexturedFrameDecal(win->window.frame.x + 134, win->window.frame.y + 10, 240, 302, &D_800735C4);
         v = (win->state == 1) ? 2 : 0x10;
         ImageButton_Draw(&win->backButton, (win->operationCursor.cursor == 2) ? v : 0);
@@ -1634,7 +1598,6 @@ void LabItem_DrawSaveDataWindow(LabItemSaveDataWindow* win) {
     }
 }
 
-s32 func_8002B2B0(void* arg0); // PORT: matches Ui_HandleVerticalSelectionInput (a cursor pointer)
 s32 LabItem_UpdateItemList(void *, u32);
 /**
  * Runs the save data window. Returns 1 for このデータをすてる, -1 for B or
@@ -1646,7 +1609,7 @@ s32 LabItem_UpdateSaveDataWindow(LabItemSaveDataWindow* win) {
 
     switch (win->state) {
         case 1:
-            if (func_8002B2B0(&win->operationCursor) == 0) {
+            if (Ui_HandleVerticalSelectionInput(&win->operationCursor) == 0) {
                 s32 r = Ui_GetSelectionDirection(gPlayer1Controller);
                 if (r == -1) {
                         Audio_PlaySystemSound(3);
@@ -1690,9 +1653,9 @@ extern s32 D_89019108;
 void LabItem_Init(LabItemScreen* screen) {
     s32 i;
 
-    func_80027410((s8*)&screen->itemTables[0], (s8*)screen->bagItemRows, 2, 0x14, 0);
-    func_80027410((s8*)&screen->itemTables[1], (s8*)screen->pcItemRows, 2, 0x32, 0);
-    func_80027410((s8*)&screen->itemTables[2], (s8*)screen->gamePakItemRows, 2, 0x64, 0);
+    TableView_Initialize((s8*)&screen->itemTables[0], (s8*)screen->bagItemRows, 2, 0x14, 0);
+    TableView_Initialize((s8*)&screen->itemTables[1], (s8*)screen->pcItemRows, 2, 0x32, 0);
+    TableView_Initialize((s8*)&screen->itemTables[2], (s8*)screen->gamePakItemRows, 2, 0x64, 0);
     LabItem_ReadDeckEntries(0x23, D_89019108, 0, &screen->itemTables[0]);
     LabItem_ReadDeckEntries(0x22, D_89019108, 0, &screen->itemTables[1]);
     LabItem_LoadGamePakBoxSlots(screen->saveSlots);

@@ -39,7 +39,6 @@ void LabPCList_SaveDirtyItemDecks(LabPCListScreen* screen) { // PORT: typed (was
 }
 
 extern char* D_8910A7F8[3]; // PORT: the source names (was s32)
-void func_80027410(ByteMatrix* arg0, void* arg1, s32 arg2, s32 arg3, s32 arg4); // PORT: matches TableView_Initialize
 
 /**
  * Sets up the three sources of the list: てもち (6 slots), the 8 Game Boy boxes and the 4 64 cartridge boxes (30 slots each).
@@ -52,28 +51,27 @@ void LabPCList_InitSources(LabPCListScreen* screen) {
     screen->sources[0].unk_08 = GbSave_GetActivePort();
     screen->sources[0].unk_0C = 0;
     screen->sources[0].unk_20 = 6;
-    func_80027410(&screen->sources[0].boxes, screen->partyBox, sizeof(LabPCBox), 1, 0);
+    TableView_Initialize(&screen->sources[0].boxes, screen->partyBox, sizeof(LabPCBox), 1, 0);
     LabPCList_InitSourceBoxes(&screen->sources[0], screen->partySlots, screen->partyEntries, 6);
     screen->sources[1].unk_04 = 0x21;
     screen->sources[1].unk_08 = screen->sources[0].unk_08;
     screen->sources[1].unk_0C = 1;
     screen->sources[1].unk_20 = 0x1E;
-    func_80027410(&screen->sources[1].boxes, screen->gbBoxes, sizeof(LabPCBox), 8, 0);
+    TableView_Initialize(&screen->sources[1].boxes, screen->gbBoxes, sizeof(LabPCBox), 8, 0);
     LabPCList_InitSourceBoxes(&screen->sources[1], screen->gbSlots, screen->gbEntries, 0x1E);
     screen->sources[2].unk_04 = 0x11;
     screen->sources[2].unk_08 = 0;
     screen->sources[2].unk_0C = 2;
     screen->sources[2].unk_20 = 0x1E;
-    func_80027410(&screen->sources[2].boxes, screen->cartBoxes, sizeof(LabPCBox), 4, 0);
+    TableView_Initialize(&screen->sources[2].boxes, screen->cartBoxes, sizeof(LabPCBox), 4, 0);
     LabPCList_InitSourceBoxes(&screen->sources[2], screen->cartSlots, screen->cartEntries, 0x1E);
     for (i = 0; i < 3; i++) {
         screen->sources[i].unk_00 = D_8910A7F8[i];
     }
-    func_80027410(&screen->sourceMatrix, screen->sources, sizeof(Entry89100140), 3, 3); // PORT: typed (were N64 offsets and row sizes)
+    TableView_Initialize(&screen->sourceMatrix, screen->sources, sizeof(Entry89100140), 3, 3); // PORT: typed (were N64 offsets and row sizes)
 }
 
-extern struct Controller* gPlayer1Controller; // PORT: gPlayer1Controller, a pointer
-void func_8000B2F4(Controller* arg0); // PORT: matches Input_SetRepeatController
+extern struct Controller* gPlayer1Controller; // PORT: a pointer
 /**
  * Sets the header cursor's range for the current detail page (1/3: six columns, 2/3: the move block, 3/3: six stat columns).
  * Seen in play (2026-11-14) in いちらん: ran on entry and on every C-Left/C-Right page turn (ページおくり1/3 -> 2/3 -> 3/3).
@@ -99,7 +97,7 @@ void LabPCList_ResetHeaderCursor(LabPCListScreen* screen) {
     }
     screen->headerCursor.count = count + 2;
     screen->headerCursor.controller = gPlayer1Controller;
-    func_8000B2F4(gPlayer1Controller);
+    Input_SetRepeatController(gPlayer1Controller);
 }
 
 /**
@@ -116,7 +114,6 @@ void LabPCList_ResetFilterState(LabPCListScreen* state) {
 }
 
 void Window_SetRect(s8 *, s32, s32, s32, s32);
-void func_80027804(PointerList* arg0, void** arg1, s32 arg2, s32 arg3); // PORT: matches PointerList_Initialize
 void ScrollList_Init(s8*, s8*, s8*, s32, void*, s32, s32);
 void LabPCList_DrawMonRow(s32 x, s32 y, Entry891012A8 *entry, s32 row, s32 flags, LabPCListScreen *ctx); // PORT: matches the definition
 extern s32 (*D_8910D990[])(s32, s32); // PORT: the sort comparators (was s32)
@@ -146,8 +143,8 @@ void LabPCList_InitListWindow(LabPCListScreen* screen, s32 x, s32 y, LabItemResu
     screen->headerFrame.color2 = *(Color_RGBA8*)D_8910A848;
     Window_SetRect((s8*)&screen->listFrame, x + 6, y + 58, 552, 302);
     screen->listFrame.style = 1;
-    func_80027804(&screen->rows, screen->rowBuffer, 0x1D2, 0);
-    func_80027804(&screen->filteredRows, screen->filteredRowBuffer, 0x1D2, 0);
+    PointerList_Initialize(&screen->rows, screen->rowBuffer, 0x1D2, 0);
+    PointerList_Initialize(&screen->filteredRows, screen->filteredRowBuffer, 0x1D2, 0);
     LabPCList_LoadAllBoxes(&screen->sourceMatrix);
     screen->activeFilters = 0;
     screen->columnWidths = D_8910A804;

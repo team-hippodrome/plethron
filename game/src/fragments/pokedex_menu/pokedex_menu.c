@@ -189,8 +189,8 @@ s32 PokedexMenu_RunFrame(s32 fade_mode) {
     return ret;
 }
 
-extern M2C_UNK D_002E0BE0;
-extern M2C_UNK D_002E2B90;
+extern u8 common_menu1_ui_ROM_START[];
+extern u8 common_menu1_ui_ROM_END[];
 extern M2C_UNK D_002F0A50;
 extern M2C_UNK D_002F3BD0;
 extern M2C_UNK D_01000000;
@@ -206,7 +206,7 @@ extern M2C_UNK D_02000000;
 s32 PokedexMenu_Init(s32 unused0, M2C_UNK unused1) {
     MainPool_PushState(0x424D4E55);
     Font_Init(0x30, 0);
-    Asset_LoadToSegment((u32) ((uintptr_t) &D_01000000 & 0x0F000000) >> 0x18, &D_002E0BE0, &D_002E2B90, 0);
+    Asset_LoadToSegment((u32) ((uintptr_t) &D_01000000 & 0x0F000000) >> 0x18, common_menu1_ui_ROM_START, common_menu1_ui_ROM_END, 0);
     Asset_LoadToSegment((u32) ((uintptr_t) &D_02000000 & 0x0F000000) >> 0x18, &D_002F0A50, &D_002F3BD0, 0);
     Input_SetRepeatController(gPlayer1Controller);
     Audio_PlayMusicIfChanged(2);

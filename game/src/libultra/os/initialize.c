@@ -9,7 +9,7 @@ typedef struct {
     /* 0x8 */ unsigned int inst3;
     /* 0xC */ unsigned int inst4;
 } __osExceptionVector;
-extern __osExceptionVector func_8004DD80[];
+extern __osExceptionVector __osExceptionPreamble[];
 OSTime D_80077F20 = OS_CLOCK_RATE;
 s32 osViClock = VI_NTSC_CLOCK;
 u32 __osShutdown = 0;
@@ -38,10 +38,10 @@ void func_80052180(void) {
     while (__osSiRawWriteIo(PIF_RAM_END - 3, pifdata | 8)) {
         ;
     }
-    *(__osExceptionVector*)UT_VEC = *func_8004DD80;
-    *(__osExceptionVector*)XUT_VEC = *func_8004DD80;
-    *(__osExceptionVector*)ECC_VEC = *func_8004DD80;
-    *(__osExceptionVector*)E_VEC = *func_8004DD80;
+    *(__osExceptionVector*)UT_VEC = *__osExceptionPreamble;
+    *(__osExceptionVector*)XUT_VEC = *__osExceptionPreamble;
+    *(__osExceptionVector*)ECC_VEC = *__osExceptionPreamble;
+    *(__osExceptionVector*)E_VEC = *__osExceptionPreamble;
     osWritebackDCache((void*)UT_VEC, E_VEC - UT_VEC + sizeof(__osExceptionVector));
     osInvalICache((void*)UT_VEC, E_VEC - UT_VEC + sizeof(__osExceptionVector));
 

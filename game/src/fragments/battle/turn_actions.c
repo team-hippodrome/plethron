@@ -16,7 +16,6 @@ void BattleScene_ClearCameraOffsetVectors(void); // PORT: signature from the def
 void BattleScene_ResetAnimationStep(void); // PORT: signature from the definition (fragments/battle/owner_animation.c)
 extern Vec3f D_8218B630; // PORT: was M2C_UNK, its floats were passed as int bits
 extern f32 D_FLT_82189354[][4];
-extern ActivePokemon* D_82199DE4; // PORT: was s32, holds a pointer
 // FAKE: sBattleScene.scene under a second symbol at the same address; BattleScene_MoveIntroCameraBelow
 // mixes it with sBattleScene, which is needed to match (IDO does not see the two alias).
 s32 Audio_StopSoundByCategory(s32, u32);
@@ -484,7 +483,7 @@ void BattleScene_UpdateDisplayedHpAndTransition(CameraNode* arg0) {
  */
 void BattleScene_StepPartyHpAndUpdateHpBar(CameraNode* camera) { // PORT: was s32 camera
     D_8219A560 = Battle_StepPartyHpToDisplay(sActivePokemon[0]);
-    D_8219A564 = Battle_StepPartyHpToDisplay(D_82199DE4);
+    D_8219A564 = Battle_StepPartyHpToDisplay(sActivePokemon[1]);
     BattleScene_UpdateDisplayedHpAndTransition(camera);
 }
 
@@ -646,7 +645,7 @@ void BattleScene_InitTurnPresentation(CameraNode* arg0) { // PORT: was s32 arg0
         BattleScene_SetCameraAtAndEyeFromAngles(arg0, D_8218B630.x, D_8218B630.y, D_8218B630.z, sBattleScene.scene->distance, (s32) sBattleScene.scene->rotationX, (s32) sBattleScene.scene->rotationY);
     }
     Battle_ResetModelToIdleAnim(sActivePokemon[0]);
-    Battle_ResetModelToIdleAnim(D_82199DE4);
+    Battle_ResetModelToIdleAnim(sActivePokemon[1]);
     sBattleScene.scene->phaseStep = (s32) (sBattleScene.scene->phaseStep + 1);
 }
 

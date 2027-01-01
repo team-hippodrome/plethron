@@ -387,7 +387,7 @@ typedef struct BattleScene {
 
 typedef struct unk_D_84390240 {
     /* 0x00 */ BattleScene* scene;
-    /* 0x04 */ s32 unk_04; // D_8219A5A4
+    /* 0x04 */ s32 unk_04;
     /* 0x08 */ char unk08[0x8];
     /* 0x10 */ f32 cameraPath[0x168 / 4]; // D_FLT_8219A5B0: demo camera path keyframes, DMA'd from ROM (participant_models.c)
     // PORT: host only (gen_lift N64_FIELDS): the DMA moves whole 16-byte chunks, 0x170 bytes, so on the N64 it ran 8
@@ -1048,8 +1048,6 @@ extern const f64 D_DBL_82196260;
 
 extern const f32 D_FLT_82196268;
 
-extern f32 D_8219A530;
-
 extern f32 D_FLT_82196274;
 
 extern s32 pad_D_84390210[4];
@@ -1147,8 +1145,6 @@ extern u8* D_8218AFDC[];
 extern M2C_UNK D_82195BE4;
 
 extern char* D_8218B15C[]; // PORT64: string pointers (were s32)
-
-extern s32 D_8219A5A4;
 
 extern u8* sBattleAnimAssetPointers[256];
 
@@ -1267,7 +1263,6 @@ extern BattleSceneStateRow sBattleSceneStateRowTable[23]; // PORT: 23 rows (0x82
 
 extern M2C_UNK D_8218E6A8;
 
-extern s16 D_8219A80A;
 
 
 extern const f32 D_FLT_82196EC8;
@@ -1355,8 +1350,6 @@ extern M2C_UNK D_8218E788;
 extern M2C_UNK D_8218E6C8;
 
 extern M2C_UNK D_8218E6D0;
-
-extern ActivePokemon* D_8219A814; // PORT: was s32, holds a pointer
 
 extern M2C_UNK D_8218E6D8;
 

@@ -775,13 +775,11 @@ loop_3:
 }
 
 void Audio_PlayCry(s32, s32);
-extern u8 D_8006B2E5;
 extern SessionContext* sSessionContext;
 /**
  * Plays Pikachu's cry, shows 「ピカチュウは あたらしく なみのりを おぼえた！」 ("Pikachu learned Surf!"),
  * clears the move slots after the known moves, puts Surf with its full PP in `move_slot`,
- * saves the party to the cartridge and plays the success ending. D_8006B2E5 is Surf's PP in
- * gMoveData. Seen in play with `move_slot` 1 (Growl's slot).
+ * saves the party to the cartridge and plays the success ending. gMoveData[SURF - 1].pp is Surf's PP. Seen in play with `move_slot` 1 (Growl's slot).
  */
 void PikachuReward_TeachSurfToPikachu(s32 move_slot) {
     s32 i;
@@ -794,7 +792,7 @@ void PikachuReward_TeachSurfToPikachu(s32 move_slot) {
         sPikachuPartyMon->pp[i] = 0;
     }
     sPikachuPartyMon->moves[move_slot] = SURF;
-    sPikachuPartyMon->pp[move_slot] = D_8006B2E5;
+    sPikachuPartyMon->pp[move_slot] = gMoveData[SURF - 1].pp;
     PikachuReward_SaveToCartridge(sSessionContext->teamGbPort);
     PikachuReward_ShowTextWaitForA(sTextLearnedSurf, 1);
     PikachuReward_ShowSuccessEnding();
@@ -860,15 +858,15 @@ extern char** D_8320201C;
 extern unk_D_832027C8 D_832027C8;
 extern SessionContext* sSessionContext;
 
-extern u8 D_81000000[];
+extern u8 fragment31_TEXT_START[];
 extern u8 D_8FC00000[];
 extern u8 D_01000000[];
-extern u8 D_0015B1A0[];
-extern u8 D_0015E220[];
+extern u8 fragment31_ROM_START[];
+extern u8 fragment31_relocs_ROM_END[];
 extern u8 D_0042C4A0[];
 extern u8 D_0042CC80[];
-extern u8 D_002E0BE0[];
-extern u8 D_002E2B90[];
+extern u8 common_menu1_ui_ROM_START[];
+extern u8 common_menu1_ui_ROM_END[];
 s32 Font_Init(s32 load_size, s32 side);
 
 
@@ -888,9 +886,9 @@ s32 Stadium_BonusPikachuReward(UNUSED s32 arg0, intptr_t session) { // PORT: Fra
         stage = StageContext_Allocate(0, 1, 3, 1, 2, 1);
         Font_Init(6, 0);
 
-        Fragment_Load(((((uintptr_t)D_81000000) & 0x0FF00000) >> 0x14) - 0x10, D_0015B1A0, D_0015E220);
+        Fragment_Load(((((uintptr_t)fragment31_TEXT_START) & 0x0FF00000) >> 0x14) - 0x10, fragment31_ROM_START, fragment31_relocs_ROM_END);
         Fragment_Load(((((uintptr_t)D_8FC00000) & 0x0FF00000) >> 0x14) - 0x10, D_0042C4A0, D_0042CC80);
-        Asset_LoadToSegment(((uintptr_t)D_01000000 & 0x0F000000) >> 0x18, D_002E0BE0, D_002E2B90, 0);
+        Asset_LoadToSegment(((uintptr_t)D_01000000 & 0x0F000000) >> 0x18, common_menu1_ui_ROM_START, common_menu1_ui_ROM_END, 0);
 
         PokeIcon_OpenModelArchives();
         sPikachuModel = Model_LoadForPokemon(sPikachuPartyMon);

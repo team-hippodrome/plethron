@@ -252,9 +252,8 @@ s32 HypnosisScreechTrail_IsComplete(void) {
 void* Gfx_AllocDisplayList(s32 size); // PORT: signature from the definition (gfx_buffer.c)
 void Vec3f_NormalizeComponents(f32*, f32*, f32*);
 void Mtx_BuildTranslatedDirectionRotation(Mtx* mtx, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6); // PORT: signature from the definition (vector_math.c)
-extern MtxS * D_821A6F60; // PORT: was s32, holds a pointer
 /**
- * Allocates the grid's 64-byte matrix (D_821A6F60) and fills it from the camera context: the point
+ * Allocates the grid's 64-byte matrix (sWaterSurface.mtx) and fills it from the camera context: the point
  * at +0xA8 is moved 140 units toward the point at +0xB4 (times 30 over the field of view at +0x2C),
  * and both points are passed to Mtx_BuildTranslatedDirectionRotation.
  * Seen in play (2026-11-13) (unattended Free Battle in which every Pokémon knows only Metronome, 40
@@ -276,7 +275,7 @@ void Trail40_Reset(void) {
     f32 sp60;
     f32 sp5C;
 
-    D_821A6F60 = Gfx_AllocDisplayList(0x40);
+    sWaterSurface.mtx = Gfx_AllocDisplayList(0x40);
     temp_v0 = BattleAnim_GetCameraContext();
 
     tmp4 = temp_v0->view.targetPosition.x;
@@ -298,7 +297,7 @@ void Trail40_Reset(void) {
     tmp2 = (140.0f * sp64) / (sp5C / 30.0f) + tmp2;
     tmp3 = (140.0f * sp60) / (sp5C / 30.0f) + tmp3;
 
-    Mtx_BuildTranslatedDirectionRotation(D_821A6F60, tmp1, tmp2, tmp3, tmp4, tmp5, tmp6);
+    Mtx_BuildTranslatedDirectionRotation(sWaterSurface.mtx, tmp1, tmp2, tmp3, tmp4, tmp5, tmp6);
 }
 
 /**

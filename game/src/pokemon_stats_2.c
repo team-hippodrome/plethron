@@ -1193,7 +1193,6 @@ s32 GbSave_GetBoxCount(s32 arg0) {
     return phi_v1;
 }
 
-s32 func_8001FCC0(M2C_UNK, s32, M2C_UNK);           /* extern */
 /**
  * Copies the player name of `port`'s Gen 1 save into `dst`, converted to the N64 text encoding
  * (Text_UntranscodeFixedName). Returns 0 when the port has no loaded save.
@@ -1224,19 +1223,19 @@ s32 GbSave_SetPlayerName(s32 port, char* name) {
     return (uintptr_t)Text_TranscodeName((char*)temp_v0->mainData->playerName, name);
 }
 
-s32 func_8001FCC0(M2C_UNK, s32, M2C_UNK);           /* extern */
 /**
  * Copies the rival name of `port`'s Gen 1 save into `dst` in the N64 text encoding. Returns 0
  * when the port has no loaded save. @unverified: named from the field it reads.
  */
-s32 GbSave_GetRivalName(s32 port, M2C_UNK dst) {
+s32 GbSave_GetRivalName(s32 port, char* dst) { // PORT: dst is a pointer (was M2C_UNK)
     GbSavePort* temp_v0;
 
     temp_v0 = &D_800AD210[port] /* PORT: was port * 0x48, the N64 stride */;
     if (!(temp_v0->flags & 1)) {
         return 0;
     }
-    return func_8001FCC0(dst ^ 0, (uintptr_t)temp_v0->mainData->rivalName, dst); // FAKE
+    // PORT: was a FAKE cast chain returning the char* as s32, like GbSave_GetPlayerName
+    return Text_UntranscodeFixedName(dst, (char*)temp_v0->mainData->rivalName) != NULL;
 }
 
 /**
@@ -1254,7 +1253,7 @@ s32 GbSave_SetRivalName(s32 port, char* name) {
 }
 
 /*
- * GbSave_SavedAtPokemonCenter (owner func_80022EDC)
+ * GbSave_SavedAtPokemonCenter (owner GbSave_SavedAtPokemonCenter)
  *
  * Returns 1 if the Game Boy save on port `arg0` was last saved at a
  * Pokemon Center, otherwise 0.  The flag is bit 0x4000 of the first

@@ -11,8 +11,7 @@
 #include "ui_graphics.h"
 
 // Declared here instead of in a header: the callers of these disagree on their types.
-void func_8001B5F0(void); // PORT: matches Input_ResetRepeatState
-extern struct Controller* gPlayer1Controller; // PORT: gPlayer1Controller, a pointer
+extern struct Controller* gPlayer1Controller; // PORT: a pointer
 
 /**
  * Geo callback (referenced from the console model in fragment038, the 0x8F400000 model
@@ -70,7 +69,7 @@ s32 CartridgeCheck_LightAngleCallback(s32 event, GeoLightNode* light) {
 s32 CartridgeCheck_ReadInputs(void) {
     Cont_StartReadInputs();
     Cont_ReadInputs();
-    func_8001B5F0();
+    Input_ResetRepeatState();
     return 0;
 }
 

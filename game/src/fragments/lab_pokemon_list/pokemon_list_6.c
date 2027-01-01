@@ -23,11 +23,8 @@ typedef struct Label89100FC4 {
 extern u8 D_80073520[];
 M2C_UNK Ui_DrawRoundedFrame(s32, s32, s32, s32, Color_RGBA8);
 extern char* D_8910A7F8[3]; // PORT: the source names (was s32)
-void func_80027410(ByteMatrix* arg0, void* arg1, s32 arg2, s32 arg3, s32 arg4); // PORT: matches TableView_Initialize
-extern struct Controller* gPlayer1Controller; // PORT: gPlayer1Controller, a pointer
-void func_8000B2F4(Controller* arg0); // PORT: matches Input_SetRepeatController
+extern struct Controller* gPlayer1Controller; // PORT: a pointer
 void Window_SetRect(s8 *, s32, s32, s32, s32);
-void func_80027804(PointerList* arg0, void** arg1, s32 arg2, s32 arg3); // PORT: matches PointerList_Initialize
 void ScrollList_Init(s8*, s8*, s8*, s32, void*, s32, s32);
 void LabPCList_DrawMonRow(s32 x, s32 y, Entry891012A8 *entry, s32 row, s32 flags, LabPCListScreen *ctx); // PORT: matches the definition
 extern s32 (*D_8910D990[])(s32, s32); // PORT: the sort comparators (was s32)
@@ -39,11 +36,7 @@ extern s32 D_8910A84C[]; // PORT: s32 tables (was u8), so the lifter swaps them 
 s32 LabPCList_GetColumnCursorX(LabPCListScreen* screen); // PORT: matches the definition
 extern Entry80066AD8 D_80066AD8[16]; // PORT: sized (the 16 type names and colors), so it stops at the move table
 s32 Pokemon_GetTypeIndex(u8*, s32);
-void Font_SetActive(s32 mask, s32 arg1); // PORT: matches Font_SetActive
 void Font_Printf(s32 x, s32 y, const char* fmt, ...);
-void Gfx_SetEnvColor(s32 r, s32 g, s32 b, s32 a); // PORT: matches Gfx_SetEnvColor
-void Font_BeginTranslucentTextRendering(void); // PORT: matches Font_BeginTranslucentTextRendering
-void Font_EndTexturedTextRendering(void); // PORT: matches Font_EndTexturedTextRendering
 // PORT: D_8006A9D4 is declared in global.h (MoveTableEntry)
 extern M2C_UNK D_800734A8;
 extern char D_8910DBAC[];
@@ -56,7 +49,7 @@ extern M2C_UNK D_8910DBC4;
 extern u8 D_04006170[];
 extern u8 D_04006CE0[];
 extern Gfx D_80060290[];
-extern Gfx D_80060398[4]; // PORT: sized (open, the data after its G_ENDDL was lifted as commands)
+extern Gfx gUiRestoreTextureDL[4]; // PORT: sized (open, the data after its G_ENDDL was lifted as commands)
 extern u8 D_8910C370[];
 extern u8 D_8910C978[];
 extern char D_8910DBF0[];
@@ -64,14 +57,12 @@ extern char D_8910DC04[];
 void Gfx_DrawTextureRgba16(s32, s32, s32, s32, u8*, s32, s32);
 extern s32 (*D_8910D990[])(s32, s32); // PORT: the sort comparators (was s32)
 void ScrollList_SetItems(s32*, void*, void*);
-void func_80027D94(LabMonEntryList* arg0, LabMonEntryList* arg1, s32 (*arg2)(LabMonEntry*, s32*), s32* arg3); // PORT: matches PointerList_Filter
 int LabPCList_FilterByLevelRange();
 s32 LabPCList_FilterByAnyType();
 s32 LabPCList_FilterByAnyMove();
 s32 LabPCList_FilterBySpeciesId();
 s32 LabPCList_FilterByExactTypePair();
 s32 LabPCList_FilterByBattleEligible(void *entry, M2C_UNK unused); // PORT: matches the definition
-char* func_8000A460(char* dest, char* src); // PORT: matches HAL_Strcpy
 void LabPCList_InitPopupMenu(LabPopupMenu* popup, char** labels, u16* item_flags, s32 count, char* message); // PORT: matches the definition
 void LabPCList_PlacePopup(LabPopupMenu*);
 extern s8* D_8910A890[];
@@ -83,7 +74,6 @@ s32 Audio_PlaySystemSound();
 s32 ScrollList_UpdateCursor(void*);
 void ScrollList_SetCursor(void*, s32);
 void LabPCList_FormatGatherPrompt(LabPCListScreen*);
-char* func_8000A460(char* dest, char* src); // PORT: matches HAL_Strcpy
 void LabPCList_InitPopupMenu(LabPopupMenu* popup, char** labels, u16* item_flags, s32 count, char* message); // PORT: matches the definition
 void LabPCList_PlacePopup(LabPopupMenu*);
 void Window_SetRect(s8 *, s32, s32, s32, s32);

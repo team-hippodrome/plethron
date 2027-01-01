@@ -3,6 +3,7 @@
 #include "global.h"
 #include "m2c_macros.h"
 #include "free_battle_setup.h"
+#include "gb_data.h"
 #include "unicode_font.h" // PORT: Port_Font_FitNext
 #include "battle_enhancements.h" // PORT: level adjustment enhancement (PortEnh_LevelAdjustMon)
 
@@ -31,11 +32,8 @@ void FreeBattle_ClearIndices(s32* indices, s32 start, s32 count) {
     }
 }
 
-void* Deck_Open(s32 arg0, s32 arg1, s32 arg2, s32 arg3); // PORT: matches the definition
 s32 Deck_ReadEntries(u8* arg0, s32 arg1, void* arg2); // PORT: matches the definition
 s32 Deck_CloseAndFlush(void* arg0); // PORT: matches the definition
-void Pokemon_PrepareBattleMon(u8*);
-extern u8 D_80065D00[];
 
 /**
  * Reads up to six Pokemon from deck (`deckKind`, `port`, `deckIndex`) into `entry` and returns the count.
@@ -53,9 +51,9 @@ s32 FreeBattle_ReadTeam(s32 deck_kind, s32 port, s32 deck_index, TeamMonSlot* en
             break;
         }
         if ((entry->mon.species.id > 0) && (entry->mon.species.id < 152)) {
-            Pokemon_PrepareBattleMon((u8*)&entry->mon);
+            Pokemon_PrepareBattleMon((BattleMon*)&entry->mon);
             idx = entry->mon.species.id - 1;
-            row = &D_80065D00[idx * 23];
+            row = (u8*)&gSpeciesData[idx];
             entry->mon.type1 = row[6];
             entry->mon.type2 = row[7];
             entry->flags = 0;
@@ -273,7 +271,7 @@ typedef struct Rec82000594 {
     Slot82000594 slots[6];
 } Rec82000594;
 typedef struct List82000594 { Rec82000594* records; s32 unk04; s32 count; } List82000594;
-char* HAL_Strcpy(char* dest, char* src); // PORT: matches HAL_Strcpy
+char* HAL_Strcpy(char* dest, char* src); // PORT: matches the definition
 uintptr_t Memmap_GetSegmentVaddr(uintptr_t mask); // PORT: matches the definition
 /**
  * Appends the 8 preset teams in sPresetTeams (type 4, six Pokemon each, named via Memmap_GetSegmentVaddr) to
@@ -362,13 +360,12 @@ void FreeBattle_InitNamedTeam(SlotList* team, s32 name_index) {
     team->slotCount = 6;
 }
 
-extern struct Controller* D_800603C0; // PORT: gPlayer1Controller, a pointer
+extern struct Controller* gPlayer1Controller; // PORT: a pointer
 void Window_SetRect(Window* arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 extern Color_RGBA8 D_8200902C;
 extern char D_82009B80[];
 extern char D_82009B88[];
 void Window_InitLabeled(LabeledButton*, s32, s32, s32, Color_RGBA8, char*); // PORT: matches the definition
-void Input_SetRepeatController(Controller* arg0); // PORT: matches Input_SetRepeatController
 
 /**
  * Initializes the object window (size and layout not established); a sibling of
@@ -377,7 +374,7 @@ void Input_SetRepeatController(Controller* arg0); // PORT: matches Input_SetRepe
  * Window_InitLabeled twice, on the sub-objects at window + 0x2C (string D_82009B80)
  * and window + 0x68 (string D_82009B88), both with width 0x48 and color
  * D_8200902C and positions derived from the words at 0 and 4. Then sets the
- * words at 0x58, 0x60, 0xAC and 0xA8 to 0xA, 0xC, 2 and 0, stores D_800603C0
+ * words at 0x58, 0x60, 0xAC and 0xA8 to 0xA, 0xC, 2 and 0, stores gPlayer1Controller
  * and then controller in the word at 0xA4 (calling Input_SetRepeatController with each), stores
  * prompt at 0xB4 and mon at 0xB0, and clears sStatusModelRequested.
  * What the object is and what the constants mean is not established.
@@ -396,8 +393,8 @@ void FreeBattle_InitConfirmWindow(FreeBattleMonStatusWindow* window, s32 x, s32 
     Window_InitLabeled(&window->noButton, window->window.frame.x + 346, window->window.frame.y + 0x100, 72, D_8200902C, D_82009B88);
     window->choice.count = 2;
     window->choice.cursor = 0;
-    window->choice.controller = D_800603C0;
-    Input_SetRepeatController(D_800603C0);
+    window->choice.controller = gPlayer1Controller;
+    Input_SetRepeatController(gPlayer1Controller);
     window->choice.controller = controller;
     Input_SetRepeatController(controller);
     window->prompt = prompt;
@@ -477,16 +474,13 @@ void FreeBattle_DrawTypeName(s32 x, s32 y, BattleMon* mon, s32 type_slot) { // P
     }
 }
 
-typedef struct Color82001CCC {
-    u8 c[4];
-} Color82001CCC;
 extern struct FrameTextures D_8007356C; // PORT: typed so the lifter widens its texture pointers (was raw bytes)
 extern Gfx D_80060270[];
 extern Gfx D_80060290[];
-extern Gfx D_80060398[4]; // PORT: sized (open, the data after its G_ENDDL was lifted as commands)
-extern Color82001CCC D_82009030;
-extern Color82001CCC D_82009034;
-extern Color82001CCC D_82008F54;
+extern Gfx gUiRestoreTextureDL[4]; // PORT: sized (open, the data after its G_ENDDL was lifted as commands)
+extern Color_RGBA8 D_82009030;
+extern Color_RGBA8 D_82009034;
+extern Color_RGBA8 D_82008F54;
 extern Color_RGBA8 D_82009038;
 extern Color_RGBA8 D_8200903C;
 extern char D_82009BA0[];
@@ -504,16 +498,12 @@ extern char D_82009BFC[];
 extern char D_82009C00[];
 extern char D_82009C04[];
 void BgStage_DrawFrame(void);
-void func_80019008(PokeModelPreview* arg0, BattleMon* arg1, u16 arg2); // PORT: matches PokeIcon_SetPreviewMon
-u8* func_800196F8(PokeModelPreview* arg0); // PORT: matches PokeIcon_RenderPreview
 void Gfx_SetPrimColor(u8, u8, u8, u8);
 void Font_EnableTwoCycleTexturing(void);
 void Font_DisableTwoCycleTexturing(void);
 void Gfx_DrawTextureRgba16(s32, s32, s32, s32, u8*, s32, s32);
-void func_80029028(s32, s32, s32, s32, Color82001CCC);
 void Ui_DrawTexturedDivider(s32, s32, s32, u8*);
 void Ui_FillRectPrimEnvColor(s32, s32, s32, s32, Color_RGBA8, Color_RGBA8);
-s32 func_8002AE6C(Window* window); // PORT: matches Window_UpdateAndDrawFrame
 void Window_DrawLabeled(LabeledButton*, s32); // PORT: matches the definition
 s32 BattleMon_CountMoves(u8* arg0);
 s32 BattleMon_GetMoveIndex(u8* arg0, s32 arg1); // PORT: matches the definition
@@ -531,12 +521,12 @@ void FreeBattle_DrawMonStatusWindow(FreeBattleMonStatusWindow* window) {
     s32 row;
     u8* tex;
 
-    if (func_8002AE6C(&window->window) == 0) {
+    if (Window_UpdateAndDrawFrame(&window->window) == 0) {
         Ui_DrawTexturedDivider(window->window.frame.x, window->window.frame.y + 243, window->window.frame.width, &D_8007356C);
         gSPDisplayList(gDisplayListHead++, D_80060270);
-        func_80029028(x, y, window->window.frame.width - 12, 0x20, D_82009030);
-        func_80029028(x + 120, y + 0x20, window->window.frame.width - 132, 120, D_82009034);
-        func_80029028(x, y + 244, window->window.frame.width - 12, 36, D_82008F54);
+        Trade_DrawSolidFillRect(x, y, window->window.frame.width - 12, 0x20, D_82009030);
+        Trade_DrawSolidFillRect(x + 120, y + 0x20, window->window.frame.width - 132, 120, D_82009034);
+        Trade_DrawSolidFillRect(x, y + 244, window->window.frame.width - 12, 36, D_82008F54);
         Ui_FillRectPrimEnvColor(x, y + 152, window->window.frame.width - 12, 86, D_82009038, D_8200903C);
         Font_BeginTranslucentTextRendering();
         Gfx_SetEnvColor(((u8*)&D_800734A8)[0], ((u8*)&D_800734A8)[1], ((u8*)&D_800734A8)[2], ((u8*)&D_800734A8)[3]);
@@ -586,14 +576,14 @@ void FreeBattle_DrawMonStatusWindow(FreeBattleMonStatusWindow* window) {
         for (i = 0; i < count; i++) {
             Gfx_DrawTextureRgba16(D_82009040[i].iconX + x, D_82009040[i].y + y, 20, 20, (u8*)D_82009040[i].icon, 20, 0x200000);
         }
-        gSPDisplayList(gDisplayListHead++, D_80060398);
+        gSPDisplayList(gDisplayListHead++, gUiRestoreTextureDL);
         Window_DrawLabeled(&window->yesButton, (window->choice.cursor == 0) ? 2 : 0);
         Window_DrawLabeled(&window->noButton, (window->choice.cursor == 1) ? 2 : 0);
         if (sStatusModelRequested == 0) {
             sStatusModelRequested = 1;
-            func_80019008(sStatusModelPreview, window->mon, 0x416D);
+            PokeIcon_SetPreviewMon(sStatusModelPreview, window->mon, 0x416D);
         }
-        tex = func_800196F8(sStatusModelPreview);
+        tex = PokeIcon_RenderPreview(sStatusModelPreview);
         BgStage_DrawFrame();
         gSPDisplayList(gDisplayListHead++, D_80060290);
         gDPSetAlphaCompare(gDisplayListHead++, G_AC_NONE);
@@ -606,7 +596,7 @@ void FreeBattle_DrawMonStatusWindow(FreeBattleMonStatusWindow* window) {
             Gfx_DrawTextureRgba16(x, y + row + 0x20, 120, n, tex, 0x80, 0x200000);
             tex += n << 8;
         }
-        gSPDisplayList(gDisplayListHead++, D_80060398);
+        gSPDisplayList(gDisplayListHead++, gUiRestoreTextureDL);
     }
 }
 
@@ -817,9 +807,8 @@ void FreeBattle_KeepChosenDuplicate(TeamMonSlot* slots, s32 keep) {
 }
 
 extern Gfx D_80060270[];
-void func_80029028(s32, s32, s32, s32, Color82001CCC);
-extern Color82001CCC D_82008F5C;
-extern Color82001CCC D_82008F58;
+extern Color_RGBA8 D_82008F5C;
+extern Color_RGBA8 D_82008F58;
 
 typedef struct IconCache82001810 {
     /* 0x00 */ s32* slots;
@@ -837,7 +826,7 @@ void Font_BeginTranslucentTextRendering(void);
 void Font_EndTexturedTextRendering(void);
 void Font_SetActive(s32, s32);
 void Font_SetColorForFlags(s32);
-void Ui_FillRectHighlighted(s32, s32, s32, s32, Color82001CCC);
+void Ui_FillRectHighlighted(s32, s32, s32, s32, Color_RGBA8);
 void Gfx_DrawTextureIa8(s32, s32, s32, s32, void*, s32, s32);
 void Ui_DrawNumberUnpadded(s32, s32, u8);
 u8* PokeIcon_GetImage(s8* arg0, s32 arg1);
@@ -854,7 +843,7 @@ void FreeBattle_DrawMonCell(s32 x, s32 y, s32* entry, s32 frame, s32 flags, intp
     s32 pad2; // FAKE
 
     gSPDisplayList(gDisplayListHead++, D_80060270);
-    func_80029028(x, y, 132, 50, D_82008F58);
+    Trade_DrawSolidFillRect(x, y, 132, 50, D_82008F58);
     if (flags & 0x10) {
         Ui_FillRectHighlighted(x + 3, y + 3, 126, 44, D_82008F58);
     }
@@ -872,7 +861,7 @@ void FreeBattle_DrawMonCell(s32 x, s32 y, s32* entry, s32 frame, s32 flags, intp
         idx = cache->base + key % cache->count;
         if (key != cache->slots[idx]) {
             cache->slots[idx] = key;
-            PokeIcon_SetMonSlot((PokeIconRenderer*)sMonIconRenderer, idx, (BattleMon*)entry, ((D_82008F58.c[1] << 3) & 0x7C0) | ((D_82008F58.c[2] >> 2) & 0x3E) | ((D_82008F58.c[0] << 8) & 0xF800) | 1);
+            PokeIcon_SetMonSlot((PokeIconRenderer*)sMonIconRenderer, idx, (BattleMon*)entry, ((D_82008F58.g << 3) & 0x7C0) | ((D_82008F58.b >> 2) & 0x3E) | ((D_82008F58.r << 8) & 0xF800) | 1);
         }
         gSPDisplayList(gDisplayListHead++, D_80073408);
         Gfx_DrawTextureRgba16(x + 86, y + 6, 40, 40, PokeIcon_GetImage((s8*)sMonIconRenderer, idx), 40, 0x200000);
@@ -903,27 +892,27 @@ void FreeBattle_DrawSlotCell(s32 x, s32 y, s32* slot, s32 index, s32 flags, intp
  * FreeBattle_FillTrainerPanel
  *
  * Emits the display list D_80060270, then fills a 0x88 by 0x64 rectangle at
- * (x, y) with the color in color using func_80029028
+ * (x, y) with the color in color using Trade_DrawSolidFillRect
  * (Trade_DrawSolidFillRect).
  * Seen in play: fills each team row's trainer panel (portrait, 「なまえ ガール」, IDNo/15235).
  */
-void FreeBattle_FillTrainerPanel(s32 x, s32 y, Color82001CCC color) {
+void FreeBattle_FillTrainerPanel(s32 x, s32 y, Color_RGBA8 color) {
     gSPDisplayList(gDisplayListHead++, D_80060270);
-    func_80029028(x, y, 136, 100, color);
+    Trade_DrawSolidFillRect(x, y, 136, 100, color);
 }
 
 /**
  * FreeBattle_FillTeamPanel
  *
  * Emits the display list D_80060270, then fills a 0x18C by 0x64 rectangle at
- * (x + 136, y) with the color in color using func_80029028
+ * (x + 136, y) with the color in color using Trade_DrawSolidFillRect
  * (Trade_DrawSolidFillRect).
  * Seen in play (2026-11-13) ran while the tournament entry screen showed the GB party row (フシ, ヒト,
  * カメ, L10).
  */
-void FreeBattle_FillTeamPanel(s32 x, s32 y, Color82001CCC color) {
+void FreeBattle_FillTeamPanel(s32 x, s32 y, Color_RGBA8 color) {
     gSPDisplayList(gDisplayListHead++, D_80060270);
-    func_80029028(x + 136, y, 396, 100, color);
+    Trade_DrawSolidFillRect(x + 136, y, 396, 100, color);
 }
 
 /**
@@ -931,10 +920,10 @@ void FreeBattle_FillTeamPanel(s32 x, s32 y, Color82001CCC color) {
  * Seen in play (2026-11-13) (tour of menus and a COM battle): ran in Free Battle setup.
  * @unverified Name and comment guessed from the code.
  */
-void FreeBattle_DrawRowBorders(s32 x, s32 y, Color82001CCC color) {
+void FreeBattle_DrawRowBorders(s32 x, s32 y, Color_RGBA8 color) {
     gSPDisplayList(gDisplayListHead++, D_80060270);
-    func_80029028(x, y, 532, 1, color);
-    func_80029028(x, y + 99, 532, 1, color);
+    Trade_DrawSolidFillRect(x, y, 532, 1, color);
+    Trade_DrawSolidFillRect(x, y + 99, 532, 1, color);
 }
 
 extern char D_82009C08[];
@@ -1043,7 +1032,7 @@ typedef struct MenuDef820020EC {
     /* 0x0C */ s32 itemSize;
 } MenuDef820020EC;
 extern s32 sMonIconCellKeys[];
-extern Color82001CCC D_82008F60;
+extern Color_RGBA8 D_82008F60;
 extern u8* D_82008F74[];
 extern Gfx D_80073408[];
 extern Gfx D_80073438[];
@@ -1209,7 +1198,7 @@ typedef struct MenuDef8200288C {
     /* 0x0C */ s32 itemSize;
 } MenuDef8200288C;
 extern s32 sMonIconCellKeys[];
-extern Color82001CCC D_82008F60;
+extern Color_RGBA8 D_82008F60;
 void GridMenu_DrawInlineItems(GridMenu* menu, s32 x, s32 y, s32 mask, intptr_t arg4); // PORT: matches the definition
 /**
  * Draws the rental Pokemon list window; `cursorStyle` picks the cursor style.

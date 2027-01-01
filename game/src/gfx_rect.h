@@ -43,8 +43,5 @@ void GfxImage_SetRenderTarget(Gfx** gfx_p, GfxImage* arg1);
 void GfxImage_FillRectangle(Gfx** gfx_p, s32 arg1, s32 arg2, s32 arg3, s32 arg4, u16 fill_color);
 void GfxImage_ClearDepthRectangle(Gfx** gfx_p, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 void GfxImage_FillCurrent(Gfx** gfx_p, u16 fill_color);
-M2C_UNK func_80005770(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
-M2C_UNK func_800051C0(s32, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32); /* extern */
-M2C_UNK func_800052E8(s32, s32);                    /* extern */
 
 #endif // GFX_RECT_H

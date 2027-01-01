@@ -32,16 +32,8 @@ uintptr_t Util_ConvertAddrToVirtAddr(uintptr_t addr);
 
 // Declared here instead of in a header: the callers of these disagree on their types.
 M2C_UNK StageFade_Start(M2C_UNK);
-void func_80006998(u16 color); // PORT: matches StageContext_SetClearColor
-void func_800199E4(DisplayObject* arg0); // PORT: matches ModelRenderer_ClearDisplayObject
-s32 func_80006828(u32 timer, s32 (*f)(u8)); // BgStage_RunUntilCondition
-void Font_SetActive(s32 mask, s32 arg1); // PORT: matches Font_SetActive
 void Font_Printf(s32 x, s32 y, const char* fmt, ...);
-void Font_BeginTranslucentTextRendering(void); // PORT: matches Font_BeginTranslucentTextRendering
-void Font_EndTexturedTextRendering(void); // PORT: matches Font_EndTexturedTextRendering
 s32 Save_GetGbPlayerSettings(s8 *arg0, s32 *arg1); // PORT: matches the definition
-void* func_800023C4(u32 size, s32 side); // PORT: matches MainPool_Alloc
-GfxImage* func_800051F0(s32 fmt, s32 size, s32 width, s32 height, s32 side); // PORT: matches GfxImage_Allocate
 void MainPool_FinalizeAllocation(struct MemoryBlock* block);
 void Audio_StopMusic(s32);
 void Audio_StopSoundByCategory(s32, s32);
@@ -191,7 +183,7 @@ void CartridgeCheck_ScrollToNextMessage(s8* text) {
 void CartridgeCheck_RunGameBoyGiftEvent(void) {
     Audio_PlayMusicIfChanged(0xC);
     D_884034E0.node.flags = (u8) (D_884034E0.node.flags | 1);
-    func_80006828(115, &CartridgeCheck_DrawFrame);
+    BgStage_RunUntilCondition(115, &CartridgeCheck_DrawFrame);
     D_884034E0.node.renderFlags = (u8) (D_884034E0.node.renderFlags & 0xFFDF);
     CartridgeCheck_OpenMessageWindow();
     Audio_PlayCommand(0x51, 0, 0);
@@ -206,7 +198,7 @@ void CartridgeCheck_RunGameBoyGiftEvent(void) {
     }
     CartridgeCheck_CloseMessageWindow();
     D_884034E0.node.renderFlags = (u8) (D_884034E0.node.renderFlags | 0x20);
-    func_80006828(45, &CartridgeCheck_DrawFrame);
+    BgStage_RunUntilCondition(45, &CartridgeCheck_DrawFrame);
 }
 
 extern Key80027168 D_88402D98[]; // PORT: Bezier path keys (was s8), so the lifter swaps the s16s
@@ -239,7 +231,7 @@ void CartridgeCheck_PlayBootIntro(void) {
             BgStage_AdvanceFrame();
         } while (BezierPath_Step(&sp8C, &rec->view.eyePosition) != 0);
     }
-    func_80006828(25, &CartridgeCheck_DrawFrame);
+    BgStage_RunUntilCondition(25, &CartridgeCheck_DrawFrame);
 }
 
 extern Key80027168 D_88402DD0[]; // PORT: Bezier path keys (was s8), so the lifter swaps the s16s
@@ -280,7 +272,7 @@ void CartridgeCheck_PlayCupWinIntro(void) {
             BgStage_AdvanceFrame();
         } while (BezierPath_Step(&sp8C, &rec->view.eyePosition) != 0);
     }
-    func_80006828(25, &CartridgeCheck_DrawFrame);
+    BgStage_RunUntilCondition(25, &CartridgeCheck_DrawFrame);
 }
 
 extern Color_RGB8 D_88402F94;
@@ -792,7 +784,7 @@ void CartridgeCheck_PlayExitToTitle(void) {
     ModelAnim_SetSpeed(&D_88403648, 0xFFFF0000);
     ModelAnim_SetFrame(&D_88403648, 0x2E);
     D_88403648.node.renderFlags |= 0x20;
-    func_80006998(0xFFFF);
+    StageContext_SetClearColor(0xFFFF);
     StageFade_Start(30);
     Audio_StopMusic(60);
     Audio_StopSoundByCategory(0x46, 0x3C);
@@ -825,7 +817,7 @@ void CartridgeCheck_PlaySetCartridgeAnimation(void) {
         ModelAnim_SetFrame(&D_88403378, 0x2E);
     }
     Audio_PlaySystemSound(0xB);
-    func_80006828(20, &CartridgeCheck_DrawFrame);
+    BgStage_RunUntilCondition(20, &CartridgeCheck_DrawFrame);
 }
 
 /**
@@ -835,11 +827,11 @@ void CartridgeCheck_PlaySetCartridgeAnimation(void) {
  * this ran the monitor went away, leaving the console as on the cartridge check screen.
  */
 void CartridgeCheck_PlayLowerMonitor(void) {
-    func_80006998(0xFFFF);
-    func_80006828(19, &CartridgeCheck_DrawFrame);
+    StageContext_SetClearColor(0xFFFF);
+    BgStage_RunUntilCondition(19, &CartridgeCheck_DrawFrame);
     D_88403648.node.renderFlags = (u8) (D_88403648.node.renderFlags & 0xFFDF);
     if (D_88403358 >= 0) {
-        func_800199E4(&D_88403378);
+        ModelRenderer_ClearDisplayObject(&D_88403378);
     }
 }
 
@@ -915,11 +907,11 @@ void CartridgeCheck_UnusedNoop3(void) {
 void CartridgeCheck_TransitionToMainMenu(void) {
     CartridgeCheck_PlaySetCartridgeAnimation();
     CartridgeCheck_PlayZoomIntoMonitor();
-    func_80006998(1);
-    func_80006828(2, &CartridgeCheck_DrawFrame);
+    StageContext_SetClearColor(1);
+    BgStage_RunUntilCondition(2, &CartridgeCheck_DrawFrame);
     Audio_StopSoundByCategory(0x46, 0x1E);
     if (D_88403358 < 0 || D_88403310[D_88403358].saveState != 0) {
-        func_80006828(20, &CartridgeCheck_DrawFrame);
+        BgStage_RunUntilCondition(20, &CartridgeCheck_DrawFrame);
     }
 }
 
@@ -942,7 +934,7 @@ s32 CartridgeCheck_EnterFromBoot(void) {
     StageFade_Start(30);
     Vec3f_FromVec3s(&sp18->view.targetPosition, &D_88402D98[0].a);
     Vec3f_FromVec3s(&sp18->view.eyePosition, &D_88402DB4[0].a);
-    func_80006828(5, &CartridgeCheck_DrawFrame);
+    BgStage_RunUntilCondition(5, &CartridgeCheck_DrawFrame);
     CartridgeCheck_PlayBootIntro();
     temp_v0 = CartridgeCheck_RunScreen();
     sp1C = temp_v0;
@@ -974,7 +966,7 @@ s32 CartridgeCheck_EnterAfterCupWin(void) {
     StageFade_Start(30);
     Vec3f_FromVec3s(&sp1C->view.targetPosition, &D_88402DD0[0].a);
     Vec3f_FromVec3s(&sp1C->view.eyePosition, &D_88402DEC[0].a);
-    func_80006828(5, &CartridgeCheck_DrawFrame);
+    BgStage_RunUntilCondition(5, &CartridgeCheck_DrawFrame);
     CartridgeCheck_PlayCupWinIntro();
     CartridgeCheck_TransitionToMainMenu();
     return 1;
@@ -1124,7 +1116,7 @@ void CartridgeCheck_InitModels(s32 from_main_menu) {
 void CartridgeCheck_InitRenderTargets(void) {
     GfxImage* sp2C;
 
-    sp2C = func_800051F0(0, 2, 320, 240, 0);
+    sp2C = GfxImage_Allocate(0, 2, 320, 240, 0);
     // PORT: render targets by name (were raw N64 offsets 0x18/0x1C and GfxImage +8)
     D_8840336C->renderTargets[0] = MainPool_Alloc(sizeof(GfxImage), 0); // PORT: host size (0x10 on the N64)
     D_8840336C->renderTargets[1] = MainPool_Alloc(sizeof(GfxImage), 0);
@@ -1154,7 +1146,7 @@ s32 CartridgeCheck_Main(s32 from_main_menu, s32 arg1) {
     D_8840336C = StageContext_Allocate(0, 1, 2, 1, 2, 0);
     CartridgeCheck_InitRenderTargets();
 
-    Asset_LoadToSegment(((uintptr_t)D_01000000 & 0x0F000000) >> 0x18, D_002E0BE0, D_002E2B90, 0);
+    Asset_LoadToSegment(((uintptr_t)D_01000000 & 0x0F000000) >> 0x18, common_menu1_ui_ROM_START, common_menu1_ui_ROM_END, 0);
     Asset_LoadToSegment(((uintptr_t)D_04000000 & 0x0F000000) >> 0x18, D_00400F70, D_004076E0, 0);
     Fragment_Load(((((uintptr_t)D_8F400000) & 0x0FF00000) >> 0x14) - 0x10, D_0038A540, D_003C5200);
     if (gSessionContext.transitionFlags & 8) {

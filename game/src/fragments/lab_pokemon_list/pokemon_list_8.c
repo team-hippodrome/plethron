@@ -32,11 +32,8 @@ typedef struct Label89100FC4 {
 extern u8 D_80073520[];
 M2C_UNK Ui_DrawRoundedFrame(s32, s32, s32, s32, Color_RGBA8);
 extern char* D_8910A7F8[3]; // PORT: the source names (was s32)
-void func_80027410(ByteMatrix* arg0, void* arg1, s32 arg2, s32 arg3, s32 arg4); // PORT: matches TableView_Initialize
-extern struct Controller* gPlayer1Controller; // PORT: gPlayer1Controller, a pointer
-void func_8000B2F4(Controller* arg0); // PORT: matches Input_SetRepeatController
+extern struct Controller* gPlayer1Controller; // PORT: a pointer
 void Window_SetRect(s8 *, s32, s32, s32, s32);
-void func_80027804(PointerList* arg0, void** arg1, s32 arg2, s32 arg3); // PORT: matches PointerList_Initialize
 void ScrollList_Init(s8*, s8*, s8*, s32, void*, s32, s32);
 void LabPCList_DrawMonRow(s32 x, s32 y, Entry891012A8 *entry, s32 row, s32 flags, LabPCListScreen *ctx); // PORT: matches the definition
 extern s32 (*D_8910D990[])(s32, s32); // PORT: the sort comparators (was s32)
@@ -48,11 +45,7 @@ extern s32 D_8910A84C[]; // PORT: s32 tables (was u8), so the lifter swaps them 
 s32 LabPCList_GetColumnCursorX(LabPCListScreen* screen); // PORT: matches the definition
 extern Entry80066AD8 D_80066AD8[16]; // PORT: sized (the 16 type names and colors), so it stops at the move table
 s32 Pokemon_GetTypeIndex(u8*, s32);
-void Font_SetActive(s32 mask, s32 arg1); // PORT: matches Font_SetActive
 void Font_Printf(s32 x, s32 y, const char* fmt, ...);
-void Gfx_SetEnvColor(s32 r, s32 g, s32 b, s32 a); // PORT: matches Gfx_SetEnvColor
-void Font_BeginTranslucentTextRendering(void); // PORT: matches Font_BeginTranslucentTextRendering
-void Font_EndTexturedTextRendering(void); // PORT: matches Font_EndTexturedTextRendering
 // PORT: D_8006A9D4 is declared in global.h (MoveTableEntry)
 extern M2C_UNK D_800734A8;
 extern char D_8910DBAC[];
@@ -65,7 +58,7 @@ extern M2C_UNK D_8910DBC4;
 extern u8 D_04006170[];
 extern u8 D_04006CE0[];
 extern Gfx D_80060290[];
-extern Gfx D_80060398[4]; // PORT: sized (open, the data after its G_ENDDL was lifted as commands)
+extern Gfx gUiRestoreTextureDL[4]; // PORT: sized (open, the data after its G_ENDDL was lifted as commands)
 extern u8 D_8910C370[];
 extern u8 D_8910C978[];
 extern char D_8910DBF0[];
@@ -73,14 +66,13 @@ extern char D_8910DC04[];
 void Gfx_DrawTextureRgba16(s32, s32, s32, s32, u8*, s32, s32);
 extern s32 (*D_8910D990[])(s32, s32); // PORT: the sort comparators (was s32)
 void ScrollList_SetItems(s32*, void*, void*);
-void func_80027D94(LabMonEntryList* arg0, LabMonEntryList* arg1, s32 (*arg2)(LabMonEntry*, s32*), s32* arg3); // PORT: matches PointerList_Filter
 int LabPCList_FilterByLevelRange();
 s32 LabPCList_FilterByAnyType();
 s32 LabPCList_FilterByAnyMove();
 s32 LabPCList_FilterBySpeciesId();
 s32 LabPCList_FilterByExactTypePair();
 s32 LabPCList_FilterByBattleEligible(void *entry, M2C_UNK unused); // PORT: matches the definition
-char* func_8000A460(char* dest, char* src); // PORT: matches HAL_Strcpy
+char* HAL_Strcpy(char* dest, char* src); // PORT: matches the definition
 void LabPCList_InitPopupMenu(LabPopupMenu* popup, char** labels, u16* item_flags, s32 count, char* message); // PORT: matches the definition
 void LabPCList_PlacePopup(LabPopupMenu*);
 extern s8* D_8910A890[];
@@ -92,7 +84,6 @@ s32 Audio_PlaySystemSound();
 s32 ScrollList_UpdateCursor(void*);
 void ScrollList_SetCursor(void*, s32);
 void LabPCList_FormatGatherPrompt(LabPCListScreen*);
-char* func_8000A460(char* dest, char* src); // PORT: matches HAL_Strcpy
 void LabPCList_InitPopupMenu(LabPopupMenu* popup, char** labels, u16* item_flags, s32 count, char* message); // PORT: matches the definition
 void LabPCList_PlacePopup(LabPopupMenu*);
 void Window_SetRect(s8 *, s32, s32, s32, s32);
@@ -119,8 +110,6 @@ extern s8 D_8910DD58[];
 extern char D_8910DD94[];
 extern char D_8910E398[];
 extern char D_8910E3A8[];
-void func_80027868(LabMonEntryList* arg0, s32 arg1); // PORT: matches PointerList_Remove
-void func_80027814(PointerList* arg0, char* arg1, s32 arg2); // PORT: matches PointerList_Insert
 /**
  * Moves the selected Pokemon to source `source_index`, box `box`, and shows the いどう (moved) message.
  * Seen in play (2026-11-12) in いちらん: ran with kind 1 (GB) or 2 (64 cartridge) and box 0, showed
@@ -136,17 +125,16 @@ void LabPCList_MoveMonTo(LabPCListScreen* screen, LabPCEntry* entry, s32 source_
     msg->left = D_8910E398;
     LabPCList_FormatLocationName(D_8910E3A8, source_index, box);
     msg->right = D_8910E3A8;
-    func_80027868((LabMonEntryList*)&old->entries, entry->slot);
+    PointerList_Remove((LabMonEntryList*)&old->entries, entry->slot);
     LabPCList_ReindexBoxSlots(old);
     entry->box = sub;
     entry->slot = sub->entries.count;
-    func_80027814(&sub->entries, (char*)entry, sub->entries.count);
+    PointerList_Insert(&sub->entries, (char*)entry, sub->entries.count);
     old->changed = 1;
     sub->changed = 1;
     screen->hasChanges = 1;
 }
 
-void func_800307D4(ScrollList* arg0, s32 arg1, s32 arg2); // PORT: matches WidgetTree_SetPagedGridSelectionWithOffset
 
 
 extern char* D_8910A8E8[]; // PORT: a table of string pointers (was u8)
@@ -175,7 +163,7 @@ s32 LabPCList_UpdateDestinationMenu(LabPCListScreen* screen) {
                     LabPCList_MoveMonTo((LabPCListScreen*)screen, ((LabPCEntry**)((PointerList*)screen->list.items)->items)[screen->list.cursor], 0, 0, screen->msg);
                     LabPCList_FlattenEntries(&screen->rows, &screen->sourceMatrix);
                     LabPCList_ApplyFiltersAndSort(screen);
-                    func_800307D4(&screen->list.items, cursor, top);
+                    WidgetTree_SetPagedGridSelectionWithOffset(&screen->list.items, cursor, top);
                     screen->state = 0;
                     ret = 3;
                     break;
@@ -186,7 +174,7 @@ s32 LabPCList_UpdateDestinationMenu(LabPCListScreen* screen) {
                     LabPCList_MoveMonTo((LabPCListScreen*)screen, ((LabPCEntry**)((PointerList*)screen->list.items)->items)[screen->list.cursor], 3, 0, screen->msg);
                     LabPCList_FlattenEntries(&screen->rows, &screen->sourceMatrix);
                     LabPCList_ApplyFiltersAndSort(screen);
-                    func_800307D4(&screen->list.items, cursor, top);
+                    WidgetTree_SetPagedGridSelectionWithOffset(&screen->list.items, cursor, top);
                     screen->state = 0;
                     ret = 3;
                     break;
@@ -245,7 +233,7 @@ s32 LabPCList_UpdateGbBoxMenu(LabPCListScreen* screen) {
             LabPCList_MoveMonTo((LabPCListScreen*)screen, ((LabPCEntry**)((PointerList*)screen->list.items)->items)[screen->list.cursor], 1, screen->subPopup2.menu.cursor, screen->msg);
             LabPCList_FlattenEntries(&screen->rows, &screen->sourceMatrix);
             LabPCList_ApplyFiltersAndSort(screen);
-            func_800307D4(&screen->list.items, cursor, top);
+            WidgetTree_SetPagedGridSelectionWithOffset(&screen->list.items, cursor, top);
             screen->state = 0;
             ret = 3;
         } else {
@@ -277,7 +265,7 @@ s32 LabPCList_UpdateStadiumBoxMenu(LabPCListScreen* screen) {
             LabPCList_MoveMonTo((LabPCListScreen*)screen, ((LabPCEntry**)((PointerList*)screen->list.items)->items)[screen->list.cursor], 2, screen->subPopup2.menu.cursor, screen->msg);
             LabPCList_FlattenEntries(&screen->rows, &screen->sourceMatrix);
             LabPCList_ApplyFiltersAndSort(screen);
-            func_800307D4(&screen->list.items, cursor, top);
+            WidgetTree_SetPagedGridSelectionWithOffset(&screen->list.items, cursor, top);
             screen->state = 0;
             ret = 3;
         } else {
@@ -293,8 +281,8 @@ extern char D_8910DE10[];
 extern char D_8910DE1C[];
 extern char D_8910DE28[];
 extern char D_8910DE34[];
-u32 func_80020234(s32 stat_id, s32 species_id, u16 stat_modifier, u16 level, u16 dv_bits); // PORT: matches Pokemon_CalcStat
-u32 func_8002057C(s32 arg0, u16 arg1); // PORT: matches Pokemon_ExpForLevel
+u32 Pokemon_CalcStat(s32 stat_id, s32 species_id, u16 stat_modifier, u16 level, u16 dv_bits); // PORT: matches the definition
+u32 Pokemon_ExpForLevel(s32 arg0, u16 arg1); // PORT: matches the definition
 void Pokemon_RecalcStats(BattleMon* arg0); // PORT: matches the definition
 void LabPCList_ConsumeUsedItem(LabUsableItem* item); // PORT: matches the definition
 /**
@@ -318,7 +306,7 @@ void LabPCList_ApplyVitaminItem(LabPCEntry* entry, LabUsableItem* item, LabItemR
             if (mon->statExp[0] > 25600) {
                 mon->statExp[0] = 25600;
             }
-            mon->maxHp = func_80020234(1, mon->species.id, mon->statExp[0], mon->level, mon->dvs);
+            mon->maxHp = Pokemon_CalcStat(1, mon->species.id, mon->statExp[0], mon->level, mon->dvs);
             msg->right = (char*)(intptr_t)mon->maxHp;
             break;
         case 36:
@@ -328,7 +316,7 @@ void LabPCList_ApplyVitaminItem(LabPCEntry* entry, LabUsableItem* item, LabItemR
             if (mon->statExp[1] > 25600) {
                 mon->statExp[1] = 25600;
             }
-            mon->attack = func_80020234(2, mon->species.id, mon->statExp[1], mon->level, mon->dvs);
+            mon->attack = Pokemon_CalcStat(2, mon->species.id, mon->statExp[1], mon->level, mon->dvs);
             msg->right = (char*)(intptr_t)mon->attack;
             break;
         case 37:
@@ -338,7 +326,7 @@ void LabPCList_ApplyVitaminItem(LabPCEntry* entry, LabUsableItem* item, LabItemR
             if (mon->statExp[2] > 25600) {
                 mon->statExp[2] = 25600;
             }
-            mon->defense = func_80020234(3, mon->species.id, mon->statExp[2], mon->level, mon->dvs);
+            mon->defense = Pokemon_CalcStat(3, mon->species.id, mon->statExp[2], mon->level, mon->dvs);
             msg->right = (char*)(intptr_t)mon->defense;
             break;
         case 38:
@@ -348,7 +336,7 @@ void LabPCList_ApplyVitaminItem(LabPCEntry* entry, LabUsableItem* item, LabItemR
             if (mon->statExp[3] > 25600) {
                 mon->statExp[3] = 25600;
             }
-            mon->speed = func_80020234(4, mon->species.id, mon->statExp[3], mon->level, mon->dvs);
+            mon->speed = Pokemon_CalcStat(4, mon->species.id, mon->statExp[3], mon->level, mon->dvs);
             msg->right = (char*)(intptr_t)mon->speed;
             break;
         case 39:
@@ -358,14 +346,14 @@ void LabPCList_ApplyVitaminItem(LabPCEntry* entry, LabUsableItem* item, LabItemR
             if (mon->statExp[4] > 25600) {
                 mon->statExp[4] = 25600;
             }
-            mon->special = func_80020234(5, mon->species.id, mon->statExp[4], mon->level, mon->dvs);
+            mon->special = Pokemon_CalcStat(5, mon->species.id, mon->statExp[4], mon->level, mon->dvs);
             msg->right = (char*)(intptr_t)mon->special;
             break;
         case 40:
             msg->title = D_8910DE34;
             msg->left = (char*)(intptr_t)mon->level; // PORT: a number when kind is 0
             old_max_hp = mon->maxHp;
-            mon->exp = func_8002057C(mon->species.id, mon->level + 1);
+            mon->exp = Pokemon_ExpForLevel(mon->species.id, mon->level + 1);
             Pokemon_RecalcStats(mon);
             mon->hp += mon->maxHp - old_max_hp;
             msg->right = (char*)(intptr_t)mon->level;
@@ -396,7 +384,7 @@ void LabPCList_ApplyPpUpItem(LabPCEntry* entry, LabUsableItem* item, s32 slot, L
     s32 step;
     s8* end;
 
-    func_8000A460(D_8910E3B8, D_8006A9D4[(entry->mon.moves[slot]) - 1].name);
+    HAL_Strcpy(D_8910E3B8, D_8006A9D4[(entry->mon.moves[slot]) - 1].name);
     ptr = (u8*)&entry->mon + slot; // PORT: was entry + slot + 8; ptr[9] is mon.moves[slot], ptr[0x20] is mon.pp[slot]
     end = D_8910E3B8 + strlen(D_8910E3B8);
     *(Str891041D8*)end = *(Str891041D8*)D_8910DE3C;
@@ -672,7 +660,6 @@ M2C_UNK LabPCList_DrawScreen(LabPCList* lab) {
     }
 }
 
-void func_80027FF8(GbSavePortSummary* arg0, s32 arg1); // PORT: matches GbSave_BuildPortSummary
 extern M2C_UNK D_8910E380;
 extern LabPCList D_8910E3D0;
 
@@ -684,7 +671,7 @@ extern LabPCList D_8910E3D0;
 void LabPCList_Setup(void) {
     D_8910E37C = GbSave_GetActivePort();
     if (D_8910E37C != -1) {
-        func_80027FF8(&D_8910E380, D_8910E37C);
+        GbSave_BuildPortSummary(&D_8910E380, D_8910E37C);
     }
     LabPCList_InitScreen(&D_8910E3D0);
 }
@@ -701,7 +688,6 @@ extern s32 D_8910A90C;
 extern s32 D_8910A908_2;
 extern char D_8910DE44[]; // PORT: text (was M2C_UNK, lifted as swapped words)
 M2C_UNK GbSave_DrawSummaryBar(M2C_UNK, M2C_UNK *, M2C_UNK *, s32);
-Color_RGBA8 func_8002C8D8(Color_RGBA8 arg0, f32 arg1); // PORT: matches Color_InterpolateFromGray
 /**
  * Steps the screen fade; returns once eight frames have passed.
  * Seen in play (2026-11-13) ran on the frames the いちらん (list) screen faded in from the main menu.
@@ -727,7 +713,7 @@ s32 LabPCList_UpdateFade(UNUSED u8 unused) { // PORT: u8 to match BgStage_RunUnt
     }
     GbSave_DrawSummaryBar(0, var_a1, D_8910DE44, D_8910E37C);
     n = D_8910A908;
-    *(Color_RGBA8*)&sp2C = func_8002C8D8(Port_WordColor(D_8910A7F0), n / (f64)8.0f); // PORT: the color is the return value (the N64 ABI passed &sp2C)
+    *(Color_RGBA8*)&sp2C = Color_InterpolateFromGray(Port_WordColor(D_8910A7F0), n / (f64)8.0f); // PORT: the color is the return value (the N64 ABI passed &sp2C)
     Ui_DrawTintedScreenBackground(56, 480, sp2C.r, sp2C.g, sp2C.b);
     if (D_8910A90C == 0) {
         n = D_8910A908;
@@ -753,8 +739,8 @@ s32 LabPCList_RunFrame(UNUSED u8 unused) { // PORT: was void; on the N64 UpdateS
 }
 
 extern u8 D_01000000[];
-extern u8 D_002E0BE0[];
-extern u8 D_002E2B90[];
+extern u8 common_menu1_ui_ROM_START[];
+extern u8 common_menu1_ui_ROM_END[];
 extern u8 D_04000000[];
 extern u8 D_00400F70[];
 extern u8 D_004076E0[];
@@ -774,7 +760,7 @@ s32 LabPCList_UpdateFade(u8);
  *      the matching MainPool_PopState('TERM') is near the end.
  *   2. Font_Init(0x3C, 0) is called (Font_Init in symbol_addrs.txt).
  *   3. Two assets are loaded with Asset_LoadToSegment: the ROM range
- *      D_002E0BE0..D_002E2B90 into segment 1 and D_00400F70..D_004076E0 into
+ *      common_menu1_ui_ROM_START..common_menu1_ui_ROM_END into segment 1 and D_00400F70..D_004076E0 into
  *      segment 4.  The segment number is bits 24-27 of the address of
  *      D_01000000 / D_04000000.
  *   4. LabPCList_Setup() and StageLoader_UpdateSegments() are called.
@@ -793,7 +779,7 @@ s32 LabPCList_UpdateFade(u8);
 s32 LabPCList_Init(UNUSED s32 unused0, UNUSED s32 unused1) {
     MainPool_PushState('TERM');
     Font_Init(0x3C, 0);
-    Asset_LoadToSegment(((uintptr_t)D_01000000 & 0x0F000000) >> 0x18, D_002E0BE0, D_002E2B90, 0);
+    Asset_LoadToSegment(((uintptr_t)D_01000000 & 0x0F000000) >> 0x18, common_menu1_ui_ROM_START, common_menu1_ui_ROM_END, 0);
     Asset_LoadToSegment(((uintptr_t)D_04000000 & 0x0F000000) >> 0x18, D_00400F70, D_004076E0, 0);
     LabPCList_Setup();
     StageLoader_UpdateSegments();

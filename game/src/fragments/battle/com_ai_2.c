@@ -5,6 +5,7 @@
 #include "pokemon_types.h"
 #include "battle.h"
 #include "asset_archive.h"
+#include "gb_data.h"
 extern s32 pad_D_84002D10;
 extern s32 pad_D_84002D1C;
 extern u8 D_50002A0[];
@@ -161,14 +162,9 @@ s32 BattleAi_EstimateDamage(BattleMonRuntime* arg0, BattleMonRuntime* arg1, u8 m
     return score;
 }
 
-extern u8 D_80065CF8[];
-extern u8 gSpeciesData[]; // PORT: for the D_80065CF8 view below
-// PORT: D_80065CF8 is gSpeciesData - 8 on the N64 (the TM/HM learnset at species * 0x17); the lifted copy is separate
-#define D_80065CF8 (gSpeciesData - 8)
-
 /**
- * Tests bit `bit` of the species' learnset bitfield (0x17 bytes per species at
- * D_80065CF8), with a few species patched in by hand.
+ * Tests bit `bit` of the species' learnset bitfield
+ * (gSpeciesData[species - 1].tmHmLearnset), with a few species patched in by hand.
  * Not reached in play (2026-11-13): did not run in the 165-move battle sweep (each move used once,
  * from the command menu to the end of its turn) or in a tour of the menus and a COM battle.
  * @unverified Name and comment guessed from the code (COM AI pass).
@@ -181,7 +177,7 @@ s32 BattleAi_SpeciesHasLearnsetBit(species, bit) s32 species; s32 bit; {
         return 0;
     }
 
-    bits = D_80065CF8[species * 0x17 + bit / 8];
+    bits = gSpeciesData[species - 1].tmHmLearnset[bit / 8];
     switch (species) {
         case CHARIZARD:
             if (bit / 8 == 6) {
@@ -1174,8 +1170,6 @@ void BattleAi_LoadBattlerFromPartyMon(BattleMonRuntime* arg0, BattleMon* arg1) {
     bcopy(arg1->pp, arg0->pp, 4);
 }
 
-typedef struct BaseStats821868E8 { u8 species; u8 hp; u8 atk; u8 def; u8 spd; u8 spc; u8 type1; u8 type2; char unk08[0xF]; } BaseStats821868E8;
-extern u8 gSpeciesData[];
 s32 BattleAi_CalcDefense(s32, s32);
 s32 BattleAi_CalcSpeed(s32, s32);
 s32 BattleAi_CalcSpecial(s32, s32);
@@ -1185,20 +1179,20 @@ s32 BattleAi_CalcSpecial(s32, s32);
  * BattleAi_CalcStat.
  */
 void BattleAi_LoadBattlerFromSpecies(BattleMonRuntime* arg0, s32 species, s32 level) {
-    BaseStats821868E8* stats;
+    SpeciesData* stats;
 
     if (species != 0 && species < 0x98) {
         arg0->species = species;
-        stats = &((BaseStats821868E8*)gSpeciesData)[species - 1];
-        arg0->hp = arg0->maxHp = BattleAi_CalcMaxHp(stats->hp, level);
+        stats = &gSpeciesData[species - 1];
+        arg0->hp = arg0->maxHp = BattleAi_CalcMaxHp(stats->baseHitPoints, level);
         arg0->type1 = stats->type1;
         arg0->type2 = stats->type2;
         arg0->dvs = 0x7777;
         arg0->level = level;
-        arg0->modifiedAttack = BattleAi_CalcAttack(stats->atk, level);
-        arg0->modifiedDefense = BattleAi_CalcDefense(stats->def, level);
-        arg0->speed = BattleAi_CalcSpeed(stats->spd, level);
-        arg0->modifiedSpecial = BattleAi_CalcSpecial(stats->spc, level);
+        arg0->modifiedAttack = BattleAi_CalcAttack(stats->baseAttack, level);
+        arg0->modifiedDefense = BattleAi_CalcDefense(stats->baseDefense, level);
+        arg0->speed = BattleAi_CalcSpeed(stats->baseSpeed, level);
+        arg0->modifiedSpecial = BattleAi_CalcSpecial(stats->baseSpecial, level);
     }
 }
 

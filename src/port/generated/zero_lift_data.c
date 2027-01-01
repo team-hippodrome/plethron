@@ -26,10 +26,10 @@ ZLIFT_STORAGE(gFaultCauses, 144);
 ZLIFT_STORAGE(gFPCSRFaultCauses, 48);
 ZLIFT_STORAGE(D_80060270, 64);
 ZLIFT_STORAGE(D_80060290, 112);
-ZLIFT_STORAGE(D_800602C8, 128);
+ZLIFT_STORAGE(gUiEnvTintTextureDL, 128);
 ZLIFT_STORAGE(D_80060308, 112);
-ZLIFT_STORAGE(D_80060398, 64);
-ZLIFT_STORAGE(D_800603C0, 8);
+ZLIFT_STORAGE(gUiRestoreTextureDL, 64);
+ZLIFT_STORAGE(gPlayer1Controller, 8);
 ZLIFT_STORAGE(D_800603C4, 24);
 ZLIFT_STORAGE(gCrashScreenUnlockInputs, 32);
 ZLIFT_STORAGE(D_80060400, 4);
@@ -325,7 +325,7 @@ ZLIFT_STORAGE(D_800B3610, 32);
 ZLIFT_STORAGE(D_800B3628, 24);
 ZLIFT_STORAGE(D_800B3638, 4);
 ZLIFT_STORAGE(D_800B363C, 8);
-ZLIFT_STORAGE(D_800B3640, 8);
+ZLIFT_STORAGE(mus_channels, 8);
 ZLIFT_STORAGE(D_800B3644, 8);
 ZLIFT_STORAGE(D_800B3648, 8);
 ZLIFT_STORAGE(D_800B364C, 4);
@@ -1195,8 +1195,8 @@ ZLIFT_STORAGE(D_82199F58, 18);
 ZLIFT_STORAGE(D_82199F6A, 14);
 ZLIFT_STORAGE(D_82199F78, 4);
 ZLIFT_STORAGE(D_82199F7C, 1092);
-ZLIFT_STORAGE(D_8219A3C0, 8);
-ZLIFT_STORAGE(D_8219A3C4, 8);
+ZLIFT_STORAGE(sBattleUser, 8);
+ZLIFT_STORAGE(sBattleTarget, 8);
 ZLIFT_STORAGE(D_8219A3C8, 200);
 ZLIFT_STORAGE(D_8219A494, 6);
 ZLIFT_STORAGE(D_8219A4A0, 80);
@@ -5663,10 +5663,10 @@ const ZLiftSym gZLiftSyms[] = {
     { 0x80060238, 0x18, 6, 13, 0, 0, 0x60E38, gFPCSRFaultCauses }, // gFPCSRFaultCauses
     { 0x80060270, 0x20, 4, 10, 0, 0, 0x60E70, D_80060270 }, // D_80060270
     { 0x80060290, 0x38, 7, 10, 0, 0, 0x60E90, D_80060290 }, // D_80060290
-    { 0x800602C8, 0x40, 8, 10, 0, 0, 0x60EC8, D_800602C8 }, // D_800602C8
+    { 0x800602C8, 0x40, 8, 10, 0, 0, 0x60EC8, gUiEnvTintTextureDL }, // gUiEnvTintTextureDL
     { 0x80060308, 0x38, 7, 10, 0, 0, 0x60F08, D_80060308 }, // D_80060308
-    { 0x80060398, 0x20, 4, 10, 0, 0, 0x60F98, D_80060398 }, // D_80060398
-    { 0x800603C0, 0x4, 1, 14, 0, 0, 0x60FC0, D_800603C0 }, // D_800603C0
+    { 0x80060398, 0x20, 4, 10, 0, 0, 0x60F98, gUiRestoreTextureDL }, // gUiRestoreTextureDL
+    { 0x800603C0, 0x4, 1, 14, 0, 0, 0x60FC0, gPlayer1Controller }, // gPlayer1Controller
     { 0x800603C4, 0xC, 3, 14, 0, 0, 0x60FC4, D_800603C4 }, // D_800603C4
     { 0x800603D0, 0x20, 16, 18, 0, 0, 0x60FD0, gCrashScreenUnlockInputs }, // gCrashScreenUnlockInputs
     { 0x80060400, 0x4, 1, 0, 0, 0, 0x61000, D_80060400 }, // D_80060400
@@ -5962,7 +5962,7 @@ const ZLiftSym gZLiftSyms[] = {
     { 0x800B3628, 0x10, 1, 89, 0, 1, 0x0, D_800B3628 }, // D_800B3628
     { 0x800B3638, 0x4, 1, 0, 0, 1, 0x0, D_800B3638 }, // D_800B3638
     { 0x800B363C, 0x4, 1, 120, 0, 1, 0x0, D_800B363C }, // D_800B363C
-    { 0x800B3640, 0x4, 1, 182, 0, 1, 0x0, D_800B3640 }, // D_800B3640
+    { 0x800B3640, 0x4, 1, 182, 0, 1, 0x0, mus_channels }, // mus_channels
     { 0x800B3644, 0x4, 1, 189, 0, 1, 0x0, D_800B3644 }, // D_800B3644
     { 0x800B3648, 0x4, 1, 190, 0, 1, 0x0, D_800B3648 }, // D_800B3648
     { 0x800B364C, 0x4, 1, 1, 0, 1, 0x0, D_800B364C }, // D_800B364C
@@ -6832,8 +6832,8 @@ const ZLiftSym gZLiftSyms[] = {
     { 0x82199F6A, 0xE, 14, 6, 13, 0, 0x99F6A, D_82199F6A }, // D_82199F6A
     { 0x82199F78, 0x4, 1, 0, 13, 0, 0x99F78, D_82199F78 }, // D_82199F78
     { 0x82199F7C, 0x444, 1092, 6, 13, 0, 0x99F7C, D_82199F7C }, // D_82199F7C
-    { 0x8219A3C0, 0x4, 1, 160, 13, 0, 0x9A3C0, D_8219A3C0 }, // D_8219A3C0
-    { 0x8219A3C4, 0x4, 1, 160, 13, 0, 0x9A3C4, D_8219A3C4 }, // D_8219A3C4
+    { 0x8219A3C0, 0x4, 1, 160, 13, 0, 0x9A3C0, sBattleUser }, // sBattleUser
+    { 0x8219A3C4, 0x4, 1, 160, 13, 0, 0x9A3C4, sBattleTarget }, // sBattleTarget
     { 0x8219A3C8, 0xC8, 2, 365, 13, 0, 0x9A3C8, D_8219A3C8 }, // D_8219A3C8
     { 0x8219A494, 0x6, 1, 68, 13, 0, 0x9A494, D_8219A494 }, // D_8219A494
     { 0x8219A4A0, 0x50, 80, 6, 13, 0, 0x9A4A0, D_8219A4A0 }, // D_8219A4A0
@@ -9789,7 +9789,7 @@ extern void ScrollGrid_GetRowLength(void);
 extern void ScrollGrid_UpdateCursor(void);
 extern void ScrollGrid_SetCursor(void);
 extern void ScrollGrid_SyncCursor(void);
-extern void func_8002E160_jp(void);
+extern void LabItem_GetDescription(void);
 extern void LabItem_IsQuantitylessItem(void);
 extern void LabItem_IsQuantitylessItemForOperation(void);
 extern void Audio_QueueSequenceIdWrapper(void);
@@ -10118,7 +10118,7 @@ extern void n_alSavePull(void);
 extern void n_alMainBusPull(void);
 extern void n_alSynSetVol(void);
 extern void LeoReadWrite(void);
-extern void func_800483E0(void);
+extern void leoInitialize(void);
 extern void leoCommand(void);
 extern void LeoReset(void);
 extern void __leoSetReset(void);
@@ -10140,7 +10140,7 @@ extern void leoAnalize_asic_status(void);
 extern void leoChk_asic_ready(void);
 extern void leoChk_done_status(void);
 extern void leoSend_asic_cmd_i(void);
-extern void func_8004A210(void);
+extern void leoWait_mecha_cmd_done(void);
 extern void leoSend_asic_cmd_w(void);
 extern void leoDetect_index_w(void);
 extern void leoRecal_i(void);
@@ -15021,7 +15021,7 @@ const ZLiftFunc gZLiftFuncs[] = {
     { 0x8003152C, (void*)ScrollGrid_UpdateCursor },
     { 0x80031AB0, (void*)ScrollGrid_SetCursor },
     { 0x80031B88, (void*)ScrollGrid_SyncCursor },
-    { 0x80031BC0, (void*)func_8002E160_jp },
+    { 0x80031BC0, (void*)LabItem_GetDescription },
     { 0x80031C24, (void*)LabItem_IsQuantitylessItem },
     { 0x80031CC8, (void*)LabItem_IsQuantitylessItemForOperation },
     { 0x80031D00, (void*)Audio_QueueSequenceIdWrapper },
@@ -15350,7 +15350,7 @@ const ZLiftFunc gZLiftFuncs[] = {
     { 0x80048110, (void*)n_alMainBusPull },
     { 0x800482B0, (void*)n_alSynSetVol },
     { 0x80048350, (void*)LeoReadWrite },
-    { 0x800483E0, (void*)func_800483E0 },
+    { 0x800483E0, (void*)leoInitialize },
     { 0x80048530, (void*)leoCommand },
     { 0x80048650, (void*)LeoReset },
     { 0x800486DC, (void*)__leoSetReset },
@@ -15372,7 +15372,7 @@ const ZLiftFunc gZLiftFuncs[] = {
     { 0x80049ECC, (void*)leoChk_asic_ready },
     { 0x80049FB4, (void*)leoChk_done_status },
     { 0x8004A168, (void*)leoSend_asic_cmd_i },
-    { 0x8004A210, (void*)func_8004A210 },
+    { 0x8004A210, (void*)leoWait_mecha_cmd_done },
     { 0x8004A260, (void*)leoSend_asic_cmd_w },
     { 0x8004A298, (void*)leoDetect_index_w },
     { 0x8004A2C0, (void*)leoRecal_i },

@@ -30,7 +30,7 @@
 #include <hippodrome/window_anim.h>
 
 extern SpeciesInfo D_80064C5C[];
-extern struct Controller* D_800603C0; // gPlayer1Controller
+extern struct Controller* gPlayer1Controller;
 extern PokeIconRenderer* sMonIconRenderer; // the setup screen's icon renderer (40 slots of 40x40, free_battle_setup)
 void PokeIcon_ResetSlots(PokeIconRenderer* renderer); // poke_icon.c
 extern u8 D_002F5940[]; // the trainer picture archive the VS screen opens (VsScene_LoadGeoLayout)
@@ -183,7 +183,7 @@ s32 PortEnh_MemoryScreenUpdateEx(s32 state, s32 cup_cursor, s32 open_buttons) {
     s32 cup = ScreenCup(state, cup_cursor, &division, &rows);
     u16 pressed;
 
-    if (!Port_Enh_TrainerMemoryEnabled() || cup == 0 || D_800603C0 == NULL) {
+    if (!Port_Enh_TrainerMemoryEnabled() || cup == 0 || gPlayer1Controller == NULL) {
         hu_window_anim_reset(&sAnim);
         return 0;
     }
@@ -191,7 +191,7 @@ s32 PortEnh_MemoryScreenUpdateEx(s32 state, s32 cup_cursor, s32 open_buttons) {
         hu_window_anim_init(&sAnim, 8, 6);
     }
     Port_Enh_SaveMemory(); // what the last battle learned (writes only when something changed)
-    pressed = D_800603C0->buttonPressed;
+    pressed = gPlayer1Controller->buttonPressed;
     if (!hu_window_anim_visible(&sAnim)) {
         if (pressed & open_buttons) {
             hu_window_anim_set(&sAnim, true);

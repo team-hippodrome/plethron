@@ -23,7 +23,7 @@ typedef struct Menu {
     /* 0x0C */ s32 cellWidth; // 396 for the Free Battle rule window rows
     /* 0x10 */ s32 cellHeight; // row height in pixels: 32 in the rule window
     /* 0x14 */ MenuDrawItemFunc drawItem; // called once per item with 0x12 added to the flags of the cursor item; FreeBattle_DrawMenuRow
-    /* 0x18 */ Controller* controller; // gControllers (D_800603C0)
+    /* 0x18 */ Controller* controller; // gPlayer1Controller
     /* 0x1C */ s32 unk_1C; // set to 0xC00 by the Init functions
     /* 0x20 */ s32 options; // @unverified: 0x10000 = draw the cursor frame, 0x100000 = draw the scroll arrows (Menu_DrawItems, ScrollList_DrawItems)
 } Menu; // size = 0x24
@@ -99,7 +99,7 @@ typedef struct ScrollGrid {
     /* 0x4C */ s32 cursorStepX; // @unverified: ScrollGrid: cellWidth * 4 / 10 (ScrollGrid_Init)
 } ScrollGrid; // size = 0x50
 
-/* A number picker of digitCount digits (func_8002B638): two in the Lab item count, three in the level input. */
+/* A number picker of digitCount digits (Ui_HandleNumericSelectionInput): two in the Lab item count, three in the level input. */
 typedef struct DigitSelector {
     /* 0x00 */ s32 value; // @unverified: the ×count LabItem_DrawCountSelector prints (seen drawn as ×01 ... ×05 for ほのおのいし, fire stone)
     /* 0x04 */ s32 min; // @unverified: 1 in LabItem_InitCountSelector

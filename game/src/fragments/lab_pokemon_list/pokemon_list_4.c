@@ -11,13 +11,10 @@ M2C_UNK Ui_DrawRoundedFrame(s32, s32, s32, s32, Color_RGBA8);
 void LabPCList_InitDeckCategories(unk_func_8830867C_02C_154* decks, void* bag_buffer, void* pc_buffer, void* cart_buffer); // PORT: matches the definition
 
 extern char* D_8910A7F8[3]; // PORT: the source names (was s32)
-void func_80027410(ByteMatrix* arg0, void* arg1, s32 arg2, s32 arg3, s32 arg4); // PORT: matches TableView_Initialize
 
-extern struct Controller* gPlayer1Controller; // PORT: gPlayer1Controller, a pointer
-void func_8000B2F4(Controller* arg0); // PORT: matches Input_SetRepeatController
+extern struct Controller* gPlayer1Controller; // PORT: a pointer
 
 void Window_SetRect(s8 *, s32, s32, s32, s32);
-void func_80027804(PointerList* arg0, void** arg1, s32 arg2, s32 arg3); // PORT: matches PointerList_Initialize
 void ScrollList_Init(s8*, s8*, s8*, s32, void*, s32, s32);
 void LabPCList_DrawMonRow(s32 x, s32 y, Entry891012A8 *entry, s32 row, s32 flags, LabPCListScreen *ctx); // PORT: matches the definition
 extern s32 (*D_8910D990[])(s32, s32); // PORT: the sort comparators (was s32)
@@ -43,7 +40,7 @@ extern char D_8910DBE0[];
 extern char D_8910DBE4[];
 extern char D_8910DBE8[];
 extern char D_8910DBEC[];
-void func_80029028(s32, s32, s32, s32, Color_RGBA8);
+void Trade_DrawSolidFillRect(s32, s32, s32, s32, Color_RGBA8);
 void Ui_FillRectHighlighted(s32, s32, s32, s32, Color_RGBA8);
 void Ui_DrawNumberZeroPadded(s32, s32, s32, s32);
 void Font_SetColorForFlags(s32);
@@ -94,8 +91,8 @@ void LabPCList_DrawListScreen(LabPCListScreen* screen) {
     sel = (screen->focus == 1) ? (((screen->state != 0) ? 0x10 : 0) | 2) : 0;
     LabPCList_DrawDetailColumns(screen, screen->listFrame.x, screen->listFrame.y, sel);
     gSPDisplayList(gDisplayListHead++, D_80060270);
-    func_80029028(screen->listFrame.x, screen->listFrame.y + 20, screen->listFrame.width, 2, D_8910A88C);
-    func_80029028(screen->listFrame.x + 118, screen->listFrame.y, 2, screen->listFrame.height, D_8910A88C);
+    Trade_DrawSolidFillRect(screen->listFrame.x, screen->listFrame.y + 20, screen->listFrame.width, 2, D_8910A88C);
+    Trade_DrawSolidFillRect(screen->listFrame.x + 118, screen->listFrame.y, 2, screen->listFrame.height, D_8910A88C);
     if (screen->state == 0) {
         switch (screen->focus) {
             case 0:
@@ -204,7 +201,6 @@ s32 LabPCList_ToggleFilterFlag(unk_func_89101D80* arg0, s32 flag) {
 
 extern s32 (*D_8910D990[])(s32, s32); // PORT: the sort comparators (was s32)
 void ScrollList_SetItems(ScrollList*, PointerList*, u16*);
-void func_80027D94(LabMonEntryList* arg0, LabMonEntryList* arg1, s32 (*arg2)(LabMonEntry*, s32*), s32* arg3); // PORT: matches PointerList_Filter
 int LabPCList_FilterByLevelRange();
 s32 LabPCList_FilterByAnyType();
 s32 LabPCList_FilterByAnyMove();
@@ -220,27 +216,27 @@ M2C_UNK LabPCList_ApplyFiltersAndSort(LabPCListScreen* screen) {
     ScrollList_SetItems(&screen->list, &screen->rows, screen->rowFlags);
     if (screen->activeFilters != 0) {
         if (screen->activeFilters & 1) {
-            func_80027D94(screen->list.items, &screen->filteredRows, LabPCList_FilterByLevelRange, &screen->levelFilterMin);
+            PointerList_Filter(screen->list.items, &screen->filteredRows, LabPCList_FilterByLevelRange, &screen->levelFilterMin);
             ScrollList_SetItems(&screen->list, &screen->filteredRows, screen->rowFlags);
         }
         if (screen->activeFilters & 2) {
-            func_80027D94(screen->list.items, &screen->filteredRows, LabPCList_FilterByAnyType, &screen->typeFilterCount);
+            PointerList_Filter(screen->list.items, &screen->filteredRows, LabPCList_FilterByAnyType, &screen->typeFilterCount);
             ScrollList_SetItems(&screen->list, &screen->filteredRows, screen->rowFlags);
         }
         if (screen->activeFilters & 4) {
-            func_80027D94(screen->list.items, &screen->filteredRows, LabPCList_FilterByAnyMove, &screen->moveFilterMoves);
+            PointerList_Filter(screen->list.items, &screen->filteredRows, LabPCList_FilterByAnyMove, &screen->moveFilterMoves);
             ScrollList_SetItems(&screen->list, &screen->filteredRows, screen->rowFlags);
         }
         if (screen->activeFilters & 8) {
-            func_80027D94(screen->list.items, &screen->filteredRows, LabPCList_FilterBySpeciesId, &screen->unk_9E58);
+            PointerList_Filter(screen->list.items, &screen->filteredRows, LabPCList_FilterBySpeciesId, &screen->unk_9E58);
             ScrollList_SetItems(&screen->list, &screen->filteredRows, screen->rowFlags);
         }
         if (screen->activeFilters & 0x10) {
-            func_80027D94(screen->list.items, &screen->filteredRows, LabPCList_FilterByExactTypePair, &screen->sameTypeFilterCount);
+            PointerList_Filter(screen->list.items, &screen->filteredRows, LabPCList_FilterByExactTypePair, &screen->sameTypeFilterCount);
             ScrollList_SetItems(&screen->list, &screen->filteredRows, screen->rowFlags);
         }
         if (screen->activeFilters & 0x20) {
-            func_80027D94(screen->list.items, &screen->filteredRows, LabPCList_FilterByBattleEligible, NULL);
+            PointerList_Filter(screen->list.items, &screen->filteredRows, LabPCList_FilterByBattleEligible, NULL);
             ScrollList_SetItems(&screen->list, &screen->filteredRows, screen->rowFlags);
         }
     }
@@ -295,7 +291,7 @@ void LabPCList_OpenColumnMenu(LabPCListScreen* screen) {
 }
 
 typedef struct Str891020F8 { char s[13]; } Str891020F8;
-char* func_8000A460(char* dest, char* src); // PORT: matches HAL_Strcpy
+char* HAL_Strcpy(char* dest, char* src); // PORT: matches the definition
 void LabPCList_InitPopupMenu(LabPopupMenu* popup, char** labels, u16* item_flags, s32 count, char* message); // PORT: matches the definition
 void LabPCList_PlacePopup(LabPopupMenu*);
 extern s8* D_8910A890[];
@@ -310,10 +306,10 @@ extern s8 D_8910E312[];
  * first row, 「フシギダネをあつめる」.
  */
 void LabPCList_FormatGatherPrompt(LabPCListScreen* screen) {
-    func_8000A460(D_8910E2D0, (s8*)D_80064C5C[((LabPCEntry*)((PointerList*)screen->list.items)->items[screen->list.cursor])->mon.species.id - 1].name);
-    func_8000A460(D_8910E2D0 + strlen(D_8910E2D0), D_8910A890[(screen->activeFilters & 8) ? 1 : 0]);
+    HAL_Strcpy(D_8910E2D0, (s8*)D_80064C5C[((LabPCEntry*)((PointerList*)screen->list.items)->items[screen->list.cursor])->mon.species.id - 1].name);
+    HAL_Strcpy(D_8910E2D0 + strlen(D_8910E2D0), D_8910A890[(screen->activeFilters & 8) ? 1 : 0]);
     *(Str891020F8*)D_8910E312 = *(Str891020F8*)D_8910DC50;
-    func_8000A460(D_8910E2D0 + (strlen(D_8910E312) + 0x42), D_8910A890[(screen->activeFilters & 0x10) ? 1 : 0]);
+    HAL_Strcpy(D_8910E2D0 + (strlen(D_8910E312) + 0x42), D_8910A890[(screen->activeFilters & 0x10) ? 1 : 0]);
     // PORT: the two rows are built from a name and 「をあつめる」/「をかいじょする」: translate them as those pieces
     Port_Text_NoteJoined((const char*)D_8910E2D0,
                          (const char*)D_80064C5C[((LabPCEntry*)((PointerList*)screen->list.items)->items[screen->list.cursor])->mon.species.id - 1].name,
@@ -328,7 +324,7 @@ void LabPCList_FormatGatherPrompt(LabPCListScreen* screen) {
     LabPCList_PlacePopup(&screen->popup);
     screen->popup.window.frame.color = D_8910A7F4;
     screen->state = 7;
-    func_80027804(&screen->usableItemList, (void**)screen->usableItemPtrs, 0xAA, 0); // PORT: typed (were N64 offsets)
+    PointerList_Initialize(&screen->usableItemList, (void**)screen->usableItemPtrs, 0xAA, 0); // PORT: typed (were N64 offsets)
     LabPCList_BuildUsableItemList(&screen->usableItemList, screen->usableItems, screen->itemDecks, 3);
     if (screen->usableItemList.count == 0) {
         screen->popup.menu.itemFlags[3] |= 1;
@@ -376,7 +372,6 @@ s32 LabPCList_UpdateListCursor(LabPCListScreen* screen) {
     return ret;
 }
 
-char* func_8000A460(char* dest, char* src); // PORT: matches HAL_Strcpy
 void LabPCList_InitPopupMenu(LabPopupMenu* popup, char** labels, u16* item_flags, s32 count, char* message); // PORT: matches the definition
 void LabPCList_PlacePopup(LabPopupMenu*);
 void Window_SetRect(s8 *, s32, s32, s32, s32);
@@ -391,8 +386,8 @@ extern s8 D_8910E358[];
  * ポケモンばんごうでならべる, バトルようのポケモンをあつめる, すべてのせんたくをやめる, いちらんするポケモンをえらぶ.
  */
 void LabPCList_InitSortMenu(LabPCListScreen *screen) {
-    func_8000A460(D_8910E358, D_8910A8B0);
-    func_8000A460(D_8910E358 + strlen(D_8910E358), D_8910A8A8[(screen->activeFilters & 0x20) ? 1 : 0]);
+    HAL_Strcpy(D_8910E358, D_8910A8B0);
+    HAL_Strcpy(D_8910E358 + strlen(D_8910E358), D_8910A8A8[(screen->activeFilters & 0x20) ? 1 : 0]);
     Port_Text_NoteJoined((const char*)D_8910E358, (const char*)D_8910A8B0,
                          (const char*)D_8910A8A8[(screen->activeFilters & 0x20) ? 1 : 0]); // PORT: translated as its pieces
     LabPCList_InitPopupMenu(&screen->popup, D_8910A8C8, (u16*)&screen->popupItemFlags, 5, 0);
@@ -406,7 +401,7 @@ void LabPCList_InitSortMenu(LabPCListScreen *screen) {
     }
 }
 
-s32 func_8002B390(UiSelection* arg0); // PORT: matches Ui_HandleHorizontalSelectionInput
+s32 Ui_HandleHorizontalSelectionInput(UiSelection* arg0); // PORT: matches the definition
 
 /**
  * Handles input while the cursor is on the header buttons.
@@ -417,7 +412,7 @@ s32 LabPCList_UpdateHeaderCursor(LabPCListScreen* screen) {
     s32 ret = 0;
     s32 button;
 
-    button = func_8002B390(&screen->headerCursor.controller);
+    button = Ui_HandleHorizontalSelectionInput(&screen->headerCursor.controller);
     if (button != 0) {
         if ((button == 0x400) && (screen->headerCursor.cursor == 1)) {
             Audio_PlaySystemSound(1);
@@ -564,10 +559,10 @@ s32 LabPCList_GetChangedSaveFlags(LabPCListScreen* screen) { // PORT: typed (was
     return flags;
 }
 
-s32 func_8002207C(s32 arg0); // PORT: matches GbSave_RebuildAndWriteSave
-void func_80022118(s32 arg0); // PORT: matches GbSave_ValidateBeforeWrite
-void func_80022188(s32 arg0); // PORT: matches GbSave_RequirePakPresent
-void func_800230C4(s32 arg0); // PORT: matches GbSave_RebuildHeldSpecies
+s32 GbSave_RebuildAndWriteSave(s32 arg0); // PORT: matches the definition
+void GbSave_ValidateBeforeWrite(s32 arg0); // PORT: matches the definition
+void GbSave_RequirePakPresent(s32 arg0); // PORT: matches the definition
+void GbSave_RebuildHeldSpecies(s32 arg0); // PORT: matches the definition
 M2C_UNK Save_CommitPokemonRecords();                            /* extern */
 M2C_UNK GbSave_RunReportErrorLoop(s32);                         /* extern */
 void LabPCList_DrawListScreen(LabPCListScreen*);
@@ -586,19 +581,19 @@ void LabPCList_SaveChanges(LabPCListScreen* screen) { // PORT: typed (was s32)
     temp_v0 = LabPCList_GetChangedSaveFlags(screen); // PORT: was implicit a0
     sp1C = temp_v0;
     if (temp_v0 & 3) {
-        func_80022118(D_8910E37C);
+        GbSave_ValidateBeforeWrite(D_8910E37C);
     }
     LabPCList_SaveDirtyBoxes(&screen->sourceMatrix);
     LabPCList_SaveDirtyItemDecks(screen);
     if (sp1C & 3) {
         if (sp1C & 1) {
-            func_800230C4(D_8910E37C);
+            GbSave_RebuildHeldSpecies(D_8910E37C);
         }
-        if (func_8002207C(D_8910E37C) == 0) {
+        if (GbSave_RebuildAndWriteSave(D_8910E37C) == 0) {
             GbSave_RunReportErrorLoop(D_8910E37C);
             LabPCList_DrawListScreen(screen);
         }
-        func_80022188(D_8910E37C);
+        GbSave_RequirePakPresent(D_8910E37C);
     }
     if (sp1C & 0x30) {
         Save_CommitPokemonRecords();

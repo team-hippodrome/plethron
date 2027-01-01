@@ -567,7 +567,7 @@ void BattleCamera_PlacePathPointAroundParticipant(ActivePokemon*, CameraNode*, V
  * times to turn the keyframes points[base_index + 0..3] into points relative to the
  * participant and camera (stored in a local array of four vectors); out then
  * receives the weighted sum of those four points using the four weights in
- * weights (the weights come from func_8210C274 / func_8210C330 / func_8210C40C,
+ * weights (the weights come from Battle_ComputeSplineWeightsVariantA / Battle_ComputeSplineWeightsVariantB / Battle_ComputeSplineWeightsVariantC,
  * the Stadium 1 Battle_ComputeSplineWeights variants). Finally the scene's path
  * parameter (+0x04, f32) advances by 1 / (s8 at +0x00).
  *

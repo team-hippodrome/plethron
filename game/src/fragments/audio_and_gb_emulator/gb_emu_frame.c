@@ -62,7 +62,7 @@ extern s32 D_81154C48;
 #define D_81154C0F (D_81154BF0.unk_1C.bytes[3]) // PORT: a byte inside D_81154BF0 (fade alpha); the lifter maps a union by its start
 extern u8 D_81154C4F;
 extern GbEmuTask D_81154BF0;
-extern struct Controller* gPlayer1Controller; // PORT: gPlayer1Controller, a pointer
+extern struct Controller* gPlayer1Controller; // PORT: a pointer
 extern u8 D_8112AF3C[];
 extern u8 D_81130024[];
 extern u8 D_811565F0[];
@@ -78,7 +78,6 @@ void GbPak_QueueNextBankLoad(GbPakChannel*);
 void Cont_StartReadInputs(void);
 void Cont_ReadInputs(void);
 u8 GbCpu_Run(void*, s32);
-void GbAudio_SetMenuSoundMode(s32 arg0); // PORT: matches GbAudio_SetMenuSoundMode
 
 /**
  * Runs one frame of the GB Player emulator (Stadium 1's GbEmu_UpdateFrame).

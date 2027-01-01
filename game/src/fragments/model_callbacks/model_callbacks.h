@@ -70,7 +70,7 @@ typedef struct ModelSmokeSpawnFrames {
     /* 0x0A */ s16 animation2Frame;
 } ModelSmokeSpawnFrames; // size = 0xC
 
-extern u8 D_81000000[];
+extern u8 fragment31_TEXT_START[];
 
 // PORT: a callback's table lives in the model data. In a model loaded from ROM it is big-endian and the node may hold
 // its 32-bit link address; these return a host copy in native byte order (the values stay link addresses, which the

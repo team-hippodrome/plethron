@@ -275,6 +275,5 @@ typedef struct Obj80027168 {
 } Obj80027168;
 void BezierPath_InitLinear(Obj80027168* path, Key80027168* keys);
 void BezierPath_InitEased(Obj80027168* path, Key80027168* keys);
-M2C_UNK func_80025BE4(s32);                         /* extern */
 
 #endif // GAME_STATE_H

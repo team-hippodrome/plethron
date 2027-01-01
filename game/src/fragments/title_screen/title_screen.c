@@ -201,8 +201,8 @@ extern M2C_UNK D_02000000;
 extern u8 D_020002C0[];
 extern u8 D_02000580[];
 extern u8 D_02000840[];
-extern Gfx D_800602C8[];
-extern Gfx D_80060398[4]; // PORT: sized (open, the data after its G_ENDDL was lifted as commands)
+extern Gfx gUiEnvTintTextureDL[];
+extern Gfx gUiRestoreTextureDL[4]; // PORT: sized (open, the data after its G_ENDDL was lifted as commands)
 extern s32 sPushStartBlinkTimer;
 void Gfx_DrawTextureIa16(s32 x1, s32 y1, s32 draw_width, s32 height, u8* texture, s32 load_width, s32 texture_spread_x_mode);
 
@@ -230,13 +230,13 @@ void TitleScreen_DrawPushStart(s16 x, s16 y) {
     if (sPushStartBlinkTimer >= 109) {
         sPushStartBlinkTimer = 48;
     }
-    gSPDisplayList(gDisplayListHead++, D_800602C8);
+    gSPDisplayList(gDisplayListHead++, gUiEnvTintTextureDL);
     gDPSetEnvColor(gDisplayListHead++, 0xFF, 0xFF, 0xFF, alpha); // #FFFFFF
     Gfx_DrawTextureIa16(x, y, 88, 4, (u8*)&D_02000000, 88, 0);
     Gfx_DrawTextureIa16(x, y + 4, 88, 4, D_020002C0, 88, 0);
     Gfx_DrawTextureIa16(x, y + 8, 88, 4, D_02000580, 88, 0);
     Gfx_DrawTextureIa16(x, y + 12, 88, 4, D_02000840, 88, 0);
-    gSPDisplayList(gDisplayListHead++, D_80060398);
+    gSPDisplayList(gDisplayListHead++, gUiRestoreTextureDL);
 }
 
 extern s32 sTitleFrameCounter;
@@ -302,7 +302,7 @@ void BgStage_DrawFrame(void);
 void StageContext_SetClearColor(u16 color);
 M2C_UNK Audio_FadeCategoriesAndStreams(M2C_UNK);
 M2C_UNK Audio_PlaySystemSound(M2C_UNK);
-extern struct Controller* D_800603C0; // PORT: gPlayer1Controller, a pointer
+extern struct Controller* gPlayer1Controller; // PORT: a pointer
 extern LeoBootDescriptor* sDiskBootBlock;
 
 s32 Leo_RunBootStateMachine(LeoBootDescriptor* arg0); // PORT: no prototype in the decomp
@@ -312,7 +312,7 @@ s32 Leo_RunBootStateMachine(LeoBootDescriptor* arg0); // PORT: no prototype in t
  * 64DD boot (Leo_RunBootStateMachine) and returns:
  *   - TITLE_EXIT_DISK_BOOT (0xF000) when the boot state reaches 10 (disk payload loaded),
  *     fading the audio out;
- *   - TITLE_EXIT_MAIN_MENU (0x8020) when A or Start is held (D_800603C0 +8 & 0x9000) and
+ *   - TITLE_EXIT_MAIN_MENU (0x8020) when A or Start is held (gPlayer1Controller +8 & 0x9000) and
  *     TitleScreen_CanAcceptInput allows it, playing sound 0xF;
  *   - TITLE_EXIT_DEMO (0x8010) when no button is held and TitleScreen_ShouldStartDemo holds,
  *     after TitleScreen_SetupDemoBattle;
@@ -342,7 +342,7 @@ s32 TitleScreen_Update(u8 fade_mode) { // PORT: u8 to match BgStage_RunUntilCond
         if (((temp_v0 >> 0x10) & 0xFFFF) == 10) {
             Audio_FadeCategoriesAndStreams(0x10);
             result = TITLE_EXIT_DISK_BOOT;
-        } else if (M2C_FIELD(D_800603C0, u16 *, 8) & 0x9000) {
+        } else if (M2C_FIELD(gPlayer1Controller, u16 *, 8) & 0x9000) {
             if (TitleScreen_CanAcceptInput((boot_status >> 0x10) & 0xFFFF) != 0) {
                 Audio_PlaySystemSound(0xF);
                 result = TITLE_EXIT_MAIN_MENU;
@@ -380,8 +380,8 @@ s32 Font_Init(s32 load_size, s32 side);
 s32 Audio_PlayCommand(u32 arg0, s32 arg1, s32 arg2);
 s32 Audio_LoadWaveTablesAndMusic(u8* arg0); // PORT: matches the definition
 M2C_UNK Audio_ClearWaveDataLoaded();
-extern M2C_UNK D_002E0BE0;
-extern M2C_UNK D_002E2B90;
+extern u8 common_menu1_ui_ROM_START[];
+extern u8 common_menu1_ui_ROM_END[];
 extern M2C_UNK D_002EBCB0;
 extern M2C_UNK D_002F0A50;
 extern M2C_UNK D_01000000;
@@ -407,11 +407,11 @@ s32 TitleScreen_Main(UNUSED s32 arg0, UNUSED M2C_UNK arg1) {
     Gfx_InitDisplayListBuffers(0x10000, 0);
     stage = StageContext_Allocate(0, 1, 2, 0, 2, 1);
     Font_Init(6, 0);
-    Asset_LoadToSegment((u32) ((uintptr_t) &D_01000000 & 0x0F000000) >> 0x18, (u8*)&D_002E0BE0, (u8*)&D_002E2B90, 0);
+    Asset_LoadToSegment((u32) ((uintptr_t) &D_01000000 & 0x0F000000) >> 0x18, (u8*)common_menu1_ui_ROM_START, (u8*)common_menu1_ui_ROM_END, 0);
     Asset_LoadToSegment((u32) ((uintptr_t) &D_02000000 & 0x0F000000) >> 0x18, (u8*)&D_002EBCB0, (u8*)&D_002F0A50, 0);
     sDiskBootBlock = (LeoBootDescriptor*)MainPool_Alloc(0x4510, 0);
     sTitleAudioHeap = MainPool_Alloc(0x100000, 0);
-    sTitleBackgroundImage = Asset_LoadToSegment(0U, (u8*)&D_002E2B90, (u8*)&D_002EBCB0, 0);
+    sTitleBackgroundImage = Asset_LoadToSegment(0U, (u8*)common_menu1_ui_ROM_END, (u8*)&D_002EBCB0, 0);
     sTitleFrameCounter = 0;
     sPushStartBlinkTimer = 0;
     Audio_LoadWaveTablesAndMusic(sTitleAudioHeap);

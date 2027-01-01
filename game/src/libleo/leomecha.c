@@ -173,16 +173,15 @@ u8 leoSend_asic_cmd_i(u32 asic_cmd, u32 asic_data) {
     return 0;
 }
 
-
-s32 func_8004A210(s32 arg0) {
-    s32 temp_v0;
+u8 leoWait_mecha_cmd_done(u32 asic_cmd) {
+    u32 temp_v0;
 
     if (leoRecv_event_mesg(1) != 0) {
         return 0x2B;
     }
-    temp_v0 = leoChk_done_status(arg0);
+    temp_v0 = leoChk_done_status(asic_cmd);
     if (temp_v0 != 0) {
-        return temp_v0 & 0xFF;
+        return temp_v0;
     }
     return 0;
 }

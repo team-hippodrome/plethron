@@ -4,6 +4,6 @@
 #include "global.h"
 #include "m2c_macros.h"
 
-s32 func_800594E0(void) {
+u32 osAiGetLength(void) {
     return (*(volatile s32 *)0xA4500004);
 }

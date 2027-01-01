@@ -521,11 +521,7 @@ void Ui_DrawRoundedFrame(s32 x, s32 y, s32 w, s32 h, Color_RGBA8 color) {
     gSPTextureRectangle(gDisplayListHead++, x << 2, y8, (x + 8) << 2, y2 << 2, G_TX_RENDERTILE, 0, (h * -0x20) + 0x200, 0x400, 0x400);
 }
 
-typedef struct Color8002A354 {
-    u8 c[4];
-} Color8002A354;
 extern Gfx D_80060270[];
-void func_80029028(s32, s32, s32, s32, Color8002A354);
 /**
  * Fills a rectangle with `color` brightened by 1.4 (alpha kept), used for the selected-row highlight.
  * Seen in play (2026-11-13) (menu tour from the main menu): called on the party, Pokédex, Lab list,
@@ -540,7 +536,7 @@ void Ui_FillRectHighlighted(s32 arg0, s32 arg1, s32 arg2, s32 arg3, Color_RGBA8 
     light.b = color.b * 1.4;
     light.a = color.a;
     gSPDisplayList(gDisplayListHead++, D_80060270);
-    func_80029028(arg0, arg1, arg2, arg3, *(Color8002A354*)&light);
+    Trade_DrawSolidFillRect(arg0, arg1, arg2, arg3, *(Color_RGBA8*)&light);
 }
 
 extern struct FrameTextures D_80073524; // PORT: typed so the lifter widens its texture pointers (was raw bytes)
@@ -559,9 +555,9 @@ void Ui_DrawTexturedFrameDecal(s32, s32, s32, s32, u8*);
  * Fills a box at (x, y), size (w, h) with `color` and draws its textured border.
  * @unverified Name read from the code; the Lab PC terminal uses it.
  */
-void Ui_DrawFilledFrame(s32 x, s32 y, s32 w, s32 h, Color8002A354 color) {
+void Ui_DrawFilledFrame(s32 x, s32 y, s32 w, s32 h, Color_RGBA8 color) {
     gSPDisplayList(gDisplayListHead++, D_80060270);
-    func_80029028(x + 1, y + 1, w - 2, h - 2, color);
+    Trade_DrawSolidFillRect(x + 1, y + 1, w - 2, h - 2, color);
     Ui_DrawTexturedFrameDecal(x, y, w, h, &D_8007353C);
 }
 
@@ -690,7 +686,7 @@ void Window_DrawFrame(s32* arg0) {
         } else {
             if (color->a == 0xFF) {
                 gSPDisplayList(gDisplayListHead++, D_80060270);
-                func_80029028(x2, y2, w2, h2, *(Color8002A354*)color);
+                Trade_DrawSolidFillRect(x2, y2, w2, h2, *(Color_RGBA8*)color);
             } else {
                 gSPDisplayList(gDisplayListHead++, D_80073480);
                 Ui_FillRectPrimColor(x2, y2, w2, h2, *color);
@@ -804,7 +800,7 @@ s32 Window_DrawAnimatedFrame(Window* arg0) {
                 Ui_FillRectPrimEnvColor(x, y, w, h, arg0->frame.color, arg0->frame.color2);
             } else if (arg0->frame.color.a == 0xFF) {
                 gSPDisplayList(gDisplayListHead++, D_80060270);
-                func_80029028(x, y, w, h, *(Color8002A354*)&arg0->frame.color);
+                Trade_DrawSolidFillRect(x, y, w, h, *(Color_RGBA8*)&arg0->frame.color);
             } else {
                 gSPDisplayList(gDisplayListHead++, D_80073480);
                 Ui_FillRectPrimColor(x, y, w, h, arg0->frame.color);
@@ -1411,13 +1407,13 @@ void SavePrompt_Init(SavePrompt* arg0, s32 arg1, s32 arg2) {
     arg0->menu.options |= 0x10000;
 }
 
-s32 func_8002AE6C(Window* arg0); // PORT: Window_UpdateAndDrawFrame's prototype (was unprototyped)
+s32 Window_UpdateAndDrawFrame(Window* arg0); // PORT: matches the definition (was unprototyped)
 void Ui_DrawTexturedDivider(s32, s32, s32, FrameTextures*);
 void Menu_DrawItems(Menu* arg0, s32 arg1, s32 arg2, s32 arg3, intptr_t arg4); // PORT: matches the definition
 extern struct FrameTextures D_8007356C; // PORT: typed so the lifter widens its texture pointers (was raw bytes)
 extern Color_RGBA8 D_800736B8;
 extern Color_RGBA8 D_800736BC;
-extern Color8002A354 D_800736C0;
+extern Color_RGBA8 D_800736C0;
 extern u8 D_8007B920[];
 
 /**
@@ -1425,13 +1421,13 @@ extern u8 D_8007B920[];
  * Seen in play (2026-11-12) in いちらん: drew that window every frame while it was open.
  */
 void SavePrompt_Draw(SavePrompt* arg0) {
-    if (func_8002AE6C(&arg0->window) != 0) { // PORT: the decomp relied on a0 still holding arg0
+    if (Window_UpdateAndDrawFrame(&arg0->window) != 0) { // PORT: the decomp relied on a0 still holding arg0
         return;
     }
     Ui_DrawTexturedDivider(arg0->window.frame.x, arg0->window.frame.y + 69, arg0->window.frame.width, &D_8007356C);
     Ui_FillRectPrimEnvColor(arg0->window.frame.x + 6, arg0->window.frame.y + 6, arg0->window.frame.width - 12, 0x40, D_800736B8, D_800736BC);
     gSPDisplayList(gDisplayListHead++, D_80060270);
-    func_80029028(arg0->window.frame.x + 6, arg0->window.frame.y + 76, arg0->window.frame.width - 12, 92, D_800736C0);
+    Trade_DrawSolidFillRect(arg0->window.frame.x + 6, arg0->window.frame.y + 76, arg0->window.frame.width - 12, 92, D_800736C0);
     Menu_DrawItems((s8*)&arg0->menu, arg0->window.frame.x + 6, arg0->window.frame.y + 80, 0xFFEF, 0);
     Font_BeginTranslucentTextRendering();
     Gfx_SetEnvColor(((u8*)&D_800734A8)[0], ((u8*)&D_800734A8)[1], ((u8*)&D_800734A8)[2], ((u8*)&D_800734A8)[3]);
@@ -1469,9 +1465,8 @@ void Save_DrawReportingWindow(SavePrompt* arg0) {
     BgStage_DrawFrame();
 }
 
-s32 Ui_GetSelectionDirection(struct Controller*); // PORT: matches Ui_GetSelectionDirection
 s32 Menu_UpdateCursor(void *, void *);
-extern struct Controller* gPlayer1Controller; // PORT: gPlayer1Controller, a pointer (was s32)
+extern struct Controller* gPlayer1Controller; // PORT: a pointer (was s32)
 
 /**
  * Handles the save-before-leaving window. Returns -1 on cancel, 1 to save, 2 to leave without saving.
@@ -1579,7 +1574,7 @@ extern Rgba8002D188 D_800736F0[];
  * every frame while it was up.
  */
 void TextBox_Draw(TextBox* arg0) {
-    if (func_8002AE6C(&arg0->window) != 0) {
+    if (Window_UpdateAndDrawFrame(&arg0->window) != 0) {
         return;
     }
     Font_BeginTranslucentTextRendering();
@@ -1741,7 +1736,7 @@ s32 Pokemon_GetTypeIndex(BattleMon* arg0, s32 arg1) {
 
 void BgStage_DrawFrame(void);
 extern struct FrameTextures D_80073554; // PORT: typed so the lifter widens its texture pointers (was raw bytes)
-extern Color8002A354 D_80073708;
+extern Color_RGBA8 D_80073708;
 extern u8 D_8007B950[];
 extern u8 D_8007B960[];
 extern u8 D_8007B97C[];
@@ -1758,7 +1753,7 @@ void Save_DrawReportResultWindow(s32 arg0) {
     BgStage_DrawFrame();
     Ui_DrawTexturedFrameDecal(110, 114, 420, 276, &D_80073554);
     gSPDisplayList(gDisplayListHead++, D_80060270);
-    func_80029028(116, 120, 408, 264, D_80073708);
+    Trade_DrawSolidFillRect(116, 120, 408, 264, D_80073708);
     if (arg0 == 0) {
         Font_BeginTranslucentTextRendering();
         Font_SetActive(0x10, 0);

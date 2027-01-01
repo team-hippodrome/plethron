@@ -164,7 +164,6 @@ s32 GbPak_CheckCartInserted(s8 *arg0) {
     return 0;
 }
 
-s32 GbPak_InitializeCartridgeMapper(unk_D_8122B2C0* arg0); // PORT: matches GbPak_InitializeCartridgeMapper
 s32 GbPak_WriteVerifiedSramBlock(s32, s32, s32);                     /* extern */
 
 /**
@@ -283,7 +282,6 @@ s32 GbPak_CheckTransferStatus(OSPfs* arg0) {
 }
 
 s32 GbPak_ProbeCartridge(u8*);
-s32 GbPak_SelectRomAddress(unk_D_8122B2C0* arg0, s32 arg1); // PORT: matches GbPak_SelectRomAddress
 s32 GbPak_CheckTransferStatus(OSPfs*);
 /**
  * Reads size bytes of cartridge ROM at addr into buf through the Transfer Pak, selecting the MBC

@@ -621,7 +621,7 @@ void BattleAnim_Start135ExpandingFlashAndRisingScale(void) {
     BattleAnim_SpawnGlobalTintColorFadeDetach(50, 0x10, 0x8);
 }
 
-extern ParticleDescriptor D_8218E588[86];
+extern ParticleDescriptor gBattleAnimParticleDescriptors[86];
 extern M2C_UNK D_8218E7A0;
 extern M2C_UNK D_8218E748;
 /**
@@ -644,7 +644,7 @@ void BattleAnim_StartEffect134ModeOrbitAndMetadataBurst(void) {
     BattleAnim_SpawnGlobalTintColorFadeDetach(85, 6, 0x8);
 }
 
-extern ParticleDescriptor D_8218E588[86];
+extern ParticleDescriptor gBattleAnimParticleDescriptors[86];
 extern M2C_UNK D_8218E7A0;
 extern M2C_UNK D_8218E748;
 /**
@@ -667,7 +667,7 @@ void BattleAnim_StartEffect143ModeOrbitAndMetadataBurst(void) {
     BattleAnim_SpawnGlobalTintColorFadeDetach(50, 6, 0x8);
 }
 
-extern ParticleDescriptor D_8218E588[86];
+extern ParticleDescriptor gBattleAnimParticleDescriptors[86];
 /**
  * Starts effect 133: waves of orbiting particles, an owner tint, the burst emitter, a
  * white hue change and invisibility, then effect 135 from frame 80.

@@ -30,9 +30,6 @@ typedef struct {
     /* 0x00 */ RecordTable* table;
     /* 0x04 */ u16* flags;
 } FlagOwner;
-typedef struct Color82001CCC {
-    u8 c[4];
-} Color82001CCC;
 typedef struct {
     /* 0x00 */ TeamMonSlot** slots;
     /* 0x04 */ u16* flags;
@@ -49,9 +46,8 @@ void Font_Printf(s32 x, s32 y, const char* fmt, ...);
 extern M2C_UNK D_800734A8;
 void Menu_ClearItemFlags(FlagOwner*);
 extern Gfx D_80060270[];
-void func_80029028(s32, s32, s32, s32, Color82001CCC);
-extern Color82001CCC D_82008F5C;
-extern Color82001CCC D_82008F58;
+extern Color_RGBA8 D_82008F5C;
+extern Color_RGBA8 D_82008F58;
 
 extern char D_82009C50[];
 extern char D_82009C6C[];
@@ -201,7 +197,6 @@ void FreeBattle_DrawTeamRow(s32 x, s32 y, u8* item, s32 index, s32 flags, intptr
 void Window_SetRect(Window* arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 void ScrollList_Init(ScrollList* arg0, ByteMatrix* arg1, u16* arg2, s32 arg3, MenuDrawItemFunc arg4, s32 arg5, s32 arg6); // PORT: matches the definition
 void ScrollGrid_Init(ScrollGrid*, ByteMatrix*, u16*, s32, s32, MenuDrawItemFunc, s32, s32); // PORT: was (s8*, s8*, s8*, M2C_UNK, ...)
-void TableView_Initialize(ByteMatrix* arg0, void* arg1, s32 arg2, s32 arg3, s32 arg4); // PORT: matches TableView_Initialize
 void PokeIcon_ResetSlots(PokeIconRenderer* arg0);
 void FreeBattle_InitEntryListCursor(FreeBattleEntryScreen*);
 
@@ -281,7 +276,7 @@ void FreeBattle_DrawRentalTitle(s32 x, s32 y, s32 width) {
 }
 
 extern struct FrameTextures D_800735C4; // PORT: typed so the lifter widens its texture pointers (was raw bytes)
-extern Color82001CCC D_82009098[];
+extern Color_RGBA8 D_82009098[];
 extern char D_82009CF0[];
 void Ui_DrawTexturedFrameDecal(s32, s32, s32, s32, char*);
 
@@ -300,9 +295,9 @@ void FreeBattle_DrawChoosingLabel(FreeBattleEntryScreen* entry) {
     gSPDisplayList(gDisplayListHead++, D_80060270);
     // PORT: on the N64 player 0 reads the word before D_82009098 (0x000000FF) and player 5 (COM) the word after its
     // four colours, the first word of D_820090A8 (0x666666FF, grey); on the host those are other variables
-    func_80029028(entry->window.frame.x + 297, entry->window.frame.y - 0x10, 162, 0x10,
-                  entry->player <= 0   ? (Color82001CCC){ { 0, 0, 0, 0xFF } }
-                  : entry->player >= 5 ? (Color82001CCC){ { 0x66, 0x66, 0x66, 0xFF } }
+    Trade_DrawSolidFillRect(entry->window.frame.x + 297, entry->window.frame.y - 0x10, 162, 0x10,
+                  entry->player <= 0   ? (Color_RGBA8){ 0, 0, 0, 0xFF }
+                  : entry->player >= 5 ? (Color_RGBA8){ 0x66, 0x66, 0x66, 0xFF }
                                        : D_82009098[entry->player - 1]);
     Font_BeginTranslucentTextRendering();
     Gfx_SetEnvColor(((u8*)&D_800734A8)[0], ((u8*)&D_800734A8)[1], ((u8*)&D_800734A8)[2], ((u8*)&D_800734A8)[3]);
@@ -339,7 +334,7 @@ void FreeBattle_DrawRentalTitleWindow(FreeBattleEntryScreen* entry, s32 cursor_s
     sp44 = 0xFED;
     FreeBattle_DrawRentalTitle(entry->window.frame.x + 6, entry->window.frame.y + 0x88, entry->window.frame.width - 0xC);
     gSPDisplayList(gDisplayListHead++, D_80060270);
-    func_80029028(entry->window.frame.x + 6, entry->window.frame.y + 156, 2, 182, *(Color82001CCC*)&D_820090C0.dividerColor);
+    Trade_DrawSolidFillRect(entry->window.frame.x + 6, entry->window.frame.y + 156, 2, 182, *(Color_RGBA8*)&D_820090C0.dividerColor);
     sp34.table = sMonIconCellKeys;
     sp34.unk_04 = 0x18;
     sp34.unk_08 = 0x10;
@@ -363,8 +358,8 @@ void FreeBattle_DrawRentalTitleWindow(FreeBattleEntryScreen* entry, s32 cursor_s
  */
 void FreeBattle_DrawTeamWindowPanels(FreeBattleEntryScreen* entry) {
     gSPDisplayList(gDisplayListHead++, D_80060270);
-    func_80029028(entry->window.frame.x + 6, entry->window.frame.y + 106, 136, 232, D_82008F5C);
-    func_80029028(entry->window.frame.x + 142, entry->window.frame.y + 106, 396, 232, D_82008F58);
+    Trade_DrawSolidFillRect(entry->window.frame.x + 6, entry->window.frame.y + 106, 136, 232, D_82008F5C);
+    Trade_DrawSolidFillRect(entry->window.frame.x + 142, entry->window.frame.y + 106, 396, 232, D_82008F58);
 }
 
 /**
@@ -374,12 +369,10 @@ void FreeBattle_DrawTeamWindowPanels(FreeBattleEntryScreen* entry) {
  */
 void FreeBattle_DrawRentalTeamPanels(FreeBattleEntryScreen* entry) {
     gSPDisplayList(gDisplayListHead++, D_80060270);
-    func_80029028(entry->window.frame.x + 6, entry->window.frame.y + 106, 136, 30, D_82008F5C);
-    func_80029028(entry->window.frame.x + 142, entry->window.frame.y + 106, 396, 30, D_82008F58);
+    Trade_DrawSolidFillRect(entry->window.frame.x + 6, entry->window.frame.y + 106, 136, 30, D_82008F5C);
+    Trade_DrawSolidFillRect(entry->window.frame.x + 142, entry->window.frame.y + 106, 396, 30, D_82008F58);
 }
 
-s32 func_8002AE6C(Window* window); // PORT: matches Window_UpdateAndDrawFrame
-s32 func_800189C0(PokeIconRenderer* arg0, s32 arg1); // PORT: matches PokeIcon_ProcessAllSlots
 void BgStage_DrawFrame(void);
 void ScrollList_DrawItems(ScrollList* menu, s32 x, s32 y, s32 mask, intptr_t arg4); // PORT: matches the definition
 void FreeBattle_DrawRentalListWindow(FreeBattleEntryScreen*, s32); // PORT: matches the definition
@@ -395,20 +388,20 @@ void TextBox_Draw(TextBox*);
  * Seen in play: runs every frame on 「エントリーポケモンのせんたく」 (Free Battle's team list).
  */
 void FreeBattle_DrawRentalScreen(FreeBattleEntryScreen* entry) {
-    if (func_8002AE6C(&entry->window) != 0) {
+    if (Window_UpdateAndDrawFrame(&entry->window) != 0) {
         return;
     }
     FreeBattle_DrawChoosingLabel(entry);
     switch (entry->state) {
         case 1:
-            func_800189C0(sMonIconRenderer, 0);
+            PokeIcon_ProcessAllSlots(sMonIconRenderer, 0);
             BgStage_DrawFrame();
             ScrollList_DrawItems(&entry->teamList, entry->window.frame.x + 6, entry->window.frame.y + 22, 0xFFF, (intptr_t)entry->playerTeams);
             PortEnh_LevelAdjustDraw(entry); // PORT: level adjustment enhancement (why a Pokémon was levelled or refused)
             PortEnh_EntryHueDraw(entry, 1); // PORT: hue choice enhancement (the colour card Z opens)
             break;
         case 2:
-            func_800189C0(sMonIconRenderer, 0);
+            PokeIcon_ProcessAllSlots(sMonIconRenderer, 0);
             BgStage_DrawFrame();
             FreeBattle_DrawRentalListWindow(entry, 1);
             FreeBattle_DrawTeamWindowPanels(entry);
@@ -416,7 +409,7 @@ void FreeBattle_DrawRentalScreen(FreeBattleEntryScreen* entry) {
             break;
         case 6:
         case 8:
-            func_800189C0(sMonIconRenderer, 0);
+            PokeIcon_ProcessAllSlots(sMonIconRenderer, 0);
             BgStage_DrawFrame();
             FreeBattle_DrawRentalListWindow(entry, (entry->state == 6) ? 1 : 2);
             FreeBattle_DrawRentalTitleWindow(entry, (entry->state == 6) ? 0 : 1);
@@ -424,14 +417,14 @@ void FreeBattle_DrawRentalScreen(FreeBattleEntryScreen* entry) {
             PortEnh_EntryHueDraw(entry, 1); // PORT: hue choice enhancement (the colour card Z opens)
             break;
         case 10:
-            func_800189C0(sMonIconRenderer, 0);
+            PokeIcon_ProcessAllSlots(sMonIconRenderer, 0);
             BgStage_DrawFrame();
             FreeBattle_DrawRentalListWindow(entry, 0);
             FreeBattle_DrawTeamWindowPanels(entry);
             FreeBattle_DrawEntryConfirm(&entry->entryConfirm);
             break;
         case 4:
-            func_800189C0(sMonIconRenderer, 0);
+            PokeIcon_ProcessAllSlots(sMonIconRenderer, 0);
             BgStage_DrawFrame();
             FreeBattle_DrawRentalListWindow(entry, 0);
             FreeBattle_DrawTeamWindowPanels(entry);
@@ -439,7 +432,7 @@ void FreeBattle_DrawRentalScreen(FreeBattleEntryScreen* entry) {
             PortEnh_LevelAdjustDraw(entry); // PORT: level adjustment enhancement
             break;
         case 5:
-            func_800189C0(sMonIconRenderer, 0);
+            PokeIcon_ProcessAllSlots(sMonIconRenderer, 0);
             BgStage_DrawFrame();
             FreeBattle_DrawRentalListWindow(entry, 0);
             FreeBattle_DrawTeamWindowPanels(entry);
@@ -460,13 +453,13 @@ void FreeBattle_DrawRentalScreen(FreeBattleEntryScreen* entry) {
             PortEnh_EntryHueDraw(entry, 0); // PORT: hue choice enhancement
             break;
         case 11:
-            func_800189C0(sMonIconRenderer, 0);
+            PokeIcon_ProcessAllSlots(sMonIconRenderer, 0);
             BgStage_DrawFrame();
             FreeBattle_DrawRentalListWindow(entry, 0);
             FreeBattle_DrawTeamWindowPanels(entry);
             break;
         case 12:
-            func_800189C0(sMonIconRenderer, 0);
+            PokeIcon_ProcessAllSlots(sMonIconRenderer, 0);
             BgStage_DrawFrame();
             ScrollList_DrawItems(&entry->teamList, entry->window.frame.x + 6, entry->window.frame.y + 22, 0xFFF, (intptr_t)entry->playerTeams);
             TextBox_Draw(&entry->textBox);

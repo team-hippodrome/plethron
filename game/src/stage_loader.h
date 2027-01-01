@@ -82,8 +82,7 @@ void StageContext_SetClearColor(u16 color);
 GfxImage* StageContext_GetCurrentImage(void);
 s32 StageContext_IsHighResolution(void);
 void BgStage_DrawFrame(void);                            /* extern */
-M2C_UNK func_80006780();                            /* extern */
-M2C_UNK func_800067BC(M2C_UNK);                     /* extern */
+M2C_UNK BgStage_AdvanceFrame();                            /* extern */
 
 // functions defined in assembly
 s32 StageFade_Start(s32 arg0);
