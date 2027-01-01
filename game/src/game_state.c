@@ -4,6 +4,7 @@
 
 #include "game_state.h"
 #include "battle_enhancements.h" // PORT: hippodrome-utils enhancements (seeded Lv. 50 tournament)
+#include "suspend_on_changed_save.h" // PORT: tournament suspended when the Game Boy save changes
 #include "asset_archive.h"
 #include "audio_music.h"
 #include "font.h"
@@ -657,13 +658,16 @@ void State_Battle(void)
   else
   {
     prev = gSessionContext.mode;
+    Port_SuspendBattleStarts(); // PORT: suspended if the Game Boy save changes (suspend_on_changed_save.c)
     Fragment_LoadAndCall((((u32) (((uintptr_t) (&D_82200000)) & 0x0FF00000)) >> 0x14) - 0x10, (u8*) &D_00232510, (u8*) &D_00235D70, 0, (uintptr_t) &gSessionContext);
     while (!(gSessionContext.transitionFlags & 1))
     {
+      Port_SuspendBattleStarts(); // PORT: as above (the next battle: the round moved on in the results scene)
       Fragment_LoadAndCall((((u32) (((uintptr_t) (&D_82300000)) & 0x0FF00000)) >> 0x14) - 0x10, (u8*) &D_0015FCE0, (u8*) &D_00162BE0, 0, (uintptr_t) &gSessionContext);
       Fragment_LoadAndCall((((u32) (((uintptr_t) (&D_82100000)) & 0x0FF00000)) >> 0x14) - 0x10, (u8*) &D_0017ED00, (u8*) &D_00232510_2, 0, (uintptr_t) &gSessionContext);
       Fragment_LoadAndCall((((u32) (((uintptr_t) (&D_82200000)) & 0x0FF00000)) >> 0x14) - 0x10, (u8*) &D_00232510, (u8*) &D_00235D70, 2, (uintptr_t) &gSessionContext);
     }
+    Port_SuspendRunEnds(); // PORT: as above
 
     if (gSessionContext.transitionFlags & 0x40)
     {
@@ -778,6 +782,7 @@ void Game_UnusedStub(void) {
 /** Powers off the paks, blanks the screen and loads a fragment. */
 void Game_ShutdownAndLoadFragment(s32 arg0, s32 arg1) {
     osViBlack(1);
+    Port_SuspendForChangedSave(arg0); // PORT: the tournament being played, if it stops because the Game Boy save changed
     GbPlayer_PowerOffAllPaks();
     Audio_FadeOutForShutdown();
     Game_ResetStorageDevice();

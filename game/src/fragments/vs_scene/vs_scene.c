@@ -22,6 +22,7 @@
 /* C ported from the Stadium 1 decomp: src/fragments/demo_scenes/demo_scenes_161E60.c, src/fragments/jigglypuff_doodle/jigglypuff_doodle.c. */
 
 #include "vs_scene.h"
+#include "suspend_on_changed_save.h" // PORT: Port_SuspendBattleEnds
 #include "pokemon.h"
 #include "moves.h"
 #include "display_object_textures.h"
@@ -1185,6 +1186,7 @@ void Tournament_PlayNextRoundTitle(void) {
 void VsScene_PlayTournamentResults(void) {
     CameraNode* camera = D_82203240->children;
 
+    Port_SuspendBattleEnds(); // PORT: suspended if the Game Boy save changes (suspend_on_changed_save.c)
     VsScene_PrepareTeams();
     VsScene_LoadBroughtIcons(&D_82203170[0], 0);
     VsScene_LoadBroughtIcons(&D_82203170[1], 1);
