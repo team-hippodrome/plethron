@@ -123,6 +123,9 @@ int Port_Enh_LatestBattle(PortEnhBattleView* out);
 #define PORT_ENH_FAINT_FRAMES 40
 // Side `side`'s picture's framebuffer id, 0 while there is none yet.
 int Port_Enh_CardModelFramebuffer(int side);
+// Whether the window had room for the cards beside the picture in the last frame the bars were drawn. Without it no
+// card shows, and the models are not drawn.
+int Port_Enh_SummaryBarsHaveRoom(void);
 
 // Adds the summary bars' font to ImGui (before its first frame builds the atlas: Engine.cpp, after the window's Init).
 void Port_Enh_LoadFonts(void);
