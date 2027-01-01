@@ -11,6 +11,7 @@ at runtime by key. Nothing here contains the original game text, except the kana
 | `ai.csv` | Machine-assisted translations. Every language column is filled here first. |
 | `human.csv` | Human translations and fixes. It has a row for every string with empty language cells; any cell you fill wins over `ai.csv`. |
 | `localized.csv` | The localized form of the name rows (see [Names](#names-localized-or-transliterated)). Edit it directly, by hand or by AI. |
+| `pt_moves.csv` | Portuguese with the moves' Portuguese names (see [Move names in Portuguese](#move-names-in-portuguese)). Move names by hand, the rest written by `tools/text/pt_moves.py`. |
 | `launcher.csv` | The launcher's own text (not the game's), keyed by its English. See [Launcher](#launcher). |
 | `port_kana.csv` | The port's own strings (enhancement overlays, the language select note) in kana, for the original language (にほんご). See [Port kana](#port-kana). |
 | `rom-text/` | **Gitignored.** Your own ROM's text, written by `tools/text/show_kana.py`. Never commit it. |
@@ -77,6 +78,25 @@ kana sit next to the translation to help discuss it. The script refreshes it. Ev
 its `ai.csv` row. The rows in `localized.csv` are the set of names the option switches; species names stored as
 nicknames (ダグトりオ, カイりュー …), trainer classes and regions are not in it and stay the same either way.
 Japanese with kanji keeps the kana names, so the option does nothing there.
+
+### Move names in Portuguese
+
+There is no official Portuguese translation, so Portuguese keeps the moves' English names unless the player picks the
+Portuguese ones (fan names from stadion). In Portuguese,
+Options > Move names (port setting `gPort.EnglishMoveNames`, debug override `PORT_MOVE_NAMES=pt|en`) picks:
+
+- **Portuguese**: the cells in `pt_moves.csv` win over `human.csv` and `ai.csv`. Its `*_MOVE_NAME`
+  rows are the moves' names, kept by hand (from stadion's table, `translation/en.csv` T25, in Title Case). Every other
+  row is a string whose `pt` cell (`human.csv` first, then `ai.csv`) names a move in English, with the Portuguese name
+  put in: move and TM descriptions, Surfing Pikachu, two battle messages and a subtitle. Run
+  `python3 tools/text/pt_moves.py` after changing a move's name or a `pt` cell that names a move;
+  `check_tables.py` reports when the file is out of date. A row whose note starts with "By hand" (line breaks chosen
+  by hand) is kept; the script warns when its source changed.
+- **English** (the default): `pt_moves.csv` is not used, so the `pt` cells show the English names, as before the option existed.
+
+Item names (Thunder Stone) and species categories keep their words either way. Six moves share their bytes with a
+species category (かみなり, かいりき, ねんりき, バリアー, どくガス, へんしん): they have their own `*_MOVE_NAME` rows,
+bound by the move table's address, so the category is not renamed with the move.
 
 ### Where each id appears
 

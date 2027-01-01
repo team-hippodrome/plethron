@@ -352,17 +352,22 @@ extern u8 D_8F4B2EB0[];
 // In the translated languages a Subtitles row follows (the announcer's subtitles, game/src/subtitles.c; port
 // setting gPort.Subtitles), and in those that romanize names (all but Japanese with kanji, which keeps the kana
 // names) a Names row: COM nicknames and the finalists' names localized or transliterated (gPort.NameStyle). The
+// In Portuguese a Move names row comes last: the moves' Portuguese names or their English ones (gPort.EnglishMoveNames;
+// there is no official Portuguese translation, and some players prefer the names they know). The
 // values are held here while the menu is open and kept when it is left with おわり (Exit); the new language takes
 // over then.
 #define OPTIONS_HAS_SUBTITLES() (Port_Text_GetLanguage() != PORT_LANG_ORIGINAL)
 #define OPTIONS_HAS_NAMES() (OPTIONS_HAS_SUBTITLES() && (Port_Text_GetLanguage() != PORT_LANG_JA))
-#define OPTIONS_PORT_ROWS() (1 + OPTIONS_HAS_SUBTITLES() + OPTIONS_HAS_NAMES())
+#define OPTIONS_HAS_MOVE_NAMES() (Port_Text_GetLanguage() == PORT_LANG_PT)
+#define OPTIONS_PORT_ROWS() (1 + OPTIONS_HAS_SUBTITLES() + OPTIONS_HAS_NAMES() + OPTIONS_HAS_MOVE_NAMES())
 #define OPTIONS_ROW_COUNT() (4 + OPTIONS_PORT_ROWS())
 #define OPTIONS_ACTION_SUBTITLES 4
 #define OPTIONS_ACTION_NAMES 5
 #define OPTIONS_ACTION_LANGUAGE 6
+#define OPTIONS_ACTION_MOVE_NAMES 7
 static s32 sOptionsSubtitles;
 static s32 sOptionsNameStyle;
+static s32 sOptionsEnglishMoveNames;
 static s32 sOptionsLanguage;
 // The Language row in the original kana, in the ROM's EUC-JP (the tables are not used there): ことば and its value
 // にほんご. PORT_OPTIONS_LANGUAGE in the other languages.
@@ -456,6 +461,16 @@ void Options_DrawMenu(s32 sel_row, u8 flags) {
             value = Port_Text_LookupId((sOptionsNameStyle == PORT_NAMES_TRANSLITERATED) ? "PORT_OPTIONS_NAMES_TRANSLITERATED"
                                                                                         : "PORT_OPTIONS_NAMES_LOCALIZED");
             snprintf(line, sizeof(line), (fmt != NULL) ? fmt : "Names           %s", (value != NULL) ? value : "");
+            Gfx_SetEnvColor(255, 255, (row == next) ? 0 : 255, 255);
+            Port_Font_FitNext(82, 282, 0);
+            Port_Font_PrintUtf8(82, 98 + sy + (20 * next), line);
+            next++;
+        }
+        if (OPTIONS_HAS_MOVE_NAMES()) {
+            fmt = Port_Text_LookupId("PORT_OPTIONS_MOVE_NAMES");
+            value = Port_Text_LookupId(sOptionsEnglishMoveNames ? "PORT_OPTIONS_MOVE_NAMES_ENGLISH"
+                                                                : "PORT_OPTIONS_MOVE_NAMES_PORTUGUESE");
+            snprintf(line, sizeof(line), (fmt != NULL) ? fmt : "Move names      %s", (value != NULL) ? value : "");
             Gfx_SetEnvColor(255, 255, (row == next) ? 0 : 255, 255);
             Port_Font_FitNext(82, 282, 0);
             Port_Font_PrintUtf8(82, 98 + sy + (20 * next), line);
@@ -604,22 +619,25 @@ void Options_RunMenu(void) {
     s32 sel = 0;
     u8 flags = Save_GetOptionFlags();
     u8 diff;
-    s32 rows = OPTIONS_ROW_COUNT(); // PORT: 5 with the Language row, 6 with Subtitles too, 7 with Names as well
+    s32 rows = OPTIONS_ROW_COUNT(); // PORT: 5 with the Language row, 6 with Subtitles too, 7 with Names, 8 with Move names
     s32 extra = rows - 4;           // PORT: the port's rows, after Commentary
     s32 action;
     u16 pressed;
 
     sOptionsSubtitles = Port_Subtitles_Enabled();
     sOptionsNameStyle = Port_Names_GetStyle();
+    sOptionsEnglishMoveNames = Port_MoveNames_English();
     sOptionsLanguage = Port_Text_GetLanguage();
     do {
         pressed = gPlayer1Controller->buttonPressed;
-        // PORT: the row's action: the port's rows after Commentary (Language, then Subtitles and Names when they
-        // are there) move Backup and Exit down
+        // PORT: the row's action: the port's rows after Commentary (Language, then Subtitles, Names and Move names
+        // when they are there) move Backup and Exit down
         action = sel;
         if (sel >= 2) {
-            action = (sel < 2 + extra) ? ((sel == 2) ? OPTIONS_ACTION_LANGUAGE : (OPTIONS_ACTION_SUBTITLES + sel - 3))
-                                       : (sel - extra);
+            action = (sel >= 2 + extra)                                ? (sel - extra)
+                     : (sel == 2)                                      ? OPTIONS_ACTION_LANGUAGE
+                     : (OPTIONS_HAS_MOVE_NAMES() && sel == 1 + extra) ? OPTIONS_ACTION_MOVE_NAMES // the last port row
+                                                                       : (OPTIONS_ACTION_SUBTITLES + sel - 3);
         }
         if (action == OPTIONS_ACTION_LANGUAGE) {
             // PORT: Left/Right (and A) step through the languages
@@ -656,6 +674,10 @@ void Options_RunMenu(void) {
                     Audio_PlaySystemSound(2);
                     sOptionsNameStyle ^= 1;
                     break;
+                case OPTIONS_ACTION_MOVE_NAMES:
+                    Audio_PlaySystemSound(2);
+                    sOptionsEnglishMoveNames ^= 1;
+                    break;
                 case 0:
                     Audio_PlaySystemSound(2);
                     flags ^= 1;
@@ -689,6 +711,9 @@ void Options_RunMenu(void) {
     }
     if ((done == 1) && OPTIONS_HAS_NAMES() && (sOptionsNameStyle != Port_Names_GetStyle())) {
         Port_Names_SetStyle(sOptionsNameStyle); // PORT: kept by the port, not in the N64 save
+    }
+    if ((done == 1) && OPTIONS_HAS_MOVE_NAMES() && (sOptionsEnglishMoveNames != Port_MoveNames_English())) {
+        Port_MoveNames_SetEnglish(sOptionsEnglishMoveNames); // PORT: kept by the port, not in the N64 save
     }
     if ((done == 1) && (sOptionsLanguage != Port_Text_GetLanguage())) {
         // PORT: the new language, from the next frame on (the Game Pak check screen behind is redrawn in it)
