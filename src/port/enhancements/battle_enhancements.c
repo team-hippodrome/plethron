@@ -520,7 +520,7 @@ void PortEnh_BattleFrame(void) {
             battle[s].faintAnim = (cues != NULL) ? cues[0x72D] : -1;
             battle[s].sleepAnim = (cues != NULL && (type == PRIMEAPE || type == EXEGGUTOR)) ? cues[0x785] : -1;
         }
-        PortEnh_CardModelsDraw(sSides, battle);
+        PortEnh_CardModelsDraw(sSides, battle, Port_Enh_SummaryBarsHaveRoom());
     }
     if (sBattleScene.scene->winner != 0 && !sSaved) {
         Port_Enh_SaveMemory();

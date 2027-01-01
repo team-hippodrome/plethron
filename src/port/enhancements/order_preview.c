@@ -217,7 +217,7 @@ void PortEnh_OrderFrame(OrderSelectPanel* panels, s32 count) {
         none[0].active = none[1].active = -1;
         none[0].faintAnim = none[1].faintAnim = -1;
         none[0].sleepAnim = none[1].sleepAnim = -1;
-        PortEnh_CardModelsDraw(sSides, none);
+        PortEnh_CardModelsDraw(sSides, none, Port_Enh_SummaryBarsHaveRoom());
     }
 }
 

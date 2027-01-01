@@ -86,6 +86,17 @@ namespace {
 // a 16:9 window leaves 0.22, a 16:9 picture in a 21:9 window 0.29, a 4:3 picture in a 16:10 window only 0.13 (no bars)
 constexpr float kMinSide = 0.18f;
 
+// The room on each side of the picture in a W x H window, 0 when it is too narrow for the cards
+float SideRoom(float W, float H) {
+    const float aspect = Port::AspectSetting() == 1 ? 16.0f / 9.0f : 4.0f / 3.0f;
+    const float side = (W - std::min(W, H * aspect)) / 2;
+    return side < kMinSide * H ? 0.0f : side;
+}
+
+// SideRoom's answer as of the last frame: written on the render thread, read by the game thread, which draws the
+// cards' models only when the cards show
+std::atomic<bool> gHasRoom{ false };
+
 // the cards' model picture (card_models.c draws into it): created on the render thread, read by the game thread
 // One picture per side (a row of cells each): a single two-row picture came out with its rows swapped on one
 // renderer and not the other (Linux GL vs Windows DirectX 11), as the cells' heights are placed per renderer.
@@ -270,15 +281,13 @@ class SummaryBarsWindow : public Ship::GuiWindow {
     }
     void Draw() override {
         if (!Port_Enh_SummaryBarsEnabled()) return;
-        PortEnhBattleView v;
-        if (!Port_Enh_LatestBattle(&v)) return;
         const ImGuiViewport* vp = ImGui::GetMainViewport();
         const float W = vp->Size.x, H = vp->Size.y;
-        if (W <= 0 || H <= 0) return;
-        const float aspect = Port::AspectSetting() == 1 ? 16.0f / 9.0f : 4.0f / 3.0f;
-        const float picW = std::min(W, H * aspect);
-        const float side = (W - picW) / 2;
-        if (side < kMinSide * H) return; // no room beside the picture: no bars
+        const float side = (W > 0 && H > 0) ? SideRoom(W, H) : 0.0f;
+        gHasRoom.store(side > 0);
+        if (side <= 0) return; // no room beside the picture: no bars
+        PortEnhBattleView v;
+        if (!Port_Enh_LatestBattle(&v)) return;
         EnsureCardPicture();
 
         ImDrawList* dl = ImGui::GetBackgroundDrawList(); // under ImGui's own windows (menus), over the black bars
@@ -308,6 +317,10 @@ class SummaryBarsWindow : public Ship::GuiWindow {
 
 extern "C" int Port_Enh_CardModelFramebuffer(int side) {
     return (side == 0 || side == 1) ? gCardFb[side].load() : 0;
+}
+
+extern "C" int Port_Enh_SummaryBarsHaveRoom(void) {
+    return gHasRoom.load() ? 1 : 0;
 }
 
 void Port_Enh_InstallOverlay(void* gui) {

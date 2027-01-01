@@ -82,6 +82,7 @@ typedef struct CardModel {
 } CardModel;
 
 static CardModel sCards[2][HU_SIDE_MAX];
+static s32 sPicturesDrawn; // the last PortEnh_CardModelsDraw drew: the pictures are not from before a stretch without
 
 // The preview scene of poke_icon_2.c (PokeIcon_InitPreviewScene): a camera, a light and the model node.
 static uintptr_t sSceneLayout[] = { // PORT64: geo layout slots hold addresses (one uintptr_t per original word)
@@ -204,7 +205,7 @@ s32 PortEnh_CardModelSpecies(s32 side, s32 card) {
 }
 
 s32 PortEnh_CardModelReady(s32 side, s32 card) {
-    return VALID(side, card) && sCards[side][card].loaded && Port_Enh_CardModelFramebuffer(side) > 0;
+    return VALID(side, card) && sCards[side][card].loaded && sPicturesDrawn && Port_Enh_CardModelFramebuffer(side) > 0;
 }
 
 void Model_SetMaterialColor(DisplayObject* display_object, u8 r, u8 g, u8 b, u8 alpha); // model_renderer.c
@@ -302,10 +303,34 @@ static void SetFramebuffer(s32 fb) {
     gDisplayListHead++;
 }
 
-void PortEnh_CardModelsDraw(const hu_side sides[2], const PortEnhCardBattle battle[2]) {
+// The cards do not show (no room beside the picture): their models are not drawn (they are most of a battle frame's draw
+// calls), but keep following the cards' states, for when the window gets room. Drawing is what advances an animation: a
+// fainting one goes straight to its end, so it does not play long after the fact.
+static void FollowUndrawn(const hu_side sides[2], const PortEnhCardBattle battle[2]) {
+    s32 s, i;
+
+    for (s = 0; s < 2; s++) {
+        for (i = 0; i < sides[s].count && i < HU_SIDE_MAX; i++) {
+            CardModel* c = &sCards[s][i];
+            if (!c->loaded) continue;
+            SetLook(c, &sides[s].cards[i], (i == battle[s].active) ? &battle[s] : NULL);
+            if (c->faintStarted && !c->faintHeld && c->obj->transformAnim.data != NULL) {
+                // (the next SetLook holds it there)
+                c->obj->transformAnim.frameFixed = (s32)(ANIM_END(c->obj->transformAnim.data) - 1) << 16;
+            }
+        }
+    }
+}
+
+void PortEnh_CardModelsDraw(const hu_side sides[2], const PortEnhCardBattle battle[2], s32 shown) {
     SlotState saved;
     s32 s, i;
 
+    sPicturesDrawn = shown;
+    if (!shown) {
+        FollowUndrawn(sides, battle);
+        return;
+    }
     SaveSlots(&saved);
     for (s = 0; s < 2; s++) {
         s32 fb = Port_Enh_CardModelFramebuffer(s);
