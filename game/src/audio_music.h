@@ -15,7 +15,6 @@ s32 Audio_WaitForIdle(s32 arg0);
 void Audio_FadeOutForShutdown(void);
 void Audio_Disable(void);
 void Audio_Enable(void);
-M2C_UNK func_8000A7B0(M2C_UNK);                     /* extern */
 
 // functions defined in assembly
 void Audio_StartThread(void);

@@ -31,7 +31,7 @@ extern OSMesg D_80100E74[1]; // PORT: typed message buffer (was M2C_UNK)
 extern OSMesg D_80100E78[2]; // PORT: typed message buffer (was M2C_UNK)
 extern OSMesg D_80100E80[1]; // PORT: typed message buffer (was M2C_UNK)
 
-void func_800483E0(s32 arg0, s32 arg1, M2C_UNK *arg2, M2C_UNK arg3) {
+void leoInitialize(OSPri arg0, OSPri arg1, OSMesg* arg2, u32 arg3) {
     osCreateMesgQueue(&LEOcommand_que, arg2, arg3);
     osCreateMesgQueue(&LEOcontrol_que, D_80100E74, 1);
     osCreateMesgQueue(&LEOevent_que, D_80100E70, 1);

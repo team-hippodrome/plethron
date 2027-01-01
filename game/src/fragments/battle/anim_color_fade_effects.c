@@ -2234,7 +2234,7 @@ void BattleAnim_InitializeEmberUse(void) {
     BattleAnim_CreateEffectSlotForCurrentOwner(4, &BattleAnim_RunEmberProjectile, &D_8218E7B0, 0, 1, 0x11, (s32) gBattleAnimCurrentAnchor, 0, 0);
 }
 
-extern ParticleDescriptor D_8218E588[86];
+extern ParticleDescriptor gBattleAnimParticleDescriptors[86];
 extern ParticleDescriptor D_8218E7B8;
 /**
  * Effect init for the end (impact) of the Ember animation.
@@ -2289,7 +2289,7 @@ void BattleAnim_InitializeFireBlastFlamethrowerUseSmoke(void) {
     BattleAnim_CreateRepeatEffectSlotForCurrentOwner(0, 4, 30, &BattleAnim_FlameRotatingFallColorCycle, &D_8218E7F8, 0, 1, 0x11, (s32) gBattleAnimCurrentAnchor, 0, 0);
 }
 
-extern ParticleDescriptor D_8218E588[86];
+extern ParticleDescriptor gBattleAnimParticleDescriptors[86];
 extern M2C_UNK D_8218E7F0;
 /**
  * Effect init for the end (impact) of the Flamethrower animation.
@@ -2324,7 +2324,7 @@ void BattleAnim_InitializeDragonRageUse(void) {
     BattleAnim_CreateRepeatEffectSlotForCurrentOwner(0, 4, 30, &BattleAnim_FlameRotatingFallColorCycle, &D_8218E7F8, 0, 1, 0x11, (s32) gBattleAnimCurrentAnchor, 1, 0);
 }
 
-extern ParticleDescriptor D_8218E588[86];
+extern ParticleDescriptor gBattleAnimParticleDescriptors[86];
 /**
  * Effect init for the end (impact) of the Dragon Rage animation.
  * Effect end init 15 (BattleAnim_RunEffectInitStart/End). Effect-id sweep, all 165 moves used: it
@@ -2390,7 +2390,7 @@ void BattleAnim_StartEffect124Nop(void) {
 void BattleAnim_DefaultStartEffect_Init(void) {
 }
 
-extern ParticleDescriptor D_8218E588[86];
+extern ParticleDescriptor gBattleAnimParticleDescriptors[86];
 extern M2C_UNK D_8218E5A8;
 extern M2C_UNK D_8218E7C0;
 /**

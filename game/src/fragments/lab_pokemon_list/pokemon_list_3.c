@@ -22,13 +22,10 @@ M2C_UNK Ui_DrawRoundedFrame(s32, s32, s32, s32, Color_RGBA8);
 void LabPCList_InitDeckCategories(unk_func_8830867C_02C_154* decks, void* bag_buffer, void* pc_buffer, void* cart_buffer); // PORT: matches the definition
 
 extern char* D_8910A7F8[3]; // PORT: the source names (was s32)
-void func_80027410(ByteMatrix* arg0, void* arg1, s32 arg2, s32 arg3, s32 arg4); // PORT: matches TableView_Initialize
 
-extern struct Controller* gPlayer1Controller; // PORT: gPlayer1Controller, a pointer
-void func_8000B2F4(Controller* arg0); // PORT: matches Input_SetRepeatController
+extern struct Controller* gPlayer1Controller; // PORT: a pointer
 
 void Window_SetRect(s8 *, s32, s32, s32, s32);
-void func_80027804(PointerList* arg0, void** arg1, s32 arg2, s32 arg3); // PORT: matches PointerList_Initialize
 void ScrollList_Init(s8*, s8*, s8*, s32, void*, s32, s32);
 void LabPCList_DrawMonRow(s32 x, s32 y, Entry891012A8 *entry, s32 row, s32 flags, LabPCListScreen *ctx); // PORT: matches the definition
 extern s32 (*D_8910D990[])(s32, s32); // PORT: the sort comparators (was s32)
@@ -54,7 +51,7 @@ extern char D_8910DBE0[];
 extern char D_8910DBE4[];
 extern char D_8910DBE8[];
 extern char D_8910DBEC[];
-void func_80029028(s32, s32, s32, s32, Color_RGBA8);
+void Trade_DrawSolidFillRect(s32, s32, s32, s32, Color_RGBA8);
 void Ui_FillRectHighlighted(s32, s32, s32, s32, Color_RGBA8);
 void Ui_DrawNumberZeroPadded(s32, s32, s32, s32);
 void Font_SetColorForFlags(s32);
@@ -74,13 +71,13 @@ void LabPCList_DrawMonRow(s32 x, s32 y, Entry891012A8 *entry, s32 row, s32 flags
   gSPDisplayList(gDisplayListHead++, D_80060270);
   colors = D_8910A85C[row & 1];
   loop_colors = D_8910A86C[row & 1];
-  func_80029028(x, y, 38, 20, colors[0]);
-  func_80029028(x + 38, y, 80, 20, colors[1]);
+  Trade_DrawSolidFillRect(x, y, 38, 20, colors[0]);
+  Trade_DrawSolidFillRect(x + 38, y, 80, 20, colors[1]);
   col = c->pageColumnStart[c->page];
   cx = x + 120;
   for (; cx < c->listFrame.width; col++)
   {
-    func_80029028(cx, y, c->columnWidths[col], 20, loop_colors[col & 1]);
+    Trade_DrawSolidFillRect(cx, y, c->columnWidths[col], 20, loop_colors[col & 1]);
     cx += c->columnWidths[col];
   }
 
@@ -208,7 +205,7 @@ void LabPCList_DrawRowCursor(ScrollList* list, s32 left, s32 top) { // PORT: typ
 extern u8 D_04006170[];
 extern u8 D_04006CE0[];
 extern Gfx D_80060290[];
-extern Gfx D_80060398[4]; // PORT: sized (open, the data after its G_ENDDL was lifted as commands)
+extern Gfx gUiRestoreTextureDL[4]; // PORT: sized (open, the data after its G_ENDDL was lifted as commands)
 
 extern u8 D_8910C370[];
 extern u8 D_8910C978[];
@@ -254,6 +251,6 @@ void LabPCList_DrawPageHint(LabPCListScreen* screen) {
     Gfx_DrawTextureRgba16(screen->headerFrame.x + r_x, screen->headerFrame.y + 3, 26, 24, D_8910C978, 0x20, 0x200000);
     Gfx_DrawTextureRgba16(screen->headerFrame.x + 308 + page_dx, screen->headerFrame.y + 2, 26, 26, D_04006170, 0x1C, 0x200000);
     Gfx_DrawTextureRgba16(screen->headerFrame.x + 522, screen->headerFrame.y + 2, 26, 26, D_04006CE0, 0x1C, 0x200000);
-    gSPDisplayList(gDisplayListHead++, D_80060398);
+    gSPDisplayList(gDisplayListHead++, gUiRestoreTextureDL);
 }
 

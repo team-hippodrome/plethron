@@ -8,7 +8,7 @@ uintptr_t Util_ConvertAddrToVirtAddr(uintptr_t); // PORT: Util_ConvertAddrToVirt
 s32 SchedClient_WaitMessage(SchedClient*);
 void Sched_AddClient(SchedClient*);
 extern GbPlayerOutputBlock* D_800AAF44; // PORT: the output thread block (was s32)
-extern M2C_UNK D_81106830;
+extern M2C_UNK GbEmu_UpdateAudioOrBlankVideo;
 
 /**
  * Second GB Player thread (id 9, started by GbPlayer_EmulatorThreadEntry): each retrace, unless the console
@@ -18,7 +18,7 @@ extern M2C_UNK D_81106830;
 void GbPlayer_OutputThreadEntry(void* arg0) { // PORT: OSThread entry signature (was s32)
     void (*temp_s2)(GbPlayerOutputBlock*);
 
-    temp_s2 = (void (*)(GbPlayerOutputBlock*))Util_ConvertAddrToVirtAddr((uintptr_t)&D_81106830);
+    temp_s2 = (void (*)(GbPlayerOutputBlock*))Util_ConvertAddrToVirtAddr((uintptr_t)&GbEmu_UpdateAudioOrBlankVideo);
     __osSetFpcCsr(0x01000F00);
     osCreateMesgQueue(&D_800AAF44->client.queue, D_800AAF44->client.mesgBuf, 1);
     Sched_AddClient(&D_800AAF44->client);
@@ -36,8 +36,8 @@ s32 SchedClient_WaitMessage(SchedClient*);
 void Sched_AddClient(SchedClient*);
 extern GbPlayerEmuBlock* D_800AAF40; // PORT: the emulator thread block (was s32)
 extern GbPlayerOutputBlock* D_800AAF44; // PORT: the output thread block (was s32)
-extern M2C_UNK D_811008DC;
-extern M2C_UNK D_81100C84;
+extern M2C_UNK GbEmu_Init;
+extern M2C_UNK GbEmu_RunFrame;
 /**
  * Main GB Player thread (id 8, started by GbPlayer_Start): runs the emulator fragment's init, starts the
  * output thread, then runs one emulator step per retrace until the console resets.
@@ -46,8 +46,8 @@ void GbPlayer_EmulatorThreadEntry(void* arg0) { // PORT: OSThread entry signatur
     void (*temp_s1)(GbPlayerEmuBlock*);
     void (*temp_s2)(GbPlayerEmuBlock*);
 
-    temp_s1 = (void (*)(GbPlayerEmuBlock*))Util_ConvertAddrToVirtAddr((uintptr_t)&D_811008DC);
-    temp_s2 = (void (*)(GbPlayerEmuBlock*))Util_ConvertAddrToVirtAddr((uintptr_t)&D_81100C84);
+    temp_s1 = (void (*)(GbPlayerEmuBlock*))Util_ConvertAddrToVirtAddr((uintptr_t)&GbEmu_Init);
+    temp_s2 = (void (*)(GbPlayerEmuBlock*))Util_ConvertAddrToVirtAddr((uintptr_t)&GbEmu_RunFrame);
     __osSetFpcCsr(0x01000F00);
     osCreateMesgQueue(&D_800AAF40->client.queue, D_800AAF40->client.mesgBuf, 1);
     Sched_AddClient(&D_800AAF40->client);

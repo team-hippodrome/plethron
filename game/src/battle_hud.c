@@ -34,11 +34,11 @@ u8 ModelRenderer_GetActiveMode(void) {
 extern s16 D_800AF7AE;
 extern s16 D_800AFB26;
 extern s16 D_800AFB30[];
-extern u8 D_8100060C[];
+extern u8 ModelParticle_ResetEffectSlot[];
 
 /**
  * Clears effect slot `slot` (0 or 1) of the model renderer: its flags, its slot models, then calls the
- * reset function in the loaded fragment (D_8100060C). @unverified: named from the code; model_renderer.c
+ * reset function in the loaded fragment (ModelParticle_ResetEffectSlot). @unverified: named from the code; model_renderer.c
  * calls it with a second argument (object type).
  */
 void ModelRenderer_ResetSlot(u32 slot) {
@@ -48,20 +48,20 @@ void ModelRenderer_ResetSlot(u32 slot) {
     D_800AFB30[slot & 1] = 0;
     if (slot < 2) {
         ModelRenderer_ClearSlotModels(slot);
-        func = Util_ConvertAddrToVirtAddr(D_8100060C);
+        func = Util_ConvertAddrToVirtAddr(ModelParticle_ResetEffectSlot);
         func(slot);
     }
 }
 
 extern s16 D_800AF7B0[2];
 extern s16 D_800AFB28;
-extern u8 D_8100065C[];
+extern u8 ModelParticle_ResetFrameCounters[];
 /** Updates the animation of a display object. */
 void ModelAnim_UpdateDisplayObjectAnimation(u32 arg0, u32 arg1) {
     s32 (*func)(void);
 
     D_800AFB28 = 0;
-    func = Util_ConvertAddrToVirtAddr(D_8100065C);
+    func = Util_ConvertAddrToVirtAddr(ModelParticle_ResetFrameCounters);
     func();
 
     if (arg0 < 2) {

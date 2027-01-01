@@ -914,7 +914,7 @@ typedef struct SpeciesInfo {
 	/* 0x10 */ s16 nicknameHueMin; // @unverified: low end of the nickname color variant hue (Model_ComputeNicknameColorVariant)
 	/* 0x12 */ s16 nicknameHueMax; // @unverified: high end of that hue range
 	/* 0x14 */ u32 unk_14;
-	/* 0x18 */ char* description; // @unverified: the Pokédex entry text, drawn when func_800231C8 returns 2 or more (Pokédex entry page)
+	/* 0x18 */ char* description; // @unverified: the Pokédex entry text, drawn when GbSave_GetSpeciesProgressLevel returns 2 or more (Pokédex entry page)
 } SpeciesInfo; // size = 0x1C
 
 

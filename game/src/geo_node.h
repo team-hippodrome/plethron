@@ -66,12 +66,7 @@ void GeoCamera_SetBackgroundTexture(CameraNode* arg0, s16 arg1, s16 arg2, s32 ar
 void GraphNode_AppendChild(GraphNode* parent, GraphNode* child);
 void GraphNode_RemoveChild(GraphNode* arg0, GraphNode* arg1);
 GraphNode* GraphNode_GetChildAtIndex(GraphNode* arg0, s32 arg1);
-s32 func_8001104C(s32);                             /* extern */
 s32 ModelAnim_IsAnimationDone(DisplayObject* display_object);
-void func_80010F8C(void*, s32);
-void func_80010F9C(void*, s32);
-M2C_UNK func_80010F14(M2C_UNK *, M2C_UNK, M2C_UNK *, M2C_UNK); /* extern */
-M2C_UNK func_8001107C(M2C_UNK *, M2C_UNK, M2C_UNK *); /* extern */
 void ModelAnim_ClearTransformChannel(DisplayObject* arg0);
 s32 ModelAnim_BindTransformCurve(DisplayObject* arg0, s16 arg1, void* arg2, s32 arg3);
 s32 ModelAnim_SetSpeed(DisplayObject* display_object, s32 speed);

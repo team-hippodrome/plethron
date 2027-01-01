@@ -7,10 +7,9 @@
 
 extern GbEmuState D_81156540;
 
-void GbAudio_SetMenuSoundMode(s32 arg0); // PORT: matches GbAudio_SetMenuSoundMode
 void GbEmu_PauseEmulation(void);
-void GbEmu_Delay(OSTime arg0); // PORT: matches GbEmu_Delay
-void func_80008014(u16* frame_buf_ptr, u16 width, u16 height); // PORT: matches CrashScreen_SetDrawInfo
+void GbEmu_Delay(OSTime arg0); // PORT: matches the definition
+void CrashScreen_SetDrawInfo(u16* frame_buf_ptr, u16 width, u16 height); // PORT: matches the definition
 extern GfxImage* D_81154C30[]; // PORT: the two frame buffer images (was s8*, read as *(s32*)(p + 8))
 extern s32 D_81154C3C;
 /**
@@ -26,7 +25,7 @@ void GbEmu_PauseAndBlankScreen(void) {
     GbEmu_Delay(20);
     osViSetXScale(1.0f);
     osViSwapBuffer(D_81154C30[D_81154C3C]->img_p);
-    func_80008014(D_81154C30[D_81154C3C]->img_p, 0x140, 0x10);
+    CrashScreen_SetDrawInfo(D_81154C30[D_81154C3C]->img_p, 0x140, 0x10);
     bzero(D_81154C30[D_81154C3C]->img_p, 0x25800);
 }
 
@@ -284,7 +283,6 @@ typedef struct GbPlayerTask {
 extern u8 D_000DA9B0[];
 extern u8 D_0015A9B0[];
 extern u8 D_80077F40[];
-extern u8 D_800AAFE0[];
 extern u8 D_8111E308;
 extern s16 D_8111E30C;
 extern s16 D_8111E310;
@@ -300,15 +298,14 @@ extern u8 D_81154C4D;
 extern u8 D_81154C4E;
 extern s8 D_81154C4F;
 extern u8 D_811565F0[];
-GfxImage* func_800051F0(s32 fmt, s32 size, s32 width, s32 height, s32 side); // PORT: matches GfxImage_Allocate
-void* func_800023C4(u32 size, s32 side); // PORT: matches MainPool_Alloc
-void func_80003824(uintptr_t write_start, uintptr_t buffer_start, uintptr_t buffer_end, s32 arg3); // PORT: matches Dma_WriteChunks
+void* MainPool_Alloc(u32 size, s32 side); // PORT: matches the definition
+void Dma_WriteChunks(uintptr_t write_start, uintptr_t buffer_start, uintptr_t buffer_end, s32 arg3); // PORT: matches the definition
 void func_800093E0(u8*, u8*);
-s32 func_80025BD8(void);
-void GbPak_StartIoThread(s32, s32, u8*);
+s32 GbSave_GetActivePort(void);
+void GbPak_StartIoThread(s32, s32, OSMesgQueue*);
 s32 GbEmu_LoadCartridge(uintptr_t, uintptr_t, s32, s32, GbPlayerEmuBlock*); // PORT: frame buffer and heap addresses
 void AudioLoad_Init(void);
-void GbApu_Reset(u8* arg0); // PORT: matches GbApu_Reset
+void GbApu_Reset(u8* arg0); // PORT: matches the definition
 /**
  * GB Player entry: allocates both framebuffers and the emulator heap, decompresses the emulator
  * data, inits the sound driver, the GB APU and the video mode, starts the Transfer Pak I/O thread
@@ -319,9 +316,9 @@ void GbApu_Reset(u8* arg0); // PORT: matches GbApu_Reset
  */
 void GbEmu_Init(GbPlayerEmuBlock* params) { // PORT: the emulator thread block (was s8*, read by N64 offsets)
 
-    D_81154C30[0] = func_800051F0(0, 2, 0x140, 0xF0, 1);
-    D_81154C30[1] = func_800051F0(0, 2, 0x140, 0xF0, 1);
-    D_81154C38 = (u8*)(func_800023C4((u32)((uintptr_t) D_0015A9B0 - (uintptr_t) D_000DA9B0 + 0x158000), 0)); // PORT: m2c passed a stale a2
+    D_81154C30[0] = GfxImage_Allocate(0, 2, 0x140, 0xF0, 1);
+    D_81154C30[1] = GfxImage_Allocate(0, 2, 0x140, 0xF0, 1);
+    D_81154C38 = (u8*)(MainPool_Alloc((u32)((uintptr_t) D_0015A9B0 - (uintptr_t) D_000DA9B0 + 0x158000), 0)); // PORT: m2c passed a stale a2
     if (D_81154C38 == 0) {
         D_81154C4E = 1;
         D_81154C48 = 3;
@@ -329,7 +326,7 @@ void GbEmu_Init(GbPlayerEmuBlock* params) { // PORT: the emulator thread block (
     }
     D_81154C3C = 0;
     AudioLoad_Init();
-    func_80003824((uintptr_t)(D_81154C38), (uintptr_t)D_000DA9B0, (uintptr_t)D_0015A9B0, 0);
+    Dma_WriteChunks((uintptr_t)(D_81154C38), (uintptr_t)D_000DA9B0, (uintptr_t)D_0015A9B0, 0);
     GbApu_Reset((u8*)D_81154C38);
     D_81154C38 = (D_81154C38 + (uintptr_t) D_0015A9B0) - (uintptr_t) D_000DA9B0;
     GbApu_ResetChannels();
@@ -341,13 +338,13 @@ void GbEmu_Init(GbPlayerEmuBlock* params) { // PORT: the emulator thread block (
     osViSetSpecialFeatures(0x80);
     GbEmu_PauseAndBlankScreen();
     func_800093E0(D_8112A960, D_811565F0);
-    GbPak_StartIoThread(0xC, 0x12, D_800AAFE0);
+    GbPak_StartIoThread(0xC, 0x12, &gSIEventMesgQueue);
     D_8111E308 = params->params.framesUnlocked;
     if (D_8111E308 >= 3) {
         D_8111E308 = 0;
     }
     D_81154C4F = D_8111E308;
-    switch (GbEmu_LoadCartridge((uintptr_t)D_81154C30[D_81154C3C]->img_p, (uintptr_t)(D_81154C38), 0x158000, func_80025BD8(), params)) {
+    switch (GbEmu_LoadCartridge((uintptr_t)D_81154C30[D_81154C3C]->img_p, (uintptr_t)(D_81154C38), 0x158000, GbSave_GetActivePort(), params)) {
         case 1:
         default:
             D_81154C4E = 1;
@@ -377,7 +374,7 @@ void GbEmu_Init(GbPlayerEmuBlock* params) { // PORT: the emulator thread block (
 }
 
 extern s16 D_800AA148;
-extern struct Controller* gPlayer1Controller; // PORT: gPlayer1Controller, a pointer
+extern struct Controller* gPlayer1Controller; // PORT: a pointer
 extern GbEmuTask D_81154BF0;
 extern u8 D_811565A0;
 extern u8 D_811565A1;
@@ -389,9 +386,7 @@ void GbAudio_FrameStub(void);
 void GbAudio_RampToSilence(void);
 s32 GbPak_HasUnsavedSramBlocks(void);
 void GbEmu_BlackScreenAndFail(s32);
-void func_80004F34(SchedTask* arg0, s32 arg1); // PORT: matches Sched_SubmitTask
 void GbEmu_ClearStatusBar(void);
-void GbAudio_PlayMenuSound(s32 arg0); // PORT: matches GbAudio_PlayMenuSound
 void Cont_StartReadInputs(void);
 void Cont_ReadInputs(void);
 s32 GbPak_CheckConnectionBlocking(void);
@@ -851,7 +846,7 @@ void GbEmu_RunFrame(GbPlayerEmuBlock* params) { // PORT: the emulator thread blo
 
     osWritebackDCacheAll();
     osViSwapBuffer(D_81154C30[D_81154C3C]->img_p);
-    func_80008014(D_81154C30[D_81154C3C]->img_p, 0x140, 0x10);
+    CrashScreen_SetDrawInfo(D_81154C30[D_81154C3C]->img_p, 0x140, 0x10);
     if (D_800AA148 == 0) {
         // PORT: the RSP task drew the Game Boy picture, the frame around it and the status strip into the next frame
         // buffer with the GB Player's own microcode. The host composes it here (src/port/gb_core.c) and posts the

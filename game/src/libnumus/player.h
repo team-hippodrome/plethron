@@ -46,7 +46,7 @@ typedef struct fx_metadata_t {
 } fx_metadata_t; // size = 0x4
 
 // PORT: songs are big-endian blobs whose header tables hold 32-bit offsets from the song. On the N64
-// func_8003A598 adds the song's address to them; on the host they stay offsets (byte-swapped to host order on first
+// Audio_RelocatePointerArray adds the song's address to them; on the host they stay offsets (byte-swapped to host order on first
 // use by Audio_PortRelocateSong) and PORT_BLOB_AT turns them into pointers.
 typedef struct song_t {
     /* 0x00 */ u32 num_channels;

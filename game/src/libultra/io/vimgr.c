@@ -3,7 +3,7 @@
 #include "global.h"
 
 extern OSDevMgr D_80079370;
-extern u32 D_8007938C;
+extern u32 __additional_scanline;
 extern OSThread D_80104100;
 extern u8 D_801042B0[];
 extern OSMesgQueue D_801052B0;
@@ -11,7 +11,7 @@ extern OSMesg D_801052C8[5];
 extern OSIoMesg D_801052E0;
 extern OSIoMesg D_801052F8;
 void __osTimerServicesInit(void);
-void func_80058980(void);
+void __osViInit(void);
 void func_8005BF00(void*);
 void func_8005BD80(OSPri pri) {
     u32 saved_mask;
@@ -22,7 +22,7 @@ void func_8005BD80(OSPri pri) {
         return;
     }
     __osTimerServicesInit();
-    D_8007938C = 0;
+    __additional_scanline = 0;
     osCreateMesgQueue(&D_801052B0, D_801052C8, 5);
     D_801052E0.hdr.type = OS_MESG_TYPE_VRETRACE;
     D_801052E0.hdr.pri = OS_MESG_PRI_NORMAL;
@@ -49,7 +49,7 @@ void func_8005BD80(OSPri pri) {
     D_80079370.dma = NULL;
     D_80079370.edma = NULL;
     osCreateThread(&D_80104100, 0, func_8005BF00, &D_80079370, &D_801042B0[0x1000], pri);
-    func_80058980();
+    __osViInit();
     osStartThread(&D_80104100);
     __osRestoreInt(saved_mask);
 

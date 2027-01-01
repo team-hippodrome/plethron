@@ -334,7 +334,7 @@ void Sched_HandleRdpEvent(void) {
 }
 
 /*
- * Sched_ThreadEntry  (owner func_80004D14)
+ * Sched_ThreadEntry  (owner Sched_ThreadEntry)
  *
  * Main loop of the graphics scheduler thread.  Start-up:
  *   - set the FPU control/status register to 0x01000F00 (the underflow,

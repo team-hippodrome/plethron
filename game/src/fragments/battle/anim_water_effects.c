@@ -2346,7 +2346,7 @@ void BattleAnim_InitializePsybeamHit(void) {
     BattleAnim_SpawnGlobalTintColorFadeDetach(48, 0x20, 8);
 }
 
-extern ParticleDescriptor D_8218E588[86];
+extern ParticleDescriptor gBattleAnimParticleDescriptors[86];
 /**
  * Effect init for the end (impact) of the Bubble Beam animation.
  * Effect end init 53 (BattleAnim_RunEffectInitStart/End). Effect-id sweep, all 165 moves used: it
@@ -2381,8 +2381,8 @@ void BattleAnim_InitializeAuroraBeamHit(void) {
     BattleAnim_SpawnGlobalTintColorFadeDetach(22, 0x20, 8);
 }
 
-extern ParticleDescriptor D_8218E588[86];
-extern ParticleDescriptor D_8218E588[86];
+extern ParticleDescriptor gBattleAnimParticleDescriptors[86];
+extern ParticleDescriptor gBattleAnimParticleDescriptors[86];
 /**
  * Effect init for the end (impact) of the Hyper Beam animation.
  * Effect end init 70 (BattleAnim_RunEffectInitStart/End). Effect-id sweep, all 165 moves used: it
@@ -2400,7 +2400,7 @@ void BattleAnim_InitializeHyperBeamHit(void) {
     BattleAnim_InitializeHyperBeamHitSequence();
 }
 
-extern ParticleDescriptor D_8218E588[86];
+extern ParticleDescriptor gBattleAnimParticleDescriptors[86];
 /**
  * Starts end effect 71: a hue change, strong beam hits, an expanding hit spark, waves of
  * fading particles, and a global tint fade at frame 22.

@@ -327,10 +327,6 @@
 .set SYM(D_0015AE60), 0x15AE60
 .globl SYM(fragment31_ROM_START)
 .set SYM(fragment31_ROM_START), 0x15B1A0
-.globl SYM(D_0015B1A0)
-.set SYM(D_0015B1A0), 0x15B1A0
-.globl SYM(D_0015E220)
-.set SYM(D_0015E220), 0x15E220
 .globl SYM(fragment31_relocs_ROM_END)
 .set SYM(fragment31_relocs_ROM_END), 0x15E220
 .globl SYM(D_0015F390)
@@ -389,8 +385,6 @@
 .set SYM(D_002E0BE0), 0x2E0BE0
 .globl SYM(common_menu1_ui_ROM_START)
 .set SYM(common_menu1_ui_ROM_START), 0x2E0BE0
-.globl SYM(D_002E2B90)
-.set SYM(D_002E2B90), 0x2E2B90
 .globl SYM(common_menu1_ui_ROM_END)
 .set SYM(common_menu1_ui_ROM_END), 0x2E2B90
 .globl SYM(D_002EBCB0)
@@ -439,12 +433,8 @@
 .set SYM(D_003F53C0), 0x3F53C0
 .globl SYM(D_003F53F0)
 .set SYM(D_003F53F0), 0x3F53F0
-.globl SYM(D_003FC1A0)
-.set SYM(D_003FC1A0), 0x3FC1A0
 .globl SYM(transfer_pak_error_ui_ROM_START)
 .set SYM(transfer_pak_error_ui_ROM_START), 0x3FC1A0
-.globl SYM(D_003FEBD0)
-.set SYM(D_003FEBD0), 0x3FEBD0
 .globl SYM(transfer_pak_error_ui_ROM_END)
 .set SYM(transfer_pak_error_ui_ROM_END), 0x3FEBD0
 .globl SYM(D_003FFD60)

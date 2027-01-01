@@ -33,7 +33,7 @@ typedef struct PokedexMenuWindow {
     /* 0x00 */ Window window; // 180x168 at (390, 262)
     /* 0x2C */ Menu menu; // rows drawn by Pokedex_DrawActionMenuRow: データをみる, なきごえ, ぶんぷをみる, やめる; D-Down moved menu.cursor to 1
     /* 0x50 */ u16 itemFlags[4]; // @unverified: itemFlags of menu; bit 0 = disabled (Pokedex_HandleActionMenuResult)
-    /* 0x58 */ PointerList items; // func_80027804 over the 4 strings D_8A1057E8 (count 4)
+    /* 0x58 */ PointerList items; // PointerList_Initialize over the 4 strings D_8A1057E8 (count 4)
 } PokedexMenuWindow; // size = 0x64
 
 /* The ずかんもくじ screen, sIndexScreen (Pokedex_InitIndexWindows). The code also reaches the windows through

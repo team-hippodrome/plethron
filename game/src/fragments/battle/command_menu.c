@@ -1313,7 +1313,7 @@ void Battle_InitParticipantRuntime(ActivePokemon* arg0, s32 arg1, s32 arg2) {
  *
  * Resets the battle-scene state for both sides:
  *   - runs Battle_InitParticipantRuntime on the active-Pokemon pointers sActivePokemon[0]
- *     and D_82199DE4 (sActivePokemon[1]), passing (0, 1) for the first and (1, 0) for the second
+ *     and sActivePokemon[1], passing (0, 1) for the first and (1, 0) for the second
  *     (Battle_InitParticipantRuntime ignores those two arguments);
  *   - calls Battle_ResetTransientRuntimeState(0, 1) and Battle_ResetTransientRuntimeState(1, 0);
  *   - clears the first two words of D_82199F10 and of D_82199F18;
@@ -1322,7 +1322,6 @@ void Battle_InitParticipantRuntime(ActivePokemon* arg0, s32 arg1, s32 arg2) {
  * The meaning of Battle_ResetTransientRuntimeState's arguments and of the cleared fields is not
  * established from this function alone.
  */
-extern ActivePokemon* D_82199DE4;
 extern s32 D_82199F10[];
 extern s32 D_82199F18[];
 extern s16 D_8219A4F0[];
@@ -1336,7 +1335,7 @@ void Battle_ResetTransientRuntimeState(s32 arg0, s32 arg1);
  */
 void Battle_InitBothParticipants(void) {
     Battle_InitParticipantRuntime(sActivePokemon[0], 0, 1);
-    Battle_InitParticipantRuntime(D_82199DE4, 1, 0);
+    Battle_InitParticipantRuntime(sActivePokemon[1], 1, 0);
     Battle_ResetTransientRuntimeState(0, 1);
     Battle_ResetTransientRuntimeState(1, 0);
     D_82199F10[0] = 0;

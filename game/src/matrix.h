@@ -71,11 +71,9 @@ u16 Color_HSVToRGB5551(Vec3f* arg0);
 Color_RGBA8_u32* Color_HSVToRGBA8(Color_RGBA8_u32* arg0, Vec3f* arg1, s32 arg2);
 u16 Color_AdjustRGB5551(u16 arg0, arg1_func_80010CA8 arg1);
 u32 Color_AdjustRGBA8(u32 arg0, arg1_func_80010CA8 arg1);
-f32 func_8000F23C(f32, f32, f32, f32);
-f32 func_8000F150();                                /* extern */
+f32 Math_StepToF(f32, f32, f32, f32);
+f32 MathUtil_Random_ZeroOne();                                /* extern */
 Vec3f* Vec3f_SetComponentsDuplicate(Vec3f* dest, f32 x, f32 y, f32 z);
-M2C_UNK func_8000D700(s32, M2C_UNK, s16, M2C_UNK);  /* extern */
-M2C_UNK func_8000D520(s32, s8 *);                 /* extern */
 unk_D_800A7440* GfxRect_SetBounds(unk_D_800A7440* arg0, s16 x1, s16 y1, s16 x2, s16 y2);
 u16 MathUtil_Atan2Lookup(f32 y, f32 x);
 s16 MathUtil_Atan2s(f32 y, f32 x);

@@ -435,8 +435,8 @@ s32 Font_Init(s32 load_size, s32 side);            /* extern */
 s32 GbSave_PollCartRemoval(s32);                             /* extern */
 void Save_DrawGbReportErrorScreen(s32);
 void Save_DrawReportingScreen(void);
-extern M2C_UNK D_002E0BE0;
-extern M2C_UNK D_002E2B90;
+extern u8 common_menu1_ui_ROM_START[];
+extern u8 common_menu1_ui_ROM_END[];
 extern M2C_UNK D_01000000;
 
 /**
@@ -452,7 +452,7 @@ void Save_RunGbReportErrorScreen(s32 arg0) {
     var_s0 = 2;
     MainPool_PushState(0x47424552);
     Font_Init(0x18, 0);
-    Asset_LoadToSegment((u32) ((uintptr_t) &D_01000000 & 0x0F000000) >> 0x18, &D_002E0BE0, &D_002E2B90, 0);
+    Asset_LoadToSegment((u32) ((uintptr_t) &D_01000000 & 0x0F000000) >> 0x18, common_menu1_ui_ROM_START, common_menu1_ui_ROM_END, 0);
     StageLoader_UpdateSegments();
     do {
         temp_v0 = GbSave_PollCartRemoval(arg0);
@@ -503,7 +503,7 @@ void State_Boot(void) {
 }
 
 extern M2C_UNK D_81200000;
-extern M2C_UNK D_0015E220;
+extern u8 fragment31_relocs_ROM_END[];
 extern s32 D_800AF988;
 
 /**
@@ -512,7 +512,7 @@ extern s32 D_800AF988;
  * Seen in play (2026-11-14): runs while ポケモンスタジアム (Pokémon Stadium) / PUSH START is on screen, after the opening.
  */
 void State_TitleScreen(void) {
-    gNextGameState = Fragment_LoadAndCall(((u32) ((uintptr_t) &D_81200000 & 0x0FF00000) >> 0x14) - 0x10, (u8*) &D_0015E220, (u8*) &D_0015F390, 0, 0);
+    gNextGameState = Fragment_LoadAndCall(((u32) ((uintptr_t) &D_81200000 & 0x0FF00000) >> 0x14) - 0x10, (u8*) fragment31_relocs_ROM_END, (u8*) &D_0015F390, 0, 0);
     gSessionContext.modeSelection = 0;
     gSessionContext.transitionFlags = 0;
     switch (gNextGameState) {
@@ -901,7 +901,6 @@ Gfx* ImageGrid_BuildDisplayList(s16 x, s16 y, s16 z, Vtx* vtx, Gfx* gfx, void* t
     return gfx;
 }
 
-void* MainPool_Alloc(u32 size, s32 side); // PORT: matches MainPool_Alloc
 extern s32 sImageGridDisplayList;
 // PORT: the display list itself; sImageGridDisplayList is lifted N64 storage (an s32 with D_80073400 inside its
 // block), so it only keeps the "built" flag here.

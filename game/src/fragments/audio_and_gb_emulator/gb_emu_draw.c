@@ -74,7 +74,7 @@ s32 GbPak_InitializeCartridgeMapper(unk_D_8122B2C0* arg0);
  * `(x << 1) << 4` because a single `<< 5` (or `* 0x20`) uses one temporary
  * register fewer and does not match.
  */
-s32 GbPak_SelectRamBank(unk_D_8122B2C0* arg0, s32 arg1); // PORT: matches GbPak_SelectRamBank
+s32 GbPak_SelectRamBank(unk_D_8122B2C0* arg0, s32 arg1); // PORT: matches the definition
 extern M2C_UNK D_811564A0;
 extern M2C_UNK D_811564C0;
 s32 GbPak_VerifyProbeBlock(void *arg0);
@@ -82,7 +82,6 @@ s32 GbPak_VerifyProbeBlock(void *arg0);
 
 s32 GbPak_CheckCartInserted(s8 *arg0);
 
-s32 GbPak_InitializeCartridgeMapper(unk_D_8122B2C0* arg0); // PORT: matches GbPak_InitializeCartridgeMapper
 s32 GbPak_WriteVerifiedSramBlock(s32, s32, s32);                     /* extern */
 
 /*
@@ -113,13 +112,11 @@ GbPakChannel D_811561C8[4];
 s32 GbPak_CheckTransferStatus(OSPfs* arg0);
 
 s32 GbPak_ProbeCartridge(u8*);
-s32 GbPak_SelectRomAddress(unk_D_8122B2C0* arg0, s32 arg1); // PORT: matches GbPak_SelectRomAddress
 s32 GbPak_CheckTransferStatus(OSPfs*);
 s32 GbPak_TransferBankedRam(u8* arg0, s32 arg1);
 s32 GbPak_ReadRomSummed(u8* arg0);
 
 s32 GbPak_ProbeCartridge(u8*);
-s32 GbPak_SelectRamBank(unk_D_8122B2C0* arg0, s32 arg1); // PORT: matches GbPak_SelectRamBank
 s32 GbPak_CheckTransferStatus(OSPfs*);
 
 
@@ -245,7 +242,6 @@ void GbPak_PrepareProbeBlock(u32* arg0, s32 arg1) {
     }
 }
 
-void GbPak_PrepareProbeBlock(u32* arg0, s32 arg1); // PORT: matches GbPak_PrepareProbeBlock
 
 /**
  * Selects the SRAM bank for the address, then writes a 0x20-byte block at 0xA000 + offset and
@@ -292,7 +288,6 @@ extern OSPfs D_81156018[];
 extern u8 D_81155E18[];
 extern u8 D_81155F18[];
 extern volatile u8 D_81156474;
-s32 GbPak_TransferBankedRam(u8* arg0, s32 arg1); // PORT: matches GbPak_TransferBankedRam
 s32 GbPak_CheckGen1SaveChecksum(s8*);
 
 /**
@@ -1225,7 +1220,7 @@ s32 GbEmu_BlackScreenAndFail(s32 arg0) {
 
 void GbEmu_AnimateLoadingScreen(void);
 void func_800093E0(void*, void*);
-s32 func_80025BD8(void);
+s32 GbSave_GetActivePort(void);
 void GbEmu_PauseAndBlankScreen(void);
 void GbPak_QueueNextBankLoad(GbPakChannel*);
 void GbEmu_DrawLoadingScreen(u16*, u8 (*)[0xC80], s32, s32);
@@ -1299,7 +1294,7 @@ s32 GbEmu_LoadCartridge(uintptr_t arg0, uintptr_t arg1, s32 arg2, s32 arg3, GbPl
         *p++ = 1;
     }
     GbEmu_ClearStatusBar();
-    i = func_80025BD8();
+    i = GbSave_GetActivePort();
     D_811561C8[i].request = 0x80;
     osSendMesg(&D_81156458, (OSMesg)(intptr_t)i, 1); // PORT: OSMesg value
     while (D_81156475 != 0) { Port_GbIoSpin(); // PORT: let the Transfer Pak thread take its time (transfer_pak.cpp PaceTransfer)
@@ -1362,7 +1357,7 @@ s32 GbEmu_LoadCartridge(uintptr_t arg0, uintptr_t arg1, s32 arg2, s32 arg3, GbPl
     cur->sum = 0;
 
     if (cur->bankList == NULL) {
-        GbEmu_DrawLoadingScreen((u16*)arg0, (u8 (*)[0xC80])arg4->params.partyIcons, func_80025BD8(), D_81156540.colorIndex);
+        GbEmu_DrawLoadingScreen((u16*)arg0, (u8 (*)[0xC80])arg4->params.partyIcons, GbSave_GetActivePort(), D_81156540.colorIndex);
         GbEmu_DrawStatusBar();
         osWritebackDCacheAll();
         osViBlack(0);

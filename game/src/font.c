@@ -70,7 +70,7 @@ void Font_RegisterSet(s32 mask, s32 advance, s32 height, s32 width, void* file) 
     s32 index;
 
     if (mask) {}  // karodo
-    index = Font_GetSetIndexFromMask(mask); // PORT: was func_8001A0A4(), an alias of this function called with no
+    index = Font_GetSetIndexFromMask(mask); // PORT: was Font_GetSetIndexFromMask(), an alias of this function called with no
                                             // argument: on the N64 `mask` was still in a0, on the host it is lost
 
     ((FontEntry8001A118*)font_context)[index].file = file;

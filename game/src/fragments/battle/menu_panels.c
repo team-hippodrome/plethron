@@ -1146,7 +1146,6 @@ void BattleMenu_DrawListPanelUnused(s16 x, s16 y) {
     gSPDisplayList(gDisplayListHead++, gUiRestoreTextureDL);
 }
 
-// PORT: D_82199DE0 is sActivePokemon (battle.h); its uses below go through the typed array
 extern char D_82195B00[];
 extern char D_82195B0C[];
 extern char D_82195B18[];
@@ -1214,7 +1213,7 @@ void BattleDebug_DrawCameraLabel(s16 arg0, s16 arg1) {
     Font_BeginTranslucentTextRendering();
     Font_SetActive(1, 0);
     Font_Printf(arg0 + 3, arg1 + 4, &D_82195BE4);
-    Font_Printf(arg0 + 35, arg1 + 16, D_8218B15C[D_8219A5A4]);
+    Font_Printf(arg0 + 35, arg1 + 16, D_8218B15C[sBattleScene.unk_04]);
     Font_EndTexturedTextRendering();
 }
 
@@ -1362,7 +1361,7 @@ void BattleDebug_DrawMoveEffectViewer(s16 arg0, s16 arg1) {
     Gfx_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF); // #FFFFFF
     Font_Printf(arg0 + 3, arg1 + 76, D_82195E6C);
     Font_Printf(arg0 + 3, arg1 + 88, D_82195E7C);
-    Font_Printf(arg0 + 100, arg1 + 88, D_8218B204[D_8219A5A4]);
+    Font_Printf(arg0 + 100, arg1 + 88, D_8218B204[sBattleScene.unk_04]);
     Font_Printf(arg0 + 3, arg1 + 100, D_82195E84);
     Font_EndTexturedTextRendering();
     sprintf(buf, D_82195E90, D_8219A740);
@@ -1420,7 +1419,7 @@ void BattleDebug_DrawMoveCameraViewer(s16 arg0, s16 arg1) {
     }
     Font_Printf(arg0 + 3, arg1 + 52, D_82195F38);
     Font_Printf(arg0 + 3, arg1 + 0x40, D_82195F48);
-    Font_Printf(arg0 + 105, arg1 + 64, D_8218B228[D_8219A5A4]);
+    Font_Printf(arg0 + 105, arg1 + 64, D_8218B228[sBattleScene.unk_04]);
     Font_Printf(arg0 + 3, arg1 + 76, D_82195F50);
     Font_EndTexturedTextRendering();
     sprintf(buf, D_82195F5C, D_8219A740);

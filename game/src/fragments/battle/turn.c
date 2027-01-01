@@ -2,6 +2,7 @@
 /* C ported from the Stadium 1 decomp: src/fragments/battle_engine/battle_engine_317E70.c, src/fragments/battle_engine/battle_engine_359F90.c, src/fragments/particle_math/particle_math_26F9B0.c. */
 
 #include "battle.h"
+#include "gb_data.h"
 #include "matrix.h"
 
 
@@ -54,8 +55,6 @@ void BattleAnim_EffectEndNop(void) {
 void Battle_LoadMoveCache(void); // PORT: signature from the definition (fragments/battle/damage.c)
 void Battle_RefundSelectedMovePp(void); // PORT: signature from the definition (fragments/battle/damage.c)
 extern s8* D_8218C784; // PORT: was s32, holds a pointer
-extern s8 *D_8219A3C0;
-extern s8 *D_8219A3C4;
 
 /**
  * Mirror Move: copies the target's last move into the user (fails when it is
@@ -100,10 +99,10 @@ void Battle_CheckBoomVsSubstitute(void)
     {
       return;
     }
-    if ((uintptr_t) D_8219A3C4 == 8) // FAKE: second use of constant 8 pools it into v1
+    if ((uintptr_t) sBattleTarget == 8) // FAKE: second use of constant 8 pools it into v1
     {
     }
-    if ((!D_8219A3C4) && (!D_8219A3C4)) // FAKE
+    if ((!sBattleTarget) && (!sBattleTarget)) // FAKE
     {
     }
   }
@@ -204,10 +203,6 @@ s32 Battle_Effect_Counter(void) {
     return 0;
 }
 
-extern u8 D_80065CED[];
-extern u8 gSpeciesData[]; // PORT: for the D_80065CED view below
-// PORT: D_80065CED is gSpeciesData - 0x13 on the N64 (base speed at species * 23); the lifted copy is separate storage
-#define D_80065CED (gSpeciesData - 0x13)
 extern u8 D_8218ADEC[];
 s32 Battle_IsByteInArray(u8 lookup, u8* array, s32 array_length); // PORT: signature from the definition (fragments/battle/turn_order.c)
 u8 Battle_Random(void);
@@ -222,7 +217,7 @@ s32 Battle_CheckCriticalHit(void) {
     s32 v;
 
     sBattleCritFlag = 0;
-    v = D_80065CED[sBattleUser->species * 23] >> 1;
+    v = gBaseStats[sBattleUser->species].baseSpeed >> 1;
     if (sBattleUser->moveCache.power == 0) {
         return 0;
     }
@@ -929,12 +924,12 @@ void Battle_ResolveMonAction(void)
     {
       sp18->immobilizedReason &= ~0x20;
     }
-    ((BattleMonRuntime *) D_8219A3C0)->hp = 0x384; // FAKE: alias of sBattleUser via s8* symbol
-    ((BattleMonRuntime *) D_8219A3C4)->hp = 0x384; // FAKE: alias of sBattleTarget
-    ((BattleMonRuntime *) D_8219A3C0)->hpAfterPoisonBurn = 0x384; // FAKE
-    ((BattleMonRuntime *) D_8219A3C4)->hpAfterPoisonBurn = 0x384; // FAKE
-    ((BattleMonRuntime *) D_8219A3C0)->hpAfterLeechSeed = 0x384; // FAKE
-    ((BattleMonRuntime *) D_8219A3C4)->hpAfterLeechSeed = 0x384; // FAKE
+    sBattleUser->hp = 0x384;
+    sBattleTarget->hp = 0x384;
+    sBattleUser->hpAfterPoisonBurn = 0x384;
+    sBattleTarget->hpAfterPoisonBurn = 0x384;
+    sBattleUser->hpAfterLeechSeed = 0x384;
+    sBattleTarget->hpAfterLeechSeed = 0x384;
     Battle_SyncHpToRoster(sActivePokemon[0]);
     Battle_SyncHpToRoster(sActivePokemon[1]);
     return;

@@ -153,7 +153,7 @@ s32 Save_WriteTypedRecord(s32 arg0, s32 arg1, s32 arg2, u8* arg3);
 void Save_WriteContinueData(SaveContinueSession* arg0, GbSavePortSnapshot* arg1, BattleMon* arg2, s32 arg3);
 void Save_UnusedStub(void);
 intptr_t Save_GetBuffer(void); // PORT64: was s32
-void func_800245E0(s32 arg0, s32 arg1);
+void Save_ResetAndCommitTypedRecord(s32 arg0, s32 arg1);
 
 // functions defined in assembly
 s32 Deck_GetSaveEntryCount(s32 arg0, s32 arg1); // PORT: prototyped; callers that passed nothing now pass their own arg0/arg1

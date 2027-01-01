@@ -188,7 +188,6 @@ u32 Pokemon_CalcStat(s32 stat_id, s32 species_id, u16 stat_modifier, u16 level, 
 void Pokemon_RecalcStats(BattleMon* arg0);
 u16 Pokemon_StatExpForTarget(s32 arg0, s32 arg1, u16 arg2, u16 arg3, u16 arg4);
 u32 Pokemon_ExpForLevel(s32 arg0, u16 arg1);
-s32 func_80020AFC(M2C_UNK, s32, M2C_UNK, M2C_UNK);  /* extern */
 u16 Pokemon_LevelFromExp(s32 arg0, u32 arg1);
 void Pokemon_PrepareBattleMon(BattleMon* arg0);
 u8 Move_GetIdFromTableIndex(s32 tm_hm_index);

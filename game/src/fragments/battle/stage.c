@@ -691,19 +691,19 @@ extern u8 D_82188F50[];
 extern u8 D_82189010[];
 extern u8 D_821890D0[];
 extern u8 D_82189120[];
-extern u8 D_81000000[];
+extern u8 fragment31_TEXT_START[];
 extern u8 D_8F300000[];
 extern u8 D_8F900000[];
 extern u8 D_8FA00000[];
 extern u8 D_8FB00000[];
 extern u8 D_01000000[];
 extern u8 D_03000000[];
-extern u8 D_0015B1A0[];
-extern u8 D_0015E220[];
-extern u8 D_002E0BE0[];
-extern u8 D_002E2B90[];
+extern u8 fragment31_ROM_START[];
+extern u8 fragment31_relocs_ROM_END[];
+extern u8 common_menu1_ui_ROM_START[];
+extern u8 common_menu1_ui_ROM_END[];
 extern u8 D_003F53F0[];
-extern u8 D_003FC1A0[];
+extern u8 transfer_pak_error_ui_ROM_START[];
 extern u8 D_00320820[];
 extern u8 D_00326700[];
 extern u8 D_003139C0[];
@@ -747,9 +747,9 @@ s32 BattleScene_Init(StageContext* arg0) { // PORT: was s32* // FAKE: s32 return
     GfxImage_AttachDepthBuffer(sSide2PokemonThumbnail, D_82198CFC);
     sSide1PokemonThumbnailImage = sSide1PokemonThumbnail->img_p;
     sSide2PokemonThumbnailImage = sSide2PokemonThumbnail->img_p;
-    Fragment_Load(((u32)((uintptr_t)D_81000000 & 0x0FF00000) >> 0x14) - 0x10, D_0015B1A0, D_0015E220);
-    Asset_LoadToSegment((u32)((uintptr_t)D_01000000 & 0x0F000000) >> 0x18, D_002E0BE0, D_002E2B90, 0);
-    Asset_LoadToSegment((u32)((uintptr_t)D_03000000 & 0x0F000000) >> 0x18, D_003F53F0, D_003FC1A0, 0);
+    Fragment_Load(((u32)((uintptr_t)fragment31_TEXT_START & 0x0FF00000) >> 0x14) - 0x10, fragment31_ROM_START, fragment31_relocs_ROM_END);
+    Asset_LoadToSegment((u32)((uintptr_t)D_01000000 & 0x0F000000) >> 0x18, common_menu1_ui_ROM_START, common_menu1_ui_ROM_END, 0);
+    Asset_LoadToSegment((u32)((uintptr_t)D_03000000 & 0x0F000000) >> 0x18, D_003F53F0, transfer_pak_error_ui_ROM_START, 0);
     switch (D_82198D1C) {
         case 0:
             Fragment_Load(((u32)((uintptr_t)D_8F300000 & 0x0FF00000) >> 0x14) - 0x10, D_00320820, D_00326700);

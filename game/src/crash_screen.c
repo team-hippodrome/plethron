@@ -267,7 +267,7 @@ OSThread* CrashScreen_GetFaultedThread(void) {
 }
 
 /*
- * CrashScreen_ThreadEntry  (owner func_80007F74)
+ * CrashScreen_ThreadEntry  (owner CrashScreen_ThreadEntry)
  *
  * Entry point of the crash-handler thread.  It asks the OS to deliver CPU
  * breakpoint events (as message 1) and CPU fault events (as message 2) to

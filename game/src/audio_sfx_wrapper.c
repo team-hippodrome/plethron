@@ -20,7 +20,7 @@ void Audio_PlaySoundEffectByIdWrapper(s32 arg0) {
  * `lw $v0, 0x3C($sp)`.  Its purpose is unknown.
  *
  * NOTE: linker_scripts/jp/symbol_addrs.txt calls this address
- * Audio_QueueSequenceId, and Audio_QueueSequenceIdWrapper (func_80031D00)
+ * Audio_QueueSequenceId, and Audio_QueueSequenceIdWrapper (Audio_QueueSequenceIdWrapper)
  * calls it with one argument.  A function that really queued a sequence id
  * would have to store something, so that name does not fit this code and
  * should be double-checked.

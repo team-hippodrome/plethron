@@ -67,10 +67,6 @@ typedef struct RegistrationScreen {
     /* 0x26A8 */ PointerList teamPointerList; // pointers in teamPointers, one per row of teamTable
 } RegistrationScreen; // size = 0x26B4
 
-typedef struct Color88100D9C {
-    u8 c[4];
-} Color88100D9C;
-
 /* Icon slots of the team list: slot = base + iconId % count; slots[] remembers which icon each holds. */
 typedef struct RegistrationIconCache {
     /* 0x00 */ s32* slots;
@@ -97,9 +93,9 @@ s32 Registration_UpdateConfirmWindow(RegistrationConfirmWindow* confirm);
 void Registration_InitMessageWindow(RegistrationMessageWindow* message, s32 x, s32 y, char* text);
 void Registration_DrawMessageWindow(RegistrationMessageWindow* message);
 s32 Registration_UpdateMessageWindow(RegistrationMessageWindow* message);
-void Registration_FillTrainerPanel(s32 x, s32 y, Color88100D9C color);
-void Registration_FillTeamPanel(s32 x, s32 y, Color88100D9C color);
-void Registration_DrawRowBorders(s32 x, s32 y, Color88100D9C color);
+void Registration_FillTrainerPanel(s32 x, s32 y, Color_RGBA8 color);
+void Registration_FillTeamPanel(s32 x, s32 y, Color_RGBA8 color);
+void Registration_DrawRowBorders(s32 x, s32 y, Color_RGBA8 color);
 void Registration_DrawTrainerPanel(s32 x, s32 y, s32 text_flags, RegisteredTeam* team);
 void Registration_FillRowBackground(s32 x, s32 y, s32 height);
 void Registration_DrawMonCell(s32 x, s32 y, u8* entry, s32 id, s32 color, RegistrationIconCache* cache);

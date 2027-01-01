@@ -28,7 +28,7 @@
 #include "battle_enhancements.h"
 #include "enh_draw.h"
 
-extern struct Controller* D_800603C0; // gPlayer1Controller
+extern struct Controller* gPlayer1Controller;
 void Audio_PlaySystemSound(s32 id);
 void Port_GuRandomSeed(unsigned int seed);  // game/lib/ultralib/src/gu/random.c (PORT_LV50_SEED_CHECK only)
 unsigned int Port_GuRandomPeekSeed(void);
@@ -223,11 +223,11 @@ static u8 DigitMax(s32 i) {
 s32 PortEnh_Lv50SeedUpdate(s32 state, s32 busy) {
     u16 pressed;
 
-    if (!Port_Enh_SeededLv50Enabled() || state != SETUP_STATE_L50_MENU || D_800603C0 == NULL) {
+    if (!Port_Enh_SeededLv50Enabled() || state != SETUP_STATE_L50_MENU || gPlayer1Controller == NULL) {
         sOpen = sClosing = sAnim = 0;
         return 0;
     }
-    pressed = D_800603C0->buttonPressed;
+    pressed = gPlayer1Controller->buttonPressed;
     if (!sOpen) {
         if ((pressed & LS_BTN_Z) && !busy && !PortEnh_MemoryScreenOpen()) {
             u32 seed;

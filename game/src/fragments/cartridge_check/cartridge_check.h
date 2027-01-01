@@ -28,8 +28,6 @@ extern s32 D_88403358;
 
 extern CameraNode* D_80060488;
 
-extern Gfx* D_800AA150; // gDisplayListHead
-
 extern GraphNode* D_88403370; // PORT: the scene root (was s32)
 
 extern s32 D_88403364;
@@ -85,9 +83,9 @@ extern u8 D_01000000[];
 
 extern u8 D_04000000[];
 
-extern u8 D_002E0BE0[];
+extern u8 common_menu1_ui_ROM_START[];
 
-extern u8 D_002E2B90[];
+extern u8 common_menu1_ui_ROM_END[];
 
 extern u8 D_00400F70[];
 

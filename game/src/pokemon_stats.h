@@ -49,8 +49,6 @@ typedef struct GbSavePortSnapshot {
 s32 Deck_CloseAndFlush(DeckHandle* arg0);
 s32 Deck_ReadEntries(u8* arg0, s32 arg1, DeckHandle* arg2);
 s32 Deck_WriteEntries(u8* arg0, s32 arg1, DeckHandle* arg2);
-M2C_UNK func_80020C60(s32);                         /* extern */
-void func_80020DF0(s32, s32, s32);
 
 // pokemon_stats_2.c
 s32 GbSave_HasPlayerNameMarker(u8* arg0);
@@ -109,8 +107,8 @@ s32 GbSave_GetSpeciesProgressLevel(s32 arg0, s32 arg1);
 s32 GbSave_CountSeenSpecies(s32 arg0);
 s32 GbSave_CountOwnedSpecies(s32 arg0);
 s32 GbSave_CountHeldSpecies(s32 arg0);
-s32 func_80022B40();                                /* extern */
-s32 func_8002207C(s32);
+s32 GbSave_GetPresentPortMask();                                /* extern */
+s32 GbSave_RebuildAndWriteSave(s32);
 
 
 s32 GbSave_GetPlayerName(s32 port, char* dst); // PORT: matches the definition

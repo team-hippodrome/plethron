@@ -20,7 +20,7 @@ typedef struct UiRangeValue {
  * (Registration_ReadTeam, FreeBattle_ReadTeam). */
 typedef struct TeamMonSlot {
     /* 0x00 */ s32 flags; // @unverified: cleared for each Pokémon read; Free Battle tests bits 0x1, 0x10, 0x26 and 0x40
-    /* 0x04 */ BattleMon mon; // @unverified: filled by func_80020CE4 from the save
+    /* 0x04 */ BattleMon mon; // @unverified: filled by Deck_ReadEntries from the save
 } TeamMonSlot; // size = 0x54
 
 /* The rect, style and fill of a window: all that Window_SetRect and Window_DrawFrame touch. Some
@@ -44,7 +44,7 @@ typedef struct Window {
     /* 0x28 */ s32 state; // 0..4, 2 while the rule window is open; the Free Battle windows take input only in states 1 and 2; 4 = closed
 } Window; // size = 0x2C
 
-/* A two-choice row of labeled buttons (はい/いいえ, yes/no) driven by func_8002B390. */
+/* A two-choice row of labeled buttons (はい/いいえ, yes/no) driven by Ui_HandleHorizontalSelectionInput. */
 typedef struct ChoiceCursor {
     /* 0x00 */ Controller* controller; // gControllers (0x800AAF50) in the main menu confirm window
     /* 0x04 */ s32 cursor; // 0 = the first button, 1 = the second; D-Right moved it from はい (Yes) to いいえ (No) in play
@@ -62,7 +62,7 @@ typedef struct LabeledButton {
     /* 0x18 */ char unk18[0x8];
     /* 0x20 */ Color_RGBA8 color; // @unverified: highlight fill (Window_DrawLabeled)
     /* 0x24 */ s32 unk_24;
-    /* 0x28 */ s32 fontSize; // first argument of func_8001A384 in Window_DrawLabeled; 8 by default; poking 16 drew the いいえ label larger in play
+    /* 0x28 */ s32 fontSize; // first argument of Font_SetActive in Window_DrawLabeled; 8 by default; poking 16 drew the いいえ label larger in play
     /* 0x2C */ s32 labelX; // label x offset in the button; 6 by default; poking 30 moved the いいえ label right in play
     /* 0x30 */ s32 labelY; // label y offset in the button; 2 by default; poking 12 moved it down in play
     /* 0x34 */ s32 unk_34;

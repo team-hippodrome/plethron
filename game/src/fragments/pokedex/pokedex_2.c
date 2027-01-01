@@ -974,7 +974,7 @@ extern u8 sAreaMapGeoLayout[];
 extern u8 D_8F100000[];
 extern u8 D_00326700[];
 extern u8 D_003553C0[];
-extern u8 D_003FEBD0[];
+extern u8 transfer_pak_error_ui_ROM_END[];
 extern u8 D_003FFD60[];
 /**
  * Loads the area map for `species` (dex number): resets the map state, loads the species icon for the pins,
@@ -1011,7 +1011,7 @@ void Pokedex_LoadAreaMap(s32 species, MainPoolState* pool, UNUSED s32 pool_size,
     Fragment_LoadAndRelocateFromRomRange(sp44, (((uintptr_t)&D_8F100000 & 0x0FF00000) >> 0x14) - 0x10, (uintptr_t)D_00326700,
                   (uintptr_t)D_003553C0, load_buffer, load_buffer_size);
 
-    D_8A1302D0 = BinArchive_GetFile(BinArchive_Open(D_003FEBD0, D_003FFD60, 1, 1), 0);
+    D_8A1302D0 = BinArchive_GetFile(BinArchive_Open(transfer_pak_error_ui_ROM_END, D_003FFD60, 1, 1), 0);
     GeoNode_CreateDisplayList(NULL, &sGbMapNode, 5, NULL);
     sHabitatUnknown = 1;
 

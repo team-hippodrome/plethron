@@ -144,8 +144,6 @@ Vec3f* GeoRender_FindAnchorPosition(DisplayObject* display_object, s16 lookup_id
 void GeoRender_SetCombineMode(Gfx* arg0, arg1_func_81407874_014_000_010* arg1);
 void GeoRender_DisableTexture(GeoLayerRenderState* arg0, GeoLayerEntry* arg1);
 void GeoRender_BindTexture(GeoLayerRenderState* arg0, GeoLayerEntry* arg1);
-M2C_UNK func_8001560C(s32);                         /* extern */
-M2C_UNK func_800158C0();                            /* extern */
 f32 ModelAnim_EvaluateScaleChannel(ModelAnimCurveContext* arg0, s32 arg1);
 s16 ModelAnim_EvaluateRotationChannel(ModelAnimCurveContext* arg0, s32 arg1);
 f32 ModelAnim_EvaluateTranslationChannel(ModelAnimCurveContext* arg0, s32 arg1);

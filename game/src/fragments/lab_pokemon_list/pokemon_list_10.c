@@ -34,7 +34,6 @@ s32 LabPCList_CompareUsableItems(LabUsableItem* a, LabUsableItem* b);
 s32 LabPCList_CanLearnMoveByLevelUp(s32 species, s32 tmIndex);
 void LabPCList_ConsumeUsedItem(LabUsableItem* item);
 
-void func_80027804(PointerList* arg0, void** arg1, s32 arg2, s32 arg3); // PORT: matches PointerList_Initialize
 /**
  * Sets up the box slots of one source and points each slot at its 0x58-byte entries.
  * Seen in play (2026-11-14) in いちらん: ran three times on entry, for てもち, the GB boxes and the 64 boxes.
@@ -66,7 +65,7 @@ void LabPCList_InitSourceBoxes(Entry89100140* src_boxes, LabPCEntry** slot_ptrs,
         var_s1[i].changed = 0;
         // The loop has to stay on one line: IDO orders the unrolled stores by source line.
         for (j = 0; j < slot_capacity; j++) { slot_ptrs[j] = &entry_buffer[j]; }
-        func_80027804(&var_s1[i].entries, (void**)slot_ptrs, slot_capacity, 0);
+        PointerList_Initialize(&var_s1[i].entries, (void**)slot_ptrs, slot_capacity, 0);
         slot_ptrs += slot_capacity;
         entry_buffer += slot_capacity;
     }
@@ -166,13 +165,10 @@ void LabPCList_SaveDirtyBoxes(ByteMatrix* sources) { // PORT: typed (were N64 vi
     }
 }
 
-void func_80027410(ByteMatrix* arg0, void* arg1, s32 arg2, s32 arg3, s32 arg4); // PORT: matches TableView_Initialize
-void func_80027FF8(GbSavePortSummary* arg0, s32 arg1); // PORT: matches GbSave_BuildPortSummary
-s32 func_800246A8(s32 arg0, s32 arg1); // PORT: matches Deck_IsSaveEntryPresent
 s32 Deck_GetSaveEntryTrainerId(s32, s32);
 s32 Deck_GetSaveEntryName(s32 arg0, s32 arg1, u8* arg2);
 s32 Deck_GetSaveEntryCount(s32, s32);
-size_t func_8000A4E8(char* dest, char* src); // PORT: matches HAL_Strcmp
+size_t HAL_Strcmp(char* dest, char* src); // PORT: matches the definition
 /**
  * Sets up the three item lists: the bag (deck 0x23, up to 20 rows), the GB cartridge's PC (deck 0x22,
  * up to 50 rows) and the Game Pak item box in the 64 cartridge (deck 0x12, up to 100 rows). The item box
@@ -196,25 +192,25 @@ void LabPCList_InitDeckCategories(unk_func_8830867C_02C_154* decks, void* bag_bu
     decks->unk_01 = GbSave_GetActivePort();
     decks->unk_02 = 0;
     decks->unk_04 = 1;
-    func_80027410(&decks[0].unk_0C, bag_buffer, 2, 0x14, 0);
+    TableView_Initialize(&decks[0].unk_0C, bag_buffer, 2, 0x14, 0);
 
     decks[1].unk_00 = 0x22;
     decks[1].unk_01 = decks->unk_01;
     decks[1].unk_02 = 0;
     decks[1].unk_04 = 1;
-    func_80027410(&decks[1].unk_0C, pc_buffer, 2, 0x32, 0);
+    TableView_Initialize(&decks[1].unk_0C, pc_buffer, 2, 0x32, 0);
 
     decks[2].unk_00 = 0x12;
     decks[2].unk_01 = 0;
-    func_80027410(&decks[2].unk_0C, cart_buffer, 2, 0x64, 0);
+    TableView_Initialize(&decks[2].unk_0C, cart_buffer, 2, 0x64, 0);
 
-    func_80027FF8(&sp48.summary, decks->unk_01);
+    GbSave_BuildPortSummary(&sp48.summary, decks->unk_01);
 
     for (i = 0; i < 4; i++) {
-        if ((func_800246A8(0x12, i) != 0) && (Deck_GetSaveEntryCount(0x12, i) > 0)) {
+        if ((Deck_IsSaveEntryPresent(0x12, i) != 0) && (Deck_GetSaveEntryCount(0x12, i) > 0)) {
             temp_s1 = Deck_GetSaveEntryTrainerId(0x12, i);
             Deck_GetSaveEntryName(0x12, i, sp38);
-            if ((sp48.summary.trainerId == temp_s1) && (func_8000A4E8(sp54, sp38) == 0)) {
+            if ((sp48.summary.trainerId == temp_s1) && (HAL_Strcmp(sp54, sp38) == 0)) {
                 break;
             }
         }
@@ -401,7 +397,6 @@ s32 LabPCList_CanLearnMoveByLevelUp(s32 species, s32 tm_index) {
     return ((var_v1->tmHmLearnset[tm_index / 8] >> (tm_index % 8)) & 1) != 0;
 }
 
-u8 Move_GetIdFromTableIndex(s32 tm_hm_index); // PORT: matches Move_GetIdFromTableIndex
 s32 BattleMon_CountMoves(u8* arg0);
 s32 BattleMon_GetMoveIndex(u8* arg0, s32 arg1); // PORT: matches the definition
 

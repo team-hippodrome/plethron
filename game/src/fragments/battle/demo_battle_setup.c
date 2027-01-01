@@ -249,7 +249,6 @@ typedef struct Step82133B6C {
     /* 0x0C */ char unk0C[2];
 } Step82133B6C; // size = 0xE
 extern Step82133B6C D_8218B5D0[];
-extern s8* D_82199DE4;
 s32 StageFade_Start(s32 duration); // PORT: signature from the definition (stage_loader.c)
 void StageContext_SetClearColor(u16 color); // PORT: signature from the definition (stage_loader.c)
 f32 Math_StepToF(f32, f32, f32, f32);
@@ -370,7 +369,7 @@ void DemoBattle_Update(void) {
                     BattleScene_SetCameraModeAndStep(9, 0x32);
                     sBattleScene.scene->bRollShotIndex = 0;
                     DemoBattle_ClearStatus(sActivePokemon[0]);
-                    DemoBattle_ClearStatus((ActivePokemon*)D_82199DE4);
+                    DemoBattle_ClearStatus(sActivePokemon[1]);
                 }
             }
             if (D_82199ED0[0][0] & 0x8000) {
