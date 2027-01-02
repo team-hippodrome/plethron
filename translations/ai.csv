@@ -9339,3 +9339,31 @@ PORT_LV50_SEED_KEYS2,ee27c1bf71132bf33dc58bff92b2cf1e,,Ａ：決定　Ｚ：シ�
 PORT_LEVEL_ADJUST_CHANGED,dcc6134105ccd0dcc7fb2cc0085dbb90,,%s：Lv. %d → Lv. %d,%s: Lv. %d → Lv. %d,%s: Nv. %d → Nv. %d,%s: Lv. %d → Lv. %d,%s: Nv. %d → Nv. %d,%s: Lv. %d → Lv. %d,%s : N. %d → N. %d,%s: Liv. %d → Liv. %d,"Port text (not in the ROM): level adjustment enhancement, entry screen panel: a Pokémon's level was changed to fit the rules (species name, old level, new level)"
 PORT_LEVEL_ADJUST_MIN,4cf2204c3309cc5c34c31bc60d0a11bf,,%sは Lv. %dより下げられません（手に入る最低レベル）,%s can't go below Lv. %d (lowest level it can be obtained at),%s no puede bajar de Nv. %d (el nivel más bajo al que se obtiene),"%s kann nicht unter Lv. %d (niedrigstes Level, auf dem man es bekommt)",%s não pode ficar abaixo do Nv. %d (o menor nível em que se obtém),%s: Lv. %d 아래로 내릴 수 없습니다 (얻을 수 있는 가장 낮은 레벨),%s ne peut pas descendre sous le N. %d (niveau le plus bas où on l’obtient),%s non può scendere sotto il Liv. %d (il livello più basso a cui si ottiene),"Port text (not in the ROM): level adjustment enhancement, entry screen panel: the Pokémon stays greyed out because its minimum obtainable level is above the rule's limit (species name, that level)"
 PORT_LEVEL_ADJUST_MOVES,9c12c6c3efb88682d6862c6c1e7871ea,,%sは Lv. %dまで下げられません：%s,%s can't go down to Lv. %d: %s,%s no puede bajar a Nv. %d: %s,%s kann nicht auf Lv. %d sinken: %s,%s não pode descer para Nv. %d: %s,%s: Lv. %d까지 내릴 수 없습니다: %s,%s ne peut pas descendre au N. %d : %s,%s non può scendere al Liv. %d: %s,"Port text (not in the ROM): level adjustment enhancement, entry screen panel: the Pokémon stays greyed out because it knows moves it only learns by level-up above the new level (species name, new level, the moves as ""Move (Lv. N)"", comma-separated)"
+PORT_GB_SAVE_CHANGED,914cc7024f07c0c4a88aa415022bd1d6,,"ゲームボーイのセーブデータが
+外部のプロセスによって
+変更されたため、Plethronを
+続行できません。
+Plethronを再起動してください。","The Game Boy save has been
+modified by an external process
+and Plethron cannot continue.
+Please restart Plethron.","Un proceso externo ha modificado
+la partida de Game Boy y Plethron
+no puede continuar.
+Reinicia Plethron.","Der Game Boy-Spielstand wurde
+von einem externen Prozess
+geändert. Plethron kann nicht
+fortfahren. Bitte starte
+Plethron neu.","O save do Game Boy foi
+modificado por um processo
+externo e o Plethron não pode
+continuar. Reinicie o Plethron.","외부 프로세스가
+게임보이 세이브를 변경하여
+Plethron을 계속할 수 없습니다.
+Plethron을 다시 시작해 주세요.","La sauvegarde Game Boy a été
+modifiée par un processus
+externe et Plethron ne peut pas
+continuer. Veuillez redémarrer
+Plethron.","Il salvataggio Game Boy è stato
+modificato da un processo
+esterno e Plethron non può
+continuare. Riavvia Plethron.","Port text (not in the ROM): the Transfer Pak error screen, when another program changed the Game Boy save while the game was running (kana ゲームボーイの セーブデータが ほかの プログラムに かきかえられたため…); up to 6 lines of about 210 pixels"

@@ -29,3 +29,9 @@ SUMMARY_ACCURACY,めいちゅう／,move description header
 PORT_LEVEL_ADJUST_CHANGED,%s：レベル %d → %d,
 PORT_LEVEL_ADJUST_MIN,%sは レベル %dより さげられません（てにはいる いちばん ひくい レベル）,
 PORT_LEVEL_ADJUST_MOVES,%sは レベル %dまで さげられません：%s,
+PORT_GB_SAVE_CHANGED,"ゲームボーイの　セーブデータが
+ほかの　プログラムに
+かきかえられたため　ゲームを
+つづけられません。
+Plethronを
+さいきどうしてください。",the Transfer Pak error screen: another program changed the Game Boy save while the game was running

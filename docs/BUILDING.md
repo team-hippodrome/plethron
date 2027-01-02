@@ -83,3 +83,11 @@ build/plethron "path/to/Pocket Monsters Stadium (J).z64"
 
 The N64 save is `saves/stadium.sra` in the app folder next to the executable (32 KiB, N64 byte order), so it works in emulators too. Western nicknames are
 kept next to it in `stadium.sra.western`, with the kana names of Japanese cartridges' Pokémon moved to a Western cartridge.
+
+Plethron reads each linked Game Boy save when it starts, so progress you saved in another emulator shows up without
+linking it again. Close Plethron before you play the Game Boy game elsewhere. If another program changes the save file
+while Plethron is running, the game stops on the Transfer Pak error screen with a message and leaves the newer save as
+it is; close Plethron and start it again to continue with the newer save. A tournament played with a team from the
+Game Boy cartridge is lost, as on the console, where the game refuses to resume it once the cartridge's save has
+changed. A tournament entered with a registered team or from レンタルポケモン is suspended at the start of the battle being played (or the next one,
+after a win), as ちゅうだんする would: トーナメントのつづきをする？ on the main menu resumes it.

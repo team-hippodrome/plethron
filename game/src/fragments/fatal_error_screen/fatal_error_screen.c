@@ -9,6 +9,8 @@
 #include "stage_loader.h"
 #include "ui_graphics.h"
 #include "fatal_error_screen.h"
+#include "suspend_on_changed_save.h" // PORT: Port_GbSaveDisturbed
+#include "unicode_font.h"
 
 // PORT: the decomp called these without a prototype (IDO allows it; clang does not).
 u8* Asset_LoadToSegment(s32 id, u8* rom_start, u8* rom_end, s32 arg3);
@@ -86,6 +88,12 @@ void FatalError_DrawMessagePanel(s32 message_id) {
     Font_BeginTranslucentTextRendering();
     Font_SetActive(2, 0);
     Font_SetLineHeight(0x10);
+    // PORT: another program changed the Game Boy save while the game was running: the port's own message
+    if (Port_GbSaveDisturbed(sFatalErrorPort)) {
+        Port_Font_PrintUtf8(82, 33, Port_GbSaveChangedText());
+        Font_EndTexturedTextRendering();
+        return;
+    }
     Font_Printf(82, 33, sFatalErrorMessages[message_id]);
     Font_EndTexturedTextRendering();
 }
